@@ -1,0 +1,144 @@
+:host {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+  cursor: pointer;
+  --gutter: max(10px, 2.5vmin);
+  --turn-duration: 0.85s;
+  --turn-ease: cubic-bezier(0.42, 0.02, 0.24, 1);
+}
+
+/* Pages are designed on a fixed 3:4 canvas, scaled to the largest size that
+   fits the screen. In spread mode the book is two pages wide. */
+.book {
+  --cols: 1;
+  --page-w: min((100dvw - 2 * var(--gutter)) / var(--cols), (100dvh - 2 * var(--gutter)) * 3 / 4);
+  position: relative;
+  width: calc(var(--page-w) * var(--cols));
+  height: calc(var(--page-w) * 4 / 3);
+  /* Not preserve-3d: leaves are flattened in z-index order, which keeps the
+     stacking of a turning leaf predictable. */
+  perspective: calc(var(--page-w) * 4.5);
+  transition: translate var(--turn-duration) var(--turn-ease);
+}
+
+.book.spread {
+  --cols: 2;
+}
+
+.leaf {
+  position: absolute;
+  top: 0;
+  left: calc(100% - var(--page-w));
+  width: var(--page-w);
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--angle));
+  transition: --angle var(--turn-duration) var(--turn-ease);
+  will-change: transform;
+}
+
+.leaf.put-away {
+  visibility: hidden;
+}
+
+.leaf.dragging,
+.instant,
+.instant .leaf {
+  transition: none;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  container-type: inline-size;
+  background: #fffaf0;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+/* The cover art has rounded corners of its own. */
+.front:not(.inner) {
+  background: transparent;
+}
+
+.base {
+  left: 0;
+  width: var(--page-w);
+}
+
+.leaf.lifted .face {
+  box-shadow: 0 0 calc(var(--page-w) * 0.04) rgb(0 0 0 / 0.25);
+}
+
+/* Light falls off as a page lifts towards upright: darken its free edge. */
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: calc(sin(var(--angle) * -1) * 0.55);
+}
+
+.front::after {
+  background: linear-gradient(to right, rgb(0 0 0 / 0.02), rgb(0 0 0 / 0.5));
+}
+
+.back::after {
+  background: linear-gradient(to left, rgb(0 0 0 / 0.02), rgb(0 0 0 / 0.5));
+}
+
+/* The gutter: pages curve into the spine. */
+.inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.spread .front.inner::before {
+  background: linear-gradient(to right, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.08) 4%, transparent 12%);
+}
+
+.spread .back.inner::before {
+  background: linear-gradient(to left, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.08) 4%, transparent 12%);
+}
+
+.book:not(.spread) .front.inner::before {
+  background: linear-gradient(to right, rgb(0 0 0 / 0.12), transparent 4%);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+.back-cover {
+  display: grid;
+  place-items: end center;
+  padding-bottom: 8cqw;
+  box-shadow: inset 0 0 0 calc(var(--page-w) * 0.02) rgb(255 255 255 / 0.08);
+}
+
+.imprint {
+  font-family: var(--font-display);
+  font-size: 5cqw;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.55);
+  letter-spacing: 0.04em;
+}
+
+/* Reverse of a page in single mode: plain paper with faint show-through. */
+.paper {
+  background: linear-gradient(to left, #efe6d4, #fbf5e8 30%, #fffaf0);
+}

@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+/* Shared UI font; books bring their own fonts in their book.css. */
+@font-face {
+  font-family: 'Fredoka';
+  src: url('/fonts/fredoka/fredoka-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: 'Fredoka', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --color-cream: #fff4d6;
+  --color-sun: #ffd166;
+  --color-tangerine: #f78c40;
+  --color-berry: #ef476f;
+  --color-sea: #118ab2;
+  --color-leaf: #06d6a0;
+  --color-ink: #3d2c1e;
+  --color-wood: #c07a43;
+  --color-wood-dark: #8a5129;
+}
+
+/* Rotation of a turning leaf. Registered so it can be transitioned and so the
+   page shading can be derived from it with trigonometric functions. */
+@property --angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+
+html,
+body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+/* Route transitions. The clicked cover carries a shared view-transition-name
+   and morphs between its spot on the shelf and the full screen. */
+::view-transition-group(*) {
+  animation-duration: 550ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 400ms;
+}
+
+/* Reduced motion: no movement, only gentle cross-fades. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-duration: 1ms;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 250ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

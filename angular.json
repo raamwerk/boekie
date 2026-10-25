@@ -1,0 +1,97 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "pnpm"
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "boekie": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              },
+              {
+                "glob": "fredoka-latin-wght-normal.woff2",
+                "input": "node_modules/@fontsource-variable/fredoka/files",
+                "output": "fonts/fredoka"
+              },
+              {
+                "glob": "fraunces-latin-wght-{normal,italic}.woff2",
+                "input": "node_modules/@fontsource-variable/fraunces/files",
+                "output": "fonts/fraunces"
+              },
+              {
+                "glob": "lilita-one-latin-400-normal.woff2",
+                "input": "node_modules/@fontsource/lilita-one/files",
+                "output": "fonts/lilita-one"
+              },
+              {
+                "glob": "nunito-latin-wght-normal.woff2",
+                "input": "node_modules/@fontsource-variable/nunito/files",
+                "output": "fonts/nunito"
+              },
+              {
+                "glob": "patrick-hand-latin-400-normal.woff2",
+                "input": "node_modules/@fontsource/patrick-hand/files",
+                "output": "fonts/patrick-hand"
+              }
+            ],
+            "styles": ["src/styles.css"]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all",
+              "serviceWorker": "ngsw-config.json"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "boekie:build:production"
+            },
+            "development": {
+              "buildTarget": "boekie:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    }
+  }
+}

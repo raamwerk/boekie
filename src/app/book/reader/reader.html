@@ -1,0 +1,67 @@
+<div
+  #bookElement
+  class="book"
+  [class.spread]="mode() === 'spread'"
+  [class.instant]="instant()"
+  [style.translate]="shift() + ' 0'"
+>
+  @if (base(); as face) {
+    <div class="face base" [attr.aria-hidden]="turned() !== leaves().length">
+      <ng-container *ngTemplateOutlet="faceContent; context: { $implicit: face }" />
+    </div>
+  }
+
+  @for (leaf of leaves(); track $index; let i = $index) {
+    <div
+      class="leaf"
+      [class.lifted]="zIndex(i) > leaves().length"
+      [class.dragging]="dragging()"
+      [class.put-away]="isPutAway(i)"
+      [style.--angle.deg]="angle(i)"
+      [style.z-index]="zIndex(i)"
+      (transitionend)="onTransitionEnd(i, $event)"
+    >
+      <div
+        class="face front"
+        [class.inner]="leaf.front.kind !== 'cover'"
+        [style.view-transition-name]="i === 0 ? coverTransitionName() : null"
+        [attr.aria-hidden]="!isFrontVisible(i)"
+      >
+        @if (isNear(i)) {
+          <ng-container *ngTemplateOutlet="faceContent; context: { $implicit: leaf.front }" />
+        }
+      </div>
+      <div
+        class="face back"
+        [class.inner]="leaf.back.kind !== 'back-cover'"
+        [attr.aria-hidden]="!isBackVisible(i)"
+      >
+        @if (isNear(i)) {
+          <ng-container *ngTemplateOutlet="faceContent; context: { $implicit: leaf.back }" />
+        }
+      </div>
+    </div>
+  }
+</div>
+
+<ng-template #faceContent let-face>
+  @switch (face.kind) {
+    @case ('cover') {
+      <app-cover-art [book]="book()" />
+    }
+    @case ('page') {
+      <ng-container *ngComponentOutlet="pages()[face.index]" />
+    }
+    @case ('endpaper') {
+      <div class="fill" [style.background]="book().colors.endpaper"></div>
+    }
+    @case ('back-cover') {
+      <div class="fill back-cover" [style.background]="book().colors.backCover">
+        <span class="imprint">Boekie</span>
+      </div>
+    }
+    @case ('blank') {
+      <div class="fill paper"></div>
+    }
+  }
+</ng-template>

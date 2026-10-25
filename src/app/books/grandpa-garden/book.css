@@ -1,0 +1,103 @@
+/* "In de tuin van opa": crayon drawings on white paper, set in Patrick Hand. */
+@font-face {
+  font-family: 'Patrick Hand';
+  src: url('/fonts/patrick-hand/patrick-hand-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: #fffdf6;
+  color: #3a3a4a;
+  font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.text {
+  position: absolute;
+  inset-inline: 8cqw;
+  margin: 0;
+  font-size: 8.2cqw;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.text.top {
+  top: 7cqw;
+}
+
+.text.bottom {
+  bottom: 7cqw;
+}
+
+/* Sound words get a wobbly crayon colour of their own. */
+.text .sound {
+  display: inline-block;
+  color: #3d7ab8;
+  rotate: -3deg;
+}
+
+.text .big {
+  font-size: 1.25em;
+  color: #d1495b;
+}
+
+.fall {
+  animation: fall 1.4s linear infinite;
+}
+
+.grow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow 3s ease-in-out infinite;
+}
+
+.nod {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: nod 4s ease-in-out infinite;
+}
+
+@keyframes fall {
+  from {
+    translate: 0 -40px;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 120px;
+    opacity: 0;
+  }
+}
+
+@keyframes grow {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.06;
+  }
+}
+
+@keyframes nod {
+  0%,
+  100% {
+    rotate: -2.5deg;
+  }
+  50% {
+    rotate: 2.5deg;
+  }
+}

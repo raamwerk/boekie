@@ -1,0 +1,182 @@
+:host {
+  display: block;
+  background:
+    radial-gradient(circle at 12% 18%, rgb(255 209 102 / 0.55) 0 6rem, transparent 6.1rem),
+    radial-gradient(circle at 92% 8%, rgb(6 214 160 / 0.18) 0 4rem, transparent 4.1rem),
+    radial-gradient(circle at 85% 85%, rgb(239 71 111 / 0.12) 0 7rem, transparent 7.1rem),
+    var(--color-cream);
+}
+
+/* Drifting clouds behind the header. */
+.sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16rem;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  width: 9rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: white;
+  opacity: 0.85;
+  animation: drift 40s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.cloud::before {
+  width: 4rem;
+  height: 4rem;
+  left: 1.4rem;
+  top: -2rem;
+}
+
+.cloud::after {
+  width: 3rem;
+  height: 3rem;
+  left: 4.4rem;
+  top: -1.4rem;
+}
+
+.cloud-1 {
+  top: 2.5rem;
+  animation-delay: -6s;
+}
+
+.cloud-2 {
+  top: 7rem;
+  scale: 0.7;
+  animation-duration: 55s;
+  animation-delay: -30s;
+}
+
+.cloud-3 {
+  top: 11rem;
+  scale: 0.5;
+  animation-duration: 70s;
+  animation-delay: -50s;
+}
+
+@keyframes drift {
+  from {
+    translate: -12rem 0;
+  }
+  to {
+    translate: 100vw 0;
+  }
+}
+
+/* Each letter of the wordmark has its own colour and bobs on its own beat. */
+.wordmark {
+  letter-spacing: 0.02em;
+  text-shadow: 0 0.06em 0 rgb(61 44 30 / 0.18);
+}
+
+.letter {
+  display: inline-block;
+  animation: bob 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.35s);
+}
+
+.letter:nth-child(6n + 1) {
+  color: var(--color-berry);
+}
+.letter:nth-child(6n + 2) {
+  color: var(--color-tangerine);
+}
+.letter:nth-child(6n + 3) {
+  color: #e8a200;
+}
+.letter:nth-child(6n + 4) {
+  color: var(--color-leaf);
+}
+.letter:nth-child(6n + 5) {
+  color: var(--color-sea);
+}
+.letter:nth-child(6n + 6) {
+  color: #9b5de5;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-0.12em) rotate(4deg);
+  }
+}
+
+/* Covers stand on wooden planks; every slot draws its own piece of plank and
+   the pieces join up into one shelf per row. */
+.shelf {
+  --gap: clamp(1.25rem, 4vw, 3rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(34vw, 170px), 1fr));
+  column-gap: var(--gap);
+  row-gap: calc(var(--gap) + 1.5rem);
+  padding-inline: var(--gap);
+  list-style: none;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1.1rem;
+}
+
+.slot::after {
+  content: '';
+  position: absolute;
+  inset: auto calc(var(--gap) / -2 - 1px) 0;
+  height: 1.1rem;
+  background: linear-gradient(var(--color-wood) 0 55%, var(--color-wood-dark) 55%);
+  box-shadow: 0 0.6rem 0.8rem -0.3rem rgb(61 44 30 / 0.35);
+}
+
+.book {
+  display: block;
+  width: min(100%, 220px);
+  border-radius: 0.5rem;
+  filter: drop-shadow(0.35rem 0.5rem 0.4rem rgb(61 44 30 / 0.3));
+  transform-origin: 50% 100%;
+  animation: idle 4.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.3s);
+  transition: scale 0.15s ease-out;
+  outline: none;
+}
+
+.book:hover {
+  scale: 1.04;
+}
+
+.book:active {
+  scale: 0.94;
+}
+
+.book:focus-visible {
+  outline: 0.3rem solid var(--color-sea);
+  outline-offset: 0.3rem;
+}
+
+@keyframes idle {
+  0%,
+  100% {
+    rotate: -1.2deg;
+    translate: 0 0;
+  }
+  50% {
+    rotate: 1.2deg;
+    translate: 0 -0.35rem;
+  }
+}
