@@ -1,6 +1,7 @@
 // Generator for src/app/books/fox-friend/art/characters/vos.svg
 // All geometry is baked into pose-local coordinates (origin at the feet), so each pose group is self-contained.
 import { writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { POSES, EXPRESSIONS, LAYOUT } from './vos-poses.mjs';
 
 const OUT = process.argv[2] ?? new URL('../characters/vos.svg', import.meta.url);
@@ -354,7 +355,52 @@ function expression(name, expr, [ox, oy], s) {
   return `<g id="expression-${name}" transform="translate(${ox} ${oy})">${out}</g>`;
 }
 
-// ─── assemble ────────────────────────────────────────────────────────────────
+// Path compaction: relative commands, 1 decimal.
+const fmt = (v) => { let t = String(Math.round(v * 10) / 10); if (t === '-0') t = '0'; return t.replace(/^(-?)0./, '$1.'); };
+function compact(d) {
+  const cmds = parse(d); let out = ''; let cur = [0, 0], start = [0, 0]; let last = '';
+  const R = (v) => Math.round(v * 10) / 10;
+  const num = (arr) => { let o = ''; for (const v of arr) { const t = fmt(v); o += (o && !t.startsWith('-') ? ' ' : '') + t; } return o; };
+  for (const c of cmds) {
+    if (c.c === 'Z') { out += 'z'; cur = start; last = 'z'; continue; }
+    const pts = c.p.map((q) => [R(q[0]), R(q[1])]);
+    if (c.c === 'M') { out += 'M' + num([pts[0][0], pts[0][1]]); cur = pts[0]; start = cur; last = 'M'; continue; }
+    const rel = pts.map((q) => [R(q[0] - cur[0]), R(q[1] - cur[1])]);
+    const L = c.c.toLowerCase();
+    out += (last === L ? (fmt(rel[0][0]).startsWith('-') ? '' : ' ') : L) + num(rel.flat());
+    last = L; cur = pts[pts.length - 1];
+  }
+  return out;
+}
+
+// ─── poses for pages ─────────────────────────────────────────────────────────
+
+/**
+ * One pose as a self-contained group for use in a page generator, optionally with
+ * another approved expression than the pose's own: vosPose('sit-sad', { expression: 'hopeful' }).
+ * The origin is at the feet; the caller places it with `transform`. Ids are prefixed
+ * with `id`, so the same pose can appear twice on a page.
+ */
+export function vosPose(name, { expression, id = expression ? `vos-${name}-${expression}` : `vos-${name}` } = {}) {
+  const raw = POSES[name];
+  if (!raw) throw new Error(`Unknown Vos pose "${name}". Known: ${Object.keys(POSES).join(', ')}`);
+  if (expression && !EXPRESSIONS[expression]) {
+    throw new Error(`Unknown Vos expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(', ')}`);
+  }
+  const p = expression ? { ...raw, head: { ...raw.head, expr: expression } } : raw;
+  const saved = DEFS;
+  DEFS = [];
+  const g = pose(id.replace(/^vos-/, ''), p, [0, 0]);
+  const defs = DEFS;
+  DEFS = saved;
+  const svg = g
+    .replace(/^<g id="pose-[^"]*" transform="translate\(0 0\)">/, `<g id="${id}"><defs>${defs.join('')}</defs>`)
+    .replace(/ d="([^"]+)"/g, (m, d) => ` d="${compact(d)}"`);
+  return svg;
+}
+
+// ─── assemble the model sheet (only when run directly) ───────────────────────
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
 DEFS = [];
 const groups = [];
 for (const [name, at] of Object.entries(LAYOUT.poses)) {
@@ -379,22 +425,7 @@ ${groups.join('\n')}
 </g>
 </svg>
 `;
-const fmt = (v) => { let t = String(Math.round(v * 10) / 10); if (t === '-0') t = '0'; return t.replace(/^(-?)0./, '$1.'); };
-function compact(d) {
-  const cmds = parse(d); let out = ''; let cur = [0, 0], start = [0, 0]; let last = '';
-  const R = (v) => Math.round(v * 10) / 10;
-  const num = (arr) => { let o = ''; for (const v of arr) { const t = fmt(v); o += (o && !t.startsWith('-') ? ' ' : '') + t; } return o; };
-  for (const c of cmds) {
-    if (c.c === 'Z') { out += 'z'; cur = start; last = 'z'; continue; }
-    const pts = c.p.map((q) => [R(q[0]), R(q[1])]);
-    if (c.c === 'M') { out += 'M' + num([pts[0][0], pts[0][1]]); cur = pts[0]; start = cur; last = 'M'; continue; }
-    const rel = pts.map((q) => [R(q[0] - cur[0]), R(q[1] - cur[1])]);
-    const L = c.c.toLowerCase();
-    out += (last === L ? (fmt(rel[0][0]).startsWith('-') ? '' : ' ') : L) + num(rel.flat());
-    last = L; cur = pts[pts.length - 1];
-  }
-  return out;
-}
 const svgOut = svg.replace(/ d="([^"]+)"/g, (m, d) => ` d="${compact(d)}"`);
 writeFileSync(OUT, svgOut);
 console.log(`${OUT}: ${(svgOut.length / 1024).toFixed(1)} KB`);
+}

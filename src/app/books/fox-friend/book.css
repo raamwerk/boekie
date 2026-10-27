@@ -55,10 +55,11 @@
   rotate: 1deg;
 }
 
+/* Highlighted words: Nunito at its heaviest, in Vos's orange. Lilita One is for
+   the cover title only. */
 .text b {
-  font-family: 'Lilita One', 'Nunito', sans-serif;
-  font-weight: 400;
-  color: #e8591a;
+  font-weight: 900;
+  color: #e2702c;
 }
 
 .sway {

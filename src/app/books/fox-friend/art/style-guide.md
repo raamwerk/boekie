@@ -1,6 +1,6 @@
 # Style guide: Vos zoekt een vriendje
 
-**Status:** approved by the human on 2026-10-27 (style sample: `characters/style-sample.svg`); character sheets approved on 2026-10-27. App colours and the font change are still open decisions.
+**Status:** approved by the human on 2026-10-27 (style sample: `characters/style-sample.svg`); character sheets approved on 2026-10-27. App colours and the font change approved on 2026-10-27.
 
 ## Intent
 A quiet, sunlit beech wood that feels safe and soft, with one small orange fox in it. The child should feel Vos's smallness and loneliness through the space around him (tall trunks, open haze), never through anything dark or scary. The story's arc is carried by the light: clear warm morning on pages 1–5, a cooler violet dusk on page 6, and a glowing amber sunset on page 8 when Vos has a friend.
@@ -34,7 +34,7 @@ A quiet, sunlit beech wood that feels safe and soft, with one small orange fox i
 
 Other characters (fixed on their approved model sheets): Egel `#8a6f5e` spines with `#5c4a58` shadow and a `#e9d3b8` face; Vogel `#5f8fb0` with a `#f1cf6e` breast; Haas `#b9a48c` with `#8c7a6c` shadow, cream belly and ear insides `#e8c4bf`. All are less saturated than Vos's orange, so Vos stays the focal colour; Haas is warm and soft so the pair harmonises on page 8.
 
-**App colours (proposal):** backdrop `#f5ead0`, endpaper `#87a07a`, back cover `#e2702c`. The current `book.css` backdrop `#fff1d0` is close but more yellow; changing it is outside the art folder and needs a separate decision.
+**App colours (approved, applied in `book.ts`):** backdrop `#f5ead0`, endpaper `#87a07a`, back cover `#e2702c`.
 
 ## Light
 - **Direction:** upper right, about 45°. Shadow crescents sit on the lower-left side of every form, and cast and contact shadows fall slightly to the left.
@@ -77,7 +77,7 @@ Approved additions from the model sheets:
 - **Egel:** light spines `#ad8f78`, lit spine tips `#d8bf9e`, face shadow `#c7adab`, belly shadow `#a98f92`.
 - **Vogel:** beak and legs dark `#3d2b35` (beak top `#5c4a58`), open-beak mouth rose `#b5677a`, blush `#e48f8a`.
 - **Haas:** rose nose `#b5677a`, no dark ear tips: a soft storybook hare rather than a lean one.
-- **Vos:** the sad expression stays gentle. Page 7 (turning towards Haas) uses `pose-sit-sad` with `expression-hopeful`.
+- **Vos:** the sad expression stays gentle. Page 7 (turning towards Haas) uses `pose-sit-sad` with `expression-hopeful`. Any approved pose may be combined with any approved expression via `vosPose()` in `generators/vos.mjs`.
 
 Eyes are dark almond shapes with one small `#fbf4e6` highlight on the upper right (towards the light). Vos is drawn at about 1.2× the sample's base scale on medium shots; other characters keep their real relative size (Vogel much smaller, Haas about Vos's height including ears).
 
@@ -115,4 +115,4 @@ Subtle only, with the reduced-motion block: the leaf sprays sway ±1.5° over 6 
 - Don't: use a second texture, or the grain at a different scale or strength.
 
 ## Fonts
-**Nunito** (body) fits well: rounded terminals and open counters suit the soft shapes and the 3–6 reading age, and it reads well on the cream text card. **Lilita One** (titles) works but is the loudest element in this quieter, atmospheric direction: its heavy, bouncy weight pulls towards a cartoon look. Keep it for the cover title only and set the highlighted words in the text (`<b>`) in Nunito 900 in fox orange `#e2702c` instead. If a new title face is wanted, a softer rounded display face (such as Fredoka, semibold) would match the art better. This is a recommendation; no font files were changed.
+**Nunito** (body) fits well: rounded terminals and open counters suit the soft shapes and the 3–6 reading age, and it reads well on the cream text card. **Lilita One** (titles) works but is the loudest element in this quieter, atmospheric direction: its heavy, bouncy weight pulls towards a cartoon look. Keep it for the cover title only and set the highlighted words in the text (`<b>`) in Nunito 900 in fox orange `#e2702c` instead. If a new title face is wanted, a softer rounded display face (such as Fredoka, semibold) would match the art better. Approved on 2026-10-27: Lilita One for the cover title only, highlighted words in Nunito 900 fox orange.

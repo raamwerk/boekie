@@ -6,9 +6,9 @@ export const foxFriend: Book = {
   title: 'Vos zoekt een vriendje',
   language: 'nl',
   colors: {
-    backdrop: 'radial-gradient(ellipse at 50% 30%, #ffd59e, #f5a35c 80%)',
-    endpaper: '#f26b21',
-    backCover: '#2a9d5c',
+    backdrop: '#f5ead0',
+    endpaper: '#87a07a',
+    backCover: '#e2702c',
   },
   cover: FoxFriendCover,
   loadPages: () => import('./pages').then((m) => m.pages),
