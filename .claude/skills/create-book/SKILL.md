@@ -51,20 +51,18 @@ Check it is complete and buildable, and ask about anything missing. Do not fill 
 
 If the human answers in chat, ask whether you may copy their words verbatim into the manuscript, or let them edit it themselves.
 
-### 3. Propose a design
-Before building, propose in chat:
-- Illustration style (e.g. watercolour, paper cut-out, crayon, line art) and how it serves the mood.
-- Palette with hex values, plus the three book colours: backdrop, endpaper, back cover.
-- Fonts: one or two free fonts available on Fontsource (Google Fonts). Body text must be very legible for young children.
-- Cover concept and where text sits on the pages.
+### 3. Art direction
+All drawing follows the `illustrate` skill and is done by the **`illustrator` agent**, one deliverable per run. You coordinate: brief the agent, show the human the renders it returns, and pass their feedback back.
 
-Wait for approval or changes. If the human wants to lead design, ask for their choices and references instead.
+1. Ask the illustrator for the **style guide and style sample**. Alongside it, propose the fonts: one or two free fonts available on Fontsource (Google Fonts), with body text that is very legible for young children. Show the human the style sample render and summarise the guide: style, palette, light, shading, the app colours (backdrop, endpaper, back cover), and where text sits. Wait for approval or changes. If the human wants to lead design, record their choices and references in the style guide instead.
+2. Ask the illustrator for a **model sheet for each recurring character**. Show each sheet and get approval. Once approved, the sheets are the reference for every page.
 
 ### 4. Build
-Build the cover first and show it on the shelf, then build the pages in small batches (2–4) so feedback comes early. Follow the technical contract below.
+1. **Cover:** the illustrator draws `art/cover.svg`; you build `cover.ts` with the title as HTML. Show it on the shelf and as the opened cover.
+2. **Pages**, in batches of 2–4: the illustrator draws `art/page-NN.svg`. Independent pages can run as parallel illustrator runs. You build each `pages/page-NN.ts` (art image plus verbatim text) following the technical contract below. Show each batch to the human before starting the next.
 
 ### 5. Review together
-Start the dev server and check the book in both layouts: landscape (two-page spread) and portrait (single page). Check legibility, overlap of text and art, and the page turns. Share screenshots, ask for feedback and iterate.
+Run `pnpm art sheet <slug>` and `pnpm art proof <slug>`, and show the human the contact sheet and proofs of both layouts: landscape (two-page spread) and portrait (single page). Also try the book in the dev server for the page turns. Collect feedback; art changes go back to the illustrator, layout and text placement you fix yourself.
 
 ### 6. Finish
 Run the checklist at the end of this file.
@@ -76,27 +74,24 @@ Run the checklist at the end of this file.
 src/app/books/<slug>/
   book.ts        Book metadata: slug, title, language, colors, cover, loadPages
   book.css       @font-face rules and styles shared by cover and pages
-  cover.ts       the front cover component
-  art.ts         optional reusable SVG pieces (characters, defs, props)
+  cover.ts       the front cover component: cover art + title
   pages.ts       export const pages: BookPages = [Page01, Page02, …]
   pages/page-01.ts, page-02.ts, …
+  art/           all illustrations, see the illustrate skill:
+    style-guide.md, characters/*.svg, cover.svg, page-01.svg, …
 ```
 Register the book by adding it to the array in `src/app/books/registry.ts`, in the position it should stand on the shelf. `loadPages` must use a dynamic `import('./pages')` so each book gets its own lazy chunk.
 
 The `Book` interface lives in `src/app/core/book.ts`. The shared UI (shelf, reader, page turning) needs no changes for a new book.
 
 ### The page canvas
-Every page and the cover are designed on a fixed **3:4 portrait canvas**: an SVG with `viewBox="0 0 600 800"` that fills the page. The reader scales it to the screen, so a page looks identical on every device.
+Every page and the cover are designed on a fixed **3:4 portrait canvas**. The art is a standalone SVG file (`viewBox="0 0 600 800"`) shown as an image that fills the page; the page component adds the text on top. The reader scales the page to the screen, so it looks identical on every device.
 
 ```ts
 @Component({
   selector: 'app-<slug>-page-01',
-  imports: [/* art components */],
   template: `
-    <svg class="art" viewBox="0 0 600 800">
-      <title><!-- the illustration description, in the book's language --></title>
-      …
-    </svg>
+    <img class="art" src="books/<slug>/art/page-01.svg" alt="<the illustration description, in the book's language>" />
     <p class="text top"><!-- the page text, verbatim from the manuscript --></p>
   `,
   styleUrl: '../book.css',
@@ -104,18 +99,11 @@ Every page and the cover are designed on a fixed **3:4 portrait canvas**: an SVG
 export class Page01 {}
 ```
 
-- `book.css` gives `:host` `position: absolute; inset: 0; display: block; overflow: hidden;` and styles `.art` to fill the page.
-- Text is HTML on top of the SVG, positioned absolutely. Size it in `cqw` (1cqw = 1% of the page width). Body text is at least 6cqw.
-- Copy text verbatim. Use markup (`<em>`, `<b>`, a coloured `<span>`) only for emphasis the manuscript asks for.
-- Keep the text clear of the illustration's focal point, and keep enough contrast behind it.
-
-### SVG rules
-- Everything inline: no `<image>`, no external `href`s or URLs, no scripts. The app must work fully offline.
-- **Ids must be unique across the whole app**, because several pages are in the DOM at once. Prefix every id with the book and page, e.g. `bb-p3-sky`, and give shared defs components a `prefix` input.
-- Reusable pieces are components with an attribute selector on an SVG element (`selector: 'g[bbBoat]'`). Their templates must use the `svg:` prefix (`<svg:path …>`), because Angular cannot infer the SVG namespace inside a component template.
-- The first child of each page's `<svg>` is a `<title>` that follows the human's illustration description. The cover SVG is `aria-hidden="true"` because the title is real text.
-- Keep it light: prefer simple paths and gradients. SVG filters (watercolour, crayon, paper grain) are fine, but put animated elements in their own small filtered group. An animation inside a large filtered group re-renders the whole filter every frame.
-- Animation is welcome but subtle: slow CSS keyframes on `transform`/`opacity`. In SVG, CSS lengths are user units, so use `px`, not `cqw`. The app already turns animations off under `prefers-reduced-motion`.
+- `book.css` gives `:host` `position: absolute; inset: 0; display: block; overflow: hidden;` and styles `.art` to fill the page (`position: absolute; inset: 0; width: 100%; height: 100%`).
+- The `alt` text follows the human's illustration description. The cover image gets `alt=""` because its title is real text.
+- Text is HTML on top of the art, positioned absolutely in the text zone from the style guide. Size it in `cqw` (1cqw = 1% of the page width). Body text is at least 6cqw.
+- Copy text verbatim. Use markup (`<em>`, `<b>`, a coloured `<span>`) only for emphasis the manuscript asks for. Lettering inside the scene (a sound word, a sign) is also HTML, because art files cannot contain text.
+- Art file rules (layers, no text, no external references, size budget, animation) are in the illustrate skill's `references/svg-format.md`. `pnpm art check` enforces them.
 
 ### Fonts
 1. `pnpm add -D @fontsource/<family>` (or `@fontsource-variable/<family>`).
@@ -131,9 +119,10 @@ The service worker prefetches `/fonts/**`, so the font works offline.
 
 ## Checklist
 - [ ] Every page's text matches the manuscript exactly (compare them side by side).
-- [ ] Every page has a `<title>` that follows its illustration description, and nothing appears that the description doesn't contain.
-- [ ] All SVG ids are prefixed and unique.
-- [ ] Looks right in landscape (spread) and portrait (single page), and text is legible on a tablet.
+- [ ] Every page's art and `alt` text follow its illustration description, and nothing appears that the description doesn't contain.
+- [ ] The style guide and character sheets were approved by the human, and the illustrate checklist passes for every illustration.
+- [ ] `pnpm art check <slug>` passes.
+- [ ] The contact sheet and the proofs look right in landscape (spread) and portrait (single page), and text is legible on a tablet.
 - [ ] The book is registered in `src/app/books/registry.ts`.
 - [ ] `pnpm ng test --watch=false` passes and `pnpm build` succeeds without budget warnings.
 - [ ] The built app makes no requests to external hosts.

@@ -71,6 +71,8 @@ export class Reader {
   private readonly bookElement = viewChild.required<ElementRef<HTMLElement>>('bookElement');
 
   protected readonly mode = this.viewport.layoutMode;
+  /** With reduced motion, pages cross-fade (see `turn`) instead of turning in 3D. */
+  protected readonly reducedMotion = this.viewport.reducedMotion;
   protected readonly leaves = computed(() => buildLeaves(this.pages().length, this.mode()));
   protected readonly base = computed(() => baseFace(this.mode()));
 

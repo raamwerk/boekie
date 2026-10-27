@@ -2,7 +2,7 @@
   #bookElement
   class="book"
   [class.spread]="mode() === 'spread'"
-  [class.instant]="instant()"
+  [class.instant]="instant() || reducedMotion()"
   [style.translate]="shift() + ' 0'"
 >
   @if (base(); as face) {

@@ -1,0 +1,6 @@
+# Keep LF everywhere: art generators must reproduce their SVGs byte for byte,
+# and Prettier writes LF.
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.woff2 binary

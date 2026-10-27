@@ -1,0 +1,83 @@
+# Art file format
+
+## Where files live
+
+```
+src/app/books/<slug>/art/
+  style-guide.md            art direction for the book
+  characters/<name>.svg     model sheets and the style sample (not shipped)
+  cover.svg                 cover art, without the title (the title is HTML)
+  page-01.svg, page-02.svg  one illustration per content page
+  generators/<name>.mjs     optional: the script that builds <name>.svg (not shipped)
+```
+
+### Generators
+
+Building an SVG with a small Node script is often the best way to work: shapes, shadow crescents and repeats are defined once and regenerated after every change. If you use one, it is part of the deliverable and lives in the repo, so the art can be revised later:
+
+- one script per art file, named after it: `generators/vos.mjs` builds `characters/vos.svg`, and `generators/page-03.mjs` builds `page-03.svg`. Shared helpers go in their own module next to it (`generators/vos-poses.mjs`).
+- Node built-ins only, no dependencies, no absolute paths. Write by default to the art file relative to the script, or to a path given as the first argument:
+  ```js
+  const OUT = process.argv[2] ?? new URL('../characters/vos.svg', import.meta.url);
+  ```
+- running `node src/app/books/<slug>/art/generators/<name>.mjs` must reproduce the committed SVG exactly. Never hand-edit an SVG that has a generator; change the generator and regenerate.
+- throwaway experiments (crops, bisecting, one-off checks) stay in your scratchpad, in a subfolder of your own. Other illustrators may be working in the same scratchpad at the same time.
+
+Only `cover.svg` and `page-*.svg` are copied into the app, as `books/<slug>/art/<file>`. The page component shows them as an image and adds the text:
+
+```html
+<img class="art" src="books/<slug>/art/page-03.svg" alt="<the illustration description, in the book's language>" />
+<p class="text top">…</p>
+```
+
+The cover's `<img>` gets `alt=""`, because the title next to it is real text.
+
+## Page and cover files
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <!-- gradients, clipPaths, filters, patterns, reusable symbols -->
+  </defs>
+  <style>
+    /* optional: small CSS animations, always with a reduced-motion opt-out */
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <g id="background"> <!-- sky, distant scenery --> </g>
+  <g id="midground"> <!-- optional: middle distance --> </g>
+  <g id="subject"> <!-- the characters and the focal object(s) --> </g>
+  <g id="foreground"> <!-- optional: framing elements closest to the viewer --> </g>
+  <g id="texture"> <!-- optional: one page-wide texture overlay (e.g. paper grain), always last --> </g>
+</svg>
+```
+
+- **Canvas:** `viewBox="0 0 600 800"` (3:4 portrait), no `width`/`height` attributes. Art runs to the edges (full bleed).
+- **Layers:** `background` and `subject` are required, `midground`, `foreground` and `texture` optional, in this order. A texture that covers the whole picture goes in `texture`, so it stays out of the silhouette render. The silhouette render shows only `subject`, so put exactly the characters and focal objects there. Inkscape users can turn the groups into layers with `inkscape:groupmode="layer"`.
+- **Named groups:** inside layers, group parts with readable ids (`fox`, `fox-tail`, `oak-left`). Ids must be unique within the file; since each file is its own image, ids do not clash across files.
+- **No text:** no `<text>`. Images cannot load the app's fonts. Lettering such as sound words belongs in the page component as HTML, or is drawn as paths.
+- **Self-contained:** no `<image>`, no external `href`/`url()`, no `<script>`, no `<foreignObject>`, no event handlers. Only `#id` references.
+- **Precision:** round coordinates to at most 1 decimal.
+- **Size budget:** 150 KB per file. Detail comes from good shapes, not from thousands of nodes.
+- **Text zone:** keep the area where the text sits (see the style guide) calm: low contrast, little detail.
+
+## Animation
+
+Optional and subtle: a slow sway, blinking, drifting clouds. Use CSS keyframes in the file's `<style>`, on small groups only, with `transform-box: fill-box` and an explicit `transform-origin`. Always include the reduced-motion block shown above. Renders are static, so make sure the resting frame looks right.
+
+## Character sheets
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <g id="background"><rect width="1200" height="800" fill="#f4f1ea"/></g>
+  <g id="subject">
+    <g id="pose-stand" transform="translate(200 700)"> … </g>
+    <g id="pose-sit" transform="translate(600 700)"> … </g>
+    <g id="expression-happy" transform="translate(…)"> … </g>
+  </g>
+</svg>
+```
+
+- Free `viewBox`; poses laid out side by side with room between them.
+- Every pose is drawn around a local origin at the feet (0,0), so it can be copied into a page and placed with one `transform`.
+- Pose ids are `pose-<name>` and expression ids `expression-<name>`; pages refer to them in their `<!-- from characters/… -->` comments.
+- The style sample (`characters/style-sample.svg`) uses the page canvas (`0 0 600 800`).

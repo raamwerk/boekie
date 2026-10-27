@@ -47,5 +47,7 @@ The app is hosted as an Azure Static Web App and deployed by `.github/workflows/
 ## AI tooling
 
 - `.mcp.json` configures the Angular CLI MCP server.
-- `.claude/skills/` contains the official Angular agent skills (`angular-developer`, `angular-new-app`) and this project's `create-book` skill.
+- `.claude/skills/` contains the official Angular agent skills (`angular-developer`, `angular-new-app`) and this project's `create-book` and `illustrate` skills.
+- `.claude/agents/illustrator.md` defines the agent that draws book art, following the `illustrate` skill.
+- `pnpm art` renders, checks and proofs illustrations (`scripts/art.mjs`). The proof command needs Chromium once: `pnpm exec playwright install chromium`.
 - `CLAUDE.md` holds the project conventions.

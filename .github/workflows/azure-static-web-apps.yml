@@ -29,6 +29,8 @@ jobs:
 
       - run: pnpm ng test --watch=false
 
+      - run: pnpm art check
+
       - run: pnpm build
 
       - name: Deploy

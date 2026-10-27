@@ -94,6 +94,12 @@ describe('Reader', () => {
     expect(visibleText()).toEqual(['Pagina B', 'Pagina C']);
   });
 
+  it('turns pages without 3D animation when reduced motion is preferred', async () => {
+    // setup() runs with reducedMotion: true.
+    const { fixture } = await setup('spread');
+    expect(fixture.nativeElement.querySelector('.book').classList).toContain('instant');
+  });
+
   it('goes back to the shelf on Escape', async () => {
     const { press } = await setup('spread');
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl');

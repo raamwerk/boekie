@@ -1,0 +1,68 @@
+---
+name: illustrate
+description: Draw vector illustrations for Boekie books to a consistent professional standard - style guides, character model sheets, covers and page art (SVG files in src/app/books/<slug>/art/). Use for any drawing, redrawing or art-direction work on a book, whatever the style. Enforces a render-and-critique loop with the `pnpm art` tooling.
+---
+
+# Illustrate
+
+This skill sets the **process and the quality bar** for book illustrations, not a style. Each book chooses its own style in its style guide; whatever the style, the result must look like professional picture-book illustration: deliberate shapes, a clear light and value structure, depth, characters that stay on model, and composition that serves the text.
+
+The most common failure is drawing blind: writing coordinates in one pass, never looking, and falling back to circles and ellipses. Everything below exists to prevent that.
+
+## Ground rules
+
+- **The story decides what is shown.** Draw what the page's illustration description says, nothing more: no extra characters, objects or events. You decide *how*: composition, style, colour, incidental details that do not change the meaning. If the description is ambiguous, ask; do not invent.
+- **Never edit story text.** Text lives in the page components and the manuscript, and belongs to the human.
+- **Look at every change.** After each meaningful edit, render and read the PNGs. Never deliver art you have not looked at.
+- **Primitives are scaffolding, not art.** `<circle>`, `<ellipse>` and `<rect>` are fine for blocking in and for things that really are geometric (a window, a ball). Organic forms (bodies, heads, leaves, clouds, hills, hands) are hand-built `<path>`s with smooth Béziers. See [references/techniques.md](references/techniques.md).
+
+## Tooling
+
+| Command | What it gives you |
+| --- | --- |
+| `pnpm art render <slug> <name> [--crop=x,y,w,h]` | `.art-proofs/<slug>/<name>.png` (colour), `.grey.png` (values), `.silhouette.png` (subject layer in black) and for covers `.thumb.png` (shelf size). `--crop` adds `.crop.png`: a zoomed region in canvas units, to judge faces and fine detail (in PowerShell, quote it: `'--crop=x,y,w,h'`). `<name>` is e.g. `page-03`, `cover`, `characters/fox`. |
+| `pnpm art sheet <slug>` | Contact sheet of cover and pages, in colour and greyscale: consistency across the book. |
+| `pnpm art proof <slug>` | Screenshots of the real reader with text, as spreads and single pages. |
+| `pnpm art check [slug]` | Lint: canvas, layers, forbidden elements, ids, size budget, wiring into page components. Must pass. |
+
+Read the PNGs with the Read tool. Renders are static: CSS animations do not play in them.
+
+File format and conventions: [references/svg-format.md](references/svg-format.md). Quality gates: [references/checklist.md](references/checklist.md).
+
+## Workflow
+
+### 1. Style guide (once per book)
+Create `src/app/books/<slug>/art/style-guide.md` from [references/style-guide-template.md](references/style-guide-template.md). Base it on the manuscript (age, mood, settings, characters) and on any wishes from the human. Make concrete decisions: hex values, a light direction, a shading model, edge treatment, shape language. Avoid vague adjectives.
+
+Prove it with a **style sample**: one small vignette (`art/characters/style-sample.svg`) that shows palette, shading, edges and texture together. Render it and critique it before presenting. **The human approves the style guide and sample before anything else is drawn.**
+
+### 2. Character model sheets (once per character)
+For every recurring character, make `art/characters/<name>.svg`: the character in about three poses the book needs, plus about three expressions (head close-ups). Follow the construction method in the techniques reference: gesture line → masses → refined silhouette → features → light and shadow → detail.
+
+The silhouette render must make each pose readable, and the grey render must show the light structure. **The human approves each sheet.** From then on the sheet is the source of truth: proportions, colours, shapes and details stay the same on every page.
+
+### 3. Each illustration (cover and pages)
+Work in passes, rendering after each one:
+
+1. **Thumbnails:** in a scratch file, block in two or three different compositions with flat value shapes (camera distance, placement, the text zone from the style guide). Render them, choose the strongest for focal point, depth and readability, and note why. Delete the scratch file afterwards.
+2. **Block-in:** set up the layers and lay down large shapes in their final colours. Check the grey render: is the focal point the area of highest contrast, and is the text zone calm?
+3. **Forms:** build the real shapes. Place characters from their model sheet (copy the pose group and mark it `<!-- from characters/<name>.svg#pose-<pose> -->`, then adapt it). Check the silhouette render.
+4. **Light and shadow:** apply the shading model from the style guide. Every form gets light and shadow from the same direction, and characters get contact shadows.
+5. **Detail and texture:** put detail where the eye should go, and keep it sparse elsewhere.
+6. **Review:** go through every gate in the checklist using the renders. For a cover, check the thumbnail too: it has to work at shelf size.
+
+**Critique in writing after every render**: list concrete, fixable issues, e.g. "the fox's tail is a single fat crescent: needs a taper and a white tip with fur breaks", or "background trees have as much contrast as the fox: push them lighter and bluer". At least **three full passes** per illustration. Stop when every checklist gate passes. If gates still fail after about eight passes, stop and report what is unresolved rather than delivering silently.
+
+### 4. Whole book
+When pages are done:
+- `pnpm art sheet <slug>`: check palette, lighting, character consistency and pacing (varied camera distances, a clear rhythm) across the book.
+- `pnpm art proof <slug>`: check text contrast and overlap in both layouts. Facing pages in spreads are 2|3, 4|5, …; they should sit well together.
+- `pnpm art check <slug>` must pass.
+
+## Reporting
+
+Whoever asked for the work gets back:
+- the files created or changed;
+- the paths of the final renders (colour, grey, silhouette, and the thumbnail for covers), so the human can be shown them;
+- the number of passes and a short summary of what improved;
+- any checklist gates that are still weak, and any questions about the description.

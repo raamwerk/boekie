@@ -46,6 +46,16 @@ body {
   touch-action: manipulation;
 }
 
+/* Book art is shown as <img>. It must never be dragged as an image or swallow
+   the pointer events the reader uses to turn pages. */
+img {
+  -webkit-user-drag: none;
+}
+
+app-reader img {
+  pointer-events: none;
+}
+
 /* Route transitions. The clicked cover carries a shared view-transition-name
    and morphs between its spot on the shelf and the full screen. */
 ::view-transition-group(*) {

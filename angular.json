@@ -24,6 +24,11 @@
                 "input": "public"
               },
               {
+                "glob": "*/art/{cover,page-*}.svg",
+                "input": "src/app/books",
+                "output": "books"
+              },
+              {
                 "glob": "fredoka-latin-wght-normal.woff2",
                 "input": "node_modules/@fontsource-variable/fredoka/files",
                 "output": "fonts/fredoka"
