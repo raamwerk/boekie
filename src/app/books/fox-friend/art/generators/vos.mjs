@@ -381,13 +381,22 @@ function compact(d) {
  * The origin is at the feet; the caller places it with `transform`. Ids are prefixed
  * with `id`, so the same pose can appear twice on a page.
  */
-export function vosPose(name, { expression, id = expression ? `vos-${name}-${expression}` : `vos-${name}` } = {}) {
+export function vosPose(
+  name,
+  { expression, facing, id = `vos-${name}${expression ? `-${expression}` : ''}${facing ? `-${facing}` : ''}` } = {},
+) {
   const raw = POSES[name];
   if (!raw) throw new Error(`Unknown Vos pose "${name}". Known: ${Object.keys(POSES).join(', ')}`);
   if (expression && !EXPRESSIONS[expression]) {
     throw new Error(`Unknown Vos expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(', ')}`);
   }
-  const p = expression ? { ...raw, head: { ...raw.head, expr: expression } } : raw;
+  if (facing && facing !== 'left' && facing !== 'right') {
+    throw new Error(`facing must be "left" or "right", not "${facing}"`);
+  }
+  // Pose data is drawn facing right; `mirror` flips it before shading, so the light
+  // stays upper right. Never flip a finished pose with a negative scale instead.
+  let p = facing ? { ...raw, mirror: facing === 'left' } : raw;
+  if (expression) p = { ...p, head: { ...p.head, expr: expression } };
   const saved = DEFS;
   DEFS = [];
   const g = pose(id.replace(/^vos-/, ''), p, [0, 0]);
