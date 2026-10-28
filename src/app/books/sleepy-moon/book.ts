@@ -6,9 +6,9 @@ export const sleepyMoon: Book = {
   title: 'De maan kan niet slapen',
   language: 'nl',
   colors: {
-    backdrop: 'radial-gradient(ellipse at 50% 30%, #1c2a63, #070d26 75%)',
-    endpaper: '#22306e',
-    backCover: '#0d1a45',
+    backdrop: 'radial-gradient(ellipse at 50% 30%, #1b2869, #0c1438 75%)',
+    endpaper: '#222f69',
+    backCover: '#131b46',
   },
   cover: SleepyMoonCover,
   loadPages: () => import('./pages').then((m) => m.pages),
