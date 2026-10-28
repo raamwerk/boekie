@@ -57,32 +57,3 @@
   font-style: italic;
   color: #ffe49a;
 }
-
-.twinkle {
-  animation: twinkle 3.2s ease-in-out infinite;
-}
-
-.float {
-  animation: float 6s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.25;
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    /* SVG user units: the page canvas is 600 wide. */
-    translate: 0 -8px;
-  }
-}
