@@ -37,7 +37,7 @@ Craft that applies whatever the style. The style guide picks *which* options a b
 
 ## 3. Value and light
 
-**Plan values first.** Before colour, a picture works in about three value groups: light, middle and dark. The focal point gets the strongest contrast. Check the `.grey.png` render: if everything is mid-grey, the image will look flat however nice the colours are.
+**Plan values first.** Before colour, a picture works in about three value groups: light, middle and dark. The focal point gets the strongest contrast. Check the greyscale view in the review image: if everything is mid-grey, the image will look flat however nice the colours are.
 
 **One light source** per book, or per scene if the story moves through time of day, recorded in the style guide (e.g. "upper left, warm afternoon"). Every form is lit from that side.
 

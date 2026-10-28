@@ -20,7 +20,7 @@ The most common failure is drawing blind: writing coordinates in one pass, never
 
 | Command | What it gives you |
 | --- | --- |
-| `pnpm art render <slug> <name> [--crop=x,y,w,h]` | `.art-proofs/<slug>/<name>.png` (colour), `.grey.png` (values), `.silhouette.png` (subject layer in black) and for covers `.thumb.png` (shelf size). `--crop` adds `.crop.png`: a zoomed region in canvas units, to judge faces and fine detail (in PowerShell, quote it: `'--crop=x,y,w,h'`). `<name>` is e.g. `page-03`, `cover`, `characters/fox`. |
+| `pnpm art render <slug> <name> [--crop=x,y,w,h] [--full]` | `.art-proofs/<slug>/<name>.review.png`: one image with the colour render, the greyscale render (values) and the silhouette (subject layer in black) side by side, plus for covers the shelf-size thumbnail. `--crop` adds `.crop.png`: a zoomed region in canvas units, to judge faces and fine detail (in PowerShell, quote it: `'--crop=x,y,w,h'`). `--full` also writes each view at full size (`.png`, `.grey.png`, `.silhouette.png`, `.thumb.png`). `<name>` is e.g. `page-03`, `cover`, `characters/fox`. |
 | `pnpm art sheet <slug>` | Contact sheet of cover and pages, in colour and greyscale: consistency across the book. |
 | `pnpm art proof <slug>` | Screenshots of the real reader with text, as spreads and single pages. |
 | `pnpm art check [slug]` | Lint: canvas, layers, forbidden elements, ids, size budget, wiring into page components. Must pass. |
@@ -28,6 +28,16 @@ The most common failure is drawing blind: writing coordinates in one pass, never
 Read the PNGs with the Read tool. Renders are static: CSS animations do not play in them.
 
 File format and conventions: [references/svg-format.md](references/svg-format.md). Quality gates: [references/checklist.md](references/checklist.md).
+
+## Working economically
+
+Images and large files are the expensive part of this work. Spend them where they change the result:
+
+- **One image per pass:** read the `.review.png`. Use `--crop` only to judge a face or fine detail, and `--full` only when the review image is too small to decide something.
+- **Never read SVG files** in `art/`: they are generated output. Read the generator instead, and only the part you need (use Grep to find it).
+- **Characters come from the manifest:** `art/characters/manifest.md` lists each character's poses, expressions, origin, facing, bounds and how to place them. Read it instead of the sheets or the character generators. Look at a sheet's render only when you need to compare a character with its model.
+- **Reuse, don't copy:** shared drawing helpers live in the book's generator modules (for example a scenery module with trunks and foliage, and `sheet-pose.mjs` for copying poses). Import them; add a helper there when a second illustration needs it.
+- **Edit, don't rewrite:** after the first version of a generator, change it with targeted edits, not by writing the whole file again.
 
 ## Workflow
 
@@ -41,17 +51,19 @@ For every recurring character, make `art/characters/<name>.svg`: the character i
 
 The silhouette render must make each pose readable, and the grey render must show the light structure. **The human approves each sheet.** From then on the sheet is the source of truth: proportions, colours, shapes and details stay the same on every page.
 
+With each sheet, add or update the character's entry in `art/characters/manifest.md`: how to place it (its pose function, or `sheetPose`), the poses and expressions, the origin, the facing, the bounds of each pose at scale 1, and its size relative to the other characters.
+
 ### 3. Each illustration (cover and pages)
 Work in passes, rendering after each one:
 
-1. **Thumbnails:** in a scratch file, block in two or three different compositions with flat value shapes (camera distance, placement, the text zone from the style guide). Render them, choose the strongest for focal point, depth and readability, and note why. Delete the scratch file afterwards.
+1. **Thumbnails:** in a scratch file, block in two or three different compositions with flat value shapes (camera distance, placement, the text zone from the style guide). Render them, choose the strongest for focal point, depth and readability, and note why. Delete the scratch file afterwards. Skip this step when the composition is already settled: the description or the human fixes it, or a revision keeps it.
 2. **Block-in:** set up the layers and lay down large shapes in their final colours. Check the grey render: is the focal point the area of highest contrast, and is the text zone calm?
-3. **Forms:** build the real shapes. Place characters from their model sheet (copy the pose group and mark it `<!-- from characters/<name>.svg#pose-<pose> -->`, then adapt it). Check the silhouette render.
+3. **Forms:** build the real shapes. Place characters as the manifest says (their pose function or `sheetPose`), marked `<!-- from characters/<name>.svg#pose-<pose> -->`. Check the silhouette render.
 4. **Light and shadow:** apply the shading model from the style guide. Every form gets light and shadow from the same direction, and characters get contact shadows.
 5. **Detail and texture:** put detail where the eye should go, and keep it sparse elsewhere.
 6. **Review:** go through every gate in the checklist using the renders. For a cover, check the thumbnail too: it has to work at shelf size.
 
-**Critique in writing after every render**: list concrete, fixable issues, e.g. "the fox's tail is a single fat crescent: needs a taper and a white tip with fur breaks", or "background trees have as much contrast as the fox: push them lighter and bluer". At least **three full passes** per illustration. Stop when every checklist gate passes. If gates still fail after about eight passes, stop and report what is unresolved rather than delivering silently.
+**Critique in writing after every render**: list concrete, fixable issues, e.g. "the fox's tail is a single fat crescent: needs a taper and a white tip with fur breaks", or "background trees have as much contrast as the fox: push them lighter and bluer". Fix several issues per pass, then render once. Steps 2–5 may share passes when the shapes come from approved helpers and sheets. **Stop as soon as every checklist gate passes**, checked on the review image; no extra passes for their own sake. If gates still fail after about six passes, stop and report what is unresolved rather than delivering silently.
 
 ### 4. Whole book
 When pages are done:
@@ -63,6 +75,6 @@ When pages are done:
 
 Whoever asked for the work gets back:
 - the files created or changed;
-- the paths of the final renders (colour, grey, silhouette, and the thumbnail for covers), so the human can be shown them;
+- the path of the final review image (`.review.png`), so the human can be shown it;
 - the number of passes and a short summary of what improved;
 - any checklist gates that are still weak, and any questions about the description.

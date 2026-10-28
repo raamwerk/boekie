@@ -6,9 +6,11 @@
 src/app/books/<slug>/art/
   style-guide.md            art direction for the book
   characters/<name>.svg     model sheets and the style sample (not shipped)
+  characters/manifest.md    how to place each character: poses, expressions, origin, facing, bounds (not shipped)
   cover.svg                 cover art, without the title (the title is HTML)
   page-01.svg, page-02.svg  one illustration per content page
   generators/<name>.mjs     optional: the script that builds <name>.svg (not shipped)
+  generators/<module>.mjs   shared helpers the generators import (not shipped)
 ```
 
 ### Generators
@@ -16,6 +18,8 @@ src/app/books/<slug>/art/
 Building an SVG with a small Node script is often the best way to work: shapes, shadow crescents and repeats are defined once and regenerated after every change. If you use one, it is part of the deliverable and lives in the repo, so the art can be revised later:
 
 - one script per art file, named after it: `generators/vos.mjs` builds `characters/vos.svg`, and `generators/page-03.mjs` builds `page-03.svg`. Shared helpers go in their own module next to it (`generators/vos-poses.mjs`).
+- anything two illustrations draw the same way (scenery such as trees, grass and flowers, the rounding helper, the seeded random generator) lives in one shared module that every generator of the book imports, never in copies. A scenery module takes the page's palette, so a page can change the light (dusk, sunset) without its own copy. Changing a shared helper must not change existing art: regenerate all generators that import it and check that their SVGs are unchanged, unless the change is meant to.
+- `generators/sheet-pose.mjs` exports `sheetPose(character, pose, transform)`: an approved pose group copied unchanged from `characters/<character>.svg`, with the defs it uses. For a new book, copy it from a book that has one.
 - Node built-ins only, no dependencies, no absolute paths. Write by default to the art file relative to the script, or to a path given as the first argument:
   ```js
   const OUT = process.argv[2] ?? new URL('../characters/vos.svg', import.meta.url);
@@ -80,5 +84,7 @@ Optional and subtle: a slow sway, blinking, drifting clouds. Use CSS keyframes i
 - Free `viewBox`; poses laid out side by side with room between them.
 - Every pose is drawn around a local origin at the feet (0,0), so it can be copied into a page and placed with one `transform`.
 - Pose ids are `pose-<name>` and expression ids `expression-<name>`; pages refer to them in their `<!-- from characters/… -->` comments.
-- **Pose plus expression:** a page may combine any approved pose with any approved expression of the same character, so the face fits the moment in the text. Nothing else about a pose changes on a page except its placement (`transform`). A character generator supports this by exporting a function, e.g. `vosPose('sit-sad', { expression: 'hopeful' })` from `generators/vos.mjs`, that returns the pose group with its own `<defs>` and ids prefixed per variant. To make a character face the other way, use the function's `facing: 'left' | 'right'` option, which flips the pose before it is shaded. Never flip a finished pose with a negative `scale()`: that puts its shadows and highlights on the wrong side of the light. Page generators import it; the sheet is only rebuilt when the generator is run directly. Mark the result as `<!-- from characters/vos.svg#pose-sit-sad + expression-hopeful -->`. If a character has no such function yet, copy the pose group from the sheet unchanged.
+- **Pose plus expression:** a page may combine any approved pose with any approved expression of the same character, so the face fits the moment in the text. Nothing else about a pose changes on a page except its placement (`transform`). A character generator supports this by exporting a function, e.g. `vosPose('sit-sad', { expression: 'hopeful' })` from `generators/vos.mjs`, that returns the pose group with its own `<defs>` and ids prefixed per variant. To make a character face the other way, use the function's `facing: 'left' | 'right'` option, which flips the pose before it is shaded. Never flip a finished pose with a negative `scale()`: that puts its shadows and highlights on the wrong side of the light. Page generators import it; the sheet is only rebuilt when the generator is run directly. Mark the result as `<!-- from characters/vos.svg#pose-sit-sad + expression-hopeful -->`. If a character has no such function yet, copy the pose group from the sheet unchanged with `sheetPose`.
+- Sheets keep one def per line in their top-level `<defs>`, so `sheetPose` can copy exactly the defs a pose uses.
+- **Manifest:** every sheet has an entry in `characters/manifest.md`, kept up to date with the sheet: how to place the character, poses, expressions, origin, facing, bounds of each pose at scale 1, and its size relative to the others. Page work reads the manifest, not the sheet.
 - The style sample (`characters/style-sample.svg`) uses the page canvas (`0 0 600 800`).

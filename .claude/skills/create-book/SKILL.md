@@ -54,12 +54,14 @@ If the human answers in chat, ask whether you may copy their words verbatim into
 ### 3. Art direction
 All drawing follows the `illustrate` skill and is done by the **`illustrator` agent**, one deliverable per run. You coordinate: brief the agent, show the human the renders it returns, and pass their feedback back.
 
+Keep your own review light; the illustrator has already worked through the checklist. Look at the review image it returns (`.review.png`), not at every render again. Brief it with the deliverable, the page's text placement and the human's feedback; don't paste in files it reads itself.
+
 1. Ask the illustrator for the **style guide and style sample**. Alongside it, propose the fonts: one or two free fonts available on Fontsource (Google Fonts), with body text that is very legible for young children. Show the human the style sample render and summarise the guide: style, palette, light, shading, the app colours (backdrop, endpaper, back cover), and where text sits. Wait for approval or changes. If the human wants to lead design, record their choices and references in the style guide instead.
 2. Ask the illustrator for a **model sheet for each recurring character**. Show each sheet and get approval. Once approved, the sheets are the reference for every page.
 
 ### 4. Build
 1. **Cover:** the illustrator draws `art/cover.svg`; you build `cover.ts` with the title as HTML. Show it on the shelf and as the opened cover.
-2. **Pages**, in batches of 2–4: the illustrator draws `art/page-NN.svg`. Independent pages can run as parallel illustrator runs. You build each `pages/page-NN.ts` (art image plus verbatim text) following the technical contract below. Show each batch to the human before starting the next.
+2. **Pages**, in batches of 2–4: the illustrator draws `art/page-NN.svg`. Independent pages can run as parallel illustrator runs. You build each `pages/page-NN.ts` (art image plus verbatim text) following the technical contract below. Show each batch to the human before starting the next: the review images, plus one `pnpm art proof <slug>` per batch for the facing pages with text, not per page.
 
 ### 5. Review together
 Run `pnpm art sheet <slug>` and `pnpm art proof <slug>`, and show the human the contact sheet and proofs of both layouts: landscape (two-page spread) and portrait (single page). Also try the book in the dev server for the page turns. Collect feedback; art changes go back to the illustrator, layout and text placement you fix yourself.

@@ -2,9 +2,10 @@
 /**
  * Illustration tooling for Boekie books.
  *
- *   pnpm art render <slug> [name...] [--crop=x,y,w,h]
- *                                     Render art to PNG: colour, greyscale, silhouette (+ thumbnail for covers);
- *                                     --crop also renders a zoomed crop (canvas units) to judge detail
+ *   pnpm art render <slug> [name...] [--crop=x,y,w,h] [--full]
+ *                                     Render art to one review PNG: colour, greyscale and silhouette side by side
+ *                                     (+ shelf-size thumbnail for covers); --crop also renders a zoomed crop
+ *                                     (canvas units) to judge detail; --full also writes each view at full size
  *   pnpm art sheet <slug>             Contact sheet of the cover and all pages (colour and greyscale)
  *   pnpm art check [slug...]          Lint art files and their wiring into page components
  *   pnpm art proof <slug>             Screenshot the book in the real reader, in spread and single layout
@@ -36,7 +37,7 @@ const [command, ...args] = process.argv.slice(2);
 if (!commands[command]) {
   console.log(
     'Usage: pnpm art <render|sheet|check|proof> ...\n' +
-      '  render <slug> [name...] [--crop=x,y,w,h]  e.g. pnpm art render fox-friend page-03 --crop=200,300,200,200\n' +
+      '  render <slug> [name...] [--crop=x,y,w,h] [--full]  e.g. pnpm art render fox-friend page-03 --crop=200,300,200,200\n' +
       '  sheet <slug>\n' +
       '  check [slug...]\n' +
       '  proof <slug>',
@@ -49,6 +50,7 @@ await commands[command](args);
 
 async function render([slug, ...rest]) {
   const crop = rest.find((a) => a.startsWith('--crop='))?.slice('--crop='.length);
+  const full = rest.includes('--full');
   const names = rest.filter((a) => !a.startsWith('--'));
   if (crop && !/^-?[\d.]+(,-?[\d.]+){3}$/.test(crop)) {
     fail('--crop expects x,y,width,height in canvas units.');
@@ -67,13 +69,62 @@ async function render([slug, ...rest]) {
       written.push(path.relative(ROOT, out + suffix));
     };
 
-    await write('.png', toPng(svg, 900));
-    await write('.grey.png', toPng(greyscale(svg), 900));
-    if (hasLayer(svg, 'subject')) await write('.silhouette.png', toPng(silhouette(svg), 900));
-    if (file.name === 'cover') await write('.thumb.png', toPng(svg, 160));
+    await write('.review.png', reviewPng(svg, file.name === 'cover'));
+    if (full) {
+      await write('.png', toPng(svg, 900));
+      await write('.grey.png', toPng(greyscale(svg), 900));
+      if (hasLayer(svg, 'subject')) await write('.silhouette.png', toPng(silhouette(svg), 900));
+      if (file.name === 'cover') await write('.thumb.png', toPng(svg, 160));
+    }
     if (crop) await write('.crop.png', croppedPng(svg, crop, 900));
     console.log(written.join('\n'));
   }
+}
+
+/**
+ * Colour, greyscale and silhouette in one image, so a review pass costs one
+ * image instead of three. Portrait art sits side by side, landscape art
+ * (character sheets) is stacked. Covers also get their shelf-size thumbnail.
+ */
+function reviewPng(svg, withThumb) {
+  const [, , canvasWidth, canvasHeight] = viewBoxOf(svg);
+  const portrait = canvasHeight >= canvasWidth;
+  const panelWidth = portrait ? 400 : 700;
+  const panelHeight = Math.round((panelWidth * canvasHeight) / canvasWidth);
+  const gap = 12;
+  const views = [svg, greyscale(svg)];
+  if (hasLayer(svg, 'subject')) views.push(silhouette(svg));
+
+  const images = views.map((view, i) => ({
+    png: toPng(view, panelWidth),
+    x: portrait ? gap + i * (panelWidth + gap) : gap,
+    y: portrait ? gap : gap + i * (panelHeight + gap),
+    width: panelWidth,
+    height: panelHeight,
+  }));
+  if (withThumb) {
+    const thumbWidth = 160;
+    images.push({
+      png: toPng(svg, thumbWidth),
+      x: gap + views.length * (panelWidth + gap),
+      y: gap,
+      width: thumbWidth,
+      height: Math.round((thumbWidth * canvasHeight) / canvasWidth),
+    });
+  }
+  const width = Math.max(...images.map((im) => im.x + im.width)) + gap;
+  const height = Math.max(...images.map((im) => im.y + im.height)) + gap;
+  const composite =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">` +
+    '<rect width="100%" height="100%" fill="#e9e4da"/>' +
+    images
+      .map(
+        (im) =>
+          `<image x="${im.x}" y="${im.y}" width="${im.width}" height="${im.height}" href="data:image/png;base64,${im.png.toString('base64')}"/>`,
+      )
+      .join('') +
+    '</svg>';
+  return toPng(composite, width);
 }
 
 // ─── sheet ───────────────────────────────────────────────────────────────────
@@ -363,11 +414,7 @@ function silhouette(svg) {
  */
 function croppedPng(svg, region, width) {
   const [x, y, w, h] = region.split(',').map(Number);
-  const [, , canvasWidth, canvasHeight] = (
-    svg.match(/<svg\b[^>]*\bviewBox="([^"]+)"/)?.[1] ?? '0 0 600 800'
-  )
-    .split(/[\s,]+/)
-    .map(Number);
+  const [, , canvasWidth, canvasHeight] = viewBoxOf(svg);
   const scale = Math.min(width / w, MAX_CROP_RENDER / Math.max(canvasWidth, canvasHeight));
   const image = new Resvg(svg, {
     fitTo: { mode: 'width', value: Math.round(canvasWidth * scale) },
@@ -408,6 +455,12 @@ function encodePng(width, height, scanlines) {
     chunk('IDAT', deflateSync(scanlines)),
     chunk('IEND', Buffer.alloc(0)),
   ]);
+}
+
+function viewBoxOf(svg) {
+  return (svg.match(/<svg\b[^>]*\bviewBox="([^"]+)"/)?.[1] ?? CANVAS_VIEWBOX)
+    .split(/[\s,]+/)
+    .map(Number);
 }
 
 function hasLayer(svg, layer) {

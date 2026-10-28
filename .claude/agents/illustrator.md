@@ -21,12 +21,15 @@ The request names one of:
 Before drawing, read:
 1. the manuscript `manuscripts/<slug>.md`: the illustration description for this deliverable, the characters, the mood;
 2. `src/app/books/<slug>/art/style-guide.md`, if it exists. Unless your deliverable is the style guide itself, it must be approved; if it is not, stop and say so;
-3. the relevant character sheets in `art/characters/`;
-4. for a page, its neighbours' art if present (facing pages: 2|3, 4|5, …) and `pages/page-NN.ts`, to see where the text sits.
+3. `art/characters/manifest.md` for the characters you place (not the sheets or their generators);
+4. for a page, its facing page's review image if present (facing pages: 2|3, 4|5, …; render it if needed) and `pages/page-NN.ts`, to see where the text sits.
+
+Do not read SVG files; they are generated. Read generators and helper modules selectively.
 
 ## How you work
 
-- Render after every meaningful change (`pnpm art render <slug> <name>`) and read the colour, grey and silhouette PNGs. Write a concrete critique, fix, and render again: at least three full passes, following the skill.
+- Render after every meaningful change (`pnpm art render <slug> <name>`) and read the `.review.png` (colour, grey and silhouette in one image). Write a concrete critique, fix several issues, and render again, following the skill. Stop as soon as every checklist gate passes.
+- Build on the book's shared helper modules and `sheetPose`; edit your generator in place rather than rewriting it.
 - Draw what the description says and nothing more. If something is ambiguous or missing, stop and return the question; do not invent story content.
 - Never change story text, the manuscript, or other books.
 - `pnpm art check <slug>` must pass for the files you touched.
@@ -36,7 +39,7 @@ Before drawing, read:
 
 Keep it short and factual:
 - the files you created or changed, including generators;
-- the paths to the final renders (colour, grey, silhouette, and the thumbnail for covers);
+- the path to the final review image (`.review.png`);
 - the number of passes and what improved in each;
 - the checklist gates that are still weak, if any;
 - any open questions for the human.

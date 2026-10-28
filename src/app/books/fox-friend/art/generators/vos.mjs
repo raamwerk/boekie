@@ -409,7 +409,7 @@ export function vosPose(
 }
 
 // ─── assemble the model sheet (only when run directly) ───────────────────────
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 DEFS = [];
 const groups = [];
 for (const [name, at] of Object.entries(LAYOUT.poses)) {
