@@ -11,7 +11,7 @@
   inset: 0;
   display: block;
   overflow: hidden;
-  background: #fffdf6;
+  background: #fff8ea;
   color: #3a3a4a;
   font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
 }
@@ -50,54 +50,4 @@
 .text .big {
   font-size: 1.25em;
   color: #d1495b;
-}
-
-.fall {
-  animation: fall 1.4s linear infinite;
-}
-
-.grow {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: grow 3s ease-in-out infinite;
-}
-
-.nod {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: nod 4s ease-in-out infinite;
-}
-
-@keyframes fall {
-  from {
-    translate: 0 -40px;
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  to {
-    translate: 0 120px;
-    opacity: 0;
-  }
-}
-
-@keyframes grow {
-  0%,
-  100% {
-    scale: 1;
-  }
-  50% {
-    scale: 1.06;
-  }
-}
-
-@keyframes nod {
-  0%,
-  100% {
-    rotate: -2.5deg;
-  }
-  50% {
-    rotate: 2.5deg;
-  }
 }

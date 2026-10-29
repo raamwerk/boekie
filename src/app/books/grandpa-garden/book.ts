@@ -6,9 +6,9 @@ export const grandpaGarden: Book = {
   title: 'In de tuin van opa',
   language: 'nl',
   colors: {
-    backdrop: 'radial-gradient(ellipse at 50% 30%, #dff3d4, #9fd08a 80%)',
-    endpaper: '#ffd166',
-    backCover: '#5d9c59',
+    backdrop: 'radial-gradient(ellipse at 50% 30%, #eef6ee, #8ecb5c 85%)',
+    endpaper: '#ffd45c',
+    backCover: '#5daa48',
   },
   cover: GrandpaGardenCover,
   loadPages: () => import('./pages').then((m) => m.pages),
