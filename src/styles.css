@@ -21,14 +21,6 @@
   --color-wood-dark: #8a5129;
 }
 
-/* Rotation of a turning leaf. Registered so it can be transitioned and so the
-   page shading can be derived from it with trigonometric functions. */
-@property --angle {
-  syntax: '<angle>';
-  inherits: true;
-  initial-value: 0deg;
-}
-
 html,
 body {
   height: 100%;

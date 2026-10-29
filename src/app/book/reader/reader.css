@@ -7,8 +7,6 @@
   touch-action: none;
   cursor: pointer;
   --gutter: max(10px, 2.5vmin);
-  --turn-duration: 0.85s;
-  --turn-ease: cubic-bezier(0.42, 0.02, 0.24, 1);
 }
 
 /* Pages are designed on a fixed 3:4 canvas, scaled to the largest size that
@@ -22,7 +20,7 @@
   /* Not preserve-3d: leaves are flattened in z-index order, which keeps the
      stacking of a turning leaf predictable. */
   perspective: calc(var(--page-w) * 4.5);
-  transition: translate var(--turn-duration) var(--turn-ease);
+  transition: translate 0.85s cubic-bezier(0.42, 0.02, 0.24, 1);
 }
 
 .book.spread {
@@ -37,18 +35,15 @@
   height: 100%;
   transform-origin: left center;
   transform-style: preserve-3d;
-  transform: rotateY(var(--angle));
-  transition: --angle var(--turn-duration) var(--turn-ease);
   will-change: transform;
 }
 
-.leaf.put-away {
+.leaf.put-away,
+.face.concealed {
   visibility: hidden;
 }
 
-.leaf.dragging,
-.instant,
-.instant .leaf {
+.instant {
   transition: none;
 }
 
@@ -75,25 +70,32 @@
   width: var(--page-w);
 }
 
-.leaf.lifted .face {
+/* The shadow a lifted page casts. Only drawn outside the leaf, so it never
+   covers a face. --lift is 0 flat and 1 upright; while a turn animates, the
+   reader animates the opacity of this and of .shade (keep the formulas in sync
+   with `animate` in reader.ts). */
+.lift-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   box-shadow: 0 0 calc(var(--page-w) * 0.04) rgb(0 0 0 / 0.25);
+  opacity: min(calc(var(--lift) * 3), 1);
 }
 
 /* Light falls off as a page lifts towards upright: darken its free edge. */
-.face::after {
-  content: '';
+.shade {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  opacity: calc(sin(var(--angle) * -1) * 0.55);
+  opacity: calc(var(--lift) * 0.55);
 }
 
-.front::after {
+.front .shade {
   background: linear-gradient(to right, rgb(0 0 0 / 0.02), rgb(0 0 0 / 0.5));
 }
 
-.back::after {
+.back .shade {
   background: linear-gradient(to left, rgb(0 0 0 / 0.02), rgb(0 0 0 / 0.5));
 }
 

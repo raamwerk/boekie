@@ -9,6 +9,7 @@ import {
   signal,
   untracked,
   viewChild,
+  viewChildren,
 } from '@angular/core';
 import { NgComponentOutlet, NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
@@ -40,8 +41,23 @@ const DRAG_THRESHOLD = 12;
 const COMMIT_PROGRESS = 0.35;
 /** Release speed (px/ms) that completes a turn regardless of progress. */
 const FLICK_VELOCITY = 0.45;
-/** Upper bound for a turn animation, in case `transitionend` never fires. */
-const TURN_TIMEOUT = 1500;
+/** Duration of a full turn (ms); a partial turn after a drag takes proportionally less. */
+const TURN_DURATION = 850;
+const TURN_EASE = 'cubic-bezier(0.42, 0.02, 0.24, 1)';
+/** Keyframes per turn for the shading, which follows the sine of the angle. */
+const SHADE_STEPS = 16;
+/** Darkness of a page's free edge when it stands upright. */
+const MAX_SHADE = 0.55;
+
+/** How far a leaf is lifted off the book at an angle: 0 lying flat, 1 upright. */
+const liftAt = (angle: number) => Math.abs(Math.sin((angle * Math.PI) / 180));
+
+/** A turn in progress; its eased progress gives the current angle. */
+interface Turn {
+  readonly from: number;
+  readonly to: number;
+  readonly animations: readonly Animation[];
+}
 
 /**
  * Shows a book as a stack of leaves that turn around the spine in 3D. Turning
@@ -69,6 +85,7 @@ export class Reader {
   private readonly router = inject(Router);
   private readonly appRef = inject(ApplicationRef);
   private readonly bookElement = viewChild.required<ElementRef<HTMLElement>>('bookElement');
+  private readonly leafElements = viewChildren<ElementRef<HTMLElement>>('leafElement');
 
   protected readonly mode = this.viewport.layoutMode;
   /** With reduced motion, pages cross-fade (see `turn`) instead of turning in 3D. */
@@ -92,12 +109,12 @@ export class Reader {
   });
 
   private readonly drag = signal<Drag | null>(null);
+  /** Running turn animations by leaf. */
+  private readonly turns = new Map<number, Turn>();
   /** Leaves currently animating, in the order they started. */
   private readonly moving = signal<readonly number[]>([]);
   /** Disables transitions, e.g. while the layout is rebuilt. */
   protected readonly instant = signal(true);
-
-  protected readonly dragging = computed(() => this.drag() !== null);
 
   /** A closed book is centred on screen; an open one centres on its spine. */
   protected readonly shift = computed(() => {
@@ -124,12 +141,20 @@ export class Reader {
     });
   }
 
+  /**
+   * Angle of a leaf at rest or while dragged. Turns animate from one rest angle
+   * to the next with the Web Animations API (see `animate`), on top of this.
+   */
   protected angle(leaf: number): number {
     const drag = this.drag();
     if (drag?.leaf === leaf) {
       return drag.direction === 'next' ? -180 * drag.progress : -180 * (1 - drag.progress);
     }
-    return leaf < this.turned() ? -180 : 0;
+    return this.restAngle(leaf);
+  }
+
+  protected lift(leaf: number): number {
+    return liftAt(this.angle(leaf));
   }
 
   protected zIndex(leaf: number): number {
@@ -167,10 +192,22 @@ export class Reader {
     return this.mode() === 'spread' && leaf === this.turned() - 1;
   }
 
-  protected onTransitionEnd(leaf: number, event: TransitionEvent): void {
-    if (event.target === event.currentTarget && event.propertyName === '--angle') {
-      this.settle(leaf);
-    }
+  /**
+   * Faces that can be on screen: the open pages, plus the faces of a turning
+   * leaf and the pages it uncovers. The others are not painted at all, which
+   * matters because their art animates and would be redrawn every frame.
+   */
+  protected isFrontShown(leaf: number): boolean {
+    return this.isFrontVisible(leaf) || this.isActive(leaf) || this.isActive(leaf - 1);
+  }
+
+  protected isBackShown(leaf: number): boolean {
+    return this.isBackVisible(leaf) || this.isActive(leaf) || this.isActive(leaf + 1);
+  }
+
+  /** Whether a leaf is being turned or dragged. */
+  private isActive(leaf: number): boolean {
+    return this.moving().includes(leaf) || this.drag()?.leaf === leaf;
   }
 
   protected onPointerDown(event: PointerEvent): void {
@@ -204,6 +241,8 @@ export class Reader {
       const direction: Direction = dx < 0 ? 'next' : 'prev';
       if (!this.canTurn(direction)) return;
       const leaf = direction === 'next' ? this.turned() : this.turned() - 1;
+      this.cancelTurn(leaf);
+      this.settle(leaf);
       drag = { leaf, direction, progress: 0 };
     }
 
@@ -224,9 +263,10 @@ export class Reader {
     if (drag) {
       const flick = drag.direction === 'next' ? -pointer.velocity : pointer.velocity;
       const commit = drag.progress > COMMIT_PROGRESS || flick > FLICK_VELOCITY;
+      const from = this.angle(drag.leaf);
       this.drag.set(null);
-      this.startMoving(drag.leaf);
-      if (commit) this.turn(drag.direction, { animateLeaf: false });
+      if (commit) this.turn(drag.direction, from);
+      else this.animate(drag.leaf, from);
       return;
     }
 
@@ -237,8 +277,9 @@ export class Reader {
     this.pointer = null;
     const drag = this.drag();
     if (drag) {
+      const from = this.angle(drag.leaf);
       this.drag.set(null);
-      this.startMoving(drag.leaf);
+      this.animate(drag.leaf, from);
     }
   }
 
@@ -274,10 +315,12 @@ export class Reader {
     return direction === 'next' ? this.turned() < this.leaves().length : this.turned() > 0;
   }
 
-  private turn(direction: Direction, { animateLeaf = true } = {}): void {
+  /** Turns one leaf; `from` is the angle it starts at if it is not at rest (after a drag). */
+  private turn(direction: Direction, from?: number): void {
     if (!this.canTurn(direction)) return;
     const turned = this.turned();
-    if (animateLeaf) this.startMoving(direction === 'next' ? turned : turned - 1);
+    const leaf = direction === 'next' ? turned : turned - 1;
+    const start = from ?? this.currentAngle(leaf);
 
     const target = { turned: turned + (direction === 'next' ? 1 : -1), mode: this.mode() };
     if (this.viewport.reducedMotion() && document.startViewTransition) {
@@ -288,21 +331,83 @@ export class Reader {
       });
     } else {
       this.position.set(target);
+      this.animate(leaf, start);
     }
   }
 
-  private startMoving(leaf: number): void {
-    if (this.instant() || this.viewport.reducedMotion()) return;
+  private restAngle(leaf: number): number {
+    return leaf < this.turned() ? -180 : 0;
+  }
+
+  /** Where a leaf is now, also halfway through a turn. */
+  private currentAngle(leaf: number): number {
+    const turn = this.turns.get(leaf);
+    const progress = turn?.animations[0].effect?.getComputedTiming().progress;
+    if (!turn || progress == null) return this.angle(leaf);
+    return turn.from + (turn.to - turn.from) * progress;
+  }
+
+  /**
+   * Animates a leaf from `from` to its rest angle. Only `transform` and
+   * `opacity` change, so the browser runs the turn on the compositor. The shade
+   * on both faces and the shadow around the leaf follow the lift of the page:
+   * strongest upright, gone when it lies flat, so nothing jumps when it lands.
+   */
+  private animate(leaf: number, from: number): void {
+    this.cancelTurn(leaf);
+    const element = this.leafElements()[leaf]?.nativeElement;
+    const to = this.restAngle(leaf);
+    if (!element || from === to || this.instant() || this.viewport.reducedMotion()) {
+      this.settle(leaf);
+      return;
+    }
+
+    const timing: KeyframeAnimationOptions = {
+      duration: Math.max((TURN_DURATION * Math.abs(to - from)) / 180, 200),
+      easing: TURN_EASE,
+    };
+    const steps = Array.from({ length: SHADE_STEPS + 1 }, (_, i) =>
+      liftAt(from + ((to - from) * i) / SHADE_STEPS),
+    );
+    const animations = [
+      element.animate(
+        [{ transform: `rotateY(${from}deg)` }, { transform: `rotateY(${to}deg)` }],
+        timing,
+      ),
+      ...[...element.querySelectorAll('.shade')].map((shade) =>
+        shade.animate(
+          steps.map((lift) => ({ opacity: lift * MAX_SHADE })),
+          timing,
+        ),
+      ),
+      ...[...element.querySelectorAll('.lift-shadow')].map((shadow) =>
+        shadow.animate(
+          steps.map((lift) => ({ opacity: Math.min(lift * 3, 1) })),
+          timing,
+        ),
+      ),
+    ];
+    this.turns.set(leaf, { from, to, animations });
     this.moving.update((moving) => [...moving.filter((l) => l !== leaf), leaf]);
-    setTimeout(() => this.settle(leaf), TURN_TIMEOUT);
+    animations[0].finished.then(
+      () => this.settle(leaf),
+      () => undefined, // Cancelled by a newer turn of the same leaf.
+    );
+  }
+
+  private cancelTurn(leaf: number): void {
+    this.turns.get(leaf)?.animations.forEach((animation) => animation.cancel());
+    this.turns.delete(leaf);
   }
 
   private settle(leaf: number): void {
+    this.turns.delete(leaf);
     this.moving.update((moving) => moving.filter((l) => l !== leaf));
   }
 
   private suspendTransitions(): void {
     this.instant.set(true);
+    [...this.turns.keys()].forEach((leaf) => this.cancelTurn(leaf));
     this.moving.set([]);
     requestAnimationFrame(() => requestAnimationFrame(() => this.instant.set(false)));
   }

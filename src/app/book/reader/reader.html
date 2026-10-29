@@ -13,32 +13,36 @@
 
   @for (leaf of leaves(); track $index; let i = $index) {
     <div
+      #leafElement
       class="leaf"
-      [class.lifted]="zIndex(i) > leaves().length"
-      [class.dragging]="dragging()"
       [class.put-away]="isPutAway(i)"
-      [style.--angle.deg]="angle(i)"
+      [style.transform]="'rotateY(' + angle(i) + 'deg)'"
+      [style.--lift]="lift(i)"
       [style.z-index]="zIndex(i)"
-      (transitionend)="onTransitionEnd(i, $event)"
     >
+      <div class="lift-shadow"></div>
       <div
         class="face front"
         [class.inner]="leaf.front.kind !== 'cover'"
         [style.view-transition-name]="i === 0 ? coverTransitionName() : null"
+        [class.concealed]="!isFrontShown(i)"
         [attr.aria-hidden]="!isFrontVisible(i)"
       >
         @if (isNear(i)) {
           <ng-container *ngTemplateOutlet="faceContent; context: { $implicit: leaf.front }" />
         }
+        <div class="shade"></div>
       </div>
       <div
         class="face back"
         [class.inner]="leaf.back.kind !== 'back-cover'"
+        [class.concealed]="!isBackShown(i)"
         [attr.aria-hidden]="!isBackVisible(i)"
       >
         @if (isNear(i)) {
           <ng-container *ngTemplateOutlet="faceContent; context: { $implicit: leaf.back }" />
         }
+        <div class="shade"></div>
       </div>
     </div>
   }

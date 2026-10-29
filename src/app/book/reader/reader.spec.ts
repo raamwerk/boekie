@@ -46,7 +46,7 @@ async function setup(mode: LayoutMode) {
   };
   const angles = () =>
     [...fixture.nativeElement.querySelectorAll('.leaf')].map((leaf: HTMLElement) =>
-      leaf.style.getPropertyValue('--angle'),
+      leaf.style.transform.match(/rotateY\((.*)\)/)?.[1],
     );
   const visibleText = () =>
     [...fixture.nativeElement.querySelectorAll('.face:not([aria-hidden="true"])')]
