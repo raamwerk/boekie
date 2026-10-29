@@ -45,5 +45,5 @@ Every gate is yes or no. Check them on the renders, not on the source. An illust
 - [ ] Covers work at thumbnail size: the title area is clear and the main shape reads.
 
 ## Technical (`pnpm art check`)
-- [ ] The check passes: canvas, layers, no forbidden elements, unique ids, within the size budget, wired into the page component (`<object>` with `aria-label` for pages, `<img alt="">` for the cover).
+- [ ] The check passes: canvas, layers, no forbidden elements, unique ids, within the size budget, wired into the page component (`<object>` with `aria-label` for pages, `aria-hidden="true"` for the cover).
 - [ ] Animations, if any, are subtle, on small groups, and have the reduced-motion opt-out.

@@ -3,7 +3,13 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-fox-friend-cover',
   template: `
-    <img class="art" src="books/fox-friend/art/cover.svg" alt="" />
+    <object
+      class="art"
+      type="image/svg+xml"
+      data="books/fox-friend/art/cover.svg"
+      aria-hidden="true"
+      tabindex="-1"
+    ></object>
     <h2 class="title"><span>Vos</span> zoekt een vriendje</h2>
   `,
   styleUrl: './book.css',

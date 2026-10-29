@@ -34,7 +34,7 @@ Only `cover.svg` and `page-*.svg` are copied into the app, as `books/<slug>/art/
 <p class="text top">…</p>
 ```
 
-Pages use `<object>` so the reader can pause the art's animations during a page turn. The cover is an `<img class="art" … alt="">`: decorative, because the title next to it is real text.
+Art is embedded with `<object>` because an animated SVG in an `<img>` is redrawn completely every frame, and the reader pauses an object's animations during a page turn. The cover's `<object>` has `aria-hidden="true"` instead of `role` and `aria-label`: it is decorative, because the title next to it is real text.
 
 ## Page and cover files
 

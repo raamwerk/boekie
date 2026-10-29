@@ -109,8 +109,8 @@ export class Page01 {}
 ```
 
 - `book.css` gives `:host` `position: absolute; inset: 0; display: block; overflow: hidden;` and styles `.art` to fill the page (`position: absolute; inset: 0; width: 100%; height: 100%`).
-- Pages embed their art with `<object>`, not `<img>`: the reader pauses the art's animations while a page turns, which an image does not allow. `role="img"` plus `aria-label` make it an image for screen readers, and `tabindex="-1"` keeps it out of the tab order.
-- The `aria-label` follows the human's illustration description. The cover shows its art as `<img class="art" src="books/<slug>/art/cover.svg" alt="" />`: decorative, because its title is real text, and an image renders at once on the shelf and in the view transition into the book.
+- Art is embedded with `<object>`, not `<img>`: an animated SVG in an image is redrawn completely every frame, and the reader pauses an object's animations while a page turns. `role="img"` plus `aria-label` make it an image for screen readers, and `tabindex="-1"` keeps it out of the tab order.
+- The `aria-label` follows the human's illustration description. The cover embeds its art the same way but with `aria-hidden="true"` instead of `role` and `aria-label`: it is decorative, because its title is real text.
 - Text is HTML on top of the art, positioned absolutely in the text zone from the style guide. Size it in `cqw` (1cqw = 1% of the page width). Body text is at least 6cqw.
 - Copy text verbatim. Use markup (`<em>`, `<b>`, a coloured `<span>`) only for emphasis the manuscript asks for. Lettering inside the scene (a sound word, a sign) is also HTML, because art files cannot contain text.
 - Art file rules (layers, no text, no external references, size budget, animation) are in the illustrate skill's `references/svg-format.md`. `pnpm art check` enforces them.

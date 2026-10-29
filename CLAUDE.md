@@ -81,4 +81,4 @@ Boekie is a PWA of illustrated children's picture books (Angular, Tailwind, host
 - `pnpm art <render|sheet|check|proof>`: illustration tooling (`scripts/art.mjs`). Renders art to `.art-proofs/`, checks art files, screenshots books in the reader. See the `illustrate` skill.
 
 ### Illustrations
-Book art is standalone SVG in `src/app/books/<slug>/art/`, embedded by the page components with `<object>` (so the reader can pause the art's animations during a page turn; covers use `<img>`). All drawing follows the `illustrate` skill and is delegated to the `illustrator` agent (`.claude/agents/illustrator.md`), one deliverable per run.
+Book art is standalone SVG in `src/app/books/<slug>/art/`, embedded by the cover and page components with `<object>`: an animated SVG in an `<img>` is redrawn completely every frame, and the reader pauses an object's animations during a page turn. All drawing follows the `illustrate` skill and is delegated to the `illustrator` agent (`.claude/agents/illustrator.md`), one deliverable per run.

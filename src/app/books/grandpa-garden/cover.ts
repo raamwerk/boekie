@@ -3,7 +3,13 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-grandpa-garden-cover',
   template: `
-    <img class="art" src="books/grandpa-garden/art/cover.svg" alt="" />
+    <object
+      class="art"
+      type="image/svg+xml"
+      data="books/grandpa-garden/art/cover.svg"
+      aria-hidden="true"
+      tabindex="-1"
+    ></object>
     <h2 class="title">In de tuin<br />van <span>opa</span></h2>
   `,
   styleUrl: './book.css',

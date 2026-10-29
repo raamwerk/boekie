@@ -3,7 +3,13 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-sleepy-moon-cover',
   template: `
-    <img class="art" src="books/sleepy-moon/art/cover.svg" alt="" />
+    <object
+      class="art"
+      type="image/svg+xml"
+      data="books/sleepy-moon/art/cover.svg"
+      aria-hidden="true"
+      tabindex="-1"
+    ></object>
     <h2 class="title">De maan<br /><span>kan niet slapen</span></h2>
   `,
   styleUrl: './book.css',

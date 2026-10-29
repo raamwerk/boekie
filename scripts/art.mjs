@@ -242,12 +242,13 @@ async function checkArtFile(file) {
 
 /**
  * A cover or page component that shows an art file needs that file, and an art file
- * needs a component that shows it. Pages embed their art as
- * <object type="image/svg+xml" role="img" tabindex="-1" aria-label="…"> so the reader can pause its
- * animations while a page turns. Covers use a decorative <img alt="">, which renders
- * at once on the shelf and in the view transition into the book. Components without
- * an art file and without a reference still draw inline (not yet redrawn), so a book
- * can switch over page by page.
+ * needs a component that shows it. Art is embedded with
+ * <object type="image/svg+xml" tabindex="-1">: an animated SVG in an <img> is
+ * redrawn completely every frame, and the reader pauses an object's animations
+ * while a page turns. Pages add role="img" and an aria-label; the cover adds
+ * aria-hidden="true", because its title is real text. Components without an art
+ * file and without a reference still draw inline (not yet redrawn), so a book can
+ * switch over page by page.
  */
 async function checkWiring(slug, files) {
   const problems = [];
@@ -271,25 +272,19 @@ async function checkWiring(slug, files) {
     if (!names.has(name)) problems.push(`${path.basename(file)} shows ${src}, which is missing`);
     const element = (tag) =>
       source.match(new RegExp(`<${tag}\\b[^>]*${escapeRegExp(src)}[^>]*>`))?.[0] ?? '';
-    if (name === 'cover') {
-      // The cover's title is real text, so its art is decorative.
-      if (!element('img')) problems.push(`${path.basename(file)}: show the art with <img alt="">`);
-      continue;
-    }
     const art = element('object');
-    const label = art.match(/\baria-label="([^"]*)"/)?.[1]?.trim();
     if (!art) {
       problems.push(`${path.basename(file)}: embed the art with <object>`);
-    } else if (
-      !/\btype="image\/svg\+xml"/.test(art) ||
-      !/\brole="img"/.test(art) ||
-      !/\btabindex="-1"/.test(art) ||
-      !label
-    ) {
-      problems.push(
-        `${path.basename(file)}: <object> needs type="image/svg+xml", role="img", ` +
-          'tabindex="-1" (keeps it out of the tab order) and aria-label',
-      );
+      continue;
+    }
+    const required = ['type="image/svg+xml"', 'tabindex="-1"'];
+    // The cover's title is real text, so its art is decorative.
+    if (name === 'cover') required.push('aria-hidden="true"');
+    else if (!art.match(/\baria-label="([^"]*)"/)?.[1]?.trim()) required.push('role="img"', 'aria-label');
+    else required.push('role="img"');
+    const missing = required.filter((attribute) => !art.includes(attribute));
+    if (missing.length) {
+      problems.push(`${path.basename(file)}: the art's <object> needs ${missing.join(', ')}`);
     }
   }
   return problems;

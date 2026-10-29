@@ -79,8 +79,8 @@ app-reader img {
   }
 }
 
-/* Page art is embedded with <object> so the reader can pause its animations;
-   taps and drags must still reach the reader, not the embedded document. */
+/* Book art is embedded with <object> (see CLAUDE.md); taps, drags and shelf
+   clicks must reach the app, not the embedded document. */
 object.art {
   pointer-events: none;
 }
