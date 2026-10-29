@@ -60,6 +60,16 @@
   transform: rotateY(180deg);
 }
 
+/* In single mode a turned page leaves the screen; showing its blank reverse
+   would flash a strip of paper at the screen edge. */
+.book:not(.spread) .back {
+  visibility: hidden;
+}
+
+.book:not(.spread) .lift-shadow {
+  backface-visibility: hidden;
+}
+
 /* The cover art has rounded corners of its own. */
 .front:not(.inner) {
   background: transparent;
@@ -138,9 +148,4 @@
   font-weight: 600;
   color: rgb(255 255 255 / 0.55);
   letter-spacing: 0.04em;
-}
-
-/* Reverse of a page in single mode: plain paper with faint show-through. */
-.paper {
-  background: linear-gradient(to left, #efe6d4, #fbf5e8 30%, #fffaf0);
 }
