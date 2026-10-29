@@ -173,12 +173,15 @@ function poseGreet() {
   const haunch = 'M14 -62 C30 -78 58 -70 62 -48 C66 -28 52 -14 34 -14 C18 -14 6 -24 4 -38 C3 -48 6 -56 14 -62 Z';
   s += form('foot', foot, C.fur, C.furSh, [5, -3]);
   s += form('haunch', haunch, C.fur, C.furSh, [3, -7]);
-  // raised waving paw
-  const arm = 'M-2 -110 C-16 -116 -34 -108 -46 -100 C-54 -96 -60 -98 -66 -104 C-72 -110 -78 -116 -82 -122 C-84 -130 -88 -138 -95 -140 C-103 -142 -110 -136 -110 -128 C-110 -122 -106 -116 -100 -112 C-94 -106 -88 -98 -82 -90 C-76 -82 -70 -76 -60 -76 C-46 -76 -26 -82 -10 -84 C2 -86 8 -102 -2 -110 Z';
+  // raised waving paw, built on a rabbit forelimb: shoulder tucked under the chin, upper arm down and forward
+  // to an elbow at the front of the chest, forearm up and forward (elbow flexed), and the paw hanging slightly
+  // forward from a relaxed wrist (a rabbit's wrist folds the paw down, never up). Drawn after the head: the
+  // shoulder's top edge rises gently under the jaw, so it covers only the jaw's back corner and the jaw shadow
+  // tapers out into the shoulder instead of ending in a hard point.
+  const arm = 'M1 -128 C-12 -126 -24 -119 -32 -113 C-38 -108 -42 -100 -45 -95 C-48 -94 -52 -96 -56 -100 C-64 -109 -75 -121 -84 -129 C-88 -133 -96 -134 -104 -133 C-111 -132 -117.5 -128.5 -118 -122.5 C-118.5 -116.5 -113 -114 -107 -114 C-102 -114 -98 -115 -95 -118 C-84 -106 -67 -89 -56 -78 C-52 -73 -48 -69 -43 -70 C-36 -72 -24 -80 -14 -86 C-6 -90 4 -104 0 -123 Z';
   s += head(chain(T(-34, -146), R(10)), { mood: 'friendly', ears: { far: ['up', -8, -30, 12], near: ['up', 10, -28, 26] } });
-  const armM = chain(T(-4, -96), R(-8), T(4, 96));
-  s += form('arm', tf(arm, armM), C.fur, C.furSh, [5, -2]);
-  s += stroke(tf('M-100 -137.5 C-99.6 -136 -99.2 -135 -98.5 -133.5', armM), C.furSh, 1.8) + stroke(tf('M-105.5 -134.5 C-104.8 -133.2 -104 -132 -102.8 -130.8', armM), C.furSh, 1.8);
+  s += form('arm', arm, C.fur, C.furSh, [5, -2]);
+  s += stroke('M-117.6 -125.5 C-115.5 -125 -113.5 -124.6 -111.5 -124.3', C.furSh, 1.8) + stroke('M-117.6 -119.5 C-115.5 -119.6 -113.5 -119.8 -111.5 -120.2', C.furSh, 1.8);
   return s;
 }
 
@@ -188,7 +191,8 @@ function posePlay() {
   const P = (d) => tf(d, lift);
   const fhind = 'M48 -90 C72 -84 92 -70 104 -60 C112 -54 118 -52 126 -52 C138 -52 150 -50 158 -46 C164 -43 164 -36 156 -35 C144 -34 130 -36 118 -38 C108 -38 98 -36 92 -42 C80 -50 64 -58 46 -66 Z';
   s += form('leg', P(tf(fhind, chain(T(-4, 6), T(60, -70), R(9), T(-60, 70)))), C.furSh, null);
-  const ffront = 'M-26 -66 C-34 -58 -40 -50 -44 -42 C-46 -36 -48 -32 -52 -30 C-58 -28 -60 -34 -56 -38 C-52 -44 -48 -52 -46 -60 C-44 -68 -34 -74 -26 -66 Z';
+  // far front leg reaching forward under the near one (a full limb to the paw, staggered behind it)
+  const ffront = 'M-22 -76 C-34 -72 -48 -62 -60 -52 C-68 -45 -76 -38 -84 -34 C-90 -32 -96 -31 -100 -28 C-104 -25 -102 -20 -96 -20 C-90 -20 -84 -22 -78 -24 C-66 -30 -52 -40 -40 -48 C-32 -52 -24 -56 -18 -60 C-12 -66 -14 -74 -22 -76 Z';
   s += form('leg', P(ffront), C.furSh, null);
   const body = 'M-46 -104 C-60 -98 -70 -82 -64 -66 C-58 -54 -42 -50 -26 -54 C-8 -58 10 -62 28 -60 C46 -58 74 -58 86 -76 C94 -94 84 -114 62 -118 C40 -122 18 -116 -4 -114 C-22 -112 -36 -110 -46 -104 Z';
   const belly = 'M-68 -84 C-66 -64 -50 -52 -30 -54 C-10 -58 8 -62 26 -61 C8 -66 -10 -64 -26 -62 C-42 -62 -58 -70 -68 -84 Z';

@@ -30,7 +30,7 @@ Scales used so far: 0.5 (wide shot), 0.64 (two characters, wide), 1.1–1.4 (med
 
 | Pose | Bounds (x, y) |
 | --- | --- |
-| `greet` | -114..115, -260..8 |
+| `greet` | -119..115, -260..8 |
 | `sit` | -83..83, -255..8 |
 | `play` | -126..167, -215..7 |
 
