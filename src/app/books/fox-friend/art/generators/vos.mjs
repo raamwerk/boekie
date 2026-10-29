@@ -213,12 +213,12 @@ const H = {
   head: 'M50 -197 C70 -198 88 -190 98 -174 C106 -166 120 -162 129 -157 C135 -154 135 -146 128 -144 C120 -142 110 -140 102 -136 C96 -130 88 -125 80 -123 C78 -124 76 -125 74 -126 C68 -120 58 -118 50 -119 C48 -121 46 -122 44 -123 C32 -124 20 -132 16 -146 C11 -162 18 -180 30 -190 C36 -195 43 -197 50 -197Z',
   mask: 'M131 -157 C118 -159 104 -158 94 -154 C84 -150 76 -146 66 -142 C54 -138 40 -136 24 -139 L10 -110 L140 -110 L140 -160Z',
   light: 'M54 -196 C74 -197 90 -188 99 -173 C86 -183 72 -190 54 -196Z',
-  ear: 'M24 -178 C18 -200 20 -222 30 -242 C44 -228 56 -210 62 -192Z',
+  ear: 'M28 -164 L24 -178 C18 -200 20 -222 30 -242 C44 -228 56 -210 62 -192 L67 -175Z',
   earTip: 'M10 -226 C22 -230 34 -230 46 -224 L46 -250 L10 -250Z',
-  earIn: 'M29 -182 C26 -198 27 -214 33 -226 C41 -216 47 -204 51 -192Z',
-  earIn2: 'M32 -184 C31 -198 32 -208 35 -216 C40 -208 44 -200 46 -192Z',
-  farEar: 'M76 -192 C84 -208 96 -224 108 -234 C112 -216 110 -198 100 -182Z',
-  farEarIn: 'M84 -194 C90 -206 98 -218 106 -228 C106 -212 104 -200 98 -186Z',
+  earIn: 'M33 -168 L29 -182 C26 -198 27 -214 33 -226 C41 -216 47 -204 51 -192 L56 -176Z',
+  earIn2: 'M36 -172 L32 -184 C31 -198 32 -208 35 -216 C40 -208 44 -200 46 -192 L50 -178Z',
+  farEar: 'M69 -178 L76 -192 C84 -208 96 -224 108 -234 C112 -216 110 -198 100 -182 L90 -167Z',
+  farEarIn: 'M78 -182 L84 -194 C90 -206 98 -218 106 -228 C106 -212 104 -200 98 -186 L92 -172Z',
   farEarTip: 'M96 -220 C100 -226 104 -230 108 -234 C110 -226 110 -218 108 -212Z',
   nose: 'M126 -160 C131 -162 137 -160 137 -155 C137 -151 133 -150 129 -151 C125 -152 124 -158 126 -160Z',
   jawAO: 'M30 -132 C44 -118 70 -114 96 -124 C72 -106 42 -106 30 -132Z',
@@ -263,7 +263,8 @@ function head(pid, { pos, rot = 0, s = 1, mirror = false, expr = "neutral" }) {
   for (const item of expr.face) {
     if (item.t === 'eyeN') out += fl(item.d ?? EYE_N, COL.darkest) + (item.hi === false ? '' : hi(item.c ?? [76.5, -168], item.hr ?? 2.1));
     else if (item.t === 'eyeF') out += fl(item.d ?? EYE_F, COL.darkest) + (item.hi === false ? '' : hi(item.c ?? [107, -170.5], item.hr ?? 1.3));
-    else if (item.t === 'stroke') out += st(item.d, COL[item.col ?? 'dark'], item.w ?? 2, item.op ? ` opacity="${item.op}"` : '');
+    // brows (furSh) stay on the skull, so they never run out over an ear or the background
+    else if (item.t === 'stroke') out += st(item.d, COL[item.col ?? 'dark'], item.w ?? 2, (item.op ? ` opacity="${item.op}"` : '') + (item.col === 'furSh' ? ` clip-path="url(#${pid}-skull-c)"` : ''));
     else if (item.t === 'fill') out += fl(item.d, COL[item.col], item.op ? ` opacity="${item.op}"` : '');
   }
   out += `</g>`;
