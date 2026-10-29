@@ -15,7 +15,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { crc32, deflateSync } from 'node:zlib';
@@ -64,6 +64,8 @@ async function render([slug, ...rest]) {
     const out = path.join(PROOFS, slug, file.name);
     await mkdir(path.dirname(out), { recursive: true });
     const written = [];
+  // Stale screenshots from a longer earlier run would mix with this one.
+  await rm(path.join(PROOFS, slug, 'proof'), { recursive: true, force: true });
     const write = async (suffix, png) => {
       await writeFile(out + suffix, png);
       written.push(path.relative(ROOT, out + suffix));
@@ -278,16 +280,14 @@ async function proof([slug]) {
   requireSlug(slug);
   const outDir = path.join(PROOFS, '.build');
   const build = spawnSync(
-    'pnpm',
-    ['ng', 'build', '--configuration', 'development', '--output-path', outDir],
+    `pnpm ng build --configuration development --output-path "${outDir}"`,
     { stdio: 'inherit', shell: true },
   );
   if (build.status !== 0) fail('Build failed.');
 
   const server = await serve(path.join(outDir, 'browser'));
   const base = `http://localhost:${server.address().port}`;
-  const { chromium } = await import('playwright');
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
   const written = [];
 
   try {
@@ -295,10 +295,15 @@ async function proof([slug]) {
       { name: 'spread', viewport: { width: 1200, height: 800 } },
       { name: 'single', viewport: { width: 768, height: 1024 } },
     ]) {
-      // Reduced motion turns pages with a short cross-fade instead of a 3D turn.
+      // Reduced motion turns pages without a 3D turn. Without View Transitions
+      // it does not cross-fade either: headless Chromium only renders frames
+      // on demand, so a running transition can stall the next screenshot.
       const context = await browser.newContext({
         viewport: layout.viewport,
         reducedMotion: 'reduce',
+      });
+      await context.addInitScript(() => {
+        delete Document.prototype.startViewTransition;
       });
       const page = await context.newPage();
       await page.goto(`${base}/book/${slug}`);
@@ -313,11 +318,11 @@ async function proof([slug]) {
           `${layout.name}-${String(step).padStart(2, '0')}.png`,
         );
         await mkdir(path.dirname(file), { recursive: true });
-        await page.screenshot({ path: file });
+        await page.screenshot({ path: file, animations: 'disabled' });
         written.push(path.relative(ROOT, file));
         const finished = await page.evaluate(() =>
           [...document.querySelectorAll('.leaf')].every(
-            (leaf) => leaf.style.getPropertyValue('--angle') === '-180deg',
+            (leaf) => leaf.style.transform === 'rotateY(-180deg)',
           ),
         );
         if (finished) break;
@@ -332,10 +337,30 @@ async function proof([slug]) {
   console.log(written.join('\n'));
 }
 
+/** Waits until the new page is rendered: fonts loaded and every image decoded. */
+/**
+ * An installed Edge or Chrome runs in full headless mode, which renders frames
+ * like a real browser. Playwright's bundled headless shell only renders on
+ * demand and can hang on screenshots, so it is the last resort.
+ */
+async function launchBrowser() {
+  const { chromium } = await import('playwright');
+  for (const channel of ['msedge', 'chrome']) {
+    try {
+      return await chromium.launch({ channel });
+    } catch {
+      // Not installed; try the next one.
+    }
+  }
+  return chromium.launch();
+}
+
 async function settle(page) {
-  await page.waitForTimeout(450);
-  await page.evaluate(() => document.fonts.ready);
-  await page.waitForFunction(() => [...document.images].every((img) => img.complete));
+  await page.waitForTimeout(100);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((img) => img.decode().catch(() => undefined)));
+  });
 }
 
 function serve(dir) {
