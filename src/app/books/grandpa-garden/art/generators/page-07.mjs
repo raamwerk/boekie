@@ -3,13 +3,13 @@
 // that runs across the spread from page 6) and the sky is big. The sunflower in bloom stands a step forward on the
 // right and towers over opa and the child, who stand a little further back on the left and look up at it. The flower
 // turns its head down towards them (facing left). The text sits over the sky at the top (y 40-260); the head top
-// stays below it (about y 280) and nods +-2 degrees around the stem top.
+// stays below it (about y 280) and holds still (a nodding head made the shelf lag).
 // The sun and the far hedge are drawn like the cover's (cover.mjs); they live here, not in a shared module, because
 // the shared modules are frozen while other pages are drawn in parallel.
 // Run: node src/app/books/grandpa-garden/art/generators/page-07.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Crayon, r, rng, smooth, roundForm, leaf, waxFilter, paperDefs, paperBase, paper, bbox } from './crayon.mjs';
+import { Crayon, rng, smooth, roundForm, leaf, waxFilter, paperDefs, paperBase, paper } from './crayon.mjs';
 import { childPose } from './child.mjs';
 import { opaPose } from './opa.mjs';
 import { sunflower } from './sunflower.mjs';
@@ -121,22 +121,6 @@ const subject = [
   place(FLOWER, FLOWER_S, flower),
 ];
 
-// The nod pivots at the top of the stem: (16, -378) in the bloom's frame, mirrored for facing left. With
-// transform-box: fill-box the origin is relative to the head's own box, so convert the pivot to percentages of it.
-const headMarkup = flower.slice(flower.indexOf('<g id="sunflower-head">'));
-const headIds = new Set([...headMarkup.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]));
-const headDs = c.defs.flatMap((d) => {
-  const m = d.match(/^<path id="([^"]+)" d="([^"]+)"/);
-  return m && headIds.has(m[1]) ? [m[2]] : [];
-});
-const boxes = headDs.map(bbox);
-const hx0 = Math.min(...boxes.map(([x]) => x));
-const hy0 = Math.min(...boxes.map(([, y]) => y));
-const hx1 = Math.max(...boxes.map(([x, , w]) => x + w));
-const hy1 = Math.max(...boxes.map(([, y, , h]) => y + h));
-const pivot = [-16, -378];
-const origin = `${r(((pivot[0] - hx0) / (hx1 - hx0)) * 100)}% ${r(((pivot[1] - hy0) / (hy1 - hy0)) * 100)}%`;
-
 // ---------- foreground: big grass tufts close to the low camera, cropped by the bottom edge ----------
 const tuft = (x, y, h, n, seed) => {
   const rand = rng(seed);
@@ -161,11 +145,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
 <defs>
 ${c.defs.join('\n')}
 </defs>
-<style>
-#sunflower-head { transform-box: fill-box; transform-origin: ${origin}; animation: nod 4s ease-in-out infinite alternate; }
-@keyframes nod { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-</style>
 <g id="background">${background.join('')}</g>
 <g id="midground">${mid.join('')}</g>
 <g id="subject">${subject.join('')}</g>

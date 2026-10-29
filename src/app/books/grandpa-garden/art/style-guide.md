@@ -136,7 +136,7 @@ The style sample's child is the starting point for the child's sheet (constructi
 ## Animation
 Optional, subtle, inside the SVG `<style>` with the reduced-motion opt-out (the old `.fall`, `.grow` and `.nod` classes in `book.css` only worked on inline SVG):
 - page 3: a few raindrops fall (translate down about 60 units over 1.4 s, staggered);
-- page 7: the sunflower head nods ±2° around its stem top over 4 s;
+- no nodding sunflower (cover and page 7): its head is built from textured, masked forms, and re-rendering them every frame made the shelf lag and flicker in desktop Chrome. Animate only small, simple shapes;
 - the sun's rays may turn very slowly (one full turn over 120 s) on pages where the sun is visible.
 Nothing moves inside a text zone.
 
