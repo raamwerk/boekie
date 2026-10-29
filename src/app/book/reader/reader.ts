@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   input,
+  linkedSignal,
   signal,
   untracked,
   viewChild,
@@ -117,6 +118,17 @@ export class Reader {
   private readonly moving = signal<readonly number[]>([]);
   /** Disables transitions, e.g. while the layout is rebuilt. */
   protected readonly instant = signal(true);
+  /** Whether a leaf is turning or being dragged. */
+  private readonly busy = computed(() => this.moving().length > 0 || this.drag() !== null);
+  /**
+   * The position pages are loaded around. It follows the reading position only
+   * once the leaves lie still: loading a page (parsing and first drawing its
+   * art) during a turn would take the frames the turn needs.
+   */
+  private readonly loadedAround = linkedSignal<{ busy: boolean; turned: number }, number>({
+    source: () => ({ busy: this.busy(), turned: this.turned() }),
+    computation: ({ busy, turned }, previous) => (busy && previous ? previous.value : turned),
+  });
 
   /** A closed book is centred on screen; an open one centres on its spine. */
   protected readonly shift = computed(() => {
@@ -144,7 +156,7 @@ export class Reader {
     // Page art and page animations redraw every frame; hold them still while a
     // leaf moves, so the turn gets the whole device.
     effect(() => {
-      const busy = this.moving().length > 0 || this.drag() !== null;
+      const busy = this.busy();
       untracked(() => (busy ? this.pausePages() : this.resumePages()));
     });
   }
@@ -173,12 +185,16 @@ export class Reader {
     return leaf < this.turned() ? leaf + 1 : count - leaf;
   }
 
-  /** Only leaves near the current position render their (SVG-heavy) content. */
+  /**
+   * Only leaves near the reading position render their (SVG-heavy) content,
+   * plus whatever a moving leaf shows or uncovers.
+   */
   protected isNear(leaf: number): boolean {
     return (
-      Math.abs(leaf - this.turned()) <= 2 ||
-      this.moving().includes(leaf) ||
-      this.drag()?.leaf === leaf
+      Math.abs(leaf - this.loadedAround()) <= 2 ||
+      this.isActive(leaf - 1) ||
+      this.isActive(leaf) ||
+      this.isActive(leaf + 1)
     );
   }
 
