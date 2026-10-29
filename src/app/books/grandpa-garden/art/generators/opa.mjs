@@ -7,7 +7,7 @@
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { C } from './palette.mjs';
-import { Crayon, r, rng, smooth, tube, waxFilter, paperDefs, paper } from './crayon.mjs';
+import { Crayon, r, rng, smooth, tube, windTubeWay, waxFilter, paperDefs, paper } from './crayon.mjs';
 
 const OUT = process.argv[2] ?? new URL('../characters/opa.svg', import.meta.url);
 const DEG = Math.PI / 180;
@@ -84,16 +84,17 @@ function fingerPts([bx, by], a, L, w) {
   const u = [Math.sin(a * DEG), -Math.cos(a * DEG)];
   const n = [Math.cos(a * DEG), Math.sin(a * DEG)];
   const at = (t, k) => [bx + u[0] * L * t + n[0] * w * k, by + u[1] * L * t + n[1] * w * k];
-  return { l0: at(0, -0.5), l1: at(0.62, -0.5), tip: at(1, 0), r1: at(0.62, 0.48), r0: at(0, 0.5) };
+  // a little narrower towards the tip, so the fingers taper instead of ending in round sausages
+  return { l0: at(0, -0.5), l1: at(0.62, -0.43), tip: at(1, 0), r1: at(0.62, 0.41), r0: at(0, 0.5) };
 }
 
 function handShape(type) {
   if (type === 'open') {
     const fs = [
-      fingerPts([-9.4, -19], -21, 12, 6.4),
-      fingerPts([-3.2, -21], -7, 15, 7),
+      fingerPts([-9.4, -19], -16, 12, 6.4),
+      fingerPts([-3.2, -21], -5, 15, 7),
       fingerPts([3.3, -21.4], 5, 16, 7.2),
-      fingerPts([9.6, -19.6], 17, 14, 7),
+      fingerPts([9.6, -19.6], 14, 14, 7),
     ];
     const t = fingerPts([10.5, -6], 60, 13, 8.4);
     const pts = [[-10, 1], [-13, -10], fs[0].l0, fs[0].l1, fs[0].tip, fs[0].r1];
@@ -101,7 +102,8 @@ function handShape(type) {
       pts.push(add(lerp(fs[i - 1].r0, fs[i].l0, 0.5), [0, 2]), fs[i].l1, fs[i].tip, fs[i].r1);
     }
     pts.push(fs[3].r0, [13.5, -13.5], t.l1, t.tip, t.r1, t.r0, [10, 1]);
-    return { outline: pts, lines: [[[-6, -12], [-1, -9], [5, -12]]] };
+    // the crease round the ball of the thumb
+    return { outline: pts, lines: [[[2.5, -17], [3.5, -10], [6.5, -3.5]]] };
   }
   if (type === 'mitt') {
     return {
@@ -116,9 +118,13 @@ function handShape(type) {
   const P = (pts) => pts.map(([u, v]) => [v * k, -u * k]);
   return {
     before: [{ pts: P([[23, -4], [37, 0], [45.5, 6], [49, 12.5]]), w: [10.5, 9, 8, 7].map((x) => x * k) }],
-    outline: P([[0, -12.5], [13, -15], [25, -15.5], [33, -13], [38.5, -7.5], [38.5, -1.5], [34.5, 2.5], [29, 7], [24, 11], [14, 12.5], [0, 12]]),
+    outline: P([[-1, -10], [13, -15], [25, -15.5], [33, -13], [38.5, -7.5], [38.5, -1.5], [34.5, 2.5], [29, 7], [24, 11], [14, 12.5], [-1, 10.5]]),
     after: [{ pts: P([[5, 9], [21, 15.5], [35, 17.5], [45, 16.5]]), w: [14, 11.5, 9.5, 8].map((x) => x * k) }],
-    lines: [P([[25, -15], [32, -10.5], [34.5, -4.5]]), P([[22.5, -9], [28.5, -5], [30, 0.5]]), P([[12, -12], [17, -7]])],
+    // curled fingers, the knuckle edge over the index finger, the thumb's edge in front of the palm
+    lines: [
+      P([[25, -15], [32, -10.5], [34.5, -4.5]]), P([[22.5, -9], [28.5, -5], [30, 0.5]]), P([[12, -12], [17, -7]]),
+      P([[38.6, -3.5], [37, 0.5], [33.5, 3.5], [30.5, 6]]), P([[13, 7.6], [21, 9.9], [28, 11.6]]),
+    ],
     nails: [P([[47.5, 11.6], [50.5, 9.5], [52.6, 13], [50, 15.4]]), P([[43.4, 19.6], [47.6, 18.6], [49.5, 20], [45, 21.4]])],
     seed: P([[48, 14.5]])[0],
   };
@@ -141,23 +147,24 @@ function seedShape([x, y], a, len) {
  * (lean, mirror). `size` scales the hand; at 2 and above it is a close-up with more shading, nails and the
  * book's normal stroke scale.
  */
-function drawHand(c, type, { wrist, angle, thumb = 1, size = 1, map, seed = false }) {
+function drawHand(c, type, { wrist, angle, thumb = 1, size = 1, map, seed = false, forearm = '', look: lookIn = null, extra: extraIn = '' }) {
   const h = handShape(type);
   const place = (pts) => pts.map(([x, y]) => map(add(rot([x * thumb * size, y * size], angle), wrist)));
   const big = size >= 2;
   const seedLen = big ? 6 * size : 9;
-  const look = big
+  const look = lookIn ?? (big
     ? { ...S.skin, depth: 7 * Math.min(size, 2.2), lightDepth: 12 }
-    : { ...S.skin, depth: 5, light: null };
-  const lineW = big ? 2.2 : 1.5;
-  const tubes = (list) => (list ?? []).map(({ pts, w }) => c.form(tube(place(pts), w.map((x) => x * size)), { ...look, depth: big ? 9 : 4 })).join('');
-  let extra = h.lines.map((l) => c.line(open(place(l)), C.skinLine, lineW, ' opacity="0.75"')).join('');
-  const out = [tubes(h.before), c.form(smooth(place(h.outline), { tension: 0.85 }), { ...look, extra })];
-  let after = tubes(h.after);
-  if (big && h.nails) {
-    after += h.nails.map((n) => `<path d="${smooth(place(n))}" fill="${C.skinLight}" stroke="${C.skinLine}" stroke-width="1.6" opacity="0.9"/>`).join('');
-  }
-  out.push(after);
+    : { ...S.skin, depth: 5, light: null });
+  // light pencil lines for the fingers and creases inside the one silhouette
+  const lineW = big ? 1.9 : 1.2;
+  const lines = h.lines.map((l) => c.line(open(place(l)), C.skinLine, lineW, ' opacity="0.6"')).join('');
+  const nails = big && h.nails
+    ? h.nails.map((n) => `<path d="${smooth(place(n))}" fill="${C.skinLight}" opacity="0.8"/>${c.line(open(place(n).slice(1, 3)), C.skinLine, 1.3, ' opacity="0.45"')}`).join('')
+    : '';
+  // the forearm, the hand and its fingers and thumb are one form with one outline (merged), no doll joints
+  const parts = [...(h.before ?? []), ...(h.after ?? [])].map(({ pts, w }) => tube(place(pts), w.map((x) => x * size)));
+  const d = forearm + parts.join('') + smooth(windTubeWay(place(h.outline)), { tension: 0.85 });
+  const out = [c.form(d, { ...look, merged: true, extra: extraIn + lines + nails })];
   if (seed && h.seed) {
     const [sx, sy] = place([h.seed])[0];
     out.push(seedShape([sx, sy], angle + 60, seedLen));
@@ -190,8 +197,9 @@ function arm(c, spec, A, part) {
     out.push(c.form(tube(mapAll(A, [s, lerp(s, e, 0.4), roll]), [37, 33]), { ...S.shirt, depth: 8 }));
   }
   if (part !== 'upper') {
-    out.push(c.form(tube(mapAll(A, [add(roll, [d[0] * 3, d[1] * 3]), e, lerp(e, w, 0.5), w]), [25, 24, 22, 19]), { ...S.skin, light: null }));
-    out.push(drawHand(c, spec.hand, { wrist: w, angle: spec.angle, thumb: spec.thumb, size: 1.12, map: A, seed: spec.seed }));
+    // forearm and hand: one form, the wrist narrowing a little and flowing into the hand
+    const forearm = tube(mapAll(A, [add(roll, [d[0] * 3, d[1] * 3]), e, lerp(e, w, 0.5), w]), [25, 24, 21, 18.5]);
+    out.push(drawHand(c, spec.hand, { wrist: w, angle: spec.angle, thumb: spec.thumb, size: 1.12, map: A, seed: spec.seed, forearm, look: { ...S.skin, light: null, depth: 6 } }));
   }
   if (part !== 'lower') {
     // the rolled-up cuff, a short fat roll across the arm
@@ -399,12 +407,14 @@ export function opaHand(name = 'place', { facing, id, crayon, size = 4, angle = 
   const parts = [];
   // sleeve (off the page edge), forearm, rolled cuff, hand
   parts.push(c.form(tube(mapAll(M, [at(46), at(92)]), 36 * size * 0.62, { capEnd: 0.2 }), { ...S.shirt, depth: 16, lightDepth: 14 }));
-  parts.push(c.form(tube(mapAll(M, [at(-2), at(22), at(50)]), [19 * size * 0.62 + 4, 22 * size * 0.62, 24 * size * 0.62]), { ...S.skin, depth: 14, lightDepth: 14,
+  // forearm and hand: one form with one outline; the rolled cuff overlaps the top of the forearm
+  const forearm = tube(mapAll(M, [at(-2), at(22), at(50)]), [19 * size * 0.62 + 4, 22 * size * 0.62, 24 * size * 0.62]);
+  parts.push(drawHand(c, 'pinch', { wrist, angle, thumb: -1, size, map: M, seed, forearm,
+    look: { ...S.skin, depth: 14, lightDepth: 14 },
     extra: c.line(open(mapAll(M, [at(6), add(at(16), [nrm[0] * 6, nrm[1] * 6])])), C.skinLine, 1.6, ' opacity="0.4"') }));
   const roll = (k, w) => add(at(k), [nrm[0] * w, nrm[1] * w]);
   parts.push(c.form(tube(mapAll(M, [at(42), at(52)]), 40 * size * 0.62, { capStart: 0.3, capEnd: 0.3 }), { ...S.shirt, depth: 12, lightDepth: 10,
     extra: c.line(open(mapAll(M, [roll(47, 11 * size * 0.62), roll(48, 0), roll(47, -11 * size * 0.62)])), C.opaShirtLine, 1.8, ' opacity="0.6"') }));
-  parts.push(drawHand(c, 'pinch', { wrist, angle, thumb: -1, size, map: M, seed }));
   c.defs.push(waxFilter(`${gid}-wax`, { region: [-130 * size, -130 * size, 260 * size, 260 * size], ...WAX }));
   const body = `<g filter="url(#${gid}-wax)">${parts.join('')}</g>`;
   return crayon ? `<g id="${gid}">${body}</g>` : `<g id="${gid}"><defs>${c.defs.join('')}</defs>${body}</g>`;

@@ -5,7 +5,7 @@
 // Run: node src/app/books/grandpa-garden/art/generators/page-02.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Crayon, r, rng, smooth, roundForm, tube, waxFilter, paperDefs, paperBase, paper } from './crayon.mjs';
+import { Crayon, r, rng, smooth, roundForm, tube, windTubeWay, waxFilter, paperDefs, paperBase, paper } from './crayon.mjs';
 import { opaHand } from './opa.mjs';
 import { sunflower } from './sunflower.mjs';
 
@@ -27,16 +27,6 @@ const OPA_ANGLE = 230; // fingers down-left, the arm comes in from the upper rig
 const DEG = Math.PI / 180;
 const add = ([x, y], [dx, dy]) => [x + dx, y + dy];
 const mul = ([x, y], k) => [x * k, y * k];
-
-/** Closed shapes wound the same way as tube(), so merged multi-part forms never cut holes (as in child.mjs). */
-const windTubeWay = (pts) => {
-  let a = 0;
-  for (let i = 0; i < pts.length; i++) {
-    const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length];
-    a += x0 * y1 - x1 * y0;
-  }
-  return a > 0 ? [...pts].reverse() : pts;
-};
 
 /** A soft hatched cast shadow on the soil (contact colour). */
 const cast = (d, opacity) =>
@@ -177,20 +167,23 @@ function childHand() {
   const S0 = add(E, mul(up, -112)); // shoulder, off the page
   const skin = { fill: C.skin, shade: C.skinShade, light: C.skinLight, line: C.skinLine, lw: 2.4, depth: 11, lightDepth: 11, shadeOpacity: 0.5 };
   const out = [];
-  // the index finger, curled down to the seed, behind the back of the hand
-  out.push(c.form(tube([[24, -6], [37, -2], [46, 5], [49, 13]].map(H), [13, 12, 11, 10].map((w) => w * K)), { ...skin, depth: 7, light: null }));
-  // arm and the back of the hand (fingers curled under) as one form
+  // arm, back of the hand (fingers curled under), the index finger curled down to the seed and the thumb in front:
+  // one merged form with one outline; the fingers and the thumb are suggested inside it with light pencil lines
+  const indexFinger = tube([[24, -6], [37, -2], [46, 5], [49, 13]].map(H), [13, 12, 11, 10].map((w) => w * K));
+  const thumb = tube([[5, 10], [20, 16], [33, 19], [44, 18]].map(H), [16, 14, 12, 11].map((w) => w * K));
   const backOfHand = smooth(windTubeWay([[-2, -15], [12, -17], [24, -16.5], [33, -12.5], [38, -5], [36.5, 2], [31, 7], [22, 12], [10, 14], [-2, 14]].map(H)), { tension: 0.85 });
+  const crease = (pts, w, o) => c.line(smooth(pts.map(H), { closed: false }), C.skinLine, w, ` opacity="${o}"`);
   out.push(
-    c.form(tube([S0, E, add(W, mul(dir, 4))], [46, 40, 34]) + backOfHand, {
+    c.form(tube([S0, E, add(W, mul(dir, 4))], [46, 40, 34]) + indexFinger + backOfHand + thumb, {
       ...skin,
+      merged: true,
       extra:
-        c.line(smooth([[27, -14], [33, -9], [35, -3]].map(H), { closed: false }), C.skinLine, 1.8, ' opacity="0.7"') +
-        c.line(smooth([[22, -8], [28, -4], [29, 1]].map(H), { closed: false }), C.skinLine, 1.6, ' opacity="0.6"'),
+        crease([[27, -14], [33, -9], [35, -3]], 1.7, 0.6) +
+        crease([[22, -8], [28, -4], [29, 1]], 1.5, 0.5) +
+        crease([[38.2, -6.5], [37.6, -1.5], [35.8, 2.6], [32.5, 5.8]], 1.6, 0.55) +
+        crease([[7, 3.6], [14, 6.6], [21, 9.3], [26, 11.4]], 1.6, 0.55),
     }),
   );
-  // the thumb, in front
-  out.push(c.form(tube([[5, 10], [20, 16], [33, 19], [44, 18]].map(H), [16, 14, 12, 11].map((w) => w * K)), { ...skin, depth: 8, light: null }));
   // the seed between the thumb and the index finger
   const [sx, sy] = H([52, 17]);
   out.push(`<!-- from characters/sunflower.svg#pose-seed --><g transform="translate(${r(sx)} ${r(sy)})">${sunflower('seed', { size: 24, c, id: 'seed' })}</g>`);

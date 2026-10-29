@@ -24,7 +24,11 @@ Bounds include Bézier control points and leave out the contact shadow (about ±
 
 - **Size:** about 270–290 from the soles to the top of the hair at scale 1, plus about 20 for the cowlick; head about 105. Opa is about 1.6 × the child: place both at the same scale on shared pages.
 - **Scales:** page 1 about 0.8–0.9; page 5 about 1.1–1.2; page 7 and the cover about 0.8; page 8 about 1.0. Page 2: draw the hands at full size on the page rather than scaling a pose up.
-- **Code worth reusing** (in `child.mjs`): `elbowFor` (aims a hand at a point), `windTubeWay` (consistent winding for merged forms) and `compact()` (whole-unit path data, which saves a lot of bytes).
+- **Code worth reusing** (in `child.mjs`): `elbowFor` (aims a hand at a point) and `compact()` (whole-unit path data, which saves a lot of bytes). `windTubeWay` (consistent winding for merged forms) is in `crayon.mjs`.
+
+## Hands (both people)
+
+Arm and hand are always **one merged form**: `c.form(armTube + hand + fingers + thumb, { ...skin, merged: true })` from `crayon.mjs`. Every part must wind like `tube()` (use `windTubeWay` for hand outlines). The outline then only shows along the outside of the silhouette (each stroke is masked to its own outer band), so there are no seams at the wrist or round the fingers. Fingers, a thumb in front of the palm and knuckles are suggested inside with light `skinLine` pencil lines (`extra`, opacity about 0.5–0.6), never with separately outlined pieces. A cuff or sleeve may overlap the top of the forearm. Any new hand (a page drawing one at close-up size) follows the same rule.
 
 ## Opa
 

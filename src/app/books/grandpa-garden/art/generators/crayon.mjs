@@ -56,6 +56,19 @@ export function turn(points, deg, [ox, oy] = [0, 0], [dx, dy] = [0, 0]) {
   return points.map(([x, y]) => [ox + (x - ox) * c - (y - oy) * s + dx, oy + (x - ox) * s + (y - oy) * c + dy]);
 }
 
+/**
+ * Reverse a closed outline if needed so it winds like tube() (negative shoelace area). The parts of a `merged`
+ * form must all wind the same way, or nonzero filling cuts holes where they overlap.
+ */
+export function windTubeWay(pts) {
+  let a = 0;
+  for (let i = 0; i < pts.length; i++) {
+    const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length];
+    a += x0 * y1 - x1 * y0;
+  }
+  return a > 0 ? [...pts].reverse() : pts;
+}
+
 /** Mirror points horizontally around x = 0 (for `facing` options; shading is applied after, so it stays correct). */
 export const mirror = (points) => points.map(([x, y]) => [-x, y]);
 
@@ -238,18 +251,36 @@ export class Crayon {
    * - light: optional lighter strokes on the lit side; line: outline colour (null for none), `lw` its width.
    * - under: svg drawn on the base colour, clipped to the form (stripes, patterns), before the shading;
    * - depth: how far (canvas units) the shadow reaches in from the edge; `lightDepth` the same for the light.
+   * - merged: `d` is several overlapping parts that make one form (an arm and its hand, a finger, a thumb), all
+   *   wound the same way (see `windTubeWay`). The outline then only shows along the outside of the silhouette:
+   *   every stroke is masked to a band as wide as its inner half, so there are no seams or doll joints where the
+   *   parts overlap. Suggest inner edges (fingers, a thumb in front of the palm) with light `extra` lines.
    */
   form(d, {
     fill, shade, light = null, line = null, lw = 3, depth = 10, lightDepth = 8,
-    tex = null, texOpacity = 0.35, shadeOpacity = 0.55, id = null, extra = '', under = '',
+    tex = null, texOpacity = 0.35, shadeOpacity = 0.55, id = null, extra = '', under = '', merged = false,
   }) {
     const sid = id ?? this.id('f');
     const [lx, ly] = this.light;
     const [bx, by, bw, bh] = bbox(d);
     const m = 12;
-    const region = `maskUnits="userSpaceOnUse" x="${r(bx - m)}" y="${r(by - m)}" width="${r(bw + 2 * m)}" height="${r(bh + 2 * m)}"`;
+    const box = `x="${r(bx - m)}" y="${r(by - m)}" width="${r(bw + 2 * m)}" height="${r(bh + 2 * m)}"`;
+    const region = `maskUnits="userSpaceOnUse" ${box}`;
     const use = (attrs) => `<use href="#${sid}" ${attrs}/>`;
     this.defs.push(`<path id="${sid}" d="${d}"/>`);
+    /** An outline stroke of width `w`; for merged forms masked to the outside band (the eroded inside is cut away). */
+    const stroke = (w) => {
+      const s = use(`fill="none" stroke="${line}" stroke-width="${r(w)}" stroke-linejoin="round"`);
+      if (!merged) return s;
+      const er = r(w / 2);
+      const fid = `${this.p}-erode${String(er).replace('.', '_')}`;
+      if (!this.defs.some((x) => x.startsWith(`<filter id="${fid}"`))) {
+        this.defs.push(`<filter id="${fid}" x="-10%" y="-10%" width="120%" height="120%"><feMorphology operator="erode" radius="${er}"/></filter>`);
+      }
+      const mid = this.id('o');
+      this.defs.push(`<mask id="${mid}" ${region}><rect ${box} fill="#fff"/><use href="#${sid}" fill="#000" filter="url(#${fid})"/></mask>`);
+      return `<g mask="url(#${mid})">${s}</g>`;
+    };
     const out = [`<g id="${sid}-form">`, use(`fill="${fill}"`)];
     if (under) {
       this.defs.push(`<clipPath id="${sid}-c"><use href="#${sid}"/></clipPath>`);
@@ -269,12 +300,12 @@ export class Crayon {
       out.push(
         `<g mask="url(#${sid}-m)">${use(`fill="${shade}" opacity="${shadeOpacity}"`)}` +
           use(`fill="${shade}" mask="${this.strokes('shade')}"`) +
-          (line ? use(`fill="none" stroke="${line}" stroke-width="${r(lw * 1.7)}" stroke-linejoin="round"`) : '') +
+          (line ? stroke(lw * 1.7) : '') +
           `</g>`,
       );
     }
     out.push(extra);
-    if (line) out.push(use(`fill="none" stroke="${line}" stroke-width="${r(lw * 0.8)}" stroke-linejoin="round"`));
+    if (line) out.push(stroke(lw * 0.8));
     out.push('</g>');
     return out.join('');
   }

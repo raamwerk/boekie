@@ -7,7 +7,7 @@
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { C } from './palette.mjs';
-import { Crayon, r, rng, smooth, roundForm, tube, waxFilter, paperDefs, paper } from './crayon.mjs';
+import { Crayon, r, rng, smooth, roundForm, tube, windTubeWay, waxFilter, paperDefs, paper } from './crayon.mjs';
 
 const OUT = process.argv[2] ?? new URL('../characters/child.svg', import.meta.url);
 const deg = Math.PI / 180;
@@ -99,15 +99,6 @@ const ovalPts = (cx, cy, rx, ry, a = 0, n = 8, seed = 1, wobble = 0.04) => {
     const k = 1 + (rand() * 2 - 1) * wobble;
     return rot([cx + Math.cos(t) * rx * k, cy + Math.sin(t) * ry * k], a, [cx, cy]);
   });
-};
-/** Reverse a closed outline if needed so it winds like tube() (negative shoelace area), as merged forms need. */
-const windTubeWay = (pts) => {
-  let a = 0;
-  for (let i = 0; i < pts.length; i++) {
-    const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length];
-    a += x0 * y1 - x1 * y0;
-  }
-  return a > 0 ? [...pts].reverse() : pts;
 };
 /** Two-bone IK: the elbow for a shoulder, a wrist target and the bend side (+1 / -1). */
 function elbowFor(s, t, l1, l2, bend) {
@@ -205,23 +196,31 @@ function drawChild(c, p, exprName, { mirror = false, closeUp = false } = {}) {
     const a = Math.atan2(dir[1], dir[0]) / deg;
     const M = (pts) => pts.map((pt) => add(W, rot(pt, a)));
     const out = [];
+    // light pencil lines suggest the fingers and the thumb inside the one silhouette
+    const crease = (pts, o = 0.55) => out.push(L(M(pts), C.skinLine, 1.1, ` opacity="${o}"`));
     let d;
     if (kind === 'point') {
       d = S(M([[-1, -5.5], [6, -7], [11, -5], [12.5, 0.5], [10, 6], [3, 6.8], [-1, 5]]), { tension: 0.85 }) + Tb(M([[7, -2.5], [14, -3.2], [20.5, -2.6]]), [5.4, 4.4]);
-      out.push(L(M([[5, -5.5], [10, -6.2]]), C.skinLine, 1.6, ' opacity="0.7"'));
+      crease([[5, -5.2], [10, -5.6]]);
+      crease([[9, -0.2], [12.2, 0]]);
     } else if (kind === 'reach') {
       d = S(M([[-1, -5.5], [5, -7.5], [9, -11], [12.5, -10.5], [11.5, -6], [16.5, -5.5], [20, -3], [17.5, -0.5], [20, 1.8], [17.5, 3.8], [18.5, 6.5], [14, 7.8], [7, 7.2], [1, 6], [-1, 5]]), { tension: 0.8 });
+      crease([[6, -5.2], [10.5, -5.8]]);
+      crease([[17.2, -0.5], [13.5, -0.4]]);
+      crease([[17.2, 3.8], [13.5, 3.5]]);
     } else if (kind === 'pinch') {
       d = S(M([[-1, -5.5], [6, -7], [11.5, -6], [14, -1.5], [11.5, 5], [4, 6.8], [-1, 5]]), { tension: 0.85 });
       // a striped seed held between thumb and finger
       const seed = M([[12, -6.5], [15.5, -9.5], [20.5, -10], [21.5, -7.5], [17, -4.5]]);
       out.push(`<path d="${S(seed, { tension: 0.9 })}" fill="${C.seed}" stroke="${C.diskShade}" stroke-width="1.2"/>`);
       out.push(L(M([[14.5, -7.5], [19.5, -8.4]]), C.seedLight, 1.2));
-      out.push(L(M([[8, -6.5], [11.5, -4]]), C.skinLine, 1.5, ' opacity="0.7"'));
+      crease([[8, -6.2], [11.5, -4]]);
     } else {
       // relax / cup: a mitten with a thumb
       const cup = kind === 'cup';
       d = S(M([[-1, -5], [4, -6.5], [7.5, -9.5], [10.5, -8.8], [11.5, -5.5], [14.5, -2.5], [15, 1], [13, 4.8], [9, 6.8], [3, 6.5], [-1, 5]]), { tension: 0.85 });
+      crease([[5, -5], [8.5, -5.4], [11, -4.4]]);
+      if (!cup) crease([[14.6, 0.8], [11.8, 1]], 0.45);
       if (cup) {
         const seeds = [[9, 1.5, 0.3], [12.5, -1.5, -0.4], [6, -2, 0.9]].map(([x, y, t]) => S(M(ovalPts(x, y, 2.6, 1.6, t / deg, 6, Math.round(x)))));
         out.push(`<path d="${seeds.join('')}" fill="${C.seed}"/>`);
@@ -247,7 +246,8 @@ function drawChild(c, p, exprName, { mirror = false, closeUp = false } = {}) {
     const aStyle = far && arm.hand !== 'point' ? skinSmall : { ...skin, light: null, depth: 5 };
     // arm and hand are one form; in hand-local, x runs along the forearm and y- is the thumb side
     const hand = handShape(Wh, u, arm.hand);
-    out.push(c.form(Tb([Sh, E, W], [12.5, 11, 9.5]) + hand.d, aStyle), hand.extra);
+    // merged: one outline round the outside, so no seam at the wrist or round the thumb and fingers
+    out.push(c.form(Tb([Sh, E, W], [12.5, 11, 9.5]) + hand.d, { ...aStyle, merged: true, extra: hand.extra }));
     // short sleeve, striped, over the shoulder
     const e = sub(E, Sh);
     const s1 = add(Sh, mul(e, 0.52));
