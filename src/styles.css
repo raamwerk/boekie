@@ -78,3 +78,9 @@ app-reader img {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Page art is embedded with <object> so the reader can pause its animations;
+   taps and drags must still reach the reader, not the embedded document. */
+object.art {
+  pointer-events: none;
+}

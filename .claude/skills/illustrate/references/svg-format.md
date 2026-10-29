@@ -27,14 +27,14 @@ Building an SVG with a small Node script is often the best way to work: shapes, 
 - running `node src/app/books/<slug>/art/generators/<name>.mjs` must reproduce the committed SVG exactly. Never hand-edit an SVG that has a generator; change the generator and regenerate.
 - throwaway experiments (crops, bisecting, one-off checks) stay in your scratchpad, in a subfolder of your own. Other illustrators may be working in the same scratchpad at the same time.
 
-Only `cover.svg` and `page-*.svg` are copied into the app, as `books/<slug>/art/<file>`. The page component shows them as an image and adds the text:
+Only `cover.svg` and `page-*.svg` are copied into the app, as `books/<slug>/art/<file>`. The page component embeds them and adds the text:
 
 ```html
-<img class="art" src="books/<slug>/art/page-03.svg" alt="<the illustration description, in the book's language>" />
+<object class="art" type="image/svg+xml" data="books/<slug>/art/page-03.svg" role="img" tabindex="-1" aria-label="<the illustration description, in the book's language>"></object>
 <p class="text top">…</p>
 ```
 
-The cover's `<img>` gets `alt=""`, because the title next to it is real text.
+Pages use `<object>` so the reader can pause the art's animations during a page turn. The cover is an `<img class="art" … alt="">`: decorative, because the title next to it is real text.
 
 ## Page and cover files
 

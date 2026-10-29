@@ -241,10 +241,13 @@ async function checkArtFile(file) {
 }
 
 /**
- * A cover or page component that shows an art file needs that file and alt text, and
- * an art file needs a component that shows it. Components without an art file and
- * without a reference still draw inline (not yet redrawn), so a book can switch over
- * page by page.
+ * A cover or page component that shows an art file needs that file, and an art file
+ * needs a component that shows it. Pages embed their art as
+ * <object type="image/svg+xml" role="img" tabindex="-1" aria-label="…"> so the reader can pause its
+ * animations while a page turns. Covers use a decorative <img alt="">, which renders
+ * at once on the shelf and in the view transition into the book. Components without
+ * an art file and without a reference still draw inline (not yet redrawn), so a book
+ * can switch over page by page.
  */
 async function checkWiring(slug, files) {
   const problems = [];
@@ -266,10 +269,28 @@ async function checkWiring(slug, files) {
       continue;
     }
     if (!names.has(name)) problems.push(`${path.basename(file)} shows ${src}, which is missing`);
-    const img = source.match(new RegExp(`<img\\b[^>]*${escapeRegExp(src)}[^>]*>`))?.[0] ?? '';
-    const alt = img.match(/\balt="([^"]*)"/)?.[1]?.trim();
-    // The cover's title is real text, so its art is decorative and may have an empty alt.
-    if (name !== 'cover' && !alt) problems.push(`${path.basename(file)}: <img> needs alt text`);
+    const element = (tag) =>
+      source.match(new RegExp(`<${tag}\\b[^>]*${escapeRegExp(src)}[^>]*>`))?.[0] ?? '';
+    if (name === 'cover') {
+      // The cover's title is real text, so its art is decorative.
+      if (!element('img')) problems.push(`${path.basename(file)}: show the art with <img alt="">`);
+      continue;
+    }
+    const art = element('object');
+    const label = art.match(/\baria-label="([^"]*)"/)?.[1]?.trim();
+    if (!art) {
+      problems.push(`${path.basename(file)}: embed the art with <object>`);
+    } else if (
+      !/\btype="image\/svg\+xml"/.test(art) ||
+      !/\brole="img"/.test(art) ||
+      !/\btabindex="-1"/.test(art) ||
+      !label
+    ) {
+      problems.push(
+        `${path.basename(file)}: <object> needs type="image/svg+xml", role="img", ` +
+          'tabindex="-1" (keeps it out of the tab order) and aria-label',
+      );
+    }
   }
   return problems;
 }
@@ -337,7 +358,6 @@ async function proof([slug]) {
   console.log(written.join('\n'));
 }
 
-/** Waits until the new page is rendered: fonts loaded and every image decoded. */
 /**
  * An installed Edge or Chrome runs in full headless mode, which renders frames
  * like a real browser. Playwright's bundled headless shell only renders on
@@ -355,12 +375,18 @@ async function launchBrowser() {
   return chromium.launch();
 }
 
+/** Waits until the new page is rendered: fonts and all art loaded, images decoded. */
 async function settle(page) {
   await page.waitForTimeout(100);
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((img) => img.decode().catch(() => undefined)));
   });
+  await page.waitForFunction(() =>
+    [...document.querySelectorAll('object')].every(
+      (art) => art.contentDocument?.readyState === 'complete',
+    ),
+  );
 }
 
 function serve(dir) {

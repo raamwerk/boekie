@@ -17,7 +17,14 @@ const DROPS = [
 @Component({
   selector: 'app-grandpa-garden-page-03',
   template: `
-    <img class="art" src="books/grandpa-garden/art/page-03.svg" alt="Een grijze wolk laat regen vallen op het bergje aarde met het zaadje." />
+    <object
+      class="art"
+      type="image/svg+xml"
+      data="books/grandpa-garden/art/page-03.svg"
+      role="img"
+      tabindex="-1"
+      aria-label="Een grijze wolk laat regen vallen op het bergje aarde met het zaadje."
+    ></object>
     <p class="text bottom">De regen komt. <span class="sound">Plik, plak, plok.</span></p>
   `,
   styleUrl: '../book.css',

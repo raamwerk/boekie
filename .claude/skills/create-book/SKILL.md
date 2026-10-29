@@ -93,7 +93,14 @@ Every page and the cover are designed on a fixed **3:4 portrait canvas**. The ar
 @Component({
   selector: 'app-<slug>-page-01',
   template: `
-    <img class="art" src="books/<slug>/art/page-01.svg" alt="<the illustration description, in the book's language>" />
+    <object
+      class="art"
+      type="image/svg+xml"
+      data="books/<slug>/art/page-01.svg"
+      role="img"
+      tabindex="-1"
+      aria-label="<the illustration description, in the book's language>"
+    ></object>
     <p class="text top"><!-- the page text, verbatim from the manuscript --></p>
   `,
   styleUrl: '../book.css',
@@ -102,7 +109,8 @@ export class Page01 {}
 ```
 
 - `book.css` gives `:host` `position: absolute; inset: 0; display: block; overflow: hidden;` and styles `.art` to fill the page (`position: absolute; inset: 0; width: 100%; height: 100%`).
-- The `alt` text follows the human's illustration description. The cover image gets `alt=""` because its title is real text.
+- Pages embed their art with `<object>`, not `<img>`: the reader pauses the art's animations while a page turns, which an image does not allow. `role="img"` plus `aria-label` make it an image for screen readers, and `tabindex="-1"` keeps it out of the tab order.
+- The `aria-label` follows the human's illustration description. The cover shows its art as `<img class="art" src="books/<slug>/art/cover.svg" alt="" />`: decorative, because its title is real text, and an image renders at once on the shelf and in the view transition into the book.
 - Text is HTML on top of the art, positioned absolutely in the text zone from the style guide. Size it in `cqw` (1cqw = 1% of the page width). Body text is at least 6cqw.
 - Copy text verbatim. Use markup (`<em>`, `<b>`, a coloured `<span>`) only for emphasis the manuscript asks for. Lettering inside the scene (a sound word, a sign) is also HTML, because art files cannot contain text.
 - Art file rules (layers, no text, no external references, size budget, animation) are in the illustrate skill's `references/svg-format.md`. `pnpm art check` enforces them.

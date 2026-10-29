@@ -111,6 +111,8 @@ export class Reader {
   private readonly drag = signal<Drag | null>(null);
   /** Running turn animations by leaf. */
   private readonly turns = new Map<number, Turn>();
+  /** Page animations held still while leaves move (see `pausePages`). */
+  private pausedPages: Animation[] = [];
   /** Leaves currently animating, in the order they started. */
   private readonly moving = signal<readonly number[]>([]);
   /** Disables transitions, e.g. while the layout is rebuilt. */
@@ -138,6 +140,12 @@ export class Reader {
     effect(() => {
       this.mode();
       untracked(() => this.suspendTransitions());
+    });
+    // Page art and page animations redraw every frame; hold them still while a
+    // leaf moves, so the turn gets the whole device.
+    effect(() => {
+      const busy = this.moving().length > 0 || this.drag() !== null;
+      untracked(() => (busy ? this.pausePages() : this.resumePages()));
     });
   }
 
@@ -403,6 +411,32 @@ export class Reader {
   private settle(leaf: number): void {
     this.turns.delete(leaf);
     this.moving.update((moving) => moving.filter((l) => l !== leaf));
+  }
+
+  /**
+   * Pauses the running animations on the pages: CSS animations in page
+   * components and those inside art embedded with <object>. They stop on their
+   * current frame, so nothing jumps when they resume.
+   */
+  private pausePages(): void {
+    if (this.pausedPages.length) return;
+    const book = this.bookElement().nativeElement;
+    const inPage = (animation: Animation) => {
+      const target = (animation.effect as KeyframeEffect | null)?.target;
+      return !!target?.closest('.face') && !target.classList.contains('shade');
+    };
+    const art = [...book.querySelectorAll<HTMLObjectElement>('object.art')].flatMap(
+      (object) => object.contentDocument?.getAnimations() ?? [],
+    );
+    this.pausedPages = [...book.getAnimations({ subtree: true }).filter(inPage), ...art].filter(
+      (animation) => animation.playState === 'running',
+    );
+    this.pausedPages.forEach((animation) => animation.pause());
+  }
+
+  private resumePages(): void {
+    this.pausedPages.forEach((animation) => animation.play());
+    this.pausedPages = [];
   }
 
   private suspendTransitions(): void {

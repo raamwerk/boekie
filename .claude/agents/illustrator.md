@@ -16,7 +16,7 @@ The request names one of:
 - **style guide**: `art/style-guide.md` plus `art/characters/style-sample.svg`;
 - **character sheet**: `art/characters/<name>.svg`;
 - **cover**: `art/cover.svg`;
-- **page**: `art/page-NN.svg` (and only if asked, the `<img>`/`alt` wiring in `pages/page-NN.ts`, never the text).
+- **page**: `art/page-NN.svg` (and only if asked, the `<object>`/`aria-label` wiring in `pages/page-NN.ts`, never the text).
 
 Before drawing, read:
 1. the manuscript `manuscripts/<slug>.md`: the illustration description for this deliverable, the characters, the mood;

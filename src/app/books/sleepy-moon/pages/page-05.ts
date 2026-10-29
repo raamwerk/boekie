@@ -14,7 +14,14 @@ const CLOSE_STARS = [
 @Component({
   selector: 'app-sleepy-moon-page-05',
   template: `
-    <img class="art" src="books/sleepy-moon/art/page-05.svg" alt="De sterren komen dichterbij en knipperen zacht." />
+    <object
+      class="art"
+      type="image/svg+xml"
+      data="books/sleepy-moon/art/page-05.svg"
+      role="img"
+      tabindex="-1"
+      aria-label="De sterren komen dichterbij en knipperen zacht."
+    ></object>
     <p class="text top">
       De sterren komen dichterbij. Ze knipperen zacht: <em>aan, uit, aan, uit.</em>
     </p>
