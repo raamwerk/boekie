@@ -75,7 +75,8 @@ Run the checklist at the end of this file.
 ```
 src/app/books/<slug>/
   book.ts        Book metadata: slug, title, language, colors, cover, loadPages
-  book.css       @font-face rules and styles shared by cover and pages
+  book.css       styles shared by cover and pages
+  fonts.css      the book's @font-face rules, imported by src/styles.css
   cover.ts       the front cover component: cover art + title
   pages.ts       export const pages: BookPages = [Page01, Page02, …]
   pages/page-01.ts, page-02.ts, …
@@ -118,7 +119,7 @@ export class Page01 {
 ### Fonts
 1. `pnpm add -D @fontsource/<family>` (or `@fontsource-variable/<family>`).
 2. Add an asset entry to `projects.boekie.architect.build.options.assets` in `angular.json` that copies only the Latin `woff2` file(s) to `fonts/<family>`.
-3. Declare the font in the book's `book.css` with `@font-face { src: url('/fonts/<family>/<file>.woff2') format('woff2'); font-display: block; }`.
+3. Declare the font in the book's `fonts.css` with `@font-face { src: url('/fonts/<family>/<file>.woff2') format('woff2'); font-display: block; }`, and add `@import './app/books/<slug>/fonts.css';` at the top of `src/styles.css`. Never put `@font-face` in `book.css` or other component styles: Angular adds a component's styles again when it first appears, and the browser hides text while it takes the re-added font into use, so page text flickers after turns.
 
 The service worker prefetches `/fonts/**`, so the font works offline.
 

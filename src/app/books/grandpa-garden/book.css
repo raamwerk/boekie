@@ -1,11 +1,4 @@
 /* "In de tuin van opa": crayon drawings on white paper, set in Patrick Hand. */
-@font-face {
-  font-family: 'Patrick Hand';
-  src: url('/fonts/patrick-hand/patrick-hand-latin-400-normal.woff2') format('woff2');
-  font-weight: 400;
-  font-display: block;
-}
-
 :host {
   position: absolute;
   inset: 0;

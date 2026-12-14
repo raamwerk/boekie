@@ -1,19 +1,5 @@
 /* "Vos zoekt een vriendje": text styles for a sunlit beech wood (see art/style-guide.md).
    Nunito for the text, Lilita One for the cover title. */
-@font-face {
-  font-family: 'Lilita One';
-  src: url('/fonts/lilita-one/lilita-one-latin-400-normal.woff2') format('woff2');
-  font-weight: 400;
-  font-display: block;
-}
-
-@font-face {
-  font-family: 'Nunito';
-  src: url('/fonts/nunito/nunito-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 1000;
-  font-display: block;
-}
-
 :host {
   position: absolute;
   inset: 0;

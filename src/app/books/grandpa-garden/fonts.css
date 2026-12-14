@@ -1,0 +1,9 @@
+/* Fonts of this book. Imported once by src/styles.css: declaring them in a
+   component's styles would add them again whenever a page first appears, and
+   the browser hides text while it takes a re-added font into use. */
+@font-face {
+  font-family: 'Patrick Hand';
+  src: url('/fonts/patrick-hand/patrick-hand-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
