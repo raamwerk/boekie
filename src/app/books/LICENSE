@@ -1,0 +1,13 @@
+Copyright (c) 2026 Valentijn Baakman. All rights reserved.
+
+The books in this folder (their stories, text, characters, illustrations and
+art files, including the SVG files in each book's art/ folder and the images
+baked from them) are not open source and are not covered by the MIT license
+in the repository root.
+
+You may view them on GitHub and run them in a local copy of the app for your
+own private use. You may not copy, publish, distribute, adapt or sell them, in
+whole or in part, without written permission from the copyright holder.
+
+The book registry (registry.ts) and its tests are code and fall under the MIT
+license in the repository root.

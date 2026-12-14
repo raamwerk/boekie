@@ -74,3 +74,11 @@ The app is hosted as an Azure Static Web App and deployed by the workflow above.
 - `.claude/agents/illustrator.md` defines the agent that draws book art, following the `illustrate` skill.
 - `pnpm art` renders, checks and proofs illustrations (`scripts/art.mjs`). The proof command needs Chromium once: `pnpm exec playwright install chromium`.
 - `CLAUDE.md` holds the project conventions.
+
+## License
+
+The code is licensed under the [MIT License](LICENSE).
+
+The books in `src/app/books/` (stories, illustrations and art files) are not: they are © Valentijn Baakman, all rights reserved. See [src/app/books/LICENSE](src/app/books/LICENSE).
+
+The Angular agent skills in `.claude/skills/angular-developer/` and `.claude/skills/angular-new-app/` come from [angular/skills](https://github.com/angular/skills) and keep their original license.
