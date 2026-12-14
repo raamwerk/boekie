@@ -1,15 +1,12 @@
 import { Component } from '@angular/core';
+import { Art } from '../../shared/art';
+import { cover } from './art/baked';
 
 @Component({
   selector: 'app-fox-friend-cover',
+  imports: [Art],
   template: `
-    <object
-      class="art"
-      type="image/svg+xml"
-      data="books/fox-friend/art/cover.svg"
-      aria-hidden="true"
-      tabindex="-1"
-    ></object>
+    <app-art class="art" [art]="art" priority sizes="min(100vw, 75vh)" />
     <h2 class="title"><span>Vos</span> zoekt een vriendje</h2>
   `,
   styleUrl: './book.css',
@@ -34,4 +31,6 @@ import { Component } from '@angular/core';
     }
   `,
 })
-export class FoxFriendCover {}
+export class FoxFriendCover {
+  protected readonly art = cover;
+}

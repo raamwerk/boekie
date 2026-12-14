@@ -1,15 +1,12 @@
 import { Component } from '@angular/core';
+import { Art } from '../../shared/art';
+import { cover } from './art/baked';
 
 @Component({
   selector: 'app-sleepy-moon-cover',
+  imports: [Art],
   template: `
-    <object
-      class="art"
-      type="image/svg+xml"
-      data="books/sleepy-moon/art/cover.svg"
-      aria-hidden="true"
-      tabindex="-1"
-    ></object>
+    <app-art class="art" [art]="art" priority sizes="min(100vw, 75vh)" />
     <h2 class="title">De maan<br /><span>kan niet slapen</span></h2>
   `,
   styleUrl: './book.css',
@@ -36,4 +33,6 @@ import { Component } from '@angular/core';
     }
   `,
 })
-export class SleepyMoonCover {}
+export class SleepyMoonCover {
+  protected readonly art = cover;
+}

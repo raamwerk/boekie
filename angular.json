@@ -24,7 +24,7 @@
                 "input": "public"
               },
               {
-                "glob": "*/art/{cover,page-*}.svg",
+                "glob": "*/art/baked/*.webp",
                 "input": "src/app/books",
                 "output": "books"
               },

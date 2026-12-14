@@ -38,8 +38,8 @@ body {
   touch-action: manipulation;
 }
 
-/* Book art is shown as <img>. It must never be dragged as an image or swallow
-   the pointer events the reader uses to turn pages. */
+/* Images must never be dragged as images or swallow the pointer events the
+   reader uses to turn pages. */
 img {
   -webkit-user-drag: none;
 }
@@ -77,10 +77,4 @@ app-reader img {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-
-/* Book art is embedded with <object> (see CLAUDE.md); taps, drags and shelf
-   clicks must reach the app, not the embedded document. */
-object.art {
-  pointer-events: none;
 }

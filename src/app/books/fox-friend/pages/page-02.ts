@@ -1,18 +1,16 @@
 import { Component } from '@angular/core';
+import { Art } from '../../../shared/art';
+import { page02 } from '../art/baked';
 
 @Component({
   selector: 'app-fox-friend-page-02',
+  imports: [Art],
   template: `
-    <object
-      class="art"
-      type="image/svg+xml"
-      data="books/fox-friend/art/page-02.svg"
-      role="img"
-      tabindex="-1"
-      aria-label="Vos kijkt omhoog naar een grote boom."
-    ></object>
+    <app-art class="art" [art]="art" label="Vos kijkt omhoog naar een grote boom." />
     <p class="text top">‘Wil jij mijn vriendje zijn?’ vraagt Vos aan de boom. De boom zegt niks.</p>
   `,
   styleUrl: '../book.css',
 })
-export class Page02 {}
+export class Page02 {
+  protected readonly art = page02;
+}

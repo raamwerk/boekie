@@ -1,12 +1,20 @@
+import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
 import { books } from './books/registry';
+import { Viewport } from './core/viewport';
 
 describe('App routes', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter(routes),
+        // jsdom has no matchMedia.
+        { provide: Viewport, useValue: { layoutMode: signal('single'), reducedMotion: signal(true) } },
+      ],
+    });
   });
 
   it('shows every book on the shelf, linking to its reader', async () => {

@@ -1,20 +1,18 @@
 import { Component } from '@angular/core';
+import { Art } from '../../../shared/art';
+import { page03 } from '../art/baked';
 
 @Component({
   selector: 'app-sleepy-moon-page-03',
+  imports: [Art],
   template: `
-    <object
-      class="art"
-      type="image/svg+xml"
-      data="books/sleepy-moon/art/page-03.svg"
-      role="img"
-      tabindex="-1"
-      aria-label="Een uil op een tak zingt een liedje voor de maan."
-    ></object>
+    <app-art class="art" [art]="art" label="Een uil op een tak zingt een liedje voor de maan." />
     <p class="text bottom">
       De uil hoort het. ‘Zal ik een liedje voor je zingen?’ <em>Oehoe, oehoe…</em>
     </p>
   `,
   styleUrl: '../book.css',
 })
-export class Page03 {}
+export class Page03 {
+  protected readonly art = page03;
+}

@@ -48,3 +48,6 @@ Thumbs.db
 
 # Illustration proofs (pnpm art render/sheet/proof)
 /.art-proofs
+
+# Baked book art (pnpm art bake), made before every start, build and test
+/src/app/books/*/art/baked/

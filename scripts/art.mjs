@@ -9,6 +9,7 @@
  *   pnpm art sheet <slug>             Contact sheet of the cover and all pages (colour and greyscale)
  *   pnpm art check [slug...]          Lint art files and their wiring into page components
  *   pnpm art proof <slug>             Screenshot the book in the real reader, in spread and single layout
+ *   pnpm art bake [slug...]           Bake covers and pages into the WebP layers the app shows (see scripts/bake.mjs)
  *
  * Art lives in src/app/books/<slug>/art/ (cover.svg, page-NN.svg, characters/*.svg).
  * Output goes to .art-proofs/<slug>/ (gitignored).
@@ -20,6 +21,7 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { crc32, deflateSync } from 'node:zlib';
 import { Resvg } from '@resvg/resvg-js';
+import { bake as bakeBooks } from './bake.mjs';
 
 const ROOT = process.cwd();
 const BOOKS = path.join(ROOT, 'src', 'app', 'books');
@@ -31,20 +33,28 @@ const MAX_CROP_RENDER = 3000;
 const REQUIRED_LAYERS = ['background', 'subject'];
 const HIDDEN_IN_SILHOUETTE = ['background', 'midground', 'foreground', 'texture'];
 
-const commands = { render, sheet, check, proof };
+const commands = { render, sheet, check, proof, bake };
 
 const [command, ...args] = process.argv.slice(2);
 if (!commands[command]) {
   console.log(
-    'Usage: pnpm art <render|sheet|check|proof> ...\n' +
+    'Usage: pnpm art <render|sheet|check|proof|bake> ...\n' +
       '  render <slug> [name...] [--crop=x,y,w,h] [--full]  e.g. pnpm art render fox-friend page-03 --crop=200,300,200,200\n' +
       '  sheet <slug>\n' +
       '  check [slug...]\n' +
-      '  proof <slug>',
+      '  proof <slug>\n' +
+      '  bake [slug...]',
   );
   process.exit(command ? 1 : 0);
 }
 await commands[command](args);
+
+// ─── bake ──────────────────────────────────────────────────────────────────────
+
+async function bake(slugs) {
+  const selected = slugs.length ? slugs.map(requireSlug) : await bookSlugs();
+  await bakeBooks(selected, { booksDir: BOOKS, launchBrowser });
+}
 
 // ─── render ──────────────────────────────────────────────────────────────────
 
@@ -242,13 +252,12 @@ async function checkArtFile(file) {
 
 /**
  * A cover or page component that shows an art file needs that file, and an art file
- * needs a component that shows it. Art is embedded with
- * <object type="image/svg+xml" tabindex="-1">: an animated SVG in an <img> is
- * redrawn completely every frame, and the reader pauses an object's animations
- * while a page turns. Pages add role="img" and an aria-label; the cover adds
- * aria-hidden="true", because its title is real text. Components without an art
- * file and without a reference still draw inline (not yet redrawn), so a book can
- * switch over page by page.
+ * needs a component that shows it. Components show art baked by `pnpm art bake`:
+ * they import it from `art/baked` (`page-03.svg` → `page03`) and pass it to
+ * `<app-art [art]="art">`. Pages give it a label for screen readers; the cover
+ * gives none, because its title is real text. Components without an art file and
+ * without a reference still draw inline (not yet redrawn), so a book can switch
+ * over page by page.
  */
 async function checkWiring(slug, files) {
   const problems = [];
@@ -263,29 +272,23 @@ async function checkWiring(slug, files) {
   for (const [name, file] of components) {
     const source = await readFile(file, 'utf8').catch(() => null);
     if (source === null) continue;
-    const src = `books/${slug}/art/${name}.svg`;
-    const shown = source.includes(src);
+    const src = `${name}.svg`;
+    const exportName = name.replace(/-(\w)/g, (_, c) => c.toUpperCase());
+    const shown = new RegExp(`import \\{ ${exportName} \\} from '[./]*/art/baked';`).test(source);
     if (!shown) {
-      if (names.has(name)) problems.push(`${path.basename(file)} does not show ${src}`);
+      if (names.has(name)) problems.push(`${path.basename(file)} does not show ${src} (import { ${exportName} } from art/baked)`);
       continue;
     }
     if (!names.has(name)) problems.push(`${path.basename(file)} shows ${src}, which is missing`);
-    const element = (tag) =>
-      source.match(new RegExp(`<${tag}\\b[^>]*${escapeRegExp(src)}[^>]*>`))?.[0] ?? '';
-    const art = element('object');
-    if (!art) {
-      problems.push(`${path.basename(file)}: embed the art with <object>`);
+    const art = source.match(/<app-art\b[^>]*>/)?.[0];
+    if (!art || !/\[art\]="/.test(art)) {
+      problems.push(`${path.basename(file)}: show the art with <app-art [art]="...">`);
       continue;
     }
-    const required = ['type="image/svg+xml"', 'tabindex="-1"'];
+    const label = art.match(/\blabel="([^"]*)"/)?.[1]?.trim();
     // The cover's title is real text, so its art is decorative.
-    if (name === 'cover') required.push('aria-hidden="true"');
-    else if (!art.match(/\baria-label="([^"]*)"/)?.[1]?.trim()) required.push('role="img"', 'aria-label');
-    else required.push('role="img"');
-    const missing = required.filter((attribute) => !art.includes(attribute));
-    if (missing.length) {
-      problems.push(`${path.basename(file)}: the art's <object> needs ${missing.join(', ')}`);
-    }
+    if (name === 'cover' && art.includes('label=')) problems.push('cover.ts: the cover art takes no label');
+    if (name !== 'cover' && !label) problems.push(`${path.basename(file)}: <app-art> needs a label`);
   }
   return problems;
 }
@@ -294,6 +297,7 @@ async function checkWiring(slug, files) {
 
 async function proof([slug]) {
   requireSlug(slug);
+  await bake([]);
   const outDir = path.join(PROOFS, '.build');
   const build = spawnSync(
     `pnpm ng build --configuration development --output-path "${outDir}"`,
@@ -373,15 +377,13 @@ async function launchBrowser() {
 /** Waits until the new page is rendered: fonts and all art loaded, images decoded. */
 async function settle(page) {
   await page.waitForTimeout(100);
+  await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, {
+    timeout: 15000,
+  });
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((img) => img.decode().catch(() => undefined)));
   });
-  await page.waitForFunction(() =>
-    [...document.querySelectorAll('object')].every(
-      (art) => art.contentDocument?.readyState === 'complete',
-    ),
-  );
 }
 
 function serve(dir) {
@@ -391,6 +393,7 @@ function serve(dir) {
     '.css': 'text/css',
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
+    '.webp': 'image/webp',
     '.woff2': 'font/woff2',
     '.json': 'application/json',
     '.webmanifest': 'application/manifest+json',
@@ -544,10 +547,6 @@ function requireSlug(slug) {
 
 async function readdirSafe(dir) {
   return existsSync(dir) ? readdir(dir) : [];
-}
-
-function escapeRegExp(text) {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 function fail(message) {

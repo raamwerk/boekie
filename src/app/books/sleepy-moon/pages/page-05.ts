@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { Art } from '../../../shared/art';
+import { page05 } from '../art/baked';
 
 /** Stars with sleepy little faces, gathering around the moon. */
 const CLOSE_STARS = [
@@ -13,15 +15,9 @@ const CLOSE_STARS = [
 
 @Component({
   selector: 'app-sleepy-moon-page-05',
+  imports: [Art],
   template: `
-    <object
-      class="art"
-      type="image/svg+xml"
-      data="books/sleepy-moon/art/page-05.svg"
-      role="img"
-      tabindex="-1"
-      aria-label="De sterren komen dichterbij en knipperen zacht."
-    ></object>
+    <app-art class="art" [art]="art" label="De sterren komen dichterbij en knipperen zacht." />
     <p class="text top">
       De sterren komen dichterbij. Ze knipperen zacht: <em>aan, uit, aan, uit.</em>
     </p>
@@ -39,5 +35,6 @@ const CLOSE_STARS = [
   `,
 })
 export class Page05 {
+  protected readonly art = page05;
   protected readonly closeStars = CLOSE_STARS;
 }

@@ -1,18 +1,16 @@
 import { Component } from '@angular/core';
+import { Art } from '../../../shared/art';
+import { page05 } from '../art/baked';
 
 @Component({
   selector: 'app-grandpa-garden-page-05',
+  imports: [Art],
   template: `
-    <object
-      class="art"
-      type="image/svg+xml"
-      data="books/grandpa-garden/art/page-05.svg"
-      role="img"
-      tabindex="-1"
-      aria-label="Het kind wijst blij naar een klein groen plantje dat uit de grond komt."
-    ></object>
+    <app-art class="art" [art]="art" label="Het kind wijst blij naar een klein groen plantje dat uit de grond komt." />
     <p class="text top"><span class="big">Kijk!</span> Een groen blaadje!</p>
   `,
   styleUrl: '../book.css',
 })
-export class Page05 {}
+export class Page05 {
+  protected readonly art = page05;
+}

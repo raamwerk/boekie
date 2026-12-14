@@ -27,14 +27,14 @@ Building an SVG with a small Node script is often the best way to work: shapes, 
 - running `node src/app/books/<slug>/art/generators/<name>.mjs` must reproduce the committed SVG exactly. Never hand-edit an SVG that has a generator; change the generator and regenerate.
 - throwaway experiments (crops, bisecting, one-off checks) stay in your scratchpad, in a subfolder of your own. Other illustrators may be working in the same scratchpad at the same time.
 
-Only `cover.svg` and `page-*.svg` are copied into the app, as `books/<slug>/art/<file>`. The page component embeds them and adds the text:
+The app never shows the SVG itself. `pnpm art bake` bakes `cover.svg` and `page-*.svg` into WebP image layers in `art/baked/` (gitignored): every animated element becomes its own layer, static content goes in as few layers as possible, and page-wide textures are folded into the layers beneath them. The page component shows the result and adds the text:
 
 ```html
-<object class="art" type="image/svg+xml" data="books/<slug>/art/page-03.svg" role="img" tabindex="-1" aria-label="<the illustration description, in the book's language>"></object>
+<app-art class="art" [art]="art" label="<the illustration description, in the book's language>" />
 <p class="text top">…</p>
 ```
 
-Art is embedded with `<object>` because an animated SVG in an `<img>` is redrawn completely every frame, and the reader pauses an object's animations during a page turn. The cover's `<object>` has `aria-hidden="true"` instead of `role` and `aria-label`: it is decorative, because the title next to it is real text.
+with `protected readonly art = page03;` and `import { page03 } from '../art/baked';`. The cover's `<app-art>` has no label: it is decorative, because the title next to it is real text. Run `pnpm art bake <slug>` after changing art; it fails with a clear message on anything it can't bake (see Animation).
 
 ## Page and cover files
 
@@ -67,6 +67,15 @@ Art is embedded with `<object>` because an animated SVG in an `<img>` is redrawn
 ## Animation
 
 Optional and subtle: a slow sway, blinking, drifting clouds. Use CSS keyframes in the file's `<style>`, on small groups only, with `transform-box: fill-box` and an explicit `transform-origin`. Always include the reduced-motion block shown above. Renders are static, so make sure the resting frame looks right.
+
+Each animated element is baked into an image layer that the app moves on the GPU, so the bake needs:
+- only `transform` and `opacity` animated, with lengths in `px` and no `matrix()`;
+- no animated element inside another animated element;
+- no `transform` attribute on an animated element whose transform animates (wrap it in a `<g>`), and no rotated or stretched group around it;
+- no `mix-blend-mode` inside an animated element, and only `multiply` elsewhere;
+- `<use>` of content outside `<defs>` only when the copy and the original can't end up in different layers (keep reused content in `<defs>`).
+
+Static content that an animated element can move under stays in a layer above it. Many such overlaps make many layers; keep moving parts out from under other shapes where you can.
 
 ## Character sheets
 

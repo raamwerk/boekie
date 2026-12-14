@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { Art } from '../../../shared/art';
+import { page03 } from '../art/baked';
 
 /** Raindrops: x position and animation delay (s). */
 const DROPS = [
@@ -16,19 +18,14 @@ const DROPS = [
 
 @Component({
   selector: 'app-grandpa-garden-page-03',
+  imports: [Art],
   template: `
-    <object
-      class="art"
-      type="image/svg+xml"
-      data="books/grandpa-garden/art/page-03.svg"
-      role="img"
-      tabindex="-1"
-      aria-label="Een grijze wolk laat regen vallen op het bergje aarde met het zaadje."
-    ></object>
+    <app-art class="art" [art]="art" label="Een grijze wolk laat regen vallen op het bergje aarde met het zaadje." />
     <p class="text bottom">De regen komt. <span class="sound">Plik, plak, plok.</span></p>
   `,
   styleUrl: '../book.css',
 })
 export class Page03 {
+  protected readonly art = page03;
   protected readonly drops = DROPS;
 }

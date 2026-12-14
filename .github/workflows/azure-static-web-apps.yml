@@ -27,6 +27,16 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Book art is baked from the SVGs into WebP layers (gitignored). The
+      # runner's preinstalled Chrome renders it; unchanged art is reused.
+      - uses: actions/cache@v4
+        with:
+          path: src/app/books/*/art/baked
+          key: baked-art-${{ hashFiles('src/app/books/*/art/*.svg', 'scripts/bake.mjs', 'scripts/bake-browser.js') }}
+          restore-keys: baked-art-
+
+      - run: pnpm art bake
+
       - run: pnpm ng test --watch=false
 
       - run: pnpm art check

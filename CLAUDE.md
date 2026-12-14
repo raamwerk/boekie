@@ -69,7 +69,7 @@ Boekie is a PWA of illustrated children's picture books (Angular, Tailwind, host
 - **Native later:** no SSR and no host-specific runtime features, so the app can be wrapped (e.g. with Capacitor) later.
 
 ### Layout
-- `src/app/core/`: the `Book` model, leaf layout logic (`leaves.ts`, pure and unit-tested) and the `Viewport` service (layout mode and reduced motion).
+- `src/app/core/`: the `Book` and `BakedArt` models, leaf layout logic (`leaves.ts`, pure and unit-tested) and the `Viewport` service (layout mode and reduced motion).
 - `src/app/shelf/`: the home page.
 - `src/app/book/`: the `/book/:slug` route, resolver and the page-turning `Reader`.
 - `src/app/books/`: one folder per book plus `registry.ts`.
@@ -77,8 +77,8 @@ Boekie is a PWA of illustrated children's picture books (Angular, Tailwind, host
 ### Commands
 - `pnpm start`: dev server
 - `pnpm build`: production build (with service worker) to `dist/boekie/browser`
-- `pnpm ng test --watch=false`: unit tests (Vitest)
-- `pnpm art <render|sheet|check|proof>`: illustration tooling (`scripts/art.mjs`). Renders art to `.art-proofs/`, checks art files, screenshots books in the reader. See the `illustrate` skill.
+- `pnpm test --watch=false`: unit tests (Vitest)
+- `pnpm art <render|sheet|check|proof|bake>`: illustration tooling (`scripts/art.mjs`). Renders art to `.art-proofs/`, checks art files, screenshots books in the reader, bakes art for the app. See the `illustrate` skill.
 
 ### Illustrations
-Book art is standalone SVG in `src/app/books/<slug>/art/`, embedded by the cover and page components with `<object>`: an animated SVG in an `<img>` is redrawn completely every frame, and the reader pauses an object's animations during a page turn. All drawing follows the `illustrate` skill and is delegated to the `illustrator` agent (`.claude/agents/illustrator.md`), one deliverable per run.
+Book art is standalone SVG in `src/app/books/<slug>/art/`, but the app never shows SVG: `pnpm art bake` (`scripts/bake.mjs`) bakes every cover and page into WebP image layers, one per animated element plus static layers, in `art/baked/` (gitignored, made by `pnpm start`, `build`, `test` and CI). Cover and page components show them with `<app-art>` (`src/app/shared/art.ts`), which replays the art's CSS animations on the layers with the Web Animations API. Live SVG filters made page turns, view transitions and phones slow. All drawing follows the `illustrate` skill and is delegated to the `illustrator` agent (`.claude/agents/illustrator.md`), one deliverable per run.

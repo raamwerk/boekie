@@ -153,8 +153,8 @@ export class Reader {
       this.mode();
       untracked(() => this.suspendTransitions());
     });
-    // Page art and page animations redraw every frame; hold them still while a
-    // leaf moves, so the turn gets the whole device.
+    // Hold page animations still while a leaf moves, so the turn gets the whole
+    // device.
     effect(() => {
       const busy = this.busy();
       untracked(() => (busy ? this.pausePages() : this.resumePages()));
@@ -430,9 +430,9 @@ export class Reader {
   }
 
   /**
-   * Pauses the running animations on the pages: CSS animations in page
-   * components and those inside art embedded with <object>. They stop on their
-   * current frame, so nothing jumps when they resume.
+   * Pauses the running animations on the pages: the art's moving layers and
+   * CSS animations in page components. They stop on their current frame, so
+   * nothing jumps when they resume.
    */
   private pausePages(): void {
     if (this.pausedPages.length) return;
@@ -441,12 +441,9 @@ export class Reader {
       const target = (animation.effect as KeyframeEffect | null)?.target;
       return !!target?.closest('.face') && !target.classList.contains('shade');
     };
-    const art = [...book.querySelectorAll<HTMLObjectElement>('object.art')].flatMap(
-      (object) => object.contentDocument?.getAnimations() ?? [],
-    );
-    this.pausedPages = [...book.getAnimations({ subtree: true }).filter(inPage), ...art].filter(
-      (animation) => animation.playState === 'running',
-    );
+    this.pausedPages = book
+      .getAnimations({ subtree: true })
+      .filter((animation) => inPage(animation) && animation.playState === 'running');
     this.pausedPages.forEach((animation) => animation.pause());
   }
 
