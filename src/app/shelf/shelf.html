@@ -17,13 +17,12 @@
   </header>
 
   <ul class="shelf relative mx-auto grid max-w-5xl" role="list">
-    @for (book of books; track book.slug; let i = $index) {
+    @for (book of books; track book.slug) {
       <li class="slot">
         <a
           class="book"
           [routerLink]="['/book', book.slug]"
           [attr.aria-label]="book.title"
-          [style.--i]="i"
           [style.view-transition-name]="'cover-' + book.slug"
         >
           <app-cover-art [book]="book" />

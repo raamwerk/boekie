@@ -149,9 +149,6 @@
   width: min(100%, 220px);
   border-radius: 0.5rem;
   filter: drop-shadow(0.35rem 0.5rem 0.4rem rgb(61 44 30 / 0.3));
-  transform-origin: 50% 100%;
-  animation: idle 4.5s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -1.3s);
   transition: scale 0.15s ease-out;
   outline: none;
 }
@@ -167,16 +164,4 @@
 .book:focus-visible {
   outline: 0.3rem solid var(--color-sea);
   outline-offset: 0.3rem;
-}
-
-@keyframes idle {
-  0%,
-  100% {
-    rotate: -1.2deg;
-    translate: 0 0;
-  }
-  50% {
-    rotate: 1.2deg;
-    translate: 0 -0.35rem;
-  }
 }
