@@ -28,7 +28,7 @@
         [class.concealed]="!isFrontShown(i)"
         [attr.aria-hidden]="!isFrontVisible(i)"
       >
-        @if (isNear(i)) {
+        @if (hasFront(i)) {
           <ng-container *ngTemplateOutlet="faceContent; context: { $implicit: leaf.front }" />
         }
         <div class="shade"></div>
@@ -39,7 +39,7 @@
         [class.concealed]="!isBackShown(i)"
         [attr.aria-hidden]="!isBackVisible(i)"
       >
-        @if (isNear(i)) {
+        @if (hasBack(i)) {
           <ng-container *ngTemplateOutlet="faceContent; context: { $implicit: leaf.back }" />
         }
         <div class="shade"></div>

@@ -1,4 +1,9 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners, isDevMode } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  isDevMode,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import {
   provideRouter,
   withComponentInputBinding,
@@ -8,6 +13,7 @@ import {
 import { provideServiceWorker } from '@angular/service-worker';
 import { routes } from './app.routes';
 import { BookTitleStrategy } from './book/book-title-strategy';
+import { RouteTransition } from './core/route-transition';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -15,7 +21,10 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withComponentInputBinding(),
-      withViewTransitions({ skipInitialTransition: true }),
+      withViewTransitions({
+        skipInitialTransition: true,
+        onViewTransitionCreated: ({ transition }) => inject(RouteTransition).track(transition),
+      }),
     ),
     { provide: TitleStrategy, useClass: BookTitleStrategy },
     provideServiceWorker('ngsw-worker.js', {

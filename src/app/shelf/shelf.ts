@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, afterNextRender } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { books } from '../books/registry';
 import { CoverArt } from '../shared/cover-art';
@@ -12,4 +12,16 @@ import { CoverArt } from '../shared/cover-art';
 export class Shelf {
   protected readonly books = books;
   protected readonly letters = [...'Boekie'];
+
+  constructor() {
+    // Fetch the reader and every book's pages while the shelf is idle, so a
+    // tap on a cover starts the opening transition right away.
+    afterNextRender(() => {
+      const idle = window.requestIdleCallback ?? ((run: () => void) => setTimeout(run, 200));
+      idle(() => {
+        void import('../book/book-view');
+        books.forEach((book) => void book.loadPages());
+      });
+    });
+  }
 }

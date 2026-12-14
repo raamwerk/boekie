@@ -16,6 +16,7 @@ import { NgComponentOutlet, NgTemplateOutlet } from '@angular/common';
 import { Router } from '@angular/router';
 import { Book, BookPages } from '../../core/book';
 import { LayoutMode, baseFace, buildLeaves, locationOf, turnedFor } from '../../core/leaves';
+import { RouteTransition } from '../../core/route-transition';
 import { Viewport } from '../../core/viewport';
 import { CoverArt } from '../../shared/cover-art';
 
@@ -130,6 +131,16 @@ export class Reader {
     computation: ({ busy, turned }, previous) => (busy && previous ? previous.value : turned),
   });
 
+  /**
+   * Whether the reader is still opening: it appeared during a route transition
+   * that hasn't finished. Until then only the visible faces are rendered, so
+   * the opening animation can start right away.
+   */
+  private readonly opening = linkedSignal<boolean, boolean>({
+    source: inject(RouteTransition).running,
+    computation: (running, previous) => (previous ? previous.value && running : running),
+  });
+
   /** A closed book is centred on screen; an open one centres on its spine. */
   protected readonly shift = computed(() => {
     if (this.mode() === 'single') return '0%';
@@ -189,7 +200,15 @@ export class Reader {
    * Only leaves near the reading position render their (SVG-heavy) content,
    * plus whatever a moving leaf shows or uncovers.
    */
-  protected isNear(leaf: number): boolean {
+  protected hasFront(leaf: number): boolean {
+    return this.opening() ? this.isFrontVisible(leaf) : this.isNear(leaf);
+  }
+
+  protected hasBack(leaf: number): boolean {
+    return this.opening() ? this.isBackVisible(leaf) : this.isNear(leaf);
+  }
+
+  private isNear(leaf: number): boolean {
     return (
       Math.abs(leaf - this.loadedAround()) <= 2 ||
       this.isActive(leaf - 1) ||
