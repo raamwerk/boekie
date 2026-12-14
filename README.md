@@ -34,9 +34,32 @@ pnpm ng test --watch=false
 
 Books are made together: a human writes the story (text, page breaks and illustration descriptions) in `manuscripts/`, and the agent designs and builds it. Ask Claude Code to create a book; the `create-book` skill in `.claude/skills/create-book/` guides the process.
 
+## CI/CD
+
+One workflow, `.github/workflows/azure-static-web-apps.yml`, handles both pull requests and production:
+
+- A push to `main` builds and deploys to production.
+- A pull request against `main` (opened, updated or reopened) builds and deploys a temporary preview. Azure posts the preview URL as a comment on the PR.
+- When a pull request is closed (merged or abandoned), the preview environment is deleted.
+
+The build job runs these steps in order, and a failure stops the job so nothing is deployed:
+
+1. `pnpm install --frozen-lockfile`
+2. `pnpm art bake` bakes the book art into WebP layers. The result is cached, keyed on the SVGs and bake scripts, so only changed art is re-rendered.
+3. `pnpm ng test --watch=false` runs the unit tests.
+4. `pnpm art check` checks the art files.
+5. `pnpm build` makes the production build.
+6. The Azure action uploads `dist/boekie/browser` (the app is already built, so Azure skips its own build).
+
+Things to know:
+
+- Tests and checks run as part of the deploy job. There is no separate CI job.
+- Nothing forces the checks to pass before merging. For that, enable branch protection on GitHub and require the `build_and_deploy` check.
+- Pull requests from forks don't get the deployment secret, so their deploy step fails.
+
 ## Deployment
 
-The app is hosted as an Azure Static Web App and deployed by `.github/workflows/azure-static-web-apps.yml` on every push to `main`. To set it up:
+The app is hosted as an Azure Static Web App and deployed by the workflow above. To set it up:
 
 1. Push this repository to GitHub.
 2. Create a Static Web App in Azure (the Free plan is enough). Choose "Other" as the deployment source, so Azure doesn't generate its own workflow.
