@@ -41,13 +41,18 @@ Images and large files are the expensive part of this work. Spend them where the
 
 ## Workflow
 
+### Sketches (before the style guide and each character sheet)
+The human chooses a style, and later each recurring character, from three **sketches** drawn by parallel runs: `characters/sketch-style-<a|b|c>.svg` (the page canvas, one small scene from the book) and `characters/sketch-<name>-<a|b|c>.svg` (one pose and one face). Each run gets its own direction in the brief; make it clearly that direction.
+
+A sketch is quick and rough on purpose: big shapes in their final colours, the light direction, the style's edges and texture, the character's proportions and identifying features. One or two passes; skip thumbnails, fine detail and the full checklist, but read the review image once and fix what makes it misleading. Its generator is self-contained (`generators/sketch-<…>.mjs`, no new shared modules). Once the choice is made, the chosen sketch is the starting point for the style sample or model sheet, and all sketches of that subject are removed with their generators.
+
 ### 1. Style guide (once per book)
-Create `src/app/books/<slug>/art/style-guide.md` from [references/style-guide-template.md](references/style-guide-template.md). Base it on the manuscript (age, mood, settings, characters) and its art brief, which records the choices the human made. Make concrete decisions: hex values, a light direction, a shading model, edge treatment, shape language. Avoid vague adjectives.
+Create `src/app/books/<slug>/art/style-guide.md` from [references/style-guide-template.md](references/style-guide-template.md). Base it on the manuscript (age, mood, settings, characters), its art brief, which records the choices the human made, and the chosen style sketch. Make concrete decisions: hex values, a light direction, a shading model, edge treatment, shape language. Avoid vague adjectives.
 
 Prove it with a **style sample**: one small vignette (`art/characters/style-sample.svg`) that shows palette, shading, edges and texture together. Render it and critique it before presenting. **The human approves the style guide and sample before anything else is drawn.**
 
 ### 2. Character model sheets (once per character)
-For every recurring character, make `art/characters/<name>.svg`: the character in about three poses the book needs, plus about three expressions (head close-ups). Follow the construction method in the techniques reference: gesture line → masses → refined silhouette → features → light and shadow → detail.
+For every recurring character, make `art/characters/<name>.svg` from the chosen sketch and the character's card in the manuscript: the character in about three poses the book needs, plus about three expressions (head close-ups). Follow the construction method in the techniques reference: gesture line → masses → refined silhouette → features → light and shadow → detail.
 
 The silhouette render must make each pose readable, and the grey render must show the light structure. **The human approves each sheet.** From then on the sheet is the source of truth: proportions, colours, shapes and details stay the same on every page.
 

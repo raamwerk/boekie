@@ -40,7 +40,7 @@ The human should never face a blank page, and never be stuck with only your idea
 ### 1. Write the story
 Look in `manuscripts/` for an existing manuscript of this book; if there is one, read its status and notes and continue where it left off. Otherwise create `manuscripts/<slug>.md` from [manuscript-template.md](manuscript-template.md) as soon as there is a working title. The slug is technical, so you choose it: short, English, kebab-case (`squirrel-theme-park`). The manuscript is the single source of truth for the story; record decisions in its *Notes* section so a later session can pick up the thread.
 
-Then follow [references/writing.md](references/writing.md) for the way of working the human chose: the step-by-step co-writing process, how to support a human who writes everything, how to review a finished story, and the picture-book craft that all of them rely on.
+Then follow [references/writing.md](references/writing.md) for the way of working the human chose: the step-by-step co-writing process, how to support a human who writes everything, how to review a finished story, and the picture-book craft that all of them rely on. Characters are worked out with [references/characters.md](references/characters.md).
 
 Do the writing yourself, in this conversation; don't hand it to a subagent. Writing together is a long run of questions and small drafts, and a subagent can neither ask the human anything nor remember what they said in earlier rounds.
 
@@ -50,12 +50,12 @@ Before anything is drawn, check that the manuscript is complete and buildable (t
 Changes after approval are fine, but they go through the manuscript first (with the human's consent) and then into the book.
 
 ### 3. Art direction
-Choosing the look of the book works the same way as writing: you guide, the human decides. Follow [references/art-direction.md](references/art-direction.md): a short series of questions with options (style, palette, light, line and texture, characters' look, fonts, the app colours), then a written art brief that the human confirms.
+Choosing the look of the book works the same way as writing: you guide, the human decides. Follow [references/art-direction.md](references/art-direction.md): a few questions with options, three style sketches to choose from, then palette, light, fonts and the app colours, written into an art brief that the human confirms. Characters follow [references/characters.md](references/characters.md): questions about their look, three sketches for each recurring character, then the model sheet.
 
 All drawing follows the `illustrate` skill and is done by the **`illustrator` agent**, one deliverable per run. You coordinate: brief the agent, show the human the renders it returns, and pass their feedback back. Keep your own review light; the illustrator has already worked through the checklist. Look at the review image it returns (`.review.png`), not at every render again. Brief it with the deliverable, the approved art brief, the page's text placement and the human's feedback; don't paste in files it reads itself.
 
-1. Ask the illustrator for the **style guide and style sample**, based on the art brief. Show the human the style sample render and summarise the guide: style, palette, light, shading, the app colours (backdrop, endpaper, back cover), and where text sits. Ask what to keep and what to change, with options where it helps (e.g. "warmer / as is / more muted"). Repeat until they approve.
-2. Ask the illustrator for a **model sheet for each recurring character**. Show each sheet and get approval, again asking concretely what to change. Once approved, the sheets are the reference for every page.
+1. Ask the illustrator for three **style sketches** (parallel runs), and let the human choose. Sketches are quick (one or two passes, no full checklist), so three of them cost about as much as one finished drawing. Then ask for the **style guide and style sample**, based on the art brief and the chosen sketch. Show the human the style sample render and summarise the guide: style, palette, light, shading, the app colours (backdrop, endpaper, back cover), and where text sits. Ask what to keep and what to change, with options where it helps (e.g. "warmer / as is / more muted"). Repeat until they approve.
+2. For each recurring character: three **character sketches** (parallel runs) to choose from, then the **model sheet** from the chosen one. Show each sheet and get approval, again asking concretely what to change. Once approved, the sheets are the reference for every page.
 
 ### 4. Build
 1. **Cover:** the illustrator draws `art/cover.svg`; you build `cover.ts` with the title as HTML. Show it on the shelf and as the opened cover.

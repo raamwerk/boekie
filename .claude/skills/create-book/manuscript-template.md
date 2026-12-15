@@ -17,9 +17,23 @@ page, describe it here: the illustrator draws only what the descriptions say.
 
 ## Characters
 
-<!-- One line per character: name, what they are, how they look, what they want. -->
+<!--
+One card per character that appears on more than one page (a one-line entry
+is enough for the others). The story side is filled in while writing, the
+look during art direction.
+-->
 
--
+### <Name>
+
+- **Who:** <!-- what they are, roughly how old -->
+- **Wants:**
+- **Trait that drives the story:**
+- **Changes:** <!-- what is different on the last page -->
+- **Voice:** <!-- how they talk, if they talk -->
+- **Looks:** <!-- shape, proportions, at most three identifying features, main colour, clothes -->
+- **Size:** <!-- next to the others and the world -->
+- **Emotions the pages need:**
+- **Chosen sketch:** <!-- filled in by the agent -->
 
 ## Pages
 

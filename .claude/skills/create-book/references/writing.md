@@ -22,12 +22,7 @@ Draft **three directions** that take the same idea somewhere really different: a
 Let the human pick one, combine them ("the first, but at night"), or describe their own. If none fits, ask what is missing and draft three new ones.
 
 ### 3. Characters
-For the main character, then any others the story needs, ask with options about:
-- **Name:** three to five that suit the language, age and sound of the book (easy to say aloud, distinct from each other).
-- **What makes them them:** one trait that drives the story (impatient, very small, collects everything), and what they want.
-- **How they look:** only what matters for the story and for recognising them on every page (a red scarf, one ear that flops). The rest comes during art direction.
-
-Keep the cast small: every extra character costs attention on a small page.
+Work out who the characters are with [characters.md](characters.md) (*Who they are*): the cast, what the main character wants, the trait that drives the story, how they change, names. Write each one's card into the manuscript. Their look comes later, during art direction.
 
 ### 4. Page plan
 Draft the story beat by beat, one line per page, grouped in spreads, before any real text: what happens, and what the page turn reveals. Show it as a short list. Point out the shape: the setup, the three tries or steps that build up, the turning point, the ending. Ask what they would change; offer alternatives for the beats that matter most (the turning point and the ending).
@@ -54,7 +49,7 @@ Then go to step 2 of the skill: approval of the whole manuscript.
 
 The human writes every word; you are their editor and guide. Do not draft story text, titles, names or descriptions unless they ask you to (then switch to *Write together* for that part, and ask whether they want options or a single draft to edit).
 
-- Ask the questions that draw the story out, a round at a time, in the order of *Write together*: who is it for, how should it feel, who is it about and what do they want, what goes wrong, how does it end, what should the child feel on the last page?
+- Ask the questions that draw the story out, a round at a time, in the order of *Write together*: who is it for, how should it feel, who is it about and what do they want, what goes wrong, how does it end, what should the child feel on the last page? For the characters, ask the questions in [characters.md](characters.md).
 - Offer structure, not content: beginning–middle–end, three tries that build up, a repeated line, a reveal on the page turn, calm energy towards the end of a bedtime book.
 - Read their draft back and give craft feedback using the sections below: what works, and the few things that would help most. Be concrete: "page 4 has 41 words; for a 3-year-old, 20 would hold attention", not "maybe shorter".
 - Suggest where page breaks could fall, and which pages will face each other. They decide.
@@ -112,7 +107,7 @@ Check before asking the human to approve the manuscript, and when reviewing a fi
 - Every page has its text (or is explicitly wordless) and an illustration description.
 - Text length suits the age (see *Length and pace*); flag pages that exceed it.
 - The page count, and which pages will face each other: mention them in case the human wants a two-page moment.
-- Names, looks and details are consistent across pages and match *Characters*.
+- Every recurring character has a card with the story side filled in, and names, looks and details are consistent across pages and match the cards.
 - Every description can be drawn: it says who is there and what happens, and needs no text inside the picture other than a sign or sound word.
 - The structure works: a want, things getting in the way, a turning point, an ending that settles what was raised.
 - It reads aloud well: no stumbles, rhyme and metre (if any) hold.
