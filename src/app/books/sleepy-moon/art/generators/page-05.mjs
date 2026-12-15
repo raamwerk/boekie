@@ -1,5 +1,6 @@
-// Builds page-05.svg: "De sterren komen dichterbij en knipperen zacht."
-// Medium: the moon awake in the lower half, star characters large and close around her, blinking (staggered);
+// Builds page-05.svg: "De sterren komen dichterbij en twinkelen zacht."
+// Medium: the moon awake in the lower half, star characters large and close around her, awake and twinkling softly
+// (glow swelling, a glint flaring on one arm tip, staggered; no on/off);
 // the text sits in the top zone (y 50–230). Sleepy colour key.
 // Right page of the 4|5 spread: the moon stays away from the spine (x = 0) and looks left, back towards page 4.
 // Run: node src/app/books/sleepy-moon/art/generators/page-05.mjs [out.svg]
@@ -8,7 +9,7 @@ import {
   hill, smooth, roundForm, starfield, glowStar, washFilter, softFilter, paperDefs, paper, glowGradient, verticalGradient,
 } from './paint.mjs';
 import { moon, MOON_R } from './moon.mjs';
-import { star, STAR_SIZES, STAR_BLINK_CSS } from './stars.mjs';
+import { star, STAR_SIZES, STAR_TWINKLE_CSS } from './stars.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-05.svg', import.meta.url);
 
@@ -24,14 +25,17 @@ const C = {
 const M = { x: 335, y: 572, s: 1.05, turn: -10 }; // the moon: lower half, right of the spine, looking left
 const R = MOON_R * M.s;
 
-// The star characters, close around her. [id, x, y, page scale, pose, size, expression, seed, blink delay in s]
+// The star characters, close around her.
+// [id, x, y, page scale, pose, size, expression, seed, twinkle delay in s, glint direction in deg (null: towards the moon)]
+// Glints sit on arm tips that point into open sky, never over the moon.
 const STARS = [
-  ['star-a', 132, 418, 1.45, 'tilt-right', 'large', 'open', 5, 0],
-  ['star-b', 446, 350, 1.15, 'tilt-left', 'medium', 'blink', 17, -1.4],
-  ['star-c', 74, 636, 1.25, 'float', 'medium', 'smile', 23, -3.1],
-  ['star-d', 432, 690, 1.4, 'float', 'large', 'open', 41, -4.4],
-  ['star-e', 216, 728, 1.3, 'tilt-left', 'small', 'blink', 31, -2.2],
+  ['star-a', 132, 418, 1.45, 'tilt-right', 'large', 'open', 5, 0, -8],
+  ['star-b', 446, 350, 1.15, 'tilt-left', 'medium', 'smile', 17, -2.1, 183],
+  ['star-c', 74, 636, 1.25, 'float', 'medium', 'smile', 23, -3.6, null],
+  ['star-d', 432, 690, 1.4, 'float', 'large', 'open', 41, -1.2, -15],
+  ['star-e', 216, 728, 1.3, 'tilt-left', 'small', 'open', 31, -4.3, null],
 ];
+const TWINKLE_PERIOD = 5.2;
 // The light comes from the moon: each star's lit side faces her centre.
 const lightTowardsMoon = (x, y) => Math.round((Math.atan2(M.y - y, M.x - x) * 180) / Math.PI);
 
@@ -109,10 +113,12 @@ const subject = [
     `<path id="star-d-occlusion" d="${roundForm(STARS[3][1] - 6, STARS[3][2] - 6, 64, 60, { n: 9, wobble: 0.06, seed: 4 })}" fill="${C.moonShadow}" opacity="0.6" clip-path="url(#moon-disc)" filter="url(#occlusion-blur)"/>` +
     `</g>`,
   ...STARS.map(
-    ([id, x, y, s, pose, size, expression, seed, delay]) =>
+    ([id, x, y, s, pose, size, expression, seed, delay, glint]) =>
       `<!-- from characters/stars.svg#pose-${pose} + expression-${expression} -->` +
       `<g transform="translate(${x} ${y}) scale(${s})">` +
-      star(pose, { expression, size, seed, light: lightTowardsMoon(x, y), blink: { delay }, id }) +
+      star(pose, {
+        expression, size, seed, light: lightTowardsMoon(x, y), twinkle: { delay, period: TWINKLE_PERIOD }, glint: glint ?? undefined, id,
+      }) +
       `</g>`,
   ),
 ];
@@ -131,7 +137,7 @@ const style = `
 @keyframes float { 50% { transform: translateY(-6px); } }
 .twinkle { animation: twinkle 4.2s ease-in-out infinite; }
 @keyframes twinkle { 50% { opacity: 0.55; } }
-${STAR_BLINK_CSS}
+${STAR_TWINKLE_CSS}
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 `;
 
