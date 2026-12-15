@@ -12,7 +12,7 @@ The human brings an idea; you lead them from idea to finished manuscript in smal
 Restate the idea in one sentence to check you understood it. Then ask what shapes everything else, in one round:
 - **Who is it for?** Age (e.g. 2–3, 3–5, 5–7), and read aloud by an adult or read alone.
 - **What should it feel like?** E.g. cosy bedtime, silly and loud, a little adventure, comfort for a real situation (a new sibling, a first day at school).
-- **Length:** short (about 8 pages, like the books already on the shelf), medium (about 12) or long (about 16). Content pages are shown in spreads as 1 | 2–3 | 4–5 | …, so an even count ends on a spread.
+- **Length:** short (roughly 8 pages, like the books already on the shelf), medium (around 12) or long (around 16). This is a rough direction for how big the story is, not a target: the story decides the final number of pages (see *Page plan*).
 
 If the idea has a real child behind it ("for my daughter, who is scared of the dark"), ask about that child: it is the best material there is.
 
@@ -25,7 +25,9 @@ Let the human pick one, combine them ("the first, but at night"), or describe th
 Work out who the characters are with [characters.md](characters.md) (*Who they are*): the cast, what the main character wants, the trait that drives the story, how they change, names. Write each one's card into the manuscript. Their look comes later, during art direction.
 
 ### 4. Page plan
-Draft the story beat by beat, one line per page, grouped in spreads, before any real text: what happens, and what the page turn reveals. Show it as a short list. Point out the shape: the setup, the three tries or steps that build up, the turning point, the ending. Ask what they would change; offer alternatives for the beats that matter most (the turning point and the ending).
+Draft the story beat by beat, one line per page, grouped in spreads, before any real text: what happens, and what the page turn reveals. Show it as a short list.
+
+Let the story set the number of pages. The length chosen in step 1 is a rough direction: never add a beat to fill a page, or squeeze or drop one to stay under a number. If the story clearly wants to be shorter or longer than planned, say so and let the human choose. Content pages are shown in spreads as 1 | 2–3 | 4–5 | …: with an even count the last page faces an endpaper, with an odd count the last two pages share a spread. Either is fine; mention it only where it matters for the ending. Point out the shape: the setup, the three tries or steps that build up, the turning point, the ending. Ask what they would change; offer alternatives for the beats that matter most (the turning point and the ending).
 
 ### 5. The text
 Draft the text in small batches (a spread or two at a time), in the voice the human wants. Before the first batch, ask about the voice with a short sample in two or three styles (e.g. plain prose, prose with a repeated line, rhyme), each two or three lines long on the first page. If the human has a book they love, ask what they love about it and use that as a guide for tone, without copying it.
@@ -70,7 +72,7 @@ Use this when drafting, giving feedback and reviewing. These are guidelines that
 
 ### Length and pace
 - **Words per page:** ages 2–3: one short sentence, about 10 words. Ages 3–5: 1–3 short sentences, up to about 25 words. Ages 5–7: up to about 40 words. Wordless pages are welcome.
-- **Whole book:** published picture books run to roughly 300–700 words; Boekie books are shorter (8–16 pages), so a few hundred words at most.
+- **Whole book:** published picture books run to roughly 300–700 words; Boekie books are shorter (so far roughly 8–16 pages), so a few hundred words at most.
 - **The page turn is a beat.** End a page on a question, a "but…", a door about to open; put the answer or the surprise on the next page. In a spread layout, the big reveal often lands on the left page of a new spread.
 - **Vary the energy:** quiet pages and big pages, close-ups and wide views. Bedtime books calm down towards the end.
 
@@ -106,7 +108,8 @@ Check before asking the human to approve the manuscript, and when reviewing a fi
 - A title, an intended age, a mood, and a slug.
 - Every page has its text (or is explicitly wordless) and an illustration description.
 - Text length suits the age (see *Length and pace*); flag pages that exceed it.
-- The page count, and which pages will face each other: mention them in case the human wants a two-page moment.
+- Which pages will face each other: mention them in case the human wants a two-page moment.
+- The page count follows the story: flag pages that feel padded (nothing new happens) and moments squeezed onto one page, whatever the count ends up being.
 - Every recurring character has a card with the story side filled in, and names, looks and details are consistent across pages and match the cards.
 - Every description can be drawn: it says who is there and what happens, and needs no text inside the picture other than a sign or sound word.
 - The structure works: a want, things getting in the way, a turning point, an ending that settles what was raised.
