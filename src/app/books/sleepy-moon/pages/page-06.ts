@@ -7,7 +7,7 @@ import { page06 } from '../art/baked';
   imports: [Art],
   template: `
     <app-art class="art" [art]="art" label="Een wolkje brengt een zachte grijze deken naar de maan." />
-    <p class="text bottom">Een wolkje brengt een deken, zacht en grijs als een kussen.</p>
+    <p class="text bottom">Een wolkje brengt een deken, lekker zacht en knus.</p>
   `,
   styleUrl: '../book.css',
 })

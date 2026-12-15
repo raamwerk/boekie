@@ -1,15 +1,15 @@
 // Builds characters/stars.svg, the model sheet of the star characters (page 5), and exports star() for page generators.
 // Run: node src/app/books/sleepy-moon/art/generators/stars.mjs [out.svg]
 //
-//   import { star, STAR_BLINK_CSS } from './stars.mjs';
-//   subj.push(`<g transform="translate(410 380) scale(1.2)">${star('tilt-left', { expression: 'blink', size: 'small', light: 160, id: 'star-3' })}</g>`);
+//   import { star, STAR_TWINKLE_CSS } from './stars.mjs';
+//   subj.push(`<g transform="translate(410 380) scale(1.2)">${star('tilt-left', { size: 'small', light: 160, twinkle: { delay: -1.2 }, id: 'star-3' })}</g>`);
 //
 // Soft five-pointed stars with rounded points and a tiny face in the centre (style guide, "Characters").
 // Shading follows the style guide's soft wash model; `light` is the direction from the star towards the moon,
 // so stars around the moon are each lit from her side. Faces stay crisp, outside the wash filter.
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { r, rng, smooth, roundForm, mark, washFilter } from './paint.mjs';
+import { r, rng, smooth, roundForm, mark, twinkle as sparkle, washFilter } from './paint.mjs';
 
 const OUT = process.argv[2] ?? new URL('../characters/stars.svg', import.meta.url);
 
@@ -35,17 +35,20 @@ const POSES = {
 const EXPRESSIONS = ['open', 'blink', 'smile'];
 
 // ---------- body ----------
+// The body outline, and the outer tip of each arm (for the twinkle glint).
 function bodyPath(R, pose, seed) {
   const rand = rng(seed);
   const inner = R * 0.54; // chubby, soft valleys
   const tip = R * 0.25; // radius of the rounded point
   const pts = [];
+  const tips = [];
   const rad = (d) => (d * Math.PI) / 180;
   pose.arms.forEach(([dA, len], i) => {
     const a = rad(-90 + i * 72 + pose.rot + dA + (rand() - 0.5) * 3);
     const L = R * len * (1 + (rand() - 0.5) * 0.04);
     const cx = Math.cos(a) * (L - tip);
     const cy = Math.sin(a) * (L - tip);
+    tips.push({ x: Math.cos(a) * L, y: Math.sin(a) * L, a });
     for (const k of [-1.45, -0.75, 0, 0.75, 1.45]) {
       pts.push([cx + Math.cos(a + k) * tip, cy + Math.sin(a + k) * tip]);
     }
@@ -53,7 +56,7 @@ function bodyPath(R, pose, seed) {
     const vr = inner * (1 + (rand() - 0.5) * 0.06);
     pts.push([Math.cos(v) * vr, Math.sin(v) * vr]);
   });
-  return smooth(pts, { tension: 0.9 });
+  return { d: smooth(pts, { tension: 0.9 }), tips };
 }
 
 // ---------- face ----------
@@ -88,7 +91,7 @@ function eyesHappy(R, x, y) {
     })
     .join('');
 }
-// Closed eyes: soft downward arcs with a small lash at the outer corner ("uit").
+// Closed eyes: soft downward arcs with a small lash at the outer corner.
 function eyesShut(R, x, y) {
   const w = R * 0.095;
   return [-1, 1]
@@ -117,13 +120,17 @@ function mouth(R, x, y, expression) {
  *   size:       'small' | 'medium' | 'large' (outer radius 30, 38, 47)
  *   light:      direction from the star towards the moon, in degrees (0 = right, -90 = up); default -45 (upper right)
  *   seed:       varies the arm lengths and angles a little, so two stars with the same pose are not clones
- *   blink:      false, or { delay = 0, period = 6 } to alternate the eyes between awake and shut (CSS; add
- *               STAR_BLINK_CSS to the page's <style>). The static frame always shows `expression`.
+ *   twinkle:    false, or { delay = 0, period = 5 } to let the star twinkle softly (CSS; add STAR_TWINKLE_CSS to
+ *               the page's <style>): the glow swells and softens, a small cross-light glint on one arm tip
+ *               flares and fades, and the star swells a touch. The eyes never change. The static frame shows the
+ *               glint and the full glow.
+ *   glint:      direction in degrees of the arm tip that carries the glint (the nearest tip is used); default the
+ *               tip facing the light. Use it to keep the glint against open sky, off the moon and other stars.
  *   id:         prefix for every id in the group; give each star on a page its own.
  */
 export function star(
   pose = 'float',
-  { expression = 'open', size = 'medium', light = -45, seed, blink = false, id = `star-${pose}-${expression}-${size}` } = {},
+  { expression = 'open', size = 'medium', light = -45, seed, twinkle = false, glint = light, id = `star-${pose}-${expression}-${size}` } = {},
 ) {
   const P = POSES[pose];
   if (!P) throw new Error(`Unknown star pose "${pose}". Known: ${Object.keys(POSES).join(', ')}`);
@@ -134,7 +141,7 @@ export function star(
   const la = (light * Math.PI) / 180;
   const [lx, ly] = [Math.cos(la), Math.sin(la)];
   const at = (k) => `cx="${r(lx * R * k)}" cy="${r(ly * R * k)}"`;
-  const body = bodyPath(R, P, s);
+  const { d: body, tips } = bodyPath(R, P, s);
 
   const defs = [
     `<radialGradient id="${id}-halo" cx="0" cy="0" r="${r(R * 2)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${C.halo}" stop-opacity="0.55"/><stop offset="0.3" stop-color="${C.glow}" stop-opacity="0.32"/><stop offset="0.62" stop-color="${C.glow}" stop-opacity="0.1"/><stop offset="1" stop-color="${C.glow}" stop-opacity="0"/></radialGradient>`,
@@ -145,29 +152,38 @@ export function star(
     `<path id="${id}-shape" d="${body}"/>`,
     `<clipPath id="${id}-clip"><use href="#${id}-shape"/></clipPath>`,
     washFilter(`${id}-wash`, { scale: 2.5, blur: 0.4, seed: 8, region: [r(-R * 1.4), r(-R * 1.4), r(R * 2.8), r(R * 2.8)] }),
+    ...(twinkle
+      ? [`<radialGradient id="${id}-glint-glow"><stop offset="0" stop-color="${C.halo}" stop-opacity="0.85"/><stop offset="0.35" stop-color="${C.glow}" stop-opacity="0.35"/><stop offset="1" stop-color="${C.glow}" stop-opacity="0"/></radialGradient>`]
+      : []),
   ];
 
   // Face: centred, a touch low, turned with the tilt.
   const fx = R * P.face[0];
   const fy = R * P.face[1];
   const ey = fy - R * 0.02;
-  const awake = expression === 'smile' ? eyesHappy(R, fx, ey) : eyesOpen(R, fx, ey);
-  const shut = eyesShut(R, fx, ey);
-  // While shut ("uit") the glow is dimmer.
+  const eyes = expression === 'blink' ? eyesShut(R, fx, ey) : expression === 'smile' ? eyesHappy(R, fx, ey) : eyesOpen(R, fx, ey);
+  // While shut the glow is dimmer.
   const haloOpacity = expression === 'blink' ? ' opacity="0.7"' : '';
-  let eyes;
-  let haloStyle = '';
-  if (!blink) eyes = expression === 'blink' ? shut : awake;
-  else {
-    // Two eye groups and the glow; CSS swaps them. Static: only the requested expression is visible.
-    // A star that starts shut runs half a period ahead, so it opens when its neighbours close.
-    const { delay = 0, period = 6 } = blink === true ? {} : blink;
-    const offset = expression === 'blink' ? -period / 2 : 0;
-    const t = `animation-duration:${period}s;animation-delay:${r(delay + offset)}s`;
-    eyes =
-      `<g class="star-awake" style="${t}"${expression === 'blink' ? ' opacity="0"' : ''}>${awake}</g>` +
-      `<g class="star-shut" style="${t}"${expression === 'blink' ? '' : ' opacity="0"'}>${shut}</g>`;
-    haloStyle = ` class="star-glow" style="${t}"`;
+  // Twinkle: the glow, the body with its face, and the glint each get their own animation (siblings, so they bake
+  // as separate layers). They share one period and delay, so the star brightens as one.
+  let glow = '';
+  let pulse = '';
+  let glintMark = '';
+  if (twinkle) {
+    const { delay = 0, period = 5 } = twinkle === true ? {} : twinkle;
+    const t = ` style="animation-duration:${period}s;animation-delay:${r(delay)}s"`;
+    glow = ` class="star-glow"${t}`;
+    pulse = ` class="star-pulse"${t}`;
+    // The glint sits on the point of the chosen arm, half against the sky, tilted a little off upright.
+    const ga = (glint * Math.PI) / 180;
+    const tip = tips.reduce((best, k) => (Math.cos(k.a - ga) > Math.cos(best.a - ga) ? k : best));
+    const [gx, gy] = [tip.x * 0.97, tip.y * 0.97];
+    const vary = rng(s * 13 + 7); // glint size and tilt differ per star
+    glintMark =
+      `<g class="star-glint"${t} opacity="0.9">` +
+      `<path d="${roundForm(gx, gy, R * 0.34, R * 0.34, { n: 7, wobble: 0.06, seed: s + 3 })}" fill="url(#${id}-glint-glow)"/>` +
+      `<path d="${sparkle(gx, gy, R * (0.37 + vary() * 0.1), -Math.PI / 2 + (vary() - 0.5) * 0.5)}" fill="${C.glint}"/>` +
+      `</g>`;
   }
   const face =
     `<g id="${id}-face" transform="rotate(${r(P.rot * 0.8)})">` +
@@ -177,9 +193,7 @@ export function star(
     mouth(R, fx, fy + R * 0.13, expression) +
     `</g>`;
 
-  return (
-    `<g id="${id}"><defs>${defs.join('')}</defs>` +
-    `<path id="${id}-glow" d="${roundForm(0, 0, R * 2, R * 2, { n: 9, wobble: 0.05, seed: s })}" fill="url(#${id}-halo)"${haloStyle}${haloOpacity}/>` +
+  const bodyAndFace =
     `<g id="${id}-body" filter="url(#${id}-wash)">` +
     `<use href="#${id}-shape" fill="url(#${id}-fill)"/>` +
     `<g clip-path="url(#${id}-clip)">` +
@@ -188,19 +202,28 @@ export function star(
     // pigment pooling: a thin warm band just inside the edge
     `<use href="#${id}-shape" fill="none" stroke="${C.rim}" stroke-width="${r(R * 0.09)}" stroke-opacity="0.35"/>` +
     `</g></g>` +
-    face +
+    face;
+
+  return (
+    `<g id="${id}"><defs>${defs.join('')}</defs>` +
+    `<path id="${id}-glow" d="${roundForm(0, 0, R * 2, R * 2, { n: 9, wobble: 0.05, seed: s })}" fill="url(#${id}-halo)"${glow}${haloOpacity}/>` +
+    (twinkle ? `<g${pulse}>${bodyAndFace}</g>` : bodyAndFace) +
+    glintMark +
     `</g>`
   );
 }
 
-/** CSS for stars made with `blink`: eyes awake, then softly shut ("aan, uit"), with the glow dimming while shut. */
-export const STAR_BLINK_CSS =
-  `.star-awake,.star-shut,.star-glow{animation-iteration-count:infinite;animation-timing-function:ease-in-out}` +
-  `.star-awake{animation-name:star-awake}.star-shut{animation-name:star-shut}.star-glow{animation-name:star-glow}` +
-  `@keyframes star-awake{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}` +
-  `@keyframes star-shut{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}` +
-  `@keyframes star-glow{0%,42%{opacity:1}50%,92%{opacity:0.6}100%{opacity:1}}` +
-  `@media (prefers-reduced-motion: reduce){.star-awake,.star-shut,.star-glow{animation:none!important}}`;
+/**
+ * CSS for stars made with `twinkle`: a soft, smooth sparkle with no on/off. The glow swells and softens, the glint
+ * grows, turns a little and fades, and the star swells by 3.5%. Only transform and opacity, so it bakes.
+ */
+export const STAR_TWINKLE_CSS =
+  `.star-glow,.star-pulse,.star-glint{transform-box:fill-box;transform-origin:center;animation-iteration-count:infinite;animation-timing-function:ease-in-out}` +
+  `.star-glow{animation-name:star-glow}.star-pulse{animation-name:star-pulse}.star-glint{animation-name:star-glint}` +
+  `@keyframes star-glow{0%,100%{opacity:0.72;transform:scale(0.94)}50%{opacity:1;transform:scale(1.05)}}` +
+  `@keyframes star-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}` +
+  `@keyframes star-glint{0%,18%{opacity:0;transform:scale(0.4) rotate(-25deg)}50%{opacity:1;transform:scale(1) rotate(0deg)}82%,100%{opacity:0;transform:scale(0.4) rotate(20deg)}}` +
+  `@media (prefers-reduced-motion: reduce){.star-glow,.star-pulse,.star-glint{animation:none!important}}`;
 
 // ---------- the model sheet (only when run directly) ----------
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

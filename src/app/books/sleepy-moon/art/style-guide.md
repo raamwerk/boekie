@@ -95,7 +95,7 @@ Do not add per-object textures.
 | --- | --- | --- | --- | --- |
 | The moon (she) | A full disc, radius about 118 at reference scale. The face takes the middle 60% and sits a little low, with a lot of forehead. The face is turned slightly left or right, never dead centre. | Round disc; large oval eyes with lash flicks; rosy cheeks; small curved mouth; a few faint craters away from the face | Moon colours, cheeks, features | characters/moon.svg |
 | The owl | Head and body one rounded pear shape (head about half the height); small wings, tiny feet gripping the branch | Two soft ear tufts; a pale facial disc; big round amber eyes | Body `#8a6a7e` plum-brown, shadow `#5d4466`, facial disc `#f1dcc0`, eyes `#f2b33d`, beak `#e8a24a`, lit flank `#b08a8e` | characters/owl.svg |
-| The stars | Soft five-pointed stars with rounded points, about 0.25–0.4 of the moon's radius; the face is in the centre | Rounded points; a tiny face; blinking = closed eye arcs | `#fbe9b4`, shadow `#e9b96a`, halo `#ffe49a`; the same cheeks and features | characters/stars.svg |
+| The stars | Soft five-pointed stars with rounded points, about 0.25–0.4 of the moon's radius; the face is in the centre | Rounded points; a tiny face; twinkling = a small four-point glint on one arm tip and a swelling glow, eyes open | `#fbe9b4`, shadow `#e9b96a`, halo `#ffe49a`; the same cheeks and features | characters/stars.svg |
 | The little cloud | A lumpy cloud about 1.5 times the moon's radius wide, flat-ish bottom; a small face low on the front lump | Three or four round lumps of different sizes; small stubby "arms" to carry the blanket | Sleepy-key cloud colours | characters/cloud.svg |
 | The blanket (object) | Draped soft rectangle with a scalloped hem | Running stitches along the hem | Sleepy-key blanket colours | on characters/cloud.svg |
 
@@ -131,7 +131,7 @@ The moon's moods (awake, sighing, wide-eyed, yawning, asleep) are expressions on
 Optional and subtle; every file with animation includes the reduced-motion opt-out:
 - stars twinkle: opacity 1 → 0.55, 3–5 s, staggered;
 - the moon floats: 6 units up and down over 6 s;
-- the blinking stars on page 5 swap open and closed eyes every few seconds;
+- the star characters on page 5 twinkle softly, staggered, about every 5 s: the glow swells and softens, a small cross-light glint on one arm tip grows and fades, and the star swells by a few percent. Smooth ease-in-out, never an on/off flicker; the eyes stay open;
 - the cloud drifts a few units sideways.
 
 ## Do and don't
