@@ -17,9 +17,9 @@ const CLOSE_STARS = [
   selector: 'app-sleepy-moon-page-05',
   imports: [Art],
   template: `
-    <app-art class="art" [art]="art" label="De sterren komen dichterbij en knipperen zacht." />
+    <app-art class="art" [art]="art" label="De sterren komen dichterbij en twinkelen zacht." />
     <p class="text top">
-      De sterren komen dichterbij. Ze knipperen zacht: <em>aan, uit, aan, uit.</em>
+      De sterren komen dichterbij. Ze twinkelen zacht.
     </p>
   `,
   styleUrl: '../book.css',
