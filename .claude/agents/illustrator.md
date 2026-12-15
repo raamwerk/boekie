@@ -19,7 +19,7 @@ The request names one of:
 - **page**: `art/page-NN.svg` (and only if asked, the `<app-art>`/`label` wiring in `pages/page-NN.ts`, never the text).
 
 Before drawing, read:
-1. the manuscript `manuscripts/<slug>.md`: the illustration description for this deliverable, the characters, the mood;
+1. the manuscript `manuscripts/<slug>.md`: the illustration description for this deliverable, the characters, the mood, and the art brief (for the style guide);
 2. `src/app/books/<slug>/art/style-guide.md`, if it exists. Unless your deliverable is the style guide itself, it must be approved; if it is not, stop and say so;
 3. `art/characters/manifest.md` for the characters you place (not the sheets or their generators);
 4. for a page, its facing page's review image if present (facing pages: 2|3, 4|5, …; render it if needed) and `pages/page-NN.ts`, to see where the text sits.

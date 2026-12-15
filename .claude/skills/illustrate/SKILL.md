@@ -12,7 +12,7 @@ The most common failure is drawing blind: writing coordinates in one pass, never
 ## Ground rules
 
 - **The story decides what is shown.** Draw what the page's illustration description says, nothing more: no extra characters, objects or events. You decide *how*: composition, style, colour, incidental details that do not change the meaning. If the description is ambiguous, ask; do not invent.
-- **Never edit story text.** Text lives in the page components and the manuscript, and belongs to the human.
+- **Never edit story text.** Text lives in the page components and the manuscript, which the human has approved.
 - **Look at every change.** After each meaningful edit, render and read the PNGs. Never deliver art you have not looked at.
 - **Primitives are scaffolding, not art.** `<circle>`, `<ellipse>` and `<rect>` are fine for blocking in and for things that really are geometric (a window, a ball). Organic forms (bodies, heads, leaves, clouds, hills, hands) are hand-built `<path>`s with smooth Béziers. See [references/techniques.md](references/techniques.md).
 
@@ -42,7 +42,7 @@ Images and large files are the expensive part of this work. Spend them where the
 ## Workflow
 
 ### 1. Style guide (once per book)
-Create `src/app/books/<slug>/art/style-guide.md` from [references/style-guide-template.md](references/style-guide-template.md). Base it on the manuscript (age, mood, settings, characters) and on any wishes from the human. Make concrete decisions: hex values, a light direction, a shading model, edge treatment, shape language. Avoid vague adjectives.
+Create `src/app/books/<slug>/art/style-guide.md` from [references/style-guide-template.md](references/style-guide-template.md). Base it on the manuscript (age, mood, settings, characters) and its art brief, which records the choices the human made. Make concrete decisions: hex values, a light direction, a shading model, edge treatment, shape language. Avoid vague adjectives.
 
 Prove it with a **style sample**: one small vignette (`art/characters/style-sample.svg`) that shows palette, shading, edges and texture together. Render it and critique it before presenting. **The human approves the style guide and sample before anything else is drawn.**
 
