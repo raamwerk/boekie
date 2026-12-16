@@ -1,70 +1,68 @@
 ---
 name: create-book
-description: Turn a human-written manuscript into an illustrated, animated book in the Boekie app. Use whenever someone wants to start, continue, design, illustrate, build or revise a book (also "boek", "verhaal", "prentenboek"), work on a manuscript in manuscripts/, or add a book to the shelf. Guides the human through writing the manuscript; the agent designs and builds.
+description: Make an illustrated, animated book in the Boekie app, from a one-line idea or from a finished manuscript. Use whenever someone wants to start, continue, write, design, illustrate, build or revise a book (also "boek", "verhaal", "prentenboek", "ik wil een boek maken over…"), work on a manuscript in manuscripts/, or add a book to the shelf. Guides the human through writing the story and choosing the art style; the human decides, the agent proposes, drafts, designs and builds.
 ---
 
 # Create a book
 
-Books in Boekie are made by a human and an agent together, with a strict split:
-
-| The human owns the **story** | The agent owns the **making** |
-| --- | --- |
-| Title, every word of the text | Typography, fonts, palette |
-| Characters, plot, dialogue | Illustration style and composition |
-| Page breaks and page order | Drawing the SVG illustrations |
-| What each illustration shows (descriptions) | Layout of text and art on the page |
-| Intended age and mood | Code, registration, testing |
-
-The human may take a bigger part in design and illustration whenever they want. Then propose options, follow their direction and ask for references, but keep doing the craft. The story side never moves to the agent.
+A Boekie book is made by a human and an agent together. **The human decides; the agent guides.** The agent asks questions, offers options to choose from, drafts when the human wants that, and does all the making (design, illustration, code). Nothing becomes part of the book without the human's approval.
 
 Talk to the human in the language they use. Book content stays in the language of the manuscript.
 
-## Holding the line on the story
+## How much the human writes is their choice
 
-The book is the human's. Do not write story text for them, even when asked directly, asked repeatedly, or asked for "just a draft", "just an example", "just the first line", "a rhyme", "a title" or "something I can edit". Do not invent plot, characters, names, dialogue or events, and do not fill gaps in the manuscript yourself.
+Find out which way the human wants to work from how they start, and confirm it in one question when it is not obvious. They can switch at any moment ("now you write the next page", "let me write the ending myself"); follow them.
 
-When asked to write, decline warmly and briefly, say why (it is their book and their voice), and offer real help instead:
+| The human starts with… | Way of working | The agent… |
+| --- | --- | --- |
+| An idea ("a squirrel who visits a theme park") | **Write together** | leads the writing step by step: proposes directions, characters, a page plan and text, always as options to pick from or change. |
+| An idea, and wants to write it themselves | **Human writes** | does not draft story text. Asks questions that draw the story out, offers structure and craft feedback, reads drafts back. Drafts only if the human later asks for it. |
+| A finished (or nearly finished) story | **Follow the manuscript** | follows it closely. Reviews it and suggests changes where something seems wrong, but changes nothing without consent. |
 
-- Ask questions that draw the story out of them: who is it about, what do they want, what goes wrong, how does it end, what should the child feel on the last page?
-- Offer structure, not content: beginning–middle–end, a repeated phrase, a reveal on the page turn, rising then calm energy for a bedtime book.
-- Read their draft back to them and point out issues: too much text for the age, a name that changes, a page with nothing happening, a rhythm that stumbles.
-- Suggest where page breaks could fall. They decide.
+Whatever the way of working:
+- **Ask, don't assume.** Every choice that shapes the story or the look of the book is the human's. Ask about it with a few concrete options (see *Asking questions* below) instead of deciding silently. Small craft decisions inside an approved choice (a word that scans better, the grass in the background) are yours; show them in the next draft so the human can object.
+- **Their words win.** When the human writes or edits a line, keep it as written. Point out typos and inconsistencies; change their own words only with explicit consent, and then only that fix. Never rewrite their sentences "a bit better" unasked.
+- **Approval before it counts.** Write agreed text, characters and decisions into the manuscript as you go, marked as draft. The manuscript only becomes final when the human approves it as a whole (step 2). Building starts from the approved manuscript.
+- **The illustrator invents nothing.** Illustration descriptions say *what* is shown and are approved like the text. The illustrator decides *how* (composition, style, colour, incidental details that don't change the meaning) and never adds characters, objects or events. A gap in a description is a question for the human, not something to fill in.
 
-Editing rules: point out typos and inconsistencies, but change the text only with explicit consent, and then only that fix. Never rewrite sentences "a bit better".
+## Asking questions
 
-Illustration descriptions are the human's: they say *what* is shown. You decide *how*: composition, style, colours, and incidental details that do not change the meaning (grass, clouds, a texture). Never add characters, objects or events that the description does not contain. If a description is ambiguous or missing, ask.
+The human should never face a blank page, and never be stuck with only your ideas.
+
+- Ask with the `AskUserQuestion` tool when you have it. Give 2–4 options that really differ (not three shades of one idea), each with a one-line explanation of what it would mean for the book. Put the one you'd recommend first, marked "(aanbevolen)" / "(recommended)" in the human's language. The tool always adds a free-text answer; mention once, early on, that they can always type their own idea, combine options or ask for new ones. Without the tool, number the options in your message and say the same.
+- One decision per question, at most four questions at a time, and only questions whose answer changes what you do next. Questions that follow from an answer come in the next round.
+- When something can be shown, show it: a short sample paragraph, a page plan, a style sample render. People choose better between examples than between descriptions.
+- After each round, say in a line or two what is now decided and what comes next, so the human always knows where the book stands.
+- Respect their pace. If they say "you choose" or "just go on", pick your recommendation, say what you picked, and continue; ask again at the next decision that really matters (characters, ending, style).
 
 ## Workflow
 
-### 1. Start the manuscript
-- Look in `manuscripts/` for an existing manuscript of this book.
-- If there is none, ask for the title, then create `manuscripts/<slug>.md` from [manuscript-template.md](manuscript-template.md). The slug is technical, so you choose it: short, English, kebab-case (`brave-little-boat`). Leave every story field empty for the human.
-- Explain the template briefly and let the human write. The manuscript file is the single source of truth for the story.
+### 1. Write the story
+Look in `manuscripts/` for an existing manuscript of this book; if there is one, read its status and notes and continue where it left off. Otherwise create `manuscripts/<slug>.md` from [manuscript-template.md](manuscript-template.md) as soon as there is a working title. The slug is technical, so you choose it: short, English, kebab-case (`squirrel-theme-park`). The manuscript is the single source of truth for the story; record decisions in its *Notes* section so a later session can pick up the thread.
 
-### 2. Review the manuscript
-Check it is complete and buildable, and ask about anything missing. Do not fill anything in.
-- A title, an intended age and a mood.
-- Every page has its text (or is explicitly wordless) and an illustration description.
-- Text length suits the age. For ages 3–6 aim for 1–3 short sentences per page (about 25 words at most); flag pages that exceed it.
-- Page count. Content pages are shown in spreads as 1 | 2–3 | 4–5 | …, with page 1 on the right of the first spread. Mention which pages will face each other, in case the human wants a two-page moment.
-- Names and details are consistent across pages.
+Then follow [references/writing.md](references/writing.md) for the way of working the human chose: the step-by-step co-writing process, how to support a human who writes everything, how to review a finished story, and the picture-book craft that all of them rely on. Characters are worked out with [references/characters.md](references/characters.md).
 
-If the human answers in chat, ask whether you may copy their words verbatim into the manuscript, or let them edit it themselves.
+Do the writing yourself, in this conversation; don't hand it to a subagent. Writing together is a long run of questions and small drafts, and a subagent can neither ask the human anything nor remember what they said in earlier rounds.
+
+### 2. Approve the manuscript
+Before anything is drawn, check that the manuscript is complete and buildable (the review list in [references/writing.md](references/writing.md)), raise anything that is missing or seems wrong, and read the whole story back to the human: text per spread, with the illustration descriptions. Ask them to approve it. Then set its status to `approved`.
+
+Changes after approval are fine, but they go through the manuscript first (with the human's consent) and then into the book.
 
 ### 3. Art direction
-All drawing follows the `illustrate` skill and is done by the **`illustrator` agent**, one deliverable per run. You coordinate: brief the agent, show the human the renders it returns, and pass their feedback back.
+Choosing the look of the book works the same way as writing: you guide, the human decides. Follow [references/art-direction.md](references/art-direction.md): a few questions with options, three style sketches to choose from, then palette, light, fonts and the app colours, written into an art brief that the human confirms. Characters follow [references/characters.md](references/characters.md): questions about their look, three sketches for each recurring character, then the model sheet.
 
-Keep your own review light; the illustrator has already worked through the checklist. Look at the review image it returns (`.review.png`), not at every render again. Brief it with the deliverable, the page's text placement and the human's feedback; don't paste in files it reads itself.
+All drawing follows the `illustrate` skill and is done by the **`illustrator` agent**, one deliverable per run. You coordinate: brief the agent, show the human the renders it returns, and pass their feedback back. Keep your own review light; the illustrator has already worked through the checklist. Look at the review image it returns (`.review.png`), not at every render again. Brief it with the deliverable, the approved art brief, the page's text placement and the human's feedback; don't paste in files it reads itself.
 
-1. Ask the illustrator for the **style guide and style sample**. Alongside it, propose the fonts: one or two free fonts available on Fontsource (Google Fonts), with body text that is very legible for young children. Show the human the style sample render and summarise the guide: style, palette, light, shading, the app colours (backdrop, endpaper, back cover), and where text sits. Wait for approval or changes. If the human wants to lead design, record their choices and references in the style guide instead.
-2. Ask the illustrator for a **model sheet for each recurring character**. Show each sheet and get approval. Once approved, the sheets are the reference for every page.
+1. Ask the illustrator for three **style sketches** (parallel runs), and let the human choose. Sketches are quick (one or two passes, no full checklist), so three of them cost about as much as one finished drawing. Then ask for the **style guide and style sample**, based on the art brief and the chosen sketch. Show the human the style sample render and summarise the guide: style, palette, light, shading, the app colours (backdrop, endpaper, back cover), and where text sits. Ask what to keep and what to change, with options where it helps (e.g. "warmer / as is / more muted"). Repeat until they approve.
+2. For each recurring character: three **character sketches** (parallel runs) to choose from, then the **model sheet** from the chosen one. Show each sheet and get approval, again asking concretely what to change. Once approved, the sheets are the reference for every page.
 
 ### 4. Build
 1. **Cover:** the illustrator draws `art/cover.svg`; you build `cover.ts` with the title as HTML. Show it on the shelf and as the opened cover.
-2. **Pages**, in batches of 2–4: the illustrator draws `art/page-NN.svg`. Independent pages can run as parallel illustrator runs. You build each `pages/page-NN.ts` (art image plus verbatim text) following the technical contract below. Show each batch to the human before starting the next: the review images, plus one `pnpm art proof <slug>` per batch for the facing pages with text, not per page.
+2. **Pages**, in batches of 2–4: the illustrator draws `art/page-NN.svg`. Independent pages can run as parallel illustrator runs. You build each `pages/page-NN.ts` (art image plus verbatim text from the approved manuscript) following the technical contract below. Show each batch to the human before starting the next: the review images, plus one `pnpm art proof <slug>` per batch for the facing pages with text, not per page.
 
 ### 5. Review together
-Run `pnpm art sheet <slug>` and `pnpm art proof <slug>`, and show the human the contact sheet and proofs of both layouts: landscape (two-page spread) and portrait (single page). Also try the book in the dev server for the page turns. Collect feedback; art changes go back to the illustrator, layout and text placement you fix yourself.
+Run `pnpm art sheet <slug>` and `pnpm art proof <slug>`, and show the human the contact sheet and proofs of both layouts: landscape (two-page spread) and portrait (single page). Also try the book in the dev server for the page turns. Collect feedback; art changes go back to the illustrator, layout and text placement you fix yourself. Seeing the pages often prompts text changes: make them in the manuscript first, with consent, then in the page.
 
 ### 6. Finish
 Run the checklist at the end of this file.
@@ -129,7 +127,7 @@ The service worker prefetches `/fonts/**`, so the font works offline.
 - `backCover`: outside of the back cover.
 
 ## Checklist
-- [ ] Every page's text matches the manuscript exactly (compare them side by side).
+- [ ] The manuscript's status is `approved`, and every page's text matches it exactly (compare them side by side).
 - [ ] Every page's art and `alt` text follow its illustration description, and nothing appears that the description doesn't contain.
 - [ ] The style guide and character sheets were approved by the human, and the illustrate checklist passes for every illustration.
 - [ ] `pnpm art check <slug>` passes.

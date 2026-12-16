@@ -6,6 +6,7 @@
 src/app/books/<slug>/art/
   style-guide.md            art direction for the book
   characters/<name>.svg     model sheets and the style sample (not shipped)
+  characters/sketch-*.svg   sketches to choose a style or character from; removed once chosen (not shipped)
   characters/manifest.md    how to place each character: poses, expressions, origin, facing, bounds (not shipped)
   cover.svg                 cover art, without the title (the title is HTML)
   page-01.svg, page-02.svg  one illustration per content page

@@ -64,7 +64,7 @@ Boekie is a PWA of illustrated children's picture books (Angular, Tailwind, host
 
 - **Language split:** code, file names, routes, query params, docs, comments and skill names are English. Only content users see is Dutch (`<html lang="nl">`). No localization framework yet; keep identifiers language-neutral so one can be added later.
 - **No type suffixes:** `shelf.ts` / `Shelf`, not `shelf.component.ts` / `ShelfComponent`.
-- **Making books:** use the `create-book` skill. The human writes the story (in `manuscripts/`); the agent designs, illustrates and builds. Never write story text for the human.
+- **Making books:** use the `create-book` skill. The human decides, the agent guides: the story (in `manuscripts/`) is written by the human or together with the agent, as the human chooses, through questions and options; the agent designs, illustrates and builds. Nothing is built from a manuscript the human has not approved.
 - **Offline and private:** no runtime requests to external hosts (fonts are self-hosted via `@fontsource`). Keep the `noindex` measures in place: `public/robots.txt`, the robots meta tag in `src/index.html`, and the `X-Robots-Tag` header in `public/staticwebapp.config.json`.
 - **Native later:** no SSR and no host-specific runtime features, so the app can be wrapped (e.g. with Capacitor) later.
 

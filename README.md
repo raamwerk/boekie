@@ -32,7 +32,7 @@ pnpm ng test --watch=false
 
 ## Making a book
 
-Books are made together: a human writes the story (text, page breaks and illustration descriptions) in `manuscripts/`, and the agent designs and builds it. Ask Claude Code to create a book; the `create-book` skill in `.claude/skills/create-book/` guides the process.
+Books are made together: the story (text, page breaks and illustration descriptions) lives in `manuscripts/`, written by a human or co-written with the agent, which guides with questions and options while the human decides. The agent then designs and builds it. Ask Claude Code to create a book; the `create-book` skill in `.claude/skills/create-book/` guides the process.
 
 ## CI/CD
 
