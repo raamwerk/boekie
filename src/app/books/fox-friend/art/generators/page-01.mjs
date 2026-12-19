@@ -1,12 +1,12 @@
 // Generator for src/app/books/fox-friend/art/page-01.svg
-// Page 1, "Dit is Vos. Vos woont in het bos. Maar Vos is alleen." Wide shot: Vos small and alone among tall beech
+// Page 1, "Dit is Vos. Vos woont in het bos. Maar Vos is alleen." Wide shot: Fox small and alone among tall beech
 // trunks, facing right along a worn path. Morning light from the upper right. The text card (HTML) covers y 40-250.
-// Forest helpers come from forest.mjs; Vos is copied from characters/vos.svg#pose-stand.
+// Forest helpers come from forest.mjs; Fox is copied from characters/fox.svg#pose-stand.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { f, tuft, stem, leaf, fern, forest } from './forest.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-01.svg', import.meta.url);
-const SHEET = new URL('../characters/vos.svg', import.meta.url);
+const SHEET = new URL('../characters/fox.svg', import.meta.url);
 
 // ── palette (style guide) ──
 const P = {
@@ -28,8 +28,8 @@ const { foliage, trunk, barkMarks, flower } = forest(P, defs);
 const lens = (x0, x1, y, h) => `M${f(x0)} ${f(y)} C${f(x0 + (x1 - x0) * 0.25)} ${f(y - h)} ${f(x1 - (x1 - x0) * 0.25)} ${f(y - h)} ${f(x1)} ${f(y)} C${f(x1 - (x1 - x0) * 0.25)} ${f(y + h * 0.8)} ${f(x0 + (x1 - x0) * 0.25)} ${f(y + h * 0.8)} ${f(x0)} ${f(y)} Z`;
 
 // ── composition ──
-// Vos stands small at the left third on the worn path, facing right along it into the open, sunlit wood.
-const VOS = { x: 196, y: 654, s: 0.54 }; // feet of Vos on the forest floor
+// Fox stands small at the left third on the worn path, facing right along it into the open, sunlit wood.
+const FOX = { x: 196, y: 654, s: 0.54 }; // feet of Fox on the forest floor
 const HORIZON = 584;
 
 // ── background: sky, sun glow, far trunks, far bushes, haze, sun shafts ──
@@ -59,16 +59,16 @@ bg.push('<path id="sun-shaft-thin" d="M600 120 L578 104 L400 640 L432 640 Z" fil
 // ── midground: ground, light pool, path, mid trunks, bushes, flowers, tufts ──
 const mid = [];
 defs.push(`<linearGradient id="ground-g" x1="0" y1="${HORIZON}" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundTop}"/><stop offset="1" stop-color="${P.groundLow}"/></linearGradient>`);
-defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(${VOS.x + 14} ${VOS.y - 4}) scale(200 56)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
+defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(${FOX.x + 14} ${FOX.y - 4}) scale(200 56)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
 mid.push(`<path id="ground" d="M-10 ${HORIZON + 2} C100 ${HORIZON - 6} 220 ${HORIZON - 2} 320 ${HORIZON + 1} C430 ${HORIZON + 5} 530 ${HORIZON - 3} 610 ${HORIZON} V810 H-10 Z" fill="url(#ground-g)"/>`);
 mid.push('<rect y="584" width="600" height="226" fill="url(#light-pool)"/>');
-// the worn path runs from the bottom edge to Vos's feet and on, narrowing, to the right into the light
+// the worn path runs from the bottom edge to Fox's feet and on, narrowing, to the right into the light
 mid.push(`<path id="path" d="M300 812 C250 760 132 708 144 668 C156 634 270 622 360 607 C392 605 424 596 440 587 L450 587 C444 597 420 608 390 616 C320 634 262 650 258 672 C254 704 380 760 470 812 Z" fill="${P.groundLight}" opacity="0.6"/>`);
 const midTree = (id, x, yb, w, seed) => `<g id="${id}">${trunk(x, yb, -20, w * 1.35, w * 0.85, seed, { fill: P.midTrunk, shadeColour: P.midTrunkShade, fade: 'mid-fade' })}${barkMarks(x, yb, w, seed)}<path d="${lens(x - w * 1.3, x + w * 1.1, yb + 2, w * 0.24)}" fill="${P.shadow}" opacity="0.3"/></g>`;
 mid.push(midTree('tree-mid-2', 330, 618, 17, 22));
 mid.push(midTree('tree-mid-3', 470, 632, 22, 23));
 mid.push(midTree('tree-mid-4', 588, 654, 28, 24));
-// a soft shaft of morning light over the mid trunks, from the upper right towards Vos
+// a soft shaft of morning light over the mid trunks, from the upper right towards Fox
 mid.push('<path id="sun-shaft-mid" d="M600 30 L560 -10 L250 650 L330 650 Z" fill="url(#shaft)" opacity="0.45"/>');
 mid.push(foliage(468, 640, 76, 22, 51, { n: 30, flat: 0.9 }));
 mid.push(foliage(64, 626, 54, 17, 52, { n: 24, flat: 0.9 }));
@@ -83,14 +83,14 @@ mid.push(flower(294, 663, 4.6, -8, P.butter, P.butterShade, 1));
 mid.push(flower(309, 667, 3.8, 10, P.rose, P.roseShade, 2));
 mid.push(`<path d="${tuft(86, 668, 12, 3) + tuft(250, 630, 8, 4, 4) + tuft(410, 652, 10, 5) + tuft(530, 690, 14, 6) + tuft(326, 700, 9, 15, 4)}" fill="${P.grassLight}"/>`);
 
-// ── subject: Vos, copied from the approved model sheet ──
+// ── subject: Fox, copied from the approved model sheet ──
 const sheet = readFileSync(SHEET, 'utf8');
 const start = sheet.indexOf('<g id="pose-stand"');
 const end = sheet.indexOf('\n', start);
-if (start < 0 || end < 0) throw new Error('pose-stand not found in characters/vos.svg');
+if (start < 0 || end < 0) throw new Error('pose-stand not found in characters/fox.svg');
 const pose = sheet.slice(start, end).trimEnd()
-  .replace(/^<g id="pose-stand" transform="[^"]*">/, `<g id="vos" transform="translate(${VOS.x} ${VOS.y}) scale(${VOS.s})">`);
-const subject = `<!-- from characters/vos.svg#pose-stand (placed and scaled only) -->\n    ${pose}`;
+  .replace(/^<g id="pose-stand" transform="[^"]*">/, `<g id="fox" transform="translate(${FOX.x} ${FOX.y}) scale(${FOX.s})">`);
+const subject = `<!-- from characters/fox.svg#pose-stand (placed and scaled only) -->\n    ${pose}`;
 
 // ── foreground: framing trunk at the left edge, darker ground, ferns ──
 const fg = [];

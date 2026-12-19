@@ -1,7 +1,7 @@
-// Builds characters/opa.svg (opa's model sheet) and exports opaPose() and opaHand() for page generators.
-// Run: node src/app/books/grandpa-garden/art/generators/opa.mjs [out.svg]
+// Builds characters/grandpa.svg (grandpa's model sheet) and exports grandpaPose() and grandpaHand() for page generators.
+// Run: node src/app/books/grandpa-garden/art/generators/grandpa.mjs [out.svg]
 //
-// Opa is drawn facing right (three-quarter view), lit from the upper left. `facing: 'left'` mirrors the
+// Grandpa is drawn facing right (three-quarter view), lit from the upper left. `facing: 'left'` mirrors the
 // geometry before it is shaded, so the light stays on the upper left. Origin: at the feet, on the ground.
 // All helpers (forms, strokes, wax) come from crayon.mjs; colours from palette.mjs.
 import { writeFileSync } from 'node:fs';
@@ -9,10 +9,10 @@ import { pathToFileURL } from 'node:url';
 import { C } from './palette.mjs';
 import { Crayon, r, rng, smooth, tube, windTubeWay, waxFilter, paperDefs, paper } from './crayon.mjs';
 
-const OUT = process.argv[2] ?? new URL('../characters/opa.svg', import.meta.url);
+const OUT = process.argv[2] ?? new URL('../characters/grandpa.svg', import.meta.url);
 const DEG = Math.PI / 180;
 
-// ---------- small geometry helpers (local to opa) ----------
+// ---------- small geometry helpers (local to grandpa) ----------
 const rot = ([x, y], a, [cx, cy] = [0, 0]) => {
   const c = Math.cos(a * DEG), s = Math.sin(a * DEG);
   return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c];
@@ -42,8 +42,8 @@ const S = {
   nose: { fill: C.nose, shade: C.skinShade, line: C.skinLine, lw: 2.2, depth: 6, shadeOpacity: 0.5 },
   white: { fill: C.white, shade: C.whiteShade, line: C.whiteLine, lw: 2.2, depth: 6, shadeOpacity: 0.6, texOpacity: 0.3 },
   straw: { fill: C.straw, shade: C.strawShade, light: C.strawLight, line: C.strawLine, lw: 2.4, depth: 9 },
-  band: { fill: C.red, shade: C.opaShirtShade, line: C.opaShirtLine, lw: 2.2, depth: 5, texOpacity: 0.25 },
-  shirt: { fill: C.opaShirt, shade: C.opaShirtShade, light: C.opaShirtLight, line: C.opaShirtLine, lw: 2.6, depth: 10, shadeOpacity: 0.45 },
+  band: { fill: C.red, shade: C.grandpaShirtShade, line: C.grandpaShirtLine, lw: 2.2, depth: 5, texOpacity: 0.25 },
+  shirt: { fill: C.grandpaShirt, shade: C.grandpaShirtShade, light: C.grandpaShirtLight, line: C.grandpaShirtLine, lw: 2.6, depth: 10, shadeOpacity: 0.45 },
   denim: { fill: C.denim, shade: C.denimShade, light: C.denimLight, line: C.denimLine, lw: 2.6, depth: 9 },
   boot: { fill: C.brown, shade: C.brownShade, line: C.brownLine, lw: 2.6, depth: 7 },
 };
@@ -206,7 +206,7 @@ function arm(c, spec, A, part) {
     const a0 = add(roll, [-d[0] * 6, -d[1] * 6]);
     const a1 = add(roll, [d[0] * 6, d[1] * 6]);
     out.push(c.form(tube(mapAll(A, [a0, a1]), 39, { capStart: 0.3, capEnd: 0.3 }), { ...S.shirt, depth: 5, light: null,
-      extra: c.line(open(mapAll(A, [add(roll, [d[1] * 15, -d[0] * 15]), add(roll, [d[0] * 1.5, d[1] * 1.5]), add(roll, [-d[1] * 15, d[0] * 15])])), C.opaShirtLine, 1.5, ' opacity="0.6"') }));
+      extra: c.line(open(mapAll(A, [add(roll, [d[1] * 15, -d[0] * 15]), add(roll, [d[0] * 1.5, d[1] * 1.5]), add(roll, [-d[1] * 15, d[0] * 15])])), C.grandpaShirtLine, 1.5, ' opacity="0.6"') }));
   }
   return out.join('');
 }
@@ -346,7 +346,7 @@ function head(c, H, ex) {
   return out.join('');
 }
 
-/** One opa drawing around its origin (feet on the ground). Returns the body markup; defs go into `c`. */
+/** One grandpa drawing around its origin (feet on the ground). Returns the body markup; defs go into `c`. */
 function drawOpa(c, id, p, ex, mirror) {
   const { T, A, L, H, M } = mappers(p, mirror);
   const { far: farLeg, near: nearLeg } = legs(c, p.legs, L);
@@ -368,18 +368,18 @@ function drawOpa(c, id, p, ex, mirror) {
 const WAX = { wobble: 1.6, tooth: 0.4, seed: 5 };
 
 /**
- * A pose as a group, origin at the feet. opaPose('wave'), opaPose('sit', { expression: 'smile', facing: 'left' }).
+ * A pose as a group, origin at the feet. grandpaPose('wave'), grandpaPose('sit', { expression: 'smile', facing: 'left' }).
  * Without `crayon` the group is self-contained (its own <defs>); with a page's Crayon, defs go into it.
  * Place it with a wrapping <g transform="translate(x y) scale(s)">.
  */
-export function opaPose(name, { expression, facing, id, crayon } = {}) {
+export function grandpaPose(name, { expression, facing, id, crayon } = {}) {
   const p = POSES[name];
-  if (!p) throw new Error(`Unknown opa pose "${name}". Known: ${Object.keys(POSES).join(', ')}`);
+  if (!p) throw new Error(`Unknown grandpa pose "${name}". Known: ${Object.keys(POSES).join(', ')}`);
   const exName = expression ?? p.expr;
   const ex = EXPRESSIONS[exName];
-  if (!ex) throw new Error(`Unknown opa expression "${exName}". Known: ${Object.keys(EXPRESSIONS).join(', ')}`);
+  if (!ex) throw new Error(`Unknown grandpa expression "${exName}". Known: ${Object.keys(EXPRESSIONS).join(', ')}`);
   if (facing && facing !== 'left' && facing !== 'right') throw new Error(`facing must be "left" or "right", not "${facing}"`);
-  const gid = id ?? `opa-${name}${expression ? `-${expression}` : ''}${facing ? `-${facing}` : ''}`;
+  const gid = id ?? `grandpa-${name}${expression ? `-${expression}` : ''}${facing ? `-${facing}` : ''}`;
   const c = crayon ?? new Crayon(gid);
   c.defs.push(waxFilter(`${gid}-wax`, { region: [-170, -480, 340, 500], ...WAX }));
   const body = drawOpa(c, gid, p, ex, facing === 'left');
@@ -387,14 +387,14 @@ export function opaPose(name, { expression, facing, id, crayon } = {}) {
 }
 
 /**
- * Opa's hand at close-up size, for page 2: forearm and rolled sleeve reaching in from the upper right, thumb and
+ * Grandpa's hand at close-up size, for page 2: forearm and rolled sleeve reaching in from the upper right, thumb and
  * index finger placing a seed. Origin: the seed. `size` is the drawing scale (4: the hand is about 150 long);
  * draw it at the size the page needs instead of scaling the group, so the strokes keep the book's scale.
  * `angle`: direction of the fingers (degrees clockwise from up; 225 = down-left). `seed: false` leaves the seed out.
  */
-export function opaHand(name = 'place', { facing, id, crayon, size = 4, angle = 222, seed = true } = {}) {
-  if (name !== 'place') throw new Error(`Unknown opa hand "${name}". Known: place`);
-  const gid = id ?? `opa-hand-${name}${facing ? `-${facing}` : ''}`;
+export function grandpaHand(name = 'place', { facing, id, crayon, size = 4, angle = 222, seed = true } = {}) {
+  if (name !== 'place') throw new Error(`Unknown grandpa hand "${name}". Known: place`);
+  const gid = id ?? `grandpa-hand-${name}${facing ? `-${facing}` : ''}`;
   const c = crayon ?? new Crayon(gid);
   const M = facing === 'left' ? ([x, y]) => [-x, y] : (pt) => pt;
   const h = handShape('pinch');
@@ -414,7 +414,7 @@ export function opaHand(name = 'place', { facing, id, crayon, size = 4, angle = 
     extra: c.line(open(mapAll(M, [at(6), add(at(16), [nrm[0] * 6, nrm[1] * 6])])), C.skinLine, 1.6, ' opacity="0.4"') }));
   const roll = (k, w) => add(at(k), [nrm[0] * w, nrm[1] * w]);
   parts.push(c.form(tube(mapAll(M, [at(42), at(52)]), 40 * size * 0.62, { capStart: 0.3, capEnd: 0.3 }), { ...S.shirt, depth: 12, lightDepth: 10,
-    extra: c.line(open(mapAll(M, [roll(47, 11 * size * 0.62), roll(48, 0), roll(47, -11 * size * 0.62)])), C.opaShirtLine, 1.8, ' opacity="0.6"') }));
+    extra: c.line(open(mapAll(M, [roll(47, 11 * size * 0.62), roll(48, 0), roll(47, -11 * size * 0.62)])), C.grandpaShirtLine, 1.8, ' opacity="0.6"') }));
   c.defs.push(waxFilter(`${gid}-wax`, { region: [-130 * size, -130 * size, 260 * size, 260 * size], ...WAX }));
   const body = `<g filter="url(#${gid}-wax)">${parts.join('')}</g>`;
   return crayon ? `<g id="${gid}">${body}</g>` : `<g id="${gid}"><defs>${c.defs.join('')}</defs>${body}</g>`;
@@ -434,11 +434,11 @@ function bench(x, y) {
 // ---------- the model sheet (only when run directly) ----------
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const W = 1500, Hh = 980;
-  const c = new Crayon('opa');
+  const c = new Crayon('grandpa');
   const groups = [];
   const poseAt = { wave: [170, 940], 'look-up': [500, 940], sit: [800, 940] };
   for (const [name, [x, y]] of Object.entries(poseAt)) {
-    groups.push(opaPose(name, { id: `pose-${name}`, crayon: c }).replace(/^<g id="([^"]+)">/, `<g id="$1" transform="translate(${x} ${y})">`));
+    groups.push(grandpaPose(name, { id: `pose-${name}`, crayon: c }).replace(/^<g id="([^"]+)">/, `<g id="$1" transform="translate(${x} ${y})">`));
   }
   // expressions: close-ups of the pose heads (each pose shows its own expression), so the sheet stays small
   const exprAt = { smile: ['wave', 180, 230], proud: ['look-up', 470, 230], chewing: ['sit', 760, 230] };
@@ -447,10 +447,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     groups.push(`<g id="expression-${name}" transform="translate(${x} ${y}) scale(1.5) translate(${r(-hx)} ${r(-hy)})"><use href="#pose-${pose}-head" filter="url(#expression-${name}-wax)"/></g>`);
     c.defs.push(waxFilter(`expression-${name}-wax`, { region: [r(hx - 120), r(hy - 110), 240, 200], ...WAX }));
   }
-  groups.push(opaHand('place', { id: 'hand-place', crayon: c }).replace(/^<g id="([^"]+)">/, `<g id="$1" transform="translate(1150 700)">`));
+  groups.push(grandpaHand('place', { id: 'hand-place', crayon: c }).replace(/^<g id="([^"]+)">/, `<g id="$1" transform="translate(1150 700)">`));
   const sheetDefs = [...c.defs, ...paperDefs('paper')];
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}">
-<!-- Opa model sheet. Poses: origin at the feet (0,0), facing right, light from the upper left; seat top of the bench at y=-110. Expressions: head close-ups at 1.4. Hand: page 2 close-up at real size, origin at the seed. -->
+<!-- Grandpa model sheet. Poses: origin at the feet (0,0), facing right, light from the upper left; seat top of the bench at y=-110. Expressions: head close-ups at 1.4. Hand: page 2 close-up at real size, origin at the seed. -->
 <defs>
 ${sheetDefs.join('\n')}
 </defs>

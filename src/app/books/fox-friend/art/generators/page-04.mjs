@@ -1,16 +1,16 @@
 // Generator for src/app/books/fox-friend/art/page-04.svg
 // Page 4: "Daar is Egel! 'Wil jij mijn vriendje zijn?' 'Au!' zegt Vos. Egel prikt."
-// Medium-close: Vos (left, facing right) has just touched Egel's spines and recoils (pose-ouch); Egel (right of centre,
-// facing left towards Vos) is startled, spines up. A tiny burst between paw and spines marks the prick. The text (HTML)
+// Medium-close: Fox (left, facing right) has just touched Hedgehog's spines and recoils (pose-ouch); Hedgehog (right of centre,
+// facing left towards Fox) is startled, spines up. A tiny burst between paw and spines marks the prick. The text (HTML)
 // sits over y 40-250. Left page of the 4|5 spread: horizon at y 600, morning key, the spine side (right edge) stays quiet.
-// Forest helpers come from forest.mjs; Vos comes from vosPose() in
-// vos.mjs; Egel's pose-startled group (and the defs it uses) is copied unchanged from characters/egel.svg.
+// Forest helpers come from forest.mjs; Fox comes from foxPose() in
+// fox.mjs; Hedgehog's pose-startled group (and the defs it uses) is copied unchanged from characters/hedgehog.svg.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { vosPose } from './vos.mjs';
+import { foxPose } from './fox.mjs';
 import { f, tuft, stem, leaf, fern, forest } from './forest.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-04.svg', import.meta.url);
-const EGEL_SHEET = new URL('../characters/egel.svg', import.meta.url);
+const HEDGEHOG_SHEET = new URL('../characters/hedgehog.svg', import.meta.url);
 
 // ── palette (style guide) ──
 const P = {
@@ -35,9 +35,9 @@ const midTree = (id, x, yb, w, seed) => `<g id="${id}">${trunk(x, yb, -20, w * 1
 // ── composition ──
 const HORIZON = 600; // shared with page 5 (facing page) and pages 2-3
 const S = 1.4; // medium-close: one scale for both characters (their sheets share a base scale)
-const VOS = { x: 304, y: 738 }; // feet of Vos
-const EGEL = { x: 448, y: 738 }; // feet of Egel
-const PRICK = { x: 406, y: 632 }; // between Vos's lifted paw and Egel's front spines
+const FOX = { x: 304, y: 738 }; // feet of Fox
+const HEDGEHOG = { x: 448, y: 738 }; // feet of Hedgehog
+const PRICK = { x: 406, y: 632 }; // between Fox's lifted paw and Hedgehog's front spines
 
 // ── background: sky, sun glow, far trunks, far bushes, haze, sun shaft ──
 const bg = [];
@@ -66,7 +66,7 @@ bg.push('<path id="sun-shaft-thin" d="M600 170 L582 150 L530 700 L566 700 Z" fil
 // ── midground: ground, light pool, path, mid trunks, bushes, leaves, tufts ──
 const mid = [];
 defs.push(`<linearGradient id="ground-g" x1="0" y1="${HORIZON}" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundTop}"/><stop offset="1" stop-color="${P.groundLow}"/></linearGradient>`);
-defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(370 ${VOS.y - 6}) scale(250 64)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
+defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(370 ${FOX.y - 6}) scale(250 64)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
 mid.push(`<path id="ground" d="M-10 ${HORIZON + 2} C90 ${HORIZON - 4} 200 ${HORIZON + 2} 300 ${HORIZON} C420 ${HORIZON - 4} 520 ${HORIZON + 4} 610 ${HORIZON} V810 H-10 Z" fill="url(#ground-g)"/>`);
 mid.push('<rect y="600" width="600" height="210" fill="url(#light-pool)"/>');
 // the worn path from page 3 runs on behind the two of them, into the wood
@@ -84,16 +84,16 @@ mid.push(foliage(606, 626, 50, 18, 47, { n: 22, flat: 0.9, light: null }));
 mid.push(`<g id="dapples" fill="${P.groundLight}" opacity="0.8"><path d="${lens(500, 556, 704, 6)}"/><path d="${lens(150, 210, 772, 8)}"/></g>`);
 mid.push(`<path d="${tuft(30, 690, 12, 23) + tuft(200, 652, 9, 24, 4) + tuft(520, 676, 11, 25) + tuft(332, 626, 8, 27, 4)}" fill="${P.grassLight}"/>`);
 
-// ── subject: Vos, Egel and the prick ──
+// ── subject: Fox, Hedgehog and the prick ──
 const subj = [];
-const vos = vosPose('ouch').replace(/^<g id="([^"]*)">/, `<g id="$1" transform="translate(${VOS.x} ${VOS.y}) scale(${S})">`);
-subj.push(`<!-- from characters/vos.svg#pose-ouch + expression-ouch (placed and scaled only) -->\n    ${vos}`);
-const egelSheet = readFileSync(EGEL_SHEET, 'utf8').split('\n');
-const egelPose = egelSheet.find((l) => l.startsWith('<g id="pose-startled"'));
-if (!egelPose) throw new Error('pose-startled not found in characters/egel.svg');
+const fox = foxPose('ouch').replace(/^<g id="([^"]*)">/, `<g id="$1" transform="translate(${FOX.x} ${FOX.y}) scale(${S})">`);
+subj.push(`<!-- from characters/fox.svg#pose-ouch + expression-ouch (placed and scaled only) -->\n    ${fox}`);
+const hedgehogSheet = readFileSync(HEDGEHOG_SHEET, 'utf8').split('\n');
+const hedgehogPose = hedgehogSheet.find((l) => l.startsWith('<g id="pose-startled"'));
+if (!hedgehogPose) throw new Error('pose-startled not found in characters/hedgehog.svg');
 // the defs that pose uses (its shapes, clips and contact gradient), copied unchanged
-egelSheet.filter((l) => /^<path id="startled-|^<radialGradient id="egel-contact"/.test(l)).forEach((l) => defs.push(l));
-subj.push(`<!-- from characters/egel.svg#pose-startled (placed and scaled only) -->\n    ${egelPose.replace(/^<g id="pose-startled" transform="[^"]*">/, `<g id="pose-startled" transform="translate(${EGEL.x} ${EGEL.y}) scale(${S})">`)}`);
+hedgehogSheet.filter((l) => /^<path id="startled-|^<radialGradient id="hedgehog-contact"/.test(l)).forEach((l) => defs.push(l));
+subj.push(`<!-- from characters/hedgehog.svg#pose-startled (placed and scaled only) -->\n    ${hedgehogPose.replace(/^<g id="pose-startled" transform="[^"]*">/, `<g id="pose-startled" transform="translate(${HEDGEHOG.x} ${HEDGEHOG.y}) scale(${S})">`)}`);
 {
   // a tiny burst of tapered dashes around the spot where paw met spines (no lettering)
   let d = '';
@@ -112,7 +112,7 @@ fg.push(`<path d="M-10 770 C60 760 140 770 200 788 C220 795 232 804 238 812 H-10
 fg.push(`<path d="M610 770 C570 768 530 778 506 794 C500 800 498 806 498 812 H610 Z" fill="url(#fg-ground)"/>`);
 fg.push('<g id="fg-plants">');
 fg.push(`<g id="ferns-left">${fern(-24, 812, 150, -40, 32, 41, P.grassAlt)}${fern(-12, 818, 108, -66, 20, 42, P.grass)}</g>`);
-fg.push(`<path d="${tuft(VOS.x - 70, VOS.y + 8, 20, 43, 5) + tuft(EGEL.x + 70, EGEL.y + 6, 18, 44, 5) + tuft(330, 806, 28, 45, 5) + tuft(580, 804, 24, 46, 4)}" fill="${P.grass}"/>`);
+fg.push(`<path d="${tuft(FOX.x - 70, FOX.y + 8, 20, 43, 5) + tuft(HEDGEHOG.x + 70, HEDGEHOG.y + 6, 18, 44, 5) + tuft(330, 806, 28, 45, 5) + tuft(580, 804, 24, 46, 4)}" fill="${P.grass}"/>`);
 fg.push(`<g fill="${P.leafShade}"><path d="${stem(140, 800, 136, 760, 4, 2.2)}"/>${leaf(138, 782, 18, -150, 5)}</g>`);
 fg.push(flower(136, 758, 10, -8, P.rose, P.roseShade, 48, 0.8));
 fg.push('</g>');
@@ -121,7 +121,7 @@ defs.push(`<filter id="grain-f" x="0" y="0" width="200" height="200" filterUnits
 defs.push(`<pattern id="grain" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" filter="url(#grain-f)"/></pattern>`);
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <!-- Vos zoekt een vriendje: page 4. Vos touches Egel and pricks himself on the spines ("Au!"). Light from the upper right, warm late morning. The text (HTML) covers y 40-250. -->
+  <!-- Vos zoekt een vriendje: page 4. Fox touches Hedgehog and pricks himself on the spines ("Au!"). Light from the upper right, warm late morning. The text (HTML) covers y 40-250. -->
   <defs>
     ${defs.join('\n    ')}
   </defs>

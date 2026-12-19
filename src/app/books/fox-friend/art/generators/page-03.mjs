@@ -1,12 +1,12 @@
 // Generator for src/app/books/fox-friend/art/page-03.svg
 // Page 3: "'Wil jij mijn vriendje zijn?' vraagt Vos aan de steen. De steen zegt óók niks."
-// Medium shot: Vos (left of centre, facing right) talks to a big grey stone on the right. The text (HTML) sits over y 40-250.
-// Forest helpers come from forest.mjs; Vos is copied from characters/vos.svg#pose-stand.
+// Medium shot: Fox (left of centre, facing right) talks to a big grey stone on the right. The text (HTML) sits over y 40-250.
+// Forest helpers come from forest.mjs; Fox is copied from characters/fox.svg#pose-stand.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { f, tuft, stem, leaf, fern, forest } from './forest.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-03.svg', import.meta.url);
-const SHEET = new URL('../characters/vos.svg', import.meta.url);
+const SHEET = new URL('../characters/fox.svg', import.meta.url);
 
 // ── palette (style guide) ──
 const P = {
@@ -30,7 +30,7 @@ const lens = (x0, x1, y, h) => `M${f(x0)} ${f(y)} C${f(x0 + (x1 - x0) * 0.25)} $
 const midTree = (id, x, yb, w, seed) => `<g id="${id}">${trunk(x, yb, -20, w * 1.35, w * 0.85, seed, { fill: P.midTrunk, shadeColour: P.midTrunkShade, fade: 'mid-fade' })}${barkMarks(x, yb, w, seed)}<path d="${lens(x - w * 1.3, x + w * 1.1, yb + 2, 7)}" fill="${P.shadow}" opacity="0.3"/></g>`;
 
 // ── composition ──
-const VOS = { x: 244, y: 730, s: 1.16 }; // feet of Vos on the forest floor
+const FOX = { x: 244, y: 730, s: 1.16 }; // feet of Fox on the forest floor
 const HORIZON = 600; // shared with page 2 (facing page)
 const STONE = { x0: 372, x1: 578, yb: 716, tall: 1.18 };
 
@@ -61,7 +61,7 @@ bg.push('<path id="sun-shaft-thin" d="M600 150 L580 130 L520 700 L560 700 Z" fil
 // ── midground: ground, light pool, path, mid trunks, bushes, flowers, tufts ──
 const mid = [];
 defs.push(`<linearGradient id="ground-g" x1="0" y1="${HORIZON}" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundTop}"/><stop offset="1" stop-color="${P.groundLow}"/></linearGradient>`);
-defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(330 ${VOS.y - 4}) scale(260 70)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
+defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(330 ${FOX.y - 4}) scale(260 70)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
 mid.push(`<path id="ground" d="M-10 ${HORIZON + 2} C90 ${HORIZON - 6} 200 ${HORIZON - 2} 300 ${HORIZON + 2} C420 ${HORIZON + 6} 520 ${HORIZON - 4} 610 ${HORIZON} V810 H-10 Z" fill="url(#ground-g)"/>`);
 mid.push('<rect y="600" width="600" height="210" fill="url(#light-pool)"/>');
 // the worn path comes in from the spine side (page 2) and bends past the stone into the wood
@@ -81,7 +81,7 @@ mid.push(flower(62, 654, 6.5, -8, P.rose, P.roseShade, 21));
 mid.push(flower(76, 665, 5, 10, P.butter, P.butterShade, 22));
 mid.push(`<path d="${tuft(40, 700, 14, 23) + tuft(250, 646, 10, 24) + tuft(360, 700, 13, 25) + tuft(178, 760, 12, 26, 4) + tuft(316, 618, 9, 27, 4)}" fill="${P.grassLight}"/>`);
 
-// ── subject: the stone (built boulder) and Vos ──
+// ── subject: the stone (built boulder) and Fox ──
 const subj = [];
 {
   const { x0, x1, yb } = STONE;
@@ -89,7 +89,7 @@ const subj = [];
   const d = `M${x0} ${yb} C${x0 - 8} ${yb - 32} ${x0 - 2} ${yb - 74} ${x0 + 24} ${yb - 104} C${x0 + 48} ${yb - 132} ${x0 + 84} ${yb - 156} ${x0 + 124} ${yb - 172} C${x0 + 170} ${yb - 190} ${x1 - 4} ${yb - 182} ${x1 + 3} ${yb - 132} C${x1 + 7} ${yb - 100} ${x1 + 5} ${yb - 66} ${x1} ${yb - 44} C${x1 - 4} ${yb - 18} ${x1 - 10} ${yb - 4} ${x1 - 28} ${yb + 1} C${x1 - 94} ${yb + 6} ${x0 + 60} ${yb + 6} ${x0} ${yb} Z`;
   defs.push(`<path id="stone-shape" d="${d}"/><clipPath id="stone-c"><use href="#stone-shape"/></clipPath>`);
   defs.push(`<radialGradient id="stone-cast-g" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(${x0 + 30} ${yb + 2}) scale(150 18)"><stop offset="0" stop-color="${P.contact}" stop-opacity="0.5"/><stop offset="0.6" stop-color="${P.contact}" stop-opacity="0.2"/><stop offset="1" stop-color="${P.contact}" stop-opacity="0"/></radialGradient>`);
-  // drawn at its base size, then stretched upwards from the ground line so it stands about as tall as Vos
+  // drawn at its base size, then stretched upwards from the ground line so it stands about as tall as Fox
   subj.push(`<g id="stone" transform="translate(0 ${f(-yb * (STONE.tall - 1))}) scale(1 ${STONE.tall})">`);
   // cast shadow falls to the lower left (light from the upper right)
   subj.push(`<path d="M${x0 - 110} ${yb + 6} C${x0 - 70} ${yb - 12} ${x1 - 90} ${yb - 16} ${x1 - 10} ${yb - 2} C${x1 - 60} ${yb + 16} ${x0 - 50} ${yb + 22} ${x0 - 110} ${yb + 6} Z" fill="url(#stone-cast-g)"/>`);
@@ -113,10 +113,10 @@ const subj = [];
 const sheet = readFileSync(SHEET, 'utf8');
 const start = sheet.indexOf('<g id="pose-stand"');
 const end = sheet.indexOf('\n', start);
-if (start < 0 || end < 0) throw new Error('pose-stand not found in characters/vos.svg');
+if (start < 0 || end < 0) throw new Error('pose-stand not found in characters/fox.svg');
 const pose = sheet.slice(start, end).trimEnd()
-  .replace(/^<g id="pose-stand" transform="[^"]*">/, `<g id="vos" transform="translate(${VOS.x} ${VOS.y}) scale(${VOS.s})">`);
-subj.push(`<!-- from characters/vos.svg#pose-stand (placed and scaled only) -->\n    ${pose}`);
+  .replace(/^<g id="pose-stand" transform="[^"]*">/, `<g id="fox" transform="translate(${FOX.x} ${FOX.y}) scale(${FOX.s})">`);
+subj.push(`<!-- from characters/fox.svg#pose-stand (placed and scaled only) -->\n    ${pose}`);
 
 // ── foreground: darker ground band, ferns, a flower, grass at the stone's foot ──
 const fg = [];
@@ -136,7 +136,7 @@ defs.push(`<filter id="grain-f" x="0" y="0" width="200" height="200" filterUnits
 defs.push(`<pattern id="grain" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" filter="url(#grain-f)"/></pattern>`);
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <!-- Vos zoekt een vriendje: page 3. Vos asks a big grey stone to be his friend. Light from the upper right, warm late morning. The text (HTML) covers y 40-250. -->
+  <!-- Vos zoekt een vriendje: page 3. Fox asks a big grey stone to be his friend. Light from the upper right, warm late morning. The text (HTML) covers y 40-250. -->
   <defs>
     ${defs.join('\n    ')}
   </defs>

@@ -19,7 +19,7 @@ If the idea has a real child behind it ("for my daughter, who is scared of the d
 ### 2. Story directions
 Draft **three directions** that take the same idea somewhere really different: a different want, problem or kind of ending, not just different details. For each: a working title, a two- or three-sentence summary (who wants what, what goes wrong, how it ends), and what the child will feel on the last page. For the squirrel at the theme park, for example: one where she is too small for every ride and finds the one ride only she fits; one where she loses her acorn in the park and the hunt shows her every ride; one where the park closes and she has it to herself at night.
 
-Let the human pick one, combine them ("the first, but at night"), or describe their own. If none fits, ask what is missing and draft three new ones.
+Let the human pick one, combine them ("the first, but at night"), describe their own, or ask for three others (always offer that). If none fits, ask what is missing and draft three new ones.
 
 ### 3. Characters
 Work out who the characters are with [characters.md](characters.md) (*Who they are*): the cast, what the main character wants, the trait that drives the story, how they change, names. Write each one's card into the manuscript. Their look comes later, during art direction.
@@ -30,7 +30,7 @@ Draft the story beat by beat, one line per page, grouped in spreads, before any 
 Let the story set the number of pages. The length chosen in step 1 is a rough direction: never add a beat to fill a page, or squeeze or drop one to stay under a number. If the story clearly wants to be shorter or longer than planned, say so and let the human choose. Content pages are shown in spreads as 1 | 2–3 | 4–5 | …: with an even count the last page faces an endpaper, with an odd count the last two pages share a spread. Either is fine; mention it only where it matters for the ending. Point out the shape: the setup, the three tries or steps that build up, the turning point, the ending. Ask what they would change; offer alternatives for the beats that matter most (the turning point and the ending).
 
 ### 5. The text
-Draft the text in small batches (a spread or two at a time), in the voice the human wants. Before the first batch, ask about the voice with a short sample in two or three styles (e.g. plain prose, prose with a repeated line, rhyme), each two or three lines long on the first page. If the human has a book they love, ask what they love about it and use that as a guide for tone, without copying it.
+Draft the text in small batches (a spread or two at a time), in the voice the human wants. Before the first batch, ask about the voice with a short sample in two or three styles (e.g. plain prose, prose with a repeated line, rhyme), each two or three lines long on the first page, plus "show me others". If the human has a book they love, ask what they love about it and use that as a guide for tone, without copying it.
 
 For each batch:
 - Give your draft, and for the lines that matter most (the first line, a refrain, the last line) give two or three alternatives to choose from.
@@ -43,7 +43,7 @@ Once all text is there, read the whole story back as it will appear, spread by s
 Draft a description for every page from the agreed text and page plan: what is shown, who is there, where, and the moment (a gesture, an expression), plus anything the text leaves to the picture (see *Words and pictures* below). Show them per spread and let the human change or approve them. Ask about anything you'd otherwise have to guess.
 
 ### 7. Title
-If the working title is not yet final, offer three to five titles with a line on what each promises, and let the human choose or write their own.
+If the working title is not yet final, offer three to five titles with a line on what each promises, plus "show me others", and let the human choose or write their own.
 
 Then go to step 2 of the skill: approval of the whole manuscript.
 

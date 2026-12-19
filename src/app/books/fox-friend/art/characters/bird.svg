@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900">
-  <!-- Vogel model sheet. Light from the upper right. Drawn at base scale (Vos's head is about 120 units wide at base scale,
-       Vogel about 100 units from beak to tail tip); shown here at 2.2x (poses) and 3.6x (expressions).
+  <!-- Bird model sheet. Light from the upper right. Drawn at base scale (Fox's head is about 120 units wide at base scale,
+       Bird about 100 units from beak to tail tip); shown here at 2.2x (poses) and 3.6x (expressions).
        Colours: body #5f8fb0 / shadow #46708f, breast #f1cf6e / shadow #c99a5e, beak and legs #3d2b35 (beak top #5c4a58),
        eyes #2e2a38 with a #fbf4e6 highlight, feather edges #2e2a38 at 30 %. Shadow crescent shift (2 -3.5) in world space. -->
   <defs>

@@ -30,7 +30,7 @@ Craft that applies whatever the style. The style guide picks *which* options a b
 ## 2. Characters for young children
 
 - **Proportions:** big head (one half to one third of the body height), compact body, small hands and feet. Eyes sit low on the face, with a lot of forehead.
-- **Readable at a glance:** each character has one or two strong identifying shapes (the fox's tail and pointed ears, the hare's long ears) and a limited palette of its own.
+- **Readable at a glance:** each character has one or two strong identifying shapes (a bushy tail and pointed ears, or long ears) and a limited palette of its own.
 - **Expression** comes from brows, the shape of the eyes, the mouth and head tilt together. A mouth change alone is weak. Keep a small, consistent set from the model sheet.
 - **Gesture:** a pose has a line of action (a C or S curve through the body) and visible weight: which foot carries it, where the body leans. Stiff, upright, symmetric poses look dead.
 - **Contact shadow:** a soft, dark, flattened shape under feet and objects that touch the ground. Without it, things float.

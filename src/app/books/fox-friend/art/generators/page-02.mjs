@@ -1,14 +1,14 @@
 // Generator for src/app/books/fox-friend/art/page-02.svg
 // Page 2: "'Wil jij mijn vriendje zijn?' vraagt Vos aan de boom. De boom zegt niks."
-// Medium shot from a low angle: Vos (left third, facing right) looks hopefully up at one big beech whose low branch
+// Medium shot from a low angle: Fox (left third, facing right) looks hopefully up at one big beech whose low branch
 // arches over him. The trunk dissolves into the haze above the branch, so the text card (y 40-250) stays calm.
-// Facing page 3 (the stone): horizon at y 600, same morning key, Vos facing right; the spine side (right edge) stays quiet.
-// Forest helpers come from forest.mjs; Vos is copied from characters/vos.svg#pose-look-up at generation time.
+// Facing page 3 (the stone): horizon at y 600, same morning key, Fox facing right; the spine side (right edge) stays quiet.
+// Forest helpers come from forest.mjs; Fox is copied from characters/fox.svg#pose-look-up at generation time.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { f, rng, tuft, stem, leaf, fern, forest } from './forest.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-02.svg', import.meta.url);
-const SHEET = new URL('../characters/vos.svg', import.meta.url);
+const SHEET = new URL('../characters/fox.svg', import.meta.url);
 
 // ── palette (style guide) ──
 const P = {
@@ -97,7 +97,7 @@ function spray(id, x, y, ang, len, seed, c = {}) {
 }
 
 // ── composition ──
-const VOS = { x: 196, y: 734, s: 1.3 }; // feet of Vos on the forest floor
+const FOX = { x: 196, y: 734, s: 1.3 }; // feet of Fox on the forest floor
 const HORIZON = 600; // shared with page 3
 const TREE = { x: 452, yBase: 716, w: 118, wTop: 78, lean: -16 }; // the big beech (trunk 86-118 wide)
 const BR = { p0: [422, 404], p1: [320, 326], p2: [190, 308] }; // the low branch (trunk to tip)
@@ -130,7 +130,7 @@ bg.push('<path id="sun-shaft-thin" d="M600 60 L578 40 L470 640 L500 640 Z" fill=
 // ── midground: ground, light pool, path, mid trunks, bushes, flowers, tufts ──
 const mid = [];
 defs.push(`<linearGradient id="ground-g" x1="0" y1="${HORIZON}" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundTop}"/><stop offset="1" stop-color="${P.groundLow}"/></linearGradient>`);
-defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(${VOS.x + 10} ${VOS.y - 4}) scale(230 64)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
+defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(${FOX.x + 10} ${FOX.y - 4}) scale(230 64)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
 mid.push(`<path id="ground" d="M-10 ${HORIZON + 2} C90 ${HORIZON - 6} 210 ${HORIZON - 4} 310 ${HORIZON} C420 ${HORIZON + 5} 520 ${HORIZON - 4} 610 ${HORIZON} V810 H-10 Z" fill="url(#ground-g)"/>`);
 mid.push('<rect y="600" width="600" height="210" fill="url(#light-pool)"/>');
 mid.push(`<path id="path" d="M150 812 C176 780 230 762 300 750 C350 742 352 724 318 706 C290 690 252 662 236 626 L250 626 C270 658 312 684 344 700 C384 722 376 752 322 768 C262 786 220 800 204 812 Z" fill="${P.groundLight}" opacity="0.55"/>`);
@@ -150,7 +150,7 @@ mid.push(flower(134, 659, 5, 10, P.butter, P.butterShade, 2));
 mid.push(flower(557, 673, 5.5, 6, P.rose, P.roseShade, 3));
 mid.push(`<path d="${tuft(40, 700, 15, 3) + tuft(220, 652, 10, 4) + tuft(300, 690, 13, 5) + tuft(520, 688, 15, 6) + tuft(170, 640, 9, 15, 4) + tuft(80, 770, 13, 16, 4)}" fill="${P.grassLight}"/>`);
 
-// ── subject: the big beech (behind) and Vos (front) ──
+// ── subject: the big beech (behind) and Fox (front) ──
 const subj = [];
 defs.push(`<linearGradient id="near-fade" x1="0" y1="0" x2="0" y2="470" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.haze}"/><stop offset="0.36" stop-color="${P.haze}" stop-opacity="0.97"/><stop offset="0.56" stop-color="${P.haze}" stop-opacity="0.82"/><stop offset="0.74" stop-color="${P.haze}" stop-opacity="0.35"/><stop offset="1" stop-color="${P.haze}" stop-opacity="0"/></linearGradient>`);
 defs.push(`<radialGradient id="tree-ao" cx="0" cy="0" r="1" gradientTransform="translate(${TREE.x - 30} ${TREE.yBase + 2}) scale(150 16)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.contact}" stop-opacity="0.5"/><stop offset="0.6" stop-color="${P.contact}" stop-opacity="0.22"/><stop offset="1" stop-color="${P.contact}" stop-opacity="0"/></radialGradient>`);
@@ -209,14 +209,14 @@ defs.push(`<radialGradient id="tree-ao" cx="0" cy="0" r="1" gradientTransform="t
   subj.push(`<g id="big-tree">${g.join('')}</g>`);
 }
 
-// Vos, copied from the approved model sheet (pose group unchanged except for its transform)
+// Fox, copied from the approved model sheet (pose group unchanged except for its transform)
 const sheet = readFileSync(SHEET, 'utf8');
 const start = sheet.indexOf('<g id="pose-look-up"');
 const end = sheet.indexOf('\n', start);
-if (start < 0 || end < 0) throw new Error('pose-look-up not found in characters/vos.svg');
+if (start < 0 || end < 0) throw new Error('pose-look-up not found in characters/fox.svg');
 const pose = sheet.slice(start, end).trimEnd()
-  .replace(/^<g id="pose-look-up" transform="[^"]*">/, `<g id="vos" transform="translate(${VOS.x} ${VOS.y}) scale(${VOS.s})">`);
-subj.push(`<!-- from characters/vos.svg#pose-look-up (placed and scaled only) -->\n    ${pose}`);
+  .replace(/^<g id="pose-look-up" transform="[^"]*">/, `<g id="fox" transform="translate(${FOX.x} ${FOX.y}) scale(${FOX.s})">`);
+subj.push(`<!-- from characters/fox.svg#pose-look-up (placed and scaled only) -->\n    ${pose}`);
 
 // ── foreground: darker ground band, ferns at the tree roots and bottom left, a flower ──
 const fg = [];

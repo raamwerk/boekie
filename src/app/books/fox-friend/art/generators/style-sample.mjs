@@ -165,71 +165,71 @@ function form(id, base, shade, light, sh = [4, -9], li = [-2.5, 3]) {
 }
 const mul = (d, o = 0.4) => `<path d="${d}" fill="${P.shadow}" opacity="${o}" style="mix-blend-mode:multiply"/>`;
 
-// ── Vos ──
+// ── Fox ──
 // crescent = the part of a shape not covered by itself shifted towards the light (lower-left side)
 const crescent = (id, dx, dy) => `${SHAPES[id]} ${shift(SHAPES[id], dx, dy)}`;
-function vos() {
-  shape('vos-tail', 'M-62 -96 C-90 -106 -120 -104 -140 -122 C-152 -132 -158 -146 -164 -158 C-166 -162 -168 -165 -171 -168 C-182 -150 -184 -124 -172 -100 C-158 -74 -120 -58 -90 -60 C-78 -60 -68 -64 -62 -70 Z');
-  shape('vos-body', 'M54 -136 C64 -120 66 -96 60 -64 C56 -50 46 -42 32 -42 C16 -44 0 -50 -16 -46 C-32 -42 -54 -46 -62 -60 C-68 -72 -66 -94 -50 -104 C-38 -110 -20 -108 -4 -110 C8 -112 14 -118 20 -130 C28 -144 46 -146 54 -136 Z');
-  shape('vos-legs', 'M22 -70 C34 -64 40 -46 38 -22 C37 -12 39 -6 43 -4 C49 -2 51 3 44 4 L29 4 C23 4 22 0 23 -6 C25 -22 20 -44 8 -60 Z M-50 -80 C-38 -66 -34 -48 -36 -30 C-36 -18 -35 -8 -31 -3 C-27 1 -27 4 -34 4 L-48 4 C-52 4 -53 -2 -51 -8 C-49 -18 -50 -34 -52 -50 C-53 -62 -52 -72 -50 -80 Z');
-  shape('vos-head', 'M50 -197 C70 -198 88 -190 98 -174 C106 -166 120 -162 129 -157 C135 -154 135 -146 128 -144 C120 -142 110 -140 102 -136 C96 -130 88 -125 80 -123 C78 -124 76 -125 74 -126 C68 -120 58 -118 50 -119 C48 -121 46 -122 44 -123 C32 -124 20 -132 16 -146 C11 -162 18 -180 30 -190 C36 -195 43 -197 50 -197 Z');
-  shape('vos-mask', 'M131 -157 C118 -159 104 -158 94 -154 C84 -150 76 -146 66 -142 C54 -138 40 -136 24 -139 L10 -110 L140 -110 L140 -160 Z');
-  shape('vos-ear', 'M24 -178 C18 -200 20 -222 30 -242 C44 -228 56 -210 62 -192 Z');
+function fox() {
+  shape('fox-tail', 'M-62 -96 C-90 -106 -120 -104 -140 -122 C-152 -132 -158 -146 -164 -158 C-166 -162 -168 -165 -171 -168 C-182 -150 -184 -124 -172 -100 C-158 -74 -120 -58 -90 -60 C-78 -60 -68 -64 -62 -70 Z');
+  shape('fox-body', 'M54 -136 C64 -120 66 -96 60 -64 C56 -50 46 -42 32 -42 C16 -44 0 -50 -16 -46 C-32 -42 -54 -46 -62 -60 C-68 -72 -66 -94 -50 -104 C-38 -110 -20 -108 -4 -110 C8 -112 14 -118 20 -130 C28 -144 46 -146 54 -136 Z');
+  shape('fox-legs', 'M22 -70 C34 -64 40 -46 38 -22 C37 -12 39 -6 43 -4 C49 -2 51 3 44 4 L29 4 C23 4 22 0 23 -6 C25 -22 20 -44 8 -60 Z M-50 -80 C-38 -66 -34 -48 -36 -30 C-36 -18 -35 -8 -31 -3 C-27 1 -27 4 -34 4 L-48 4 C-52 4 -53 -2 -51 -8 C-49 -18 -50 -34 -52 -50 C-53 -62 -52 -72 -50 -80 Z');
+  shape('fox-head', 'M50 -197 C70 -198 88 -190 98 -174 C106 -166 120 -162 129 -157 C135 -154 135 -146 128 -144 C120 -142 110 -140 102 -136 C96 -130 88 -125 80 -123 C78 -124 76 -125 74 -126 C68 -120 58 -118 50 -119 C48 -121 46 -122 44 -123 C32 -124 20 -132 16 -146 C11 -162 18 -180 30 -190 C36 -195 43 -197 50 -197 Z');
+  shape('fox-mask', 'M131 -157 C118 -159 104 -158 94 -154 C84 -150 76 -146 66 -142 C54 -138 40 -136 24 -139 L10 -110 L140 -110 L140 -160 Z');
+  shape('fox-ear', 'M24 -178 C18 -200 20 -222 30 -242 C44 -228 56 -210 62 -192 Z');
   const sock = 'M-90 -26 C-40 -32 40 -32 130 -24 V10 H-90 Z';
   return `
-      <g id="vos-far-legs" transform="translate(16 -5)">
-        <use href="#vos-legs" fill="${P.foxShade}"/>
-        <path d="${sock}" fill="${P.dark}" clip-path="url(#vos-legs-clip)"/>
+      <g id="fox-far-legs" transform="translate(16 -5)">
+        <use href="#fox-legs" fill="${P.foxShade}"/>
+        <path d="${sock}" fill="${P.dark}" clip-path="url(#fox-legs-clip)"/>
       </g>
-      <g id="vos-legs-near">
-        <use href="#vos-legs" fill="${P.fox}"/>
-        <g clip-path="url(#vos-legs-clip)">
-          <path d="${crescent('vos-legs', 5, -1)}" fill-rule="evenodd" fill="${P.foxShade}"/>
+      <g id="fox-legs-near">
+        <use href="#fox-legs" fill="${P.fox}"/>
+        <g clip-path="url(#fox-legs-clip)">
+          <path d="${crescent('fox-legs', 5, -1)}" fill-rule="evenodd" fill="${P.foxShade}"/>
           <path d="${sock}" fill="${P.foxDark}"/>
         </g>
       </g>
-      <g id="vos-tail-group" transform="translate(10 0)">
-        <use href="#vos-tail" fill="${P.fox}"/>
-        <g clip-path="url(#vos-tail-clip)">
-          <path d="${crescent('vos-tail', 5, -11)}" fill-rule="evenodd" fill="${P.foxShade}"/>
+      <g id="fox-tail-group" transform="translate(10 0)">
+        <use href="#fox-tail" fill="${P.fox}"/>
+        <g clip-path="url(#fox-tail-clip)">
+          <path d="${crescent('fox-tail', 5, -11)}" fill-rule="evenodd" fill="${P.foxShade}"/>
           <path d="M-62 -98 C-90 -108 -118 -108 -138 -124 C-118 -110 -92 -102 -62 -92 Z" fill="${P.foxLight}"/>
           <path d="M-150 -136 C-154 -132 -156 -130 -160 -129 C-164 -130 -168 -128 -171 -125 C-175 -125 -179 -124 -183 -122 L-200 -122 L-200 -200 L-140 -200 Z" fill="${P.cream}"/>
           <path d="M-183 -122 C-179 -124 -175 -125 -171 -125 L-175 -117 C-178 -117 -181 -116 -184 -115 Z" fill="${P.creamShade}"/>
         </g>
       </g>
-      <g id="vos-body-group">
-        <use href="#vos-body" fill="${P.fox}"/>
-        <g clip-path="url(#vos-body-clip)">
-          <path d="${crescent('vos-body', 3, -8)}" fill-rule="evenodd" fill="${P.foxShade}"/>
+      <g id="fox-body-group">
+        <use href="#fox-body" fill="${P.fox}"/>
+        <g clip-path="url(#fox-body-clip)">
+          <path d="${crescent('fox-body', 3, -8)}" fill-rule="evenodd" fill="${P.foxShade}"/>
           <path d="M-34 -102 C-14 -90 -10 -66 -22 -46 C-17 -66 -20 -86 -34 -102 Z" fill="${P.foxShade}" opacity="0.8"/>
           <path d="M40 -140 C58 -130 66 -100 60 -70 C50 -76 40 -88 34 -100 C30 -110 30 -130 40 -140 Z" fill="${P.cream}"/>
         </g>
       </g>
-      <g id="vos-ear-far">
+      <g id="fox-ear-far">
         <path d="M76 -192 C84 -208 96 -224 108 -234 C112 -216 110 -198 100 -182 Z" fill="${P.foxShade}"/>
         <path d="M84 -194 C90 -206 98 -218 106 -228 C106 -212 104 -200 98 -186 Z" fill="${P.foxDark}" opacity="0.55"/>
         <path d="M96 -220 C100 -226 104 -230 108 -234 C110 -226 110 -218 108 -212 Z" fill="${P.foxDark}"/>
       </g>
-      <g id="vos-ear-near">
-        <use href="#vos-ear" fill="${P.fox}"/>
-        <g clip-path="url(#vos-ear-clip)">
+      <g id="fox-ear-near">
+        <use href="#fox-ear" fill="${P.fox}"/>
+        <g clip-path="url(#fox-ear-clip)">
           <path d="M10 -226 C22 -230 34 -230 46 -224 L46 -250 L10 -250 Z" fill="${P.foxDark}"/>
         </g>
         <path d="M29 -182 C26 -198 27 -214 33 -226 C41 -216 47 -204 51 -192 Z" fill="${P.foxDark}"/>
         <path d="M32 -184 C31 -198 32 -208 35 -216 C40 -208 44 -200 46 -192 Z" fill="${P.creamShade}"/>
       </g>
-      <g id="vos-head-group">
-        <use href="#vos-head" fill="${P.fox}"/>
-        <g clip-path="url(#vos-head-clip)">
+      <g id="fox-head-group">
+        <use href="#fox-head" fill="${P.fox}"/>
+        <g clip-path="url(#fox-head-clip)">
           <path d="M54 -196 C74 -197 90 -188 99 -173 C86 -183 72 -190 54 -196 Z" fill="${P.foxLight}"/>
-          <path d="${crescent('vos-head', 4, -7)}" fill-rule="evenodd" fill="${P.foxShade}"/>
-          <use href="#vos-mask" fill="${P.cream}"/>
-          <path d="${crescent('vos-head', 2, -3)}" fill-rule="evenodd" fill="${P.creamShade}" clip-path="url(#vos-mask-clip)"/>
+          <path d="${crescent('fox-head', 4, -7)}" fill-rule="evenodd" fill="${P.foxShade}"/>
+          <use href="#fox-mask" fill="${P.cream}"/>
+          <path d="${crescent('fox-head', 2, -3)}" fill-rule="evenodd" fill="${P.creamShade}" clip-path="url(#fox-mask-clip)"/>
         </g>
-        <path id="vos-nose" d="M126 -160 C131 -162 137 -160 137 -155 C137 -151 133 -150 129 -151 C125 -152 124 -158 126 -160 Z" fill="${P.dark}"/>
+        <path id="fox-nose" d="M126 -160 C131 -162 137 -160 137 -155 C137 -151 133 -150 129 -151 C125 -152 124 -158 126 -160 Z" fill="${P.dark}"/>
         <path d="M112 -146 C115 -143 119 -143 122 -145" fill="none" stroke="${P.foxDark}" stroke-width="1.6" stroke-linecap="round"/>
-        <path id="vos-eye-near" d="M70 -168 C70 -175 78 -178 82 -172 C85 -167 82 -159 76 -159 C72 -159 70 -163 70 -168 Z" fill="${P.dark}"/>
-        <path id="vos-eye-far" d="M104 -172 C104 -177 109 -178 110 -173 C111 -169 109 -165 106 -165 C104 -165 103 -169 104 -172 Z" fill="${P.dark}"/>
+        <path id="fox-eye-near" d="M70 -168 C70 -175 78 -178 82 -172 C85 -167 82 -159 76 -159 C72 -159 70 -163 70 -168 Z" fill="${P.dark}"/>
+        <path id="fox-eye-far" d="M104 -172 C104 -177 109 -178 110 -173 C111 -169 109 -165 106 -165 C104 -165 103 -169 104 -172 Z" fill="${P.dark}"/>
         <path d="M76 -171 C77 -173 80 -173 80 -170 C80 -168 77 -168 76 -171 Z" fill="${P.light}"/>
         <path d="M106.5 -173 C107 -174.5 109 -174.5 109 -172.5 C109 -171 107 -171 106.5 -173 Z" fill="${P.light}"/>
         <path d="M66 -183 C70 -187 78 -188 84 -185" fill="none" stroke="${P.foxShade}" stroke-width="2" stroke-linecap="round"/>
@@ -318,8 +318,8 @@ mid.push(flower(96, 621, 6, 6, P.rose, P.roseShade, 3));
 mid.push(`<path d="${tuft(60, 650, 18, 3) + tuft(250, 610, 12, 4) + tuft(410, 650, 16, 5) + tuft(570, 640, 20, 6) + tuft(330, 640, 10, 15, 4) + tuft(200, 690, 12, 16, 4)}" fill="${P.grassLight}"/>`);
 
 defs.push(`<radialGradient id="contact" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(268 708) scale(170 16)"><stop offset="0" stop-color="#3a3350" stop-opacity="0.55"/><stop offset="0.55" stop-color="#3a3350" stop-opacity="0.22"/><stop offset="1" stop-color="#3a3350" stop-opacity="0"/></radialGradient>`);
-const subject = `<path id="vos-contact-shadow" d="M98 708 C98 697 438 697 438 708 C438 719 98 719 98 708 Z" fill="url(#contact)"/>
-    <g id="vos" transform="translate(292 706) scale(1.22)">${vos()}
+const subject = `<path id="fox-contact-shadow" d="M98 708 C98 697 438 697 438 708 C438 719 98 719 98 708 Z" fill="url(#contact)"/>
+    <g id="fox" transform="translate(292 706) scale(1.22)">${fox()}
     </g>`;
 
 defs.push(`<linearGradient id="fg-ground" x1="0" y1="730" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7f8a60"/><stop offset="1" stop-color="#5f7458"/></linearGradient>`);

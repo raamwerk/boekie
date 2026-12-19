@@ -1,7 +1,7 @@
-// Generator for characters/egel.svg (Vos zoekt een vriendje). Run: node egel-gen.mjs <out.svg>
+// Generator for characters/hedgehog.svg (Vos zoekt een vriendje). Run: node hedgehog-gen.mjs <out.svg>
 import { writeFileSync } from 'node:fs';
 
-const OUT = process.argv[2] ?? new URL('../characters/egel.svg', import.meta.url);
+const OUT = process.argv[2] ?? new URL('../characters/hedgehog.svg', import.meta.url);
 const C = {
   dark: '#5c4a58', base: '#8a6f5e', light: '#ad8f78', tip: '#d8bf9e',
   face: '#e9d3b8', faceSh: '#c7adab', toe: '#3d2b35', eye: '#2e2a38', hi: '#fbf4e6', blush: '#e48f8a',
@@ -111,14 +111,14 @@ function crescent(d, dx, dy, fill, clip, extra = '') {
 const defs = [];
 function def(id, d) { defs.push(`<path id="${id}" d="${d}"/><clipPath id="${id}-c"><use href="#${id}"/></clipPath>`); }
 
-function egel(o) {
+function hedgehog(o) {
   const k = o.key;
   def(`${k}-coat`, o.coat);
   def(`${k}-face`, o.face);
   def(`${k}-body`, o.body);
   def(`${k}-legs`, o.legsNear);
   let s = '';
-  if (o.contact) s += `<path d="${o.contact}" fill="url(#egel-contact)"/>`;
+  if (o.contact) s += `<path d="${o.contact}" fill="url(#hedgehog-contact)"/>`;
   // far legs
   s += `<path d="${o.legsFar}" fill="${C.dark}"/>`;
   s += `<path d="${o.toesFar}" fill="${C.toe}"/>`;
@@ -248,18 +248,18 @@ const startled = {
 
 const W = 900, H = 250, EX1 = 505, EX2 = 755, EXS = 2.3;
 const body = [
-  `<g id="pose-walk" transform="translate(110 200)"><g id="egel-walk">${egel(walk)}</g></g>`,
-  `<g id="pose-startled" transform="translate(275 200)"><g id="egel-startled">${egel(startled)}</g></g>`,
+  `<g id="pose-walk" transform="translate(110 200)"><g id="hedgehog-walk">${hedgehog(walk)}</g></g>`,
+  `<g id="pose-startled" transform="translate(275 200)"><g id="hedgehog-startled">${hedgehog(startled)}</g></g>`,
   // expressions: the pose heads at 2.6x (eye at the local origin), cropped to a soft rounded frame
-  `<g id="expression-calm" transform="translate(${EX1} 150) scale(${EXS})"><g clip-path="url(#ex-crop)"><use href="#egel-walk" transform="translate(34 34)"/></g></g>`,
-  `<g id="expression-startled" transform="translate(${EX2} 150) scale(${EXS})"><g clip-path="url(#ex-crop)"><use href="#egel-startled" transform="translate(30 38)"/></g></g>`,
+  `<g id="expression-calm" transform="translate(${EX1} 150) scale(${EXS})"><g clip-path="url(#ex-crop)"><use href="#hedgehog-walk" transform="translate(34 34)"/></g></g>`,
+  `<g id="expression-startled" transform="translate(${EX2} 150) scale(${EXS})"><g clip-path="url(#ex-crop)"><use href="#hedgehog-startled" transform="translate(30 38)"/></g></g>`,
 ].join('\n');
 
-defs.push(`<radialGradient id="egel-contact" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-4 0) scale(54 6)"><stop offset="0" stop-color="${C.shadow}" stop-opacity="0.55"/><stop offset="0.55" stop-color="${C.shadow}" stop-opacity="0.22"/><stop offset="1" stop-color="${C.shadow}" stop-opacity="0"/></radialGradient>`);
+defs.push(`<radialGradient id="hedgehog-contact" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(-4 0) scale(54 6)"><stop offset="0" stop-color="${C.shadow}" stop-opacity="0.55"/><stop offset="0.55" stop-color="${C.shadow}" stop-opacity="0.22"/><stop offset="1" stop-color="${C.shadow}" stop-opacity="0"/></radialGradient>`);
 defs.push(`<clipPath id="ex-crop"><path d="M-36 -30 C-34 -58 6 -76 40 -66 C54 -54 58 0 50 14 C30 24 -18 24 -32 14 C-40 2 -40 -20 -36 -30Z"/></clipPath>`);
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
-<!-- Egel, model sheet (Vos zoekt een vriendje). Same base scale as Vos in the style sample (Vos ~242 units to the ear tips at scale 1; Egel ~80, a third). Light from the upper right. Poses face left. -->
+<!-- Hedgehog, model sheet (Vos zoekt een vriendje). Same base scale as Fox in the style sample (Fox ~242 units to the ear tips at scale 1; Hedgehog ~80, a third). Light from the upper right. Poses face left. -->
 <defs>
 ${defs.join('\n')}
 </defs>

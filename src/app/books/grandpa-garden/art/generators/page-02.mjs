@@ -1,12 +1,12 @@
 // Builds page-02.svg: "Twee handen leggen een piepklein zaadje in een kuiltje in de aarde."
 // A close-up of the dug bed: the soil fills the lower two thirds, a small hole sits near the left third, the child's
-// small hand (striped sleeve, from the left) lays the seed in it and opa's big hand (orange-red cuff, from the right)
+// small hand (striped sleeve, from the left) lays the seed in it and grandpa's big hand (orange-red cuff, from the right)
 // steadies the soil beside it. Text sits at the top (y 40-260) on light sky.
 // Run: node src/app/books/grandpa-garden/art/generators/page-02.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
 import { Crayon, r, rng, smooth, roundForm, tube, windTubeWay, waxFilter, paperDefs, paperBase, paper } from './crayon.mjs';
-import { opaHand } from './opa.mjs';
+import { grandpaHand } from './grandpa.mjs';
 import { sunflower } from './sunflower.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-02.svg', import.meta.url);
@@ -21,9 +21,9 @@ c.defs.push(
 // ---------- key points ----------
 const HOLE = [250, 598]; // centre of the hole's opening
 const SEED = [242, 560]; // the seed, pinched by the child just above the hole
-const OPA = [340, 596]; // opa's fingertips on the soil at the hole's right rim (opaHand origin)
-const OPA_SIZE = 4;
-const OPA_ANGLE = 230; // fingers down-left, the arm comes in from the upper right (below the text zone)
+const GRANDPA = [340, 596]; // grandpa's fingertips on the soil at the hole's right rim (grandpaHand origin)
+const GRANDPA_SIZE = 4;
+const GRANDPA_ANGLE = 230; // fingers down-left, the arm comes in from the upper right (below the text zone)
 const DEG = Math.PI / 180;
 const add = ([x, y], [dx, dy]) => [x + dx, y + dy];
 const mul = ([x, y], k) => [x * k, y * k];
@@ -145,14 +145,14 @@ mid.push(
 );
 
 // cast shadows of the arms on the soil (light from the upper left: they fall to the lower right)
-const back = [-Math.sin(OPA_ANGLE * DEG), Math.cos(OPA_ANGLE * DEG)];
-const opaAt = (k, lift) => add(add(OPA, mul(back, k)), [lift * 0.35, lift * 0.8]);
+const back = [-Math.sin(GRANDPA_ANGLE * DEG), Math.cos(GRANDPA_ANGLE * DEG)];
+const grandpaAt = (k, lift) => add(add(GRANDPA, mul(back, k)), [lift * 0.35, lift * 0.8]);
 mid.push(
-  cast(tube([opaAt(-4, 0), opaAt(60, 14), opaAt(160, 34), opaAt(420, 60)], [20, 56, 64, 92]), 0.42),
-  c.contact(OPA[0] - 2, OPA[1] + 4, 20, 6, C.contact, 0.5),
+  cast(tube([grandpaAt(-4, 0), grandpaAt(60, 14), grandpaAt(160, 34), grandpaAt(420, 60)], [20, 56, 64, 92]), 0.42),
+  c.contact(GRANDPA[0] - 2, GRANDPA[1] + 4, 20, 6, C.contact, 0.5),
 );
 
-// ---------- subject: the child's hand with the seed, opa's hand ----------
+// ---------- subject: the child's hand with the seed, grandpa's hand ----------
 // The child's hand at close-up size: the child's construction (arm and hand one form, short striped sleeve) and
 // colours from child.mjs, drawn at real size so the strokes keep the book's scale.
 function childHand() {
@@ -212,7 +212,7 @@ const child = childHand();
 mid.push(cast(tube([add(child.E, [20, 46]), add(child.W, [18, 40]), add(SEED, [12, 34])], [40, 34, 20]), 0.32));
 
 const subject = [
-  `<!-- from characters/opa.svg#hand-place (seed: false) --><g transform="translate(${OPA[0]} ${OPA[1]})">${opaHand('place', { id: 'opa-hand', crayon: c, size: OPA_SIZE, angle: OPA_ANGLE, seed: false })}</g>`,
+  `<!-- from characters/grandpa.svg#hand-place (seed: false) --><g transform="translate(${GRANDPA[0]} ${GRANDPA[1]})">${grandpaHand('place', { id: 'grandpa-hand', crayon: c, size: GRANDPA_SIZE, angle: GRANDPA_ANGLE, seed: false })}</g>`,
   `<!-- the child's hand: drawn at close-up size from characters/child.svg (construction and colours) -->${child.svg}`,
 ];
 

@@ -22,7 +22,7 @@ Bounds are at scale 1, relative to the origin (x to the right, y down; negative 
 
 Bounds include Bézier control points and leave out the contact shadow (about ±50 × 6 at y 0). With `facing: 'left'`, mirror the x range.
 
-- **Size:** about 270–290 from the soles to the top of the hair at scale 1, plus about 20 for the cowlick; head about 105. Opa is about 1.6 × the child: place both at the same scale on shared pages.
+- **Size:** about 270–290 from the soles to the top of the hair at scale 1, plus about 20 for the cowlick; head about 105. Grandpa is about 1.6 × the child: place both at the same scale on shared pages.
 - **Scales:** page 1 about 0.8–0.9; page 5 about 1.1–1.2; page 7 and the cover about 0.8; page 8 about 1.0. Page 2: draw the hands at full size on the page rather than scaling a pose up.
 - **Code worth reusing** (in `child.mjs`): `elbowFor` (aims a hand at a point) and `compact()` (whole-unit path data, which saves a lot of bytes). `windTubeWay` (consistent winding for merged forms) is in `crayon.mjs`.
 
@@ -30,9 +30,9 @@ Bounds include Bézier control points and leave out the contact shadow (about ±
 
 Arm and hand are always **one merged form**: `c.form(armTube + hand + fingers + thumb, { ...skin, merged: true })` from `crayon.mjs`. Every part must wind like `tube()` (use `windTubeWay` for hand outlines). The outline then only shows along the outside of the silhouette (each stroke is masked to its own outer band), so there are no seams at the wrist or round the fingers. Fingers, a thumb in front of the palm and knuckles are suggested inside with light `skinLine` pencil lines (`extra`, opacity about 0.5–0.6), never with separately outlined pieces. A cuff or sleeve may overlap the top of the forearm. Any new hand (a page drawing one at close-up size) follows the same rule.
 
-## Opa
+## Grandpa
 
-- **Use:** `opaPose(pose, { expression, facing, id, crayon })` from `../generators/opa.mjs`. Without `crayon` it returns a self-contained group with its own `<defs>` (about 45–49 KB); pass the page's `Crayon` (`crayon: c`) to put the defs in the page's `<defs>` and share its stroke patterns (recommended, saves about 10 KB per use). Place it with a wrapping `<g transform="translate(x y) scale(s)">`. Mark it `<!-- from characters/opa.svg#pose-<pose> + expression-<expression> -->`. Pass `id` when opa appears twice in one file.
+- **Use:** `grandpaPose(pose, { expression, facing, id, crayon })` from `../generators/grandpa.mjs`. Without `crayon` it returns a self-contained group with its own `<defs>` (about 45–49 KB); pass the page's `Crayon` (`crayon: c`) to put the defs in the page's `<defs>` and share its stroke patterns (recommended, saves about 10 KB per use). Place it with a wrapping `<g transform="translate(x y) scale(s)">`. Mark it `<!-- from characters/grandpa.svg#pose-<pose> + expression-<expression> -->`. Pass `id` when grandpa appears twice in one file.
 - **Origin:** at the feet, on the ground (y = 0). The hatched contact shadow is included. In `sit` the origin is still at the feet; the seat top of the bench is at y = -110 (the page draws the bench, seat top through y = -110, under his hips from about x = -60 to 70).
 - **Facing:** right (three-quarter view). `facing: 'left'` mirrors the geometry before shading, so the light stays upper left; never flip with a negative `scale()`. Page 1: `wave` with `facing: 'left'` (he waves towards the child coming from the left). Page 7 and the cover: `look-up`, facing right. Page 8: `sit`, facing right or left towards the child.
 - **Expressions:** `smile` (crinkled happy eyes behind the glasses, moustache ends lifted, small open smile), `proud` (open eyes looking up, raised brows, open smile), `chewing` (closed content eyes, lopsided moustache, closed chewing mouth, puffed cheek). Any expression fits any pose; the head keeps the pose's tilt.
@@ -45,10 +45,10 @@ Arm and hand are always **one merged form**: `c.form(armTube + hand + fingers + 
 
 Bounds include Bézier control points, so they are a little generous. With `facing: 'left'`, mirror the x range.
 
-- **Close-up hand (page 2):** `opaHand('place', { size, angle, facing, seed, id, crayon })`: opa's forearm with the rolled orange-red cuff and sleeve, thumb and index finger pinching a striped seed. Origin: the seed (put it on the hole). `angle` is the direction of the fingers (degrees clockwise from up; default 222 = down-left), so the arm comes in from the upper right; `facing: 'left'` brings it from the upper left. Draw at the size the page needs with `size` instead of scaling the group (keeps the stroke scale): `size: 4` (default, hand about 150 long) has bounds -29..353, -444..13; `size: 3` has -22..265, -333..10. The sleeve end is not finished: let it run off the page edge. `seed: false` leaves the seed out (for a hand that only steadies the soil).
-- **Size:** 430 units tall at scale 1 including the hat (head about 90, hat brim about 175 wide). The child (270) is about 0.63 of opa; the bird about a tenth; the sunflower in bloom (480–520) is taller than opa at the same scale.
-- **Scales:** 0.8–1.3 like every character. Use the same scale for opa, the child and the sunflower on a page: page 1 about 0.85–0.95, the cover and page 7 about 0.75–0.85, page 8 about 1.0–1.1.
-- **Sheet:** poses at scale 1, head close-ups at 1.5 (they reuse the pose heads, so use `opaPose` rather than `sheetPose` for expressions), and `hand-place` at close-up size.
+- **Close-up hand (page 2):** `grandpaHand('place', { size, angle, facing, seed, id, crayon })`: grandpa's forearm with the rolled orange-red cuff and sleeve, thumb and index finger pinching a striped seed. Origin: the seed (put it on the hole). `angle` is the direction of the fingers (degrees clockwise from up; default 222 = down-left), so the arm comes in from the upper right; `facing: 'left'` brings it from the upper left. Draw at the size the page needs with `size` instead of scaling the group (keeps the stroke scale): `size: 4` (default, hand about 150 long) has bounds -29..353, -444..13; `size: 3` has -22..265, -333..10. The sleeve end is not finished: let it run off the page edge. `seed: false` leaves the seed out (for a hand that only steadies the soil).
+- **Size:** 430 units tall at scale 1 including the hat (head about 90, hat brim about 175 wide). The child (270) is about 0.63 of grandpa; the bird about a tenth; the sunflower in bloom (480–520) is taller than grandpa at the same scale.
+- **Scales:** 0.8–1.3 like every character. Use the same scale for grandpa, the child and the sunflower on a page: page 1 about 0.85–0.95, the cover and page 7 about 0.75–0.85, page 8 about 1.0–1.1.
+- **Sheet:** poses at scale 1, head close-ups at 1.5 (they reuse the pose heads, so use `grandpaPose` rather than `sheetPose` for expressions), and `hand-place` at close-up size.
 
 ## The sunflower (growth stages: cover, pages 2–8)
 
@@ -71,13 +71,13 @@ Bounds include Bézier control points, so they are a little generous. With `faci
 | `small` | seed leaves low, two pairs of small heart leaves; about 90 | -28..39, -96..8 |
 | `medium` | straight young stem, six leaves, youngest folded up; about 180 | -62..65, -180..11 |
 | `large` | big drooping leaves, closed spiky green bud nodding right; about 300 | -92..94, -322..14 |
-| `bloom` | taller than opa: about 497; head about 212 across, two petal rings, spiral disk | -128..130, -497..17 |
+| `bloom` | taller than grandpa: about 497; head about 212 across, two petal rings, spiral disk | -128..130, -497..17 |
 | `seedhead` | stem bent over, ripe head hanging to the lower right, about 160 across, wilted petals, striped seeds | -113..175, -415..17 |
 | `seedhead-cut` | the ripe head cut off, face on, gaps in the dry petals, stem stub to the lower right (page 8) | -80..81, -67..94 |
 
 Bounds are measured from renders and include the contact shadow. With `facing: 'left'`, mirror the x range.
 
-**Size and scales:** the same base scale as the people (opa 430, the child 270, the `bloom` 497), so draw the flower at opa's scale on the page. Page 7 about 0.75–0.85 (ground at y 700, scale 0.85 puts the head top near y 280); page 6 `small`, `medium` and `large` at 1 with the ground at y 640; page 5 `sprout` at 1.2–1.4; pages 3–4 `seed-soil` at 1–1.3; page 2 `seed` with `size` about 24 at scale 1; page 8 `seedhead-cut` (or `seedhead`) at 0.8–1. Stay within 0.8–1.4 where possible: larger scales coarsen the strokes.
+**Size and scales:** the same base scale as the people (grandpa 430, the child 270, the `bloom` 497), so draw the flower at grandpa's scale on the page. Page 7 about 0.75–0.85 (ground at y 700, scale 0.85 puts the head top near y 280); page 6 `small`, `medium` and `large` at 1 with the ground at y 640; page 5 `sprout` at 1.2–1.4; pages 3–4 `seed-soil` at 1–1.3; page 2 `seed` with `size` about 24 at scale 1; page 8 `seedhead-cut` (or `seedhead`) at 0.8–1. Stay within 0.8–1.4 where possible: larger scales coarsen the strokes.
 
 **resvg:** a 1700×900 sheet crashed resvg's grey render (a filter size mismatch); 1750×900 rendered fine. If a render crashes, try a slightly different canvas or filter region.
 
@@ -96,4 +96,4 @@ Bounds are measured from renders and include the contact shadow. With `facing: '
 
 Bounds include Bézier control points and the contact shadow, so they are a little generous. With `facing: 'left'`, mirror the x range.
 
-**Size:** about 46 units from crown to feet at scale 1, about a tenth of opa's height. On page 8 use a scale of 0.9–1.2.
+**Size:** about 46 units from crown to feet at scale 1, about a tenth of grandpa's height. On page 8 use a scale of 0.9–1.2.
