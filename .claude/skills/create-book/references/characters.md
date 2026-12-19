@@ -21,11 +21,13 @@ For the main character, ask with options about:
 
 For the other characters, ask what they are for, one trait, and how they differ from the main character: in character, but also in size and sound, so children can tell them apart.
 
-**Names:** offer three to five per character: easy to say aloud in the book's language, suited to the age, and different from each other in their first sound and length (no "Pip and Pim"). Avoid names of well-known existing characters.
+**Names:** offer three to five per character, plus "show me others": easy to say aloud in the book's language, suited to the age, and different from each other in their first sound and length (no "Pip and Pim"). Avoid names of well-known existing characters.
 
 **Watch for:** stereotypes (the grumpy old man, the clumsy fat animal), a main character who is rescued instead of acting, and characters who only exist to explain the lesson.
 
 ## 2. How they look (during art direction)
+
+Never ask about looks in words alone: offer at least 3 options plus "show me 3 others", and show each option (a rough sketch or mock-up). In practice the sketches in step 3 are how the look is chosen; use the questions below to brief them, and for single features (colour, accessory, proportions) show the alternatives side by side.
 
 Once the style is chosen, ask about the look of each recurring character (on more than one page) with options, grounded in the style and in the story side of the card:
 - **Shape and proportions:** shape language that fits the personality (round and soft for friendly, tall and thin for nervous, square for steady), and how stylised (real animal proportions, or a big head and small body; younger readers like big heads and eyes).
@@ -41,8 +43,8 @@ Write the answers into the card.
 
 For each recurring character, the illustrator draws **three sketches** (`characters/sketch-<name>-a.svg`, `-b`, `-c`): quick, rough versions of one pose and one face, in the approved style. Brief three really different takes on the card (in proportions, shape language, or how a feature is done), not three shades of one design; give each take a one-line label. Run the three as parallel illustrator runs.
 
-Show the human the three review images with their labels and ask which one to take, or what to combine ("the body of A with the face of C"). If none fits, ask what is missing and brief three new ones. Record the choice in the card.
+Show the human the three review images with their labels and ask which one to take, what to combine ("the body of A with the face of C"), or to see three others. If none fits, ask what is missing and brief three new ones. Record the choice in the card.
 
 ## 4. The model sheet
 
-Brief the illustrator for the model sheet from the chosen sketch and the card: the poses the pages need (from the page plan) and the expressions on the card. Show the sheet and ask concretely what to change, until the human approves it. Then the sketches of that character are no longer needed: remove them and their generators.
+Brief the illustrator for the model sheet from the chosen sketch and the card: the poses the pages need (from the page plan), the views (turnaround: at least front, 3/4 and side, and any other facing the page plan needs), the hand shapes the pages need (holding, pointing, waving, and so on), and the expressions on the card. Check the page plan for how each character faces on each page, so the sheet covers it and pages never need an invented view. Show the sheet and ask concretely what to change, until the human approves it. Then the sketches of that character are no longer needed: remove them and their generators.

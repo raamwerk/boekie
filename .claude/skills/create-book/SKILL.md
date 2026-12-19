@@ -29,11 +29,24 @@ Whatever the way of working:
 
 The human should never face a blank page, and never be stuck with only your ideas.
 
-- Ask with the `AskUserQuestion` tool when you have it. Give 2–4 options that really differ (not three shades of one idea), each with a one-line explanation of what it would mean for the book. Put the one you'd recommend first, marked "(aanbevolen)" / "(recommended)" in the human's language. The tool always adds a free-text answer; mention once, early on, that they can always type their own idea, combine options or ask for new ones. Without the tool, number the options in your message and say the same.
+- Ask with the `AskUserQuestion` tool when you have it. Give **at least 3 options** that really differ (not three shades of one idea), each with a one-line explanation of what it would mean for the book, and **always add a last option of the kind "None of these: show me 3 others"** (in the human's language). Put the one you'd recommend first, marked "(aanbevolen)" / "(recommended)". Offer fewer than 3 options, or leave out "show me others", only when there truly are no more sensible choices (a yes/no, a choice between the two ways the story can end); say so in the question. The tool takes at most 4 options and adds a free-text answer by itself, so this fits exactly: 3 real options + "show me 3 others" (the free-text answer comes on top and does not count). Never offer more than 3 real options in a round; the others come when the human asks. The free-text answer is there always; mention once, early on, that they can always type their own idea, combine options or ask for new ones. Without the tool, number the options in your message and say the same. When the human asks for others, give three new ones that differ from the first three and from each other.
+- **Approvals have one option.** When you ask the human to approve something (a page, a sheet, the manuscript, a style guide), the options are "Approve" (plus, where it fits, a concrete alternative you can name, such as "Approve and go on to the next batch") and the free-text answer, and the question says so: "Approve, or type what you would like changed". Never add a static "needs changes" option: it cannot say what to change. Whatever the human types is the change request; ask a follow-up only if it is unclear. Show what is to be approved (the image) with the question.
+- **Show, don't describe.** Whenever the choice is visual (art style, characters, fonts, colours, palettes, light, line and texture, layout, the app colours, anything the human will *see* in the book), render an example of **every option** and show it to the human *before or together with* the question. A description alone is never enough: nobody can choose a font or a colour from its name. See *Showing visual choices* below.
 - One decision per question, at most four questions at a time, and only questions whose answer changes what you do next. Questions that follow from an answer come in the next round.
-- When something can be shown, show it: a short sample paragraph, a page plan, a style sample render. People choose better between examples than between descriptions.
+- When something can be shown, show it: a short sample paragraph, a page plan, a style sample render. People choose better between examples than between descriptions. For story choices (directions, voice, titles) that means a real sample, not a label.
 - After each round, say in a line or two what is now decided and what comes next, so the human always knows where the book stands.
 - Respect their pace. If they say "you choose" or "just go on", pick your recommendation, say what you picked, and continue; ask again at the next decision that really matters (characters, ending, style).
+
+## Showing visual choices
+
+For every visual choice, make one image per option and put them in front of the human with the same labels the options carry in the question. Show the images first (or option previews in `AskUserQuestion` where they work), then ask.
+
+- **Fonts:** a specimen of each pairing: the book's title and a few lines of its real text (a sentence from the manuscript, at the sizes the page will use) set in the candidate fonts. Install them from Fontsource as usual (see *Fonts*), write a throwaway HTML specimen page in your scratchpad (not in the book), screenshot it with the browser tools and show the screenshot. Never ask the human to pick a font from names or descriptions alone.
+- **Colours and palettes:** one image per palette with swatches *and* the colours applied to a simple scene from the book (the sketch scene, or a flat mock-up of a main page), so the human sees the mood and not only hex values. Show light and the app colours (backdrop, endpaper, back cover) the same way.
+- **Art style and characters:** the sketches the illustrator draws (see step 3); never choose between styles or designs in words.
+- **Layout and anything else visible:** a quick mock-up of each option.
+
+Show the images with `SendUserFile` (or in the preview pane) and look at them yourself first: if a specimen is broken or the options hardly differ, fix that before showing it. Keep them small and quick to make; they are throw-aways, so remove them once the choice is made.
 
 ## Workflow
 
@@ -56,7 +69,7 @@ Choosing the look of the book works the same way as writing: you guide, the huma
 
 All drawing follows the `illustrate` skill and is done by the **`illustrator` agent**, one deliverable per run. You coordinate: brief the agent, show the human the renders it returns, and pass their feedback back. Keep your own review light; the illustrator has already worked through the checklist. Look at the review image it returns (`.review.png`), not at every render again. Brief it with the deliverable, the approved art brief, the page's text placement and the human's feedback; don't paste in files it reads itself.
 
-1. Ask the illustrator for three **style sketches** (parallel runs), and let the human choose. Sketches are quick (one or two passes, no full checklist), so three of them cost about as much as one finished drawing. Then ask for the **style guide and style sample**, based on the art brief and the chosen sketch. Show the human the style sample render and summarise the guide: style, palette, light, shading, the app colours (backdrop, endpaper, back cover), and where text sits. Ask what to keep and what to change, with options where it helps (e.g. "warmer / as is / more muted"). Repeat until they approve.
+1. Ask the illustrator for three **style sketches** (parallel runs), and let the human choose (always with the option to see three others). Sketches are quick (one or two passes, no full checklist), so three of them cost about as much as one finished drawing. Then ask for the **style guide and style sample**, based on the art brief and the chosen sketch. Show the human the style sample render and summarise the guide: style, palette, light, shading, the app colours (backdrop, endpaper, back cover), and where text sits. Ask what to keep and what to change, with options where it helps (e.g. "warmer / as is / more muted"). Repeat until they approve.
 2. For each recurring character: three **character sketches** (parallel runs) to choose from, then the **model sheet** from the chosen one. Show each sheet and get approval, again asking concretely what to change. Once approved, the sheets are the reference for every page.
 
 **Models.** The illustrator runs on Sonnet by default. Pass `model: "opus"` when you start it for:
@@ -66,14 +79,23 @@ All drawing follows the `illustrate` skill and is done by the **`illustrator` ag
 
 Sketches, pages and their revisions otherwise stay on the default: sketches are quick, and pages lean on the approved sheets and helpers. Passing the model explicitly works whatever model this session runs on.
 
-### 4. Build
-1. **Cover:** the illustrator draws `art/cover.svg`; you build `cover.ts` with the title as HTML. Show it on the shelf and as the opened cover.
-2. **Pages**, in batches of 2–4: the illustrator draws `art/page-NN.svg`. Independent pages can run as parallel illustrator runs. You build each `pages/page-NN.ts` (art image plus verbatim text from the approved manuscript) following the technical contract below. Show each batch to the human before starting the next: the review images, plus one `pnpm art proof <slug>` per batch for the facing pages with text, not per page.
+### 4. Choose the production approach
+Once the manuscript, the art style and the characters are approved, and **before any cover or page is drawn**, ask the human how they want the pages produced. They are the ones who review, so the pace is theirs. Ask one question (`AskUserQuestion`), recommending the option that fits (a short book: everything at once; a first book in a new style: one page at a time or batches of 3):
+- **One page at a time:** each page is drawn, shown and approved before the next starts.
+- **Batches of 3:** three pages at a time, shown together (parallel illustrator runs), then the next three.
+- **Everything at once:** all pages are drawn first and reviewed together at the end.
+- **Other:** the human describes the approach (free text, e.g. "per spread", "first the pages with the main character").
 
-### 5. Review together
+Record the choice in the manuscript's *Notes* and follow it in step 5. The human can change it at any moment ("go faster now", "show me each one").
+
+### 5. Build
+1. **Cover:** the illustrator draws `art/cover.svg`; you build `cover.ts` with the title as HTML. Show it on the shelf and as the opened cover.
+2. **Pages**, in the approach chosen in step 4: the illustrator draws `art/page-NN.svg`. Independent pages can run as parallel illustrator runs. You build each `pages/page-NN.ts` (art image plus verbatim text from the approved manuscript) following the technical contract below. Show each page or batch to the human, as the approach asks, before starting the next: the review images, plus one `pnpm art proof <slug>` per batch for the facing pages with text, not per page. With *everything at once*, show the review images and proofs when all pages are done.
+
+### 6. Review together
 Run `pnpm art sheet <slug>` and `pnpm art proof <slug>`, and show the human the contact sheet and proofs of both layouts: landscape (two-page spread) and portrait (single page). Also try the book in the dev server for the page turns. Collect feedback; art changes go back to the illustrator, layout and text placement you fix yourself. Seeing the pages often prompts text changes: make them in the manuscript first, with consent, then in the page.
 
-### 6. Finish
+### 7. Finish
 Run the checklist at the end of this file.
 
 ## Technical contract
