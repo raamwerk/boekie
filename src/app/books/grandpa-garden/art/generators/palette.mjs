@@ -25,12 +25,12 @@ export const C = {
   shirt: '#4ea2dc', shirtShade: '#3266a6', shirtLine: '#2a4f88', stripe: '#fff3dc',
   denim: '#3f6fa8', denimShade: '#2b4479', denimLight: '#78a3d4', denimLine: '#223459',
   boot: '#d9465a', bootShade: '#9b2f5a', bootLight: '#f2848a', bootLine: '#74243f',
-  // opa (sheet to come; skin is shared with the child)
+  // grandpa (sheet to come; skin is shared with the child)
   nose: '#e9897a',
   white: '#f6f1e7', whiteShade: '#bdb8d2', whiteLine: '#8f89a8', // hair, eyebrows, moustache
   straw: '#f2d27e', strawShade: '#c99456', strawLight: '#fbecb6', strawLine: '#9b6a3e', // hat (band: red)
-  opaShirt: '#e8663d', opaShirtShade: '#a9404f', opaShirtLight: '#f59a6a', opaShirtLine: '#80303f',
-  brown: '#7a4a2e', brownShade: '#4a2c36', brownLine: '#3a2129', // opa's boots
+  grandpaShirt: '#e8663d', grandpaShirtShade: '#a9404f', grandpaShirtLight: '#f59a6a', grandpaShirtLine: '#80303f',
+  brown: '#7a4a2e', brownShade: '#4a2c36', brownLine: '#3a2129', // grandpa's boots
   frame: '#4b3a4f', // glasses
   // the little bird (page 8)
   bird: '#3d7ab8', birdShade: '#2a4f88', birdLine: '#223459', beak: '#4b3a4f',

@@ -318,7 +318,7 @@ const STAGES = {
     };
   },
 
-  /** The full bloom, taller than opa: about 505 to the top petal, head about 214 across. */
+  /** The full bloom, taller than grandpa: about 505 to the top petal, head about 214 across. */
   bloom(F, L, { uid }) {
     const H = [18, -398];
     const spine = [[0, 2], [-2, -110], [1, -220], [5, -310], [12, -358], [16, -378]];

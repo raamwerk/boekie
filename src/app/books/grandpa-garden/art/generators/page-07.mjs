@@ -1,7 +1,7 @@
 // Builds page-07.svg: "Een enorme zonnebloem, nog groter dan opa. Opa en het kind kijken omhoog."
 // Tall, low-angle view: the camera sits low in the lawn, so the far hedge is low (its foot on the y 640 ground line
 // that runs across the spread from page 6) and the sky is big. The sunflower in bloom stands a step forward on the
-// right and towers over opa and the child, who stand a little further back on the left and look up at it. The flower
+// right and towers over grandpa and the child, who stand a little further back on the left and look up at it. The flower
 // turns its head down towards them (facing left). The text sits over the sky at the top (y 40-260); the head top
 // stays below it (about y 280) and holds still (a nodding head made the shelf lag).
 // The sun and the far hedge are drawn like the cover's (cover.mjs); they live here, not in a shared module, because
@@ -11,7 +11,7 @@ import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
 import { Crayon, rng, smooth, roundForm, leaf, waxFilter, paperDefs, paperBase, paper } from './crayon.mjs';
 import { childPose } from './child.mjs';
-import { opaPose } from './opa.mjs';
+import { grandpaPose } from './grandpa.mjs';
 import { sunflower } from './sunflower.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-07.svg', import.meta.url);
@@ -27,7 +27,7 @@ c.defs.push(
 const GROUND = 640; // the lawn meets the far hedge here, as on page 6
 const FLOWER = [470, 742];
 const FLOWER_S = 0.92;
-const OPA = [272, 700];
+const GRANDPA = [272, 700];
 const CHILD = [128, 710];
 const PEOPLE_S = 0.76; // 0.75 crashes resvg's grey render (filter size mismatch)
 
@@ -109,14 +109,14 @@ mid.push(
     `</g>`,
 );
 
-// ---------- subject: opa and the child behind, the sunflower in front ----------
+// ---------- subject: grandpa and the child behind, the sunflower in front ----------
 const place = ([x, y], s, body) => `<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
 const flower = sunflower('bloom', { facing: 'left', c, id: 'sunflower' });
 const subject = [
   `<!-- from characters/child.svg#pose-look-up + expression-wonder -->`,
   place(CHILD, PEOPLE_S, childPose('look-up', { c, id: 'child' })),
-  `<!-- from characters/opa.svg#pose-look-up + expression-proud -->`,
-  place(OPA, PEOPLE_S, opaPose('look-up', { crayon: c, id: 'opa' })),
+  `<!-- from characters/grandpa.svg#pose-look-up + expression-proud -->`,
+  place(GRANDPA, PEOPLE_S, grandpaPose('look-up', { crayon: c, id: 'grandpa' })),
   `<!-- from characters/sunflower.svg#pose-bloom -->`,
   place(FLOWER, FLOWER_S, flower),
 ];

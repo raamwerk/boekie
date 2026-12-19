@@ -5,7 +5,7 @@
 Style sample: `characters/style-sample.svg` (generator `generators/style-sample.mjs`). Shared drawing helpers: `generators/crayon.mjs`. Palette: `generators/palette.mjs` (generators use its names, never loose hex values).
 
 ## Intent
-A sunny, safe summer garden seen through a child's crayon box. The child (ages 3–6) should feel the patience and the reward of growing something with opa: a tiny seed, rain, sun, and then a flower bigger than opa. The art looks like wax crayon and coloured pencil on warm white paper (visible strokes, paper tooth showing through the wax, a wobbly crayon outline), but it is drawn to a professional standard: built shapes, one light direction, clear values, and characters that stay on model. It is deliberately different from the other two books: the fox book is flat and outline-free, the moon book is soft watercolour; this one has outlines and visible strokes.
+A sunny, safe summer garden seen through a child's crayon box. The child (ages 3–6) should feel the patience and the reward of growing something with grandpa: a tiny seed, rain, sun, and then a flower bigger than grandpa. The art looks like wax crayon and coloured pencil on warm white paper (visible strokes, paper tooth showing through the wax, a wobbly crayon outline), but it is drawn to a professional standard: built shapes, one light direction, clear values, and characters that stay on model. It is deliberately different from the other two books: the fox book is flat and outline-free, the moon book is soft watercolour; this one has outlines and visible strokes.
 
 ## Influences
 - Contemporary crayon-and-pencil picture books: real wax texture over carefully constructed shapes, bright local colour, a dark crayon outline that is heavier on the shadow side.
@@ -32,12 +32,12 @@ All values are in `generators/palette.mjs`. Every material has a base, a shade (
 | Distance | `#bfdfae` / shade `#98c4b2` | far hedge and tree crowns: pale, blue-green, no outline |
 | Dark (instead of black) | eyes `#3a2e3f`, brows `#5a3a36`, glasses `#4b3a4f` | features only |
 | Contact shadow | `#5b4c86` (hatched, 45–55 % opacity) | under feet, stems, pots, bench legs |
-| Red accent | `#d1495b` | opa's hat band; ties in with the red "big" words |
+| Red accent | `#d1495b` | grandpa's hat band; ties in with the red "big" words |
 | Blue accent | `#3d7ab8` | rain, the little bird; ties in with the blue sound words |
 
 Characters (full lists in `palette.mjs`):
 - **Child:** skin `#f8c9a2` / `#df8f86` / `#ffe4c8` / line `#b65f5c`, cheeks `#f2827c`; hair `#6e4428` / `#45293a` / `#a26e3f` / `#38222f`; t-shirt `#4ea2dc` with cream stripes `#fff3dc`, shade `#3266a6`, line `#2a4f88`; shorts denim `#3f6fa8` / `#2b4479` / `#78a3d4` / `#223459`; rubber boots `#d9465a` / `#9b2f5a` / `#f2848a` / `#74243f`; mouth `#a8364d`, tongue `#ef8a8a`.
-- **Opa:** the same skin, nose `#e9897a`; white hair, brows and moustache `#f6f1e7` / `#bdb8d2` / line `#8f89a8`; straw hat `#f2d27e` / `#c99456` / `#fbecb6` / `#9b6a3e` with a red `#d1495b` band; shirt `#e8663d` / `#a9404f` / `#f59a6a` / `#80303f`; dungarees in the child's denim; boots `#7a4a2e` / `#4a2c36` / `#3a2129`; round glasses `#4b3a4f`.
+- **Grandpa:** the same skin, nose `#e9897a`; white hair, brows and moustache `#f6f1e7` / `#bdb8d2` / line `#8f89a8`; straw hat `#f2d27e` / `#c99456` / `#fbecb6` / `#9b6a3e` with a red `#d1495b` band; shirt `#e8663d` / `#a9404f` / `#f59a6a` / `#80303f`; dungarees in the child's denim; boots `#7a4a2e` / `#4a2c36` / `#3a2129`; round glasses `#4b3a4f`.
 - **Bird (page 8):** `#3d7ab8` / `#2a4f88` / line `#223459`, cream breast `#fff3dc`, beak `#4b3a4f`.
 
 **App colours (approved, applied in `book.ts` and `book.css`):**
@@ -88,7 +88,7 @@ Scale: place characters at 0.8–1.3. For close-ups (page 2's hands), draw the f
 ## Shape language
 - **Round, soft and a little lumpy:** heads, cheeks, the sunflower disk, soil mounds, hedges. Use `roundForm`, `smooth`, `tube`, `leaf` and `heartLeaf` from `crayon.mjs`; no `<circle>`/`<ellipse>`/`<rect>` for anything organic.
 - **Pointed accents:** petals, leaf tips, grass blades, sun rays and the child's cowlick all taper to a point.
-- **Straights:** only the made things: fence pickets (with pointed tops), rails, the gate, the bench, and opa's dungaree bib. Even these lean and vary a little.
+- **Straights:** only the made things: fence pickets (with pointed tops), rails, the gate, the bench, and grandpa's dungaree bib. Even these lean and vary a little.
 - **Motifs:** the sunflower's radiating ring (echoed in the sun's rays in the corner of the sky) and the picket-fence rhythm. Sunflower leaves are heart-shaped and droop at the tip (`heartLeaf`).
 - Repeats vary: pickets differ in height, lean and width; petals in length, width and bend; tufts in height.
 
@@ -97,19 +97,19 @@ Scale: place characters at 0.8–1.3. For close-ups (page 2's hands), draw the f
 | Character | Proportions | Identifying shapes | Colours | Sheet |
 | --- | --- | --- | --- | --- |
 | Het kind (the narrator) | About 2.6 heads tall: 270 units from feet to the top of the hair at scale 1, head about 105 | Big round head with a brown tousled cap of hair, a pointed fringe and **one cowlick curl** on top; blue t-shirt with cream stripes; denim shorts; red rubber boots. Gender-neutral: no bows, no lashes, no skirt; short, neutral hair | child colours above | characters/child.svg |
-| Opa | About 1.6 × the child: 430 units including the hat at scale 1; head about one fifth of his height; a comfortable round belly | **Wide straw hat with a red band**; big white moustache; round glasses; rosy round nose; white tufts of hair at the sides; orange-red shirt with rolled-up sleeves; denim dungarees with a bib pocket; brown boots; big hands | opa colours above | characters/opa.svg |
-| De zonnebloem (growth stages) | Seed about 6 × 11 at scale 1 (draw larger on close-ups). Sprout about 40 tall; small plant about 90; medium about 180; large about 300 with a closed bud; the bloom taller than opa (about 480–520, head about 210 across including petals); the seed head drooping, about 160 across | Striped teardrop seed; a sprout with a hooked stem and two oval seed leaves; heart-shaped drooping leaves on a straight stem; a two-ring petal crown (orange back ring, yellow front ring) around a dark spiral-seeded disk; the seed head with wilted petals and visible striped seeds | sunflower, leaf and disk colours | characters/sunflower.svg |
-| Vogeltje (page 8 only) | Small: about a tenth of opa's height | Round body, short tail, small dark beak, blue back and cap, cream breast | bird colours | characters/bird.svg (small sheet before page 8) |
+| Grandpa | About 1.6 × the child: 430 units including the hat at scale 1; head about one fifth of his height; a comfortable round belly | **Wide straw hat with a red band**; big white moustache; round glasses; rosy round nose; white tufts of hair at the sides; orange-red shirt with rolled-up sleeves; denim dungarees with a bib pocket; brown boots; big hands | grandpa colours above | characters/grandpa.svg |
+| De zonnebloem (growth stages) | Seed about 6 × 11 at scale 1 (draw larger on close-ups). Sprout about 40 tall; small plant about 90; medium about 180; large about 300 with a closed bud; the bloom taller than grandpa (about 480–520, head about 210 across including petals); the seed head drooping, about 160 across | Striped teardrop seed; a sprout with a hooked stem and two oval seed leaves; heart-shaped drooping leaves on a straight stem; a two-ring petal crown (orange back ring, yellow front ring) around a dark spiral-seeded disk; the seed head with wilted petals and visible striped seeds | sunflower, leaf and disk colours | characters/sunflower.svg |
+| Vogeltje (page 8 only) | Small: about a tenth of grandpa's height | Round body, short tail, small dark beak, blue back and cap, cream breast | bird colours | characters/bird.svg (small sheet before page 8) |
 
 Expressions to plan per sheet (each changes eyes, brows, mouth and head tilt together):
 - **Child:** happy (open smile), wonder (looking up, brows raised, open mouth, as in the sample), concentrating (tongue just visible, eyes down), delighted pointing (big smile, eyes squeezed into arcs).
-- **Opa:** warm smile (moustache lifted, eyes crinkled behind the glasses), proud/looking up, chewing contentedly (page 8).
-- **Poses needed:** child walking (p1), crouching with one hand reaching down (p2, hand only), pointing (p5), standing looking up (p7, cover), sitting on the bench eating (p8). Opa waving at the gate (p1), standing looking up (p7, cover), sitting on the bench (p8).
+- **Grandpa:** warm smile (moustache lifted, eyes crinkled behind the glasses), proud/looking up, chewing contentedly (page 8).
+- **Poses needed:** child walking (p1), crouching with one hand reaching down (p2, hand only), pointing (p5), standing looking up (p7, cover), sitting on the bench eating (p8). Grandpa waving at the gate (p1), standing looking up (p7, cover), sitting on the bench (p8).
 
 The style sample's child is the starting point for the child's sheet (construction and colours); the sheet may refine it but not change its identifying shapes.
 
 ## Environments
-- **Opa's garden:** a picket fence with a little gate (`wood`), a lawn (`grass`), dug soil beds, a far hedge and tree crowns in the distance colours with no outline. Sky light blue, sun with rays in a top corner (cropped by the page edge, no face). No house: the description does not mention one, so the fence and the garden behind it carry page 1.
+- **Grandpa's garden:** a picket fence with a little gate (`wood`), a lawn (`grass`), dug soil beds, a far hedge and tree crowns in the distance colours with no outline. Sky light blue, sun with rays in a top corner (cropped by the page edge, no face). No house: the description does not mention one, so the fence and the garden behind it carry page 1.
 - **Soil cross-section (pages 3 and 4):** the same mound seen from the side, cut open to show the seed in a small pocket of soil: a dark topsoil band (`soil`) with the seed, a lighter band below, and light sand `#efd8aa` at the bottom where the text sits. Small crumbs and a few pebbles in `soilShade`, no worms or other animals.
 - **The bench (page 8):** a simple wooden garden bench (`wood`), in the same garden.
 - Detail is densest at the focal point (the sunflower, the hands, the seed). The far hedge has no detail; grass is a plane of strokes with blades only in foreground tufts.
@@ -121,17 +121,17 @@ The style sample's child is the starting point for the child's sheet (constructi
   - **Cover:** the HTML title sits at the top, y 40–300.
   - Inside a zone: only sky, the sun's edge, sand or the lawn, with no faces, petals, leaves or action. The background there must keep a **relative luminance of at least 0.7** (about `#d4ebf7` or lighter), so the dark text keeps more than 7:1 and the blue and red words keep 3:1 (they are large text). The deep sky `#9ccbec` and the grass `#8ecb5c` are too dark for the coloured words: keep them out of text zones.
 - **Camera plan:**
-  - Cover, medium-wide: opa and the child (small, lower half) beside the full-bloom sunflower, the fence behind; the flower head below the title zone. It must read at shelf size: yellow ring on light sky.
-  - Page 1, wide: the fence and the gate across the page; opa behind the gate waving, the child walking in from the left towards him (moving right, into the book).
+  - Cover, medium-wide: grandpa and the child (small, lower half) beside the full-bloom sunflower, the fence behind; the flower head below the title zone. It must read at shelf size: yellow ring on light sky.
+  - Page 1, wide: the fence and the gate across the page; grandpa behind the gate waving, the child walking in from the left towards him (moving right, into the book).
   - Page 2, close-up: the soil fills the lower two thirds; two hands from the top/sides lay the seed in a small hole.
   - Page 3, medium-close: the mound in cross-section, a grey cloud above, rain falling on it; text on the sand at the bottom.
   - Page 4, medium-close: the same mound and camera as page 3, now with the sun in the upper left and the seed warm under the ground.
   - Page 5, medium: the child (lower left third) pointing happily at a small sprout in the mound (right third).
   - Page 6, medium-wide: three plants side by side in the bed, small, bigger and bigger, growing from left to right towards the page turn; the tallest stays below y 300.
-  - Page 7, tall and low-angle: the sunflower towers up the right side, taller than opa; opa and the child small at its foot, looking up. The flower head sits just below the text zone (head top about y 280).
-  - Page 8, medium: opa and the child side by side on the bench eating seeds, the seed head between them, the bird watching from the bench end or the ground.
+  - Page 7, tall and low-angle: the sunflower towers up the right side, taller than grandpa; grandpa and the child small at its foot, looking up. The flower head sits just below the text zone (head top about y 280).
+  - Page 8, medium: grandpa and the child side by side on the bench eating seeds, the seed head between them, the bird watching from the bench end or the ground.
 - **Facing pages:** 2|3 (close-up hands left, cross-section right: same soil colour, soil line at a similar height so the spread reads as one garden bed); 4|5 (the sun on page 4 in the upper left, the child on page 5 lower left facing right, so the spread reads left to right); 6|7 (one ground line at about y 640 across both; the three plants grow towards the spine and page 7's giant continues the series).
-- Characters face or move right (towards the page turn). On page 7 the flower stands on the right, so opa and the child face right and look up; on page 8 they sit facing the viewer, turned slightly towards each other.
+- Characters face or move right (towards the page turn). On page 7 the flower stands on the right, so grandpa and the child face right and look up; on page 8 they sit facing the viewer, turned slightly towards each other.
 
 ## Animation
 Optional, subtle, inside the SVG `<style>` with the reduced-motion opt-out (the old `.fall`, `.grow` and `.nod` classes in `book.css` only worked on inline SVG):
@@ -152,12 +152,12 @@ Nothing moves inside a text zone.
 - Keep each file under 150 KB: one multi-part form for repeated parts, shared stroke masks, no per-colour patterns. The sample is about 130 KB, so pages with many forms should shade only what is big enough to show it (`light: null`, `texOpacity` 0 on tiny parts).
 
 ## Decisions taken for the human
-- **"Twee handen" (page 2):** read as one of opa's hands and one of the child's ("We stoppen een zaadje"): opa's big hand with an orange-red cuff steadies the soil, the child's small hand with a striped cuff drops the seed.
+- **"Twee handen" (page 2):** read as one of grandpa's hands and one of the child's ("We stoppen een zaadje"): grandpa's big hand with an orange-red cuff steadies the soil, the child's small hand with a striped cuff drops the seed.
 - **The seed is visible on pages 3 and 4** through a cross-section of the mound, so "het bergje aarde met het zaadje" and "onder de grond" are both shown with the same device.
 - **No faces on the sun or the cloud** (the old art had a sun face). Only the people and the bird are characters.
 - **No house on page 1:** the description mentions only the gate of the garden.
 - **The bird on page 8** comes from `page-08.ts`'s description ("Een vogeltje kijkt mee"). It gets a small sheet before page 8.
-- **The child** keeps the old art's brown hair with a curl, but loses the yellow shirt (it competed with the sunflower) for a blue striped t-shirt, denim shorts and red boots. Opa keeps the straw hat, glasses and white moustache, but his shirt changes from green (lost against the garden) to orange-red, with denim dungarees.
+- **The child** keeps the old art's brown hair with a curl, but loses the yellow shirt (it competed with the sunflower) for a blue striped t-shirt, denim shorts and red boots. Grandpa keeps the straw hat, glasses and white moustache, but his shirt changes from green (lost against the garden) to orange-red, with denim dungarees.
 - **App colours:** applied in `book.ts` and `book.css`.
 
 ## Fonts
