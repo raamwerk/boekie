@@ -25,6 +25,7 @@ look during art direction.
 
 ### <Name>
 
+- **Identifier:** <!-- English, lowercase, what the character is (`fox`, `grandpa`); used for file names and code, never the story name -->
 - **Who:** <!-- what they are, roughly how old -->
 - **Wants:**
 - **Trait that drives the story:**

@@ -101,6 +101,8 @@ Run the checklist at the end of this file.
 ## Technical contract
 
 ### Files
+Everything the user never sees is in **English**: slug, file and folder names, function and variable names, SVG ids, pose and expression names. A character's identifier says what it is (`fox`, `hare`, `grandpa`), not what the story calls it (`vos`, `haas`, `opa`). Only the visible text is in the book's language: page text, illustration labels, the title.
+
 ```
 src/app/books/<slug>/
   book.ts        Book metadata: slug, title, language, colors, cover, loadPages
