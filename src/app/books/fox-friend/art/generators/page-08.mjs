@@ -1,14 +1,14 @@
 // Generator for src/app/books/fox-friend/art/page-08.svg
 // Page 8: "Vos en Haas spelen de hele dag. Nu is Vos niet meer alleen."
-// Wide shot: the beech wood opens into a meadow at sunset. Vos and Haas leap towards each other among clusters of
+// Wide shot: the beech wood opens into a meadow at sunset. Fox and Hare leap towards each other among clusters of
 // rose and butter flowers in the longer grass. The sun is low on the right (page 8 exception in the style guide):
 // a warm amber sky, long violet shadows to the left, and a rim of warm light on the right-facing edges of both.
 // The text card (HTML) covers y 40-250: only sky and faded trunk tops there.
 // In the spread this page sits on the left, opposite the endpaper: the action stays away from the right edge.
 // Forest helpers come from forest.mjs.
-// Vos comes from vosPose() in vos.mjs; Haas's pose-play group is copied unchanged from characters/haas.svg.
+// Fox comes from foxPose() in fox.mjs; Hare's pose-play group is copied unchanged from characters/hare.svg.
 import { writeFileSync } from 'node:fs';
-import { vosPose } from './vos.mjs';
+import { foxPose } from './fox.mjs';
 import { sheetPose } from './sheet-pose.mjs';
 import { f, rng, tuft, stem, leaf, forest } from './forest.mjs';
 
@@ -52,9 +52,9 @@ function cluster(x, y, size, seed, cols) {
 
 // ── composition ──
 const HORIZON = 560;
-const S = 0.64; // Vos and Haas share one scale (the sheets are drawn at the same base scale)
-const VOS = { x: 224, y: 704 }; // Vos a little higher in his leap than Haas
-const HAAS = { x: 394, y: 714 };
+const S = 0.64; // Fox and Hare share one scale (the sheets are drawn at the same base scale)
+const FOX = { x: 224, y: 704 }; // Fox a little higher in his leap than Hare
+const HARE = { x: 394, y: 714 };
 // long sunset shadows: a point at height h above the ground lands k*h to the left and s*h lower (the sun is low,
 // on the right and slightly behind the meadow)
 const CAST = { k: 1.5, s: 0.2 };
@@ -103,7 +103,7 @@ const castOf = (id, { x, y }) => `<g transform="translate(${x} ${y}) matrix(1 0 
 
 // long shadows of the trees on the right and of the two friends, all to the left
 mid.push(`<g id="long-shadows" fill="${P.shadow}" opacity="0.32" style="mix-blend-mode:multiply">`);
-mid.push(castOf('vos', VOS), castOf('haas', HAAS));
+mid.push(castOf('fox', FOX), castOf('hare', HARE));
 mid.push('</g>');
 
 // forest edge on the left: mid trunks fading into the haze at the top, bushes at their feet
@@ -148,16 +148,16 @@ mid.push('<g id="flower-clusters">');
 }
 mid.push('</g>');
 
-// ── subject: Haas (copied unchanged from its model sheet) and Vos (vosPose) ──
-const haas = sheetPose('haas', 'play', `translate(${HAAS.x} ${HAAS.y}) scale(${S})`, { id: 'haas' });
-const vos = `<g id="vos" transform="translate(${VOS.x} ${VOS.y}) scale(${S})">${vosPose('play')}</g>`;
+// ── subject: Hare (copied unchanged from its model sheet) and Fox (foxPose) ──
+const hare = sheetPose('hare', 'play', `translate(${HARE.x} ${HARE.y}) scale(${S})`, { id: 'hare' });
+const fox = `<g id="fox" transform="translate(${FOX.x} ${FOX.y}) scale(${S})">${foxPose('play')}</g>`;
 const subject = [
-  '<!-- from characters/haas.svg#pose-play (placed and scaled only) -->',
-  haas,
-  '<!-- from characters/vos.svg#pose-play -->',
-  vos,
+  '<!-- from characters/hare.svg#pose-play (placed and scaled only) -->',
+  hare,
+  '<!-- from characters/fox.svg#pose-play -->',
+  fox,
   '<!-- sunset rim: the right-facing edge of each silhouette, laid over the unchanged poses -->',
-  `<g id="rim" opacity="0.6"><use href="#haas" filter="url(#rim-f)"/><use href="#vos" filter="url(#rim-f)"/></g>`,
+  `<g id="rim" opacity="0.6"><use href="#hare" filter="url(#rim-f)"/><use href="#fox" filter="url(#rim-f)"/></g>`,
 ].join('\n    ');
 
 // ── foreground: framing trunk on the left, long grass and flowers at the bottom ──

@@ -1,14 +1,14 @@
 // Generator for src/app/books/fox-friend/art/page-07.svg
 // Page 7: "'Hoi,' zegt een stem. Het is Haas. 'Mag ik naast je zitten?'"
-// Medium shot, the warm return after page 6's dusk: Vos still sits on the same stump (left of centre) and turns
-// towards Haas, hopeful; Haas has come in from the right (the outer edge) and waves, facing left. Morning key of
-// pages 1-5 with a fresh sun shaft from the upper right falling on Haas. The text (HTML) covers y 40-250.
+// Medium shot, the warm return after page 6's dusk: Fox still sits on the same stump (left of centre) and turns
+// towards Hare, hopeful; Hare has come in from the right (the outer edge) and waves, facing left. Morning key of
+// pages 1-5 with a fresh sun shaft from the upper right falling on Hare. The text (HTML) covers y 40-250.
 // Facing page 6 sits to the left of the spine: same stump, same horizon (about 606-612).
 // Forest helpers come from forest.mjs.
-// Vos comes from vosPose('sit-sad', { expression: 'hopeful' }) in vos.mjs, built facing right (vosPose's facing option,
-// shaded after the flip) so he faces Haas, and placed with a transform only. Haas's pose-greet group (and the defs it uses) is copied unchanged from characters/haas.svg.
+// Fox comes from foxPose('sit-sad', { expression: 'hopeful' }) in fox.mjs, built facing right (foxPose's facing option,
+// shaded after the flip) so he faces Hare, and placed with a transform only. Hare's pose-greet group (and the defs it uses) is copied unchanged from characters/hare.svg.
 import { writeFileSync } from 'node:fs';
-import { vosPose } from './vos.mjs';
+import { foxPose } from './fox.mjs';
 import { sheetPose } from './sheet-pose.mjs';
 import { f, rng, tuft, stem, leaf, fern, forest } from './forest.mjs';
 
@@ -49,17 +49,17 @@ function ovalD(cx, cy, rx, ry, seed, wob = 0.04) {
 
 // ── composition ──
 const HORIZON = 608; // between page 6 (612) and pages 2-5 (600-604), so the 6|7 spread shares one horizon
-const S = 1.12; // medium shot: one scale for Vos and Haas (their sheets share a base scale)
+const S = 1.12; // medium shot: one scale for Fox and Hare (their sheets share a base scale)
 // The stump is page 6's stump, drawn in page 6's own coordinates and placed with one transform (K = S / 1.68, the
-// ratio of Vos's scale here to page 6), so it is the same stump seen from a step further back.
+// ratio of Fox's scale here to page 6), so it is the same stump seen from a step further back.
 const STUMP6 = { cx: 304, cy: 660, rx: 176, ry: 30, yb: 744 };
 const K = S / 1.68;
 const STUMP_AT = { x: -44, y: 214 }; // page position of page 6's origin
 const st = (x, y) => [STUMP_AT.x + x * K, STUMP_AT.y + y * K];
-// Vos sits where he sat on page 6, mirrored about the stump's centre so he faces Haas (page 6: 20 left of centre)
-const [VOS_X, VOS_Y] = st(STUMP6.cx + 20, 668);
-const VOS = { x: VOS_X, y: VOS_Y };
-const HAAS = { x: 462, y: 718 }; // feet of Haas on the forest floor, in the sun shaft
+// Fox sits where he sat on page 6, mirrored about the stump's centre so he faces Hare (page 6: 20 left of centre)
+const [FOX_X, FOX_Y] = st(STUMP6.cx + 20, 668);
+const FOX = { x: FOX_X, y: FOX_Y };
+const HARE = { x: 462, y: 718 }; // feet of Hare on the forest floor, in the sun shaft
 
 // ── background: sky, sun glow, the last of the dusk at the spine, far trunks, far bushes, haze, sun shafts ──
 const bg = [];
@@ -85,7 +85,7 @@ bg.push('<g id="far-bushes">');
 });
 bg.push('</g>');
 bg.push(`<rect y="452" width="600" height="196" fill="url(#horizon-haze)"/>`);
-// a fresh shaft of morning light from the upper right: it comes in beside the text card and lands on Haas
+// a fresh shaft of morning light from the upper right: it comes in beside the text card and lands on Hare
 bg.push('<path id="sun-shaft-halo" d="M740 -10 L520 -10 L312 732 L590 732 Z" fill="url(#shaft)" opacity="0.5"/>');
 bg.push('<path id="sun-shaft" d="M700 -10 L566 -10 L372 728 L540 728 Z" fill="url(#shaft)"/>');
 bg.push('<path id="sun-shaft-thin" d="M640 160 L618 150 L250 700 L280 700 Z" fill="url(#shaft)" opacity="0.45"/>');
@@ -93,9 +93,9 @@ bg.push('<path id="sun-shaft-thin" d="M640 160 L618 150 L250 700 L280 700 Z" fil
 // ── midground: ground, light pool, worn path, mid trunks, bushes, leaves, flowers, tufts ──
 const mid = [];
 defs.push(`<linearGradient id="ground-g" x1="0" y1="${HORIZON}" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundTop}"/><stop offset="1" stop-color="${P.groundLow}"/></linearGradient>`);
-defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(${HAAS.x - 30} ${HAAS.y - 4}) scale(190 54)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
+defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(${HARE.x - 30} ${HARE.y - 4}) scale(190 54)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
 mid.push(`<path id="ground" d="M-10 ${HORIZON + 2} C110 ${HORIZON - 5} 230 ${HORIZON - 1} 330 ${HORIZON + 2} C440 ${HORIZON + 5} 530 ${HORIZON - 3} 610 ${HORIZON} V810 H-10 Z" fill="url(#ground-g)"/>`);
-// the worn path Haas came along, from the right edge towards the stump
+// the worn path Hare came along, from the right edge towards the stump
 mid.push(`<path id="path" d="M610 690 C560 684 500 690 440 700 C380 710 320 716 280 722 C320 730 400 732 470 738 C530 742 580 748 610 752 Z" fill="${P.groundLight}" opacity="0.85"/>`);
 mid.push(`<rect y="${HORIZON}" width="600" height="${800 - HORIZON}" fill="url(#light-pool)"/>`);
 const midTree = (id, x, yb, w, seed) => `<g id="${id}">${trunk(x, yb, -20, w * 1.35, w * 0.85, seed, { fill: P.midTrunk, shadeColour: P.midTrunkShade, fade: 'mid-fade' })}${barkMarks(x, yb, w, seed)}<path d="${lens(x - w * 1.3, x + w * 1.1, yb + 2, w * 0.24)}" fill="${P.shadow}" opacity="0.3"/></g>`;
@@ -114,7 +114,7 @@ mid.push(flower(534, 705, 5, -8, P.butter, P.butterShade, 1));
 mid.push(flower(551, 710, 4.2, 10, P.rose, P.roseShade, 2));
 mid.push(`<path d="${tuft(118, 690, 12, 3) + tuft(300, 660, 8, 4, 4) + tuft(410, 676, 10, 5) + tuft(574, 700, 13, 6)}" fill="${P.grassLight}"/>`);
 
-// ── subject: the stump (page 6's stump, morning-lit), Vos (vosPose) and Haas (copied from its sheet) ──
+// ── subject: the stump (page 6's stump, morning-lit), Fox (foxPose) and Hare (copied from its sheet) ──
 const subj = [];
 {
   const { cx, cy, rx, ry, yb } = STUMP6;
@@ -165,12 +165,12 @@ const subj = [];
   subj.push('</g>');
   subj.push('</g>');
 }
-subj.push('<!-- from characters/vos.svg#pose-sit-sad + expression-hopeful, facing right -->');
-subj.push(`<g id="vos" transform="translate(${f(VOS.x)} ${f(VOS.y)}) scale(${S})">${vosPose('sit-sad', { expression: 'hopeful', facing: 'right' })}</g>`);
+subj.push('<!-- from characters/fox.svg#pose-sit-sad + expression-hopeful, facing right -->');
+subj.push(`<g id="fox" transform="translate(${f(FOX.x)} ${f(FOX.y)}) scale(${S})">${foxPose('sit-sad', { expression: 'hopeful', facing: 'right' })}</g>`);
 
-// Haas: the pose-greet group and the defs it refers to, copied unchanged from the approved sheet
-subj.push('<!-- from characters/haas.svg#pose-greet (placed and scaled only) -->');
-subj.push(sheetPose('haas', 'greet', `translate(${HAAS.x} ${HAAS.y}) scale(${S})`));
+// Hare: the pose-greet group and the defs it refers to, copied unchanged from the approved sheet
+subj.push('<!-- from characters/hare.svg#pose-greet (placed and scaled only) -->');
+subj.push(sheetPose('hare', 'greet', `translate(${HARE.x} ${HARE.y}) scale(${S})`));
 
 // ── foreground: darker ground corners, ferns, tufts ──
 const fg = [];
@@ -185,7 +185,7 @@ defs.push(`<filter id="grain-f" x="0" y="0" width="200" height="200" filterUnits
 defs.push(`<pattern id="grain" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" filter="url(#grain-f)"/></pattern>`);
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <!-- Vos zoekt een vriendje: page 7. Medium shot, the warm return: morning light from the upper right, a sun shaft on Haas. Vos on the stump turns to Haas, who waves. The text (HTML) covers y 40-250. -->
+  <!-- Vos zoekt een vriendje: page 7. Medium shot, the warm return: morning light from the upper right, a sun shaft on Hare. Fox on the stump turns to Hare, who waves. The text (HTML) covers y 40-250. -->
   <defs>
     ${defs.join('\n    ')}
   </defs>

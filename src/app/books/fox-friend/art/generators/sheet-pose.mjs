@@ -1,11 +1,11 @@
 // Copies an approved pose group out of a character sheet, unchanged, for use in a page generator.
 //
 //   import { sheetPose } from './sheet-pose.mjs';
-//   subj.push(sheetPose('haas', 'greet', `translate(${x} ${y}) scale(${s})`));
+//   subj.push(sheetPose('hare', 'greet', `translate(${x} ${y}) scale(${s})`));
 //
 // Returns the pose group with its transform replaced, an optional new id, and a <defs> block holding exactly
 // the sheet defs it refers to (followed recursively). Sheets keep one def per line in their top-level <defs>.
-// Only for characters without a pose function of their own (Vos has vosPose() in vos.mjs).
+// Only for characters without a pose function of their own (Fox has foxPose() in fox.mjs).
 import { readFileSync } from 'node:fs';
 
 export function sheetPose(character, pose, transform, { id = `pose-${pose}` } = {}) {

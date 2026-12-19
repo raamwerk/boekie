@@ -1,11 +1,11 @@
 // Generator for src/app/books/fox-friend/art/cover.svg
-// Vos alone in the sunlit beech wood, looking hopefully up and to the right. The title (HTML) sits over y 30-330.
-// Forest helpers come from forest.mjs; Vos is copied from characters/vos.svg#pose-look-up.
+// Fox alone in the sunlit beech wood, looking hopefully up and to the right. The title (HTML) sits over y 30-330.
+// Forest helpers come from forest.mjs; Fox is copied from characters/fox.svg#pose-look-up.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { f, tuft, stem, leaf, fern, forest } from './forest.mjs';
 
 const OUT = process.argv[2] ?? new URL('../cover.svg', import.meta.url);
-const SHEET = new URL('../characters/vos.svg', import.meta.url);
+const SHEET = new URL('../characters/fox.svg', import.meta.url);
 
 // ── palette (style guide) ──
 const P = {
@@ -28,7 +28,7 @@ const lens = (x0, x1, y, h) => `M${f(x0)} ${f(y)} C${f(x0 + (x1 - x0) * 0.25)} $
 const midTree = (id, x, yb, w, seed) => `<g id="${id}">${trunk(x, yb, -20, w * 1.35, w * 0.85, seed, { fill: P.midTrunk, shadeColour: P.midTrunkShade, fade: 'mid-fade' })}${barkMarks(x, yb, w, seed)}<path d="${lens(x - w * 1.3, x + w * 1.1, yb + 2, 7)}" fill="${P.shadow}" opacity="0.3"/></g>`;
 
 // ── composition ──
-const VOS = { x: 288, y: 738, s: 1.32 }; // feet of Vos on the forest floor
+const FOX = { x: 288, y: 738, s: 1.32 }; // feet of Fox on the forest floor
 const HORIZON = 612;
 
 // ── background: sky, sun glow, far trunks, far bushes, haze, sun shaft ──
@@ -58,7 +58,7 @@ bg.push('<path id="sun-shaft-thin" d="M600 90 L572 70 L420 700 L456 700 Z" fill=
 // ── midground: ground, light pool, path, mid trunks, bushes, flowers, tufts ──
 const mid = [];
 defs.push(`<linearGradient id="ground-g" x1="0" y1="${HORIZON}" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundTop}"/><stop offset="1" stop-color="${P.groundLow}"/></linearGradient>`);
-defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(${VOS.x + 10} ${VOS.y - 6}) scale(250 70)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
+defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(${FOX.x + 10} ${FOX.y - 6}) scale(250 70)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
 mid.push(`<path id="ground" d="M-10 ${HORIZON + 2} C90 ${HORIZON - 8} 200 ${HORIZON - 4} 300 ${HORIZON} C420 ${HORIZON + 6} 520 ${HORIZON - 4} 610 ${HORIZON} V810 H-10 Z" fill="url(#ground-g)"/>`);
 mid.push('<rect y="600" width="600" height="210" fill="url(#light-pool)"/>');
 mid.push(`<path id="path" d="M560 812 C520 776 470 752 410 736 C360 722 330 704 360 680 C384 662 430 640 470 622 L486 622 C452 642 412 664 402 682 C392 702 430 716 470 728 C530 746 590 776 610 800 V812 Z" fill="${P.groundLight}" opacity="0.6"/>`);
@@ -78,14 +78,14 @@ mid.push(flower(462, 669, 5.5, 10, P.butter, P.butterShade, 2));
 mid.push(flower(88, 661, 6, 6, P.rose, P.roseShade, 3));
 mid.push(`<path d="${tuft(60, 690, 16, 3) + tuft(250, 650, 11, 4) + tuft(400, 700, 15, 5) + tuft(540, 690, 18, 6) + tuft(352, 652, 10, 15, 4) + tuft(196, 720, 12, 16, 4)}" fill="${P.grassLight}"/>`);
 
-// ── subject: Vos, copied from the approved model sheet ──
+// ── subject: Fox, copied from the approved model sheet ──
 const sheet = readFileSync(SHEET, 'utf8');
 const start = sheet.indexOf('<g id="pose-look-up"');
 const end = sheet.indexOf('\n', start);
-if (start < 0 || end < 0) throw new Error('pose-look-up not found in characters/vos.svg');
+if (start < 0 || end < 0) throw new Error('pose-look-up not found in characters/fox.svg');
 const pose = sheet.slice(start, end).trimEnd()
-  .replace(/^<g id="pose-look-up" transform="[^"]*">/, `<g id="vos" transform="translate(${VOS.x} ${VOS.y}) scale(${VOS.s})">`);
-const subject = `<!-- from characters/vos.svg#pose-look-up (placed and scaled only) -->\n    ${pose}`;
+  .replace(/^<g id="pose-look-up" transform="[^"]*">/, `<g id="fox" transform="translate(${FOX.x} ${FOX.y}) scale(${FOX.s})">`);
+const subject = `<!-- from characters/fox.svg#pose-look-up (placed and scaled only) -->\n    ${pose}`;
 
 // ── foreground: framing trunk, darker ground band, ferns, a flower, the swaying leaf spray ──
 const fg = [];

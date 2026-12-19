@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720">
-<!-- Vos zoekt een vriendje: model sheet for Haas (hare). Light from the upper right. Poses face left, origin at the feet. -->
+<!-- Vos zoekt een vriendje: model sheet for Hare (hare). Light from the upper right. Poses face left, origin at the feet. -->
 <defs>
 <radialGradient id="contact-1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(30 0) scale(85 11)"><stop offset="0" stop-color="#3a3350" stop-opacity="0.5"/><stop offset="0.55" stop-color="#3a3350" stop-opacity="0.2"/><stop offset="1" stop-color="#3a3350" stop-opacity="0"/></radialGradient>
 <path id="leg-2" d="M40 -44 C58 -44 76 -36 86 -28 C92 -24 92 -18 86 -14 C80 -8 74 -2 66 1 L50 1 C48 -3 56 -6 64 -10 C70 -14 74 -18 72 -22 C62 -24 48 -26 38 -30 Z"/><clipPath id="leg-2-c"><use href="#leg-2"/></clipPath>

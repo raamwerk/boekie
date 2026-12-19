@@ -3,7 +3,7 @@
 **Status:** approved by the human on 2026-10-27 (style sample: `characters/style-sample.svg`); character sheets approved on 2026-10-27. App colours and the font change approved on 2026-10-27.
 
 ## Intent
-A quiet, sunlit beech wood that feels safe and soft, with one small orange fox in it. The child should feel Vos's smallness and loneliness through the space around him (tall trunks, open haze), never through anything dark or scary. The story's arc is carried by the light: clear warm morning on pages 1–5, a cooler violet dusk on page 6, and a glowing amber sunset on page 8 when Vos has a friend.
+A quiet, sunlit beech wood that feels safe and soft, with one small orange fox in it. The child should feel Fox's smallness and loneliness through the space around him (tall trunks, open haze), never through anything dark or scary. The story's arc is carried by the light: clear warm morning on pages 1–5, a cooler violet dusk on page 6, and a glowing amber sunset on page 8 when Fox has a friend.
 
 ## Influences
 - Mid-century European picture-book forests (1950s–60s gouache and screen-print): tall simplified trunks, flat colour shapes, a limited, slightly muted palette.
@@ -14,25 +14,25 @@ A quiet, sunlit beech wood that feels safe and soft, with one small orange fox i
 
 | Role | Hex | Used for |
 | --- | --- | --- |
-| Base 1: fox orange | `#e2702c` | Vos's fur (the most saturated colour in the book: reserved for Vos) |
-| Base 1 shadow | `#b0493c` | Vos's shadow crescents, far ear, far legs (redder and cooler, not just darker) |
-| Base 1 light | `#f6a25a` | Light catching the top of Vos's head and tail |
+| Base 1: fox orange | `#e2702c` | Fox's fur (the most saturated colour in the book: reserved for Fox) |
+| Base 1 shadow | `#b0493c` | Fox's shadow crescents, far ear, far legs (redder and cooler, not just darker) |
+| Base 1 light | `#f6a25a` | Light catching the top of Fox's head and tail |
 | Base 2: leaf green | `#87a07a` | Leaves, bushes |
 | Base 2 shadow | `#5e7e74` | Leaf and bush shadows, flower stems (shifted towards teal) |
 | Base 2 light | `#a3b885` | Sunlit leaf clusters |
 | Bark (mid plane) | `#b3a496` / shadow `#958590`, bark marks `#7d6b72` | Mid-distance beech trunks, shadow side shifted towards violet |
 | Bark (foreground) | `#8a7466` → `#6e5b5a` → `#433848` | Framing trunk, branches |
 | Ground | `#bdb67e` → `#9c9a64`, light `#d8cd92`, shade `#8e9468`, foreground `#7f8a60` → `#5f7458` | Forest floor, sunlit path and dapples, darker foreground band |
-| Fallen leaves | `#c9a76a` | A few small leaves on the floor (muted, never competing with Vos) |
+| Fallen leaves | `#c9a76a` | A few small leaves on the floor (muted, never competing with Fox) |
 | Grass | `#4f6f5c`, light `#7d9a6a`, alt `#5d7d64` | Foreground ferns and tufts (dark), distant tufts (light) |
-| Cream | `#f6e8d2` / shadow `#cdb9bf` | Vos's muzzle, bib and tail tip (shadow shifted towards lilac) |
-| Accent (secondary) | rose `#e48f8a` / `#b5677a`, butter `#f1cf6e` / `#c99a5e`, butter-flower centre `#d98a4a` | Flowers. Small spots only; never larger than Vos's head |
+| Cream | `#f6e8d2` / shadow `#cdb9bf` | Fox's muzzle, bib and tail tip (shadow shifted towards lilac) |
+| Accent (secondary) | rose `#e48f8a` / `#b5677a`, butter `#f1cf6e` / `#c99a5e`, butter-flower centre `#d98a4a` | Flowers. Small spots only; never larger than Fox's head |
 | Dark (instead of black) | `#2e2a38`, fur dark `#3d2b35` | Eyes, nose, socks, ear tips |
 | Light (instead of white) | `#fbf4e6` | Eye highlights only |
 | Background / distance | sky `#f5ead0` → `#f2e7ca` → `#e6e2c4`, haze `#f3e8cc`, sunlight `#fff3d4`, far foliage `#cdd4bb` / `#bcc6b4`, far trunks `#b9bba3` / `#a9ae9d` | Sky, haze, far forest |
 | Shadow tint | `#5b4f7a` (multiply, 30–40 %), contact shadow `#3a3350` | Ambient occlusion, contact and cast shadows |
 
-Other characters (fixed on their approved model sheets): Egel `#8a6f5e` spines with `#5c4a58` shadow and a `#e9d3b8` face; Vogel `#5f8fb0` with a `#f1cf6e` breast; Haas `#b9a48c` with `#8c7a6c` shadow, cream belly and ear insides `#e8c4bf`. All are less saturated than Vos's orange, so Vos stays the focal colour; Haas is warm and soft so the pair harmonises on page 8.
+Other characters (fixed on their approved model sheets): Hedgehog `#8a6f5e` spines with `#5c4a58` shadow and a `#e9d3b8` face; Bird `#5f8fb0` with a `#f1cf6e` breast; Hare `#b9a48c` with `#8c7a6c` shadow, cream belly and ear insides `#e8c4bf`. All are less saturated than Fox's orange, so Fox stays the focal colour; Hare is warm and soft so the pair harmonises on page 8.
 
 **App colours (approved, applied in `book.ts`):** backdrop `#f5ead0`, endpaper `#87a07a`, back cover `#e2702c`.
 
@@ -41,8 +41,8 @@ Other characters (fixed on their approved model sheets): Egel `#8a6f5e` spines w
 - **Time of day and colour of the light:** pages 1–5 and 7: late morning, warm, pale cream-gold (`#fff3d4` glow from the upper right corner, haze `#f3e8cc`).
 - **Shadow colour and temperature:** cool violet. On characters: a dedicated hue-shifted shadow colour per material (orange → `#b0493c`, cream → `#cdb9bf`). Ambient occlusion and cast shadows: `#5b4f7a` with multiply at 30–40 %.
 - **Exceptions:**
-  - Page 6 (sad): dusk. The sky shifts to `#c9c2d6` → `#e6d9cf`, haze to lilac `#d9d0dc`, and the overall key drops one value step. There are no sun shafts. Vos keeps his orange but in shadow-heavy shading (larger crescents), the only warm thing on the page.
-  - Page 8 (happy ending): sunset from the right, low. Sky `#f6c98a` → `#f2a56b` near the horizon, haze `#f7d7a8`, and a stronger rim of `#f6a25a` on the right-facing edges of Vos and Haas. Long cast shadows to the left in `#5b4f7a`.
+  - Page 6 (sad): dusk. The sky shifts to `#c9c2d6` → `#e6d9cf`, haze to lilac `#d9d0dc`, and the overall key drops one value step. There are no sun shafts. Fox keeps his orange but in shadow-heavy shading (larger crescents), the only warm thing on the page.
+  - Page 8 (happy ending): sunset from the right, low. Sky `#f6c98a` → `#f2a56b` near the horizon, haze `#f7d7a8`, and a stronger rim of `#f6a25a` on the right-facing edges of Fox and Hare. Long cast shadows to the left in `#5b4f7a`.
 
 ## Shading model
 **Flat with cel shadows, plus soft gradients for atmosphere, plus one paper grain.**
@@ -60,7 +60,7 @@ One paper grain over the whole picture: an `feTurbulence` fractal-noise tile (ba
 
 ## Shape language
 - **Nature:** tall, almost-straight verticals (beech trunks) with a slight lean and a root flare, against low, horizontal masses (bushes, ground, path). Leaves are pointed ellipses, never circles. Bushes are many-lobed masses with flat bottoms.
-- **Characters:** soft and rounded with a few sharp accents. Vos's ears, nose tip and tail tip are pointed, while his head, body and cheeks are round. Big head, small dark paws.
+- **Characters:** soft and rounded with a few sharp accents. Fox's ears, nose tip and tail tip are pointed, while his head, body and cheeks are round. Big head, small dark paws.
 - **Recurring motifs:** the cream-tipped tail curve (an S that ends in a point), and the vertical trunk rhythm with a light gap where the focal point sits.
 - No `<circle>`/`<ellipse>` for anything organic. Repeated items (trunks, bushes, flowers, tufts) are generated per instance with different sizes, leans and seeds.
 
@@ -68,18 +68,18 @@ One paper grain over the whole picture: an `feTurbulence` fractal-noise tile (ba
 
 | Character | Proportions (head:body) | Identifying shapes | Colours | Sheet |
 | --- | --- | --- | --- | --- |
-| Vos | 1 : 1.3 (head as wide as the torso is long, minus the tail); about 2.3 heads tall to the ear tips | Big pointed ears with dark tips; cream mask from nose to cheek ruff (two soft tufts); cream bib; dark "socks"; big S-curved tail with a pointed cream tip | `#e2702c`, `#b0493c`, `#f6a25a`, cream `#f6e8d2`/`#cdb9bf`, darks `#3d2b35`/`#2e2a38` | characters/vos.svg |
-| Egel | 1 : 1 (head part of a round body) | Dome of spines as layered pointed tufts (not a zigzag edge); small pointed snout; tiny feet | `#8a6f5e`, `#5c4a58`, face `#e9d3b8` | characters/egel.svg |
-| Vogel | 1 : 1.2 | Teardrop body, short pointed beak, wing built from layered feather groups (lighter coverts, darker flight feathers, tapering primaries that separate at the tips), forked tail | `#5f8fb0`, shadow `#46708f`, breast `#f1cf6e` | characters/vogel.svg |
-| Haas | 1 : 1.5, ears about one head long | Long ears with pink insides, round cheeks, cotton tail, long hind feet | `#b9a48c`, `#8c7a6c`, cream belly `#f6e8d2`, ears `#e8c4bf` | characters/haas.svg |
+| Fox | 1 : 1.3 (head as wide as the torso is long, minus the tail); about 2.3 heads tall to the ear tips | Big pointed ears with dark tips; cream mask from nose to cheek ruff (two soft tufts); cream bib; dark "socks"; big S-curved tail with a pointed cream tip | `#e2702c`, `#b0493c`, `#f6a25a`, cream `#f6e8d2`/`#cdb9bf`, darks `#3d2b35`/`#2e2a38` | characters/fox.svg |
+| Hedgehog | 1 : 1 (head part of a round body) | Dome of spines as layered pointed tufts (not a zigzag edge); small pointed snout; tiny feet | `#8a6f5e`, `#5c4a58`, face `#e9d3b8` | characters/hedgehog.svg |
+| Bird | 1 : 1.2 | Teardrop body, short pointed beak, wing built from layered feather groups (lighter coverts, darker flight feathers, tapering primaries that separate at the tips), forked tail | `#5f8fb0`, shadow `#46708f`, breast `#f1cf6e` | characters/bird.svg |
+| Hare | 1 : 1.5, ears about one head long | Long ears with pink insides, round cheeks, cotton tail, long hind feet | `#b9a48c`, `#8c7a6c`, cream belly `#f6e8d2`, ears `#e8c4bf` | characters/hare.svg |
 
 Approved additions from the model sheets:
-- **Egel:** light spines `#ad8f78`, lit spine tips `#d8bf9e`, face shadow `#c7adab`, belly shadow `#a98f92`.
-- **Vogel:** beak and legs dark `#3d2b35` (beak top `#5c4a58`), open-beak mouth rose `#b5677a`, blush `#e48f8a`.
-- **Haas:** rose nose `#b5677a`, no dark ear tips: a soft storybook hare rather than a lean one.
-- **Vos:** the sad expression stays gentle. Page 7 (turning towards Haas) uses `pose-sit-sad` with `expression-hopeful`. Any approved pose may be combined with any approved expression via `vosPose()` in `generators/vos.mjs`.
+- **Hedgehog:** light spines `#ad8f78`, lit spine tips `#d8bf9e`, face shadow `#c7adab`, belly shadow `#a98f92`.
+- **Bird:** beak and legs dark `#3d2b35` (beak top `#5c4a58`), open-beak mouth rose `#b5677a`, blush `#e48f8a`.
+- **Hare:** rose nose `#b5677a`, no dark ear tips: a soft storybook hare rather than a lean one.
+- **Fox:** the sad expression stays gentle. Page 7 (turning towards Hare) uses `pose-sit-sad` with `expression-hopeful`. Any approved pose may be combined with any approved expression via `foxPose()` in `generators/fox.mjs`.
 
-Eyes are dark almond shapes with one small `#fbf4e6` highlight on the upper right (towards the light). Vos is drawn at about 1.2× the sample's base scale on medium shots; other characters keep their real relative size (Vogel much smaller, Haas about Vos's height including ears).
+Eyes are dark almond shapes with one small `#fbf4e6` highlight on the upper right (towards the light). Fox is drawn at about 1.2× the sample's base scale on medium shots; other characters keep their real relative size (Bird much smaller, Hare about Fox's height including ears).
 
 ## Environments
 - **Forest (pages 1, 2, 4, 5, 7):** layered beech trunks. Far trunks `#b9bba3` fade almost completely into the haze above y 250; mid trunks `#b3a496` with beech-bark marks; a dark framing trunk or ferns at one edge. Undergrowth bushes on the horizon (y about 560–620), a sunlit forest floor with a worn path, small flowers, a few fallen leaves.
@@ -92,23 +92,23 @@ Eyes are dark almond shapes with one small `#fbf4e6` highlight on the upper righ
 ## Composition
 - **Text zone:** top of every page, y 40–250 (the text card covers about x 42–558). Only sky, haze and the faded upper parts of trunks may sit there. No faces, leaves, flowers or action above y 260. Keep the contrast there within one value step.
 - **Camera plan:**
-  1. wide (Vos small among tall trunks: loneliness);
+  1. wide (Fox small among tall trunks: loneliness);
   2. medium, low angle up the big tree;
-  3. medium (Vos and stone side by side);
-  4. medium-close (Vos and Egel, the "Au!" moment);
-  5. wide, vertical (Vogel high up, Vos small below looking up);
-  6. close (Vos on the stump, dusk);
-  7. medium (Haas enters from the right, Vos turns);
+  3. medium (Fox and stone side by side);
+  4. medium-close (Fox and Hedgehog, the "Au!" moment);
+  5. wide, vertical (Bird high up, Fox small below looking up);
+  6. close (Fox on the stump, dusk);
+  7. medium (Hare enters from the right, Fox turns);
   8. wide (meadow, both playing, sunset).
-- **Facing pages:** 2|3 (tree and stone: matching horizon at about y 600, Vos facing right on both); 4|5 (Egel and Vogel: a shared morning key); 6|7 (dusk turning warm: page 7 starts the warm return, Haas comes from the right edge, away from the spine).
-- Vos faces or moves right (towards the page turn) except on page 6, where he faces left/down (hesitating).
+- **Facing pages:** 2|3 (tree and stone: matching horizon at about y 600, Fox facing right on both); 4|5 (Hedgehog and Bird: a shared morning key); 6|7 (dusk turning warm: page 7 starts the warm return, Hare comes from the right edge, away from the spine).
+- Fox faces or moves right (towards the page turn) except on page 6, where he faces left/down (hesitating).
 
 ## Animation
-Subtle only, with the reduced-motion block: the leaf sprays sway ±1.5° over 6 s; Vos blinks (eyes scale to 10 % for 150 ms every 7 s). The sun shafts are static. Nothing moves in the text zone.
+Subtle only, with the reduced-motion block: the leaf sprays sway ±1.5° over 6 s; Fox blinks (eyes scale to 10 % for 150 ms every 7 s). The sun shafts are static. Nothing moves in the text zone.
 
 ## Do and don't
-- Do: build every organic shape as a path; use the evenodd shadow crescent for all character shading; keep Vos the most saturated thing on every page; fade everything distant into the haze colour; give every character and trunk a contact shadow.
-- Do: keep Vos's construction from his model sheet (head shape, mask line, two cheek tufts, socks, tail) identical on every page.
+- Do: build every organic shape as a path; use the evenodd shadow crescent for all character shading; keep Fox the most saturated thing on every page; fade everything distant into the haze colour; give every character and trunk a contact shadow.
+- Do: keep Fox's construction from his model sheet (head shape, mask line, two cheek tufts, socks, tail) identical on every page.
 - Don't: use outlines, pure black or pure white, or primitives for heads, bodies, leaves, bushes or trees.
 - Don't: put lollipop or cloud-shaped tree crowns in the scene; the forest is trunks plus undergrowth.
 - Don't: use "rim light" offset copies (they read as outlines), or stripes of highlight along the back.

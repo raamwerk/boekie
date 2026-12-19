@@ -4,9 +4,9 @@ What a page generator needs to place the approved characters, so it does not hav
 
 Bounds are at scale 1, relative to the pose's origin (x to the right, y down; negative y is above the origin).
 
-## Vos (fox, the main character)
+## Fox (the main character)
 
-- **Use:** `vosPose(pose, { expression, facing })` from `../generators/vos.mjs`. It returns a self-contained group with its own `<defs>`; place it with a wrapping `<g transform="translate(x y) scale(s)">`. Mark it `<!-- from characters/vos.svg#pose-<pose> + expression-<expression> -->`.
+- **Use:** `foxPose(pose, { expression, facing })` from `../generators/fox.mjs`. It returns a self-contained group with its own `<defs>`; place it with a wrapping `<g transform="translate(x y) scale(s)">`. Mark it `<!-- from characters/fox.svg#pose-<pose> + expression-<expression> -->`.
 - **Origin:** at the feet.
 - **Facing:** right, except `sit-sad` (left). `facing: 'left' | 'right'` flips a pose before it is shaded; never flip with a negative `scale()`.
 - **Expressions:** `neutral`, `hopeful`, `ouch`, `sad`, `happy`. Any of them fits any pose.
@@ -21,12 +21,12 @@ Bounds are at scale 1, relative to the pose's origin (x to the right, y down; ne
 
 Scales used so far: 0.5 (wide shot), 0.64 (two characters, wide), 1.1–1.4 (medium), 1.68 (close).
 
-## Haas (hare)
+## Hare
 
-- **Use:** `sheetPose('haas', pose, transform)` from `../generators/sheet-pose.mjs`. It copies the pose unchanged, with the defs it needs.
+- **Use:** `sheetPose('hare', pose, transform)` from `../generators/sheet-pose.mjs`. It copies the pose unchanged, with the defs it needs.
 - **Origin:** at the feet. **Facing:** left. No pose function yet, so no expression swaps or flips.
 - **Expressions on the sheet:** `friendly`, `happy`, `curious` (for reference only; each pose has its own face).
-- **Size:** about Vos's height including the ears. When Haas appears with Vos, use the same scale for both.
+- **Size:** about Fox's height including the ears. When Hare appears with Fox, use the same scale for both.
 
 | Pose | Bounds (x, y) |
 | --- | --- |
@@ -34,23 +34,23 @@ Scales used so far: 0.5 (wide shot), 0.64 (two characters, wide), 1.1–1.4 (med
 | `sit` | -83..83, -255..8 |
 | `play` | -126..167, -215..7 |
 
-## Egel (hedgehog)
+## Hedgehog
 
-- **Use:** `sheetPose('egel', pose, transform)`. **Origin:** at the feet. **Facing:** left.
+- **Use:** `sheetPose('hedgehog', pose, transform)`. **Origin:** at the feet. **Facing:** left.
 - **Expressions on the sheet:** `calm`, `startled`.
-- **Size:** about a third of Vos's height. Use the same scale as Vos.
+- **Size:** about a third of Fox's height. Use the same scale as Fox.
 
 | Pose | Bounds (x, y) |
 | --- | --- |
 | `walk` | -62..57, -76..5 |
 | `startled` | -58..67, -100..5 |
 
-## Vogel (bird)
+## Bird
 
-- **Use:** `sheetPose('vogel', pose, transform)`. The sheet shows poses at 2.2×; `sheetPose` replaces that transform, so pass the page's own scale.
+- **Use:** `sheetPose('bird', pose, transform)`. The sheet shows poses at 2.2×; `sheetPose` replaces that transform, so pass the page's own scale.
 - **Origin:** `perch` at the feet on the twig; `takeoff` and `fly` at the centre of the body. **Facing:** `perch` faces left; `takeoff` and `fly` head up and to the right.
 - **Expressions on the sheet:** `cheerful`, `surprised`.
-- **Size:** about 100 units from beak to tail tip, much smaller than Vos. Use the same scale as Vos.
+- **Size:** about 100 units from beak to tail tip, much smaller than Fox. Use the same scale as Fox.
 
 | Pose | Bounds (x, y) |
 | --- | --- |
