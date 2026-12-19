@@ -1,5 +1,5 @@
 /**
- * Book art baked into image layers by `pnpm art bake` (scripts/bake.mjs).
+ * Book art baked into image layers by `pnpm art bake` (scripts/bake.ts).
  * Each book's `art/baked/index.ts` exports one of these per cover and page.
  */
 export interface BakedArt {
