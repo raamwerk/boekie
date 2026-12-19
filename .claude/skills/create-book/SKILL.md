@@ -42,10 +42,12 @@ Look in `manuscripts/` for an existing manuscript of this book; if there is one,
 
 Then follow [references/writing.md](references/writing.md) for the way of working the human chose: the step-by-step co-writing process, how to support a human who writes everything, how to review a finished story, and the picture-book craft that all of them rely on. Characters are worked out with [references/characters.md](references/characters.md).
 
-Do the writing yourself, in this conversation; don't hand it to a subagent. Writing together is a long run of questions and small drafts, and a subagent can neither ask the human anything nor remember what they said in earlier rounds.
+Do the writing yourself, in this conversation; don't hand it to a subagent. Writing together is a long run of questions and small drafts, and a subagent can neither ask the human anything nor remember what they said in earlier rounds. So the session's model writes the story: when writing together, Opus drafts noticeably better than Sonnet; to review or support a human who writes, Sonnet is enough.
 
 ### 2. Approve the manuscript
 Before anything is drawn, check that the manuscript is complete and buildable (the review list in [references/writing.md](references/writing.md)), raise anything that is missing or seems wrong, and read the whole story back to the human: text per spread, with the illustration descriptions. Ask them to approve it. Then set its status to `approved`.
+
+Art direction and building need no more than Sonnet in this session, and the manuscript (with its *Notes*) carries everything over. If this session runs on a more expensive model, suggest continuing in a new Sonnet session from here; that also starts it without the long writing history.
 
 Changes after approval are fine, but they go through the manuscript first (with the human's consent) and then into the book.
 
@@ -62,7 +64,7 @@ All drawing follows the `illustrate` skill and is done by the **`illustrator` ag
 - a page that comes back with checklist gates still failing after its passes, or that the human has rejected twice;
 - a revision of any deliverable that was drawn with Opus.
 
-Sketches, pages and their revisions otherwise stay on the default: sketches are quick, and pages lean on the approved sheets and helpers. This session needs no more than Sonnet, except when writing together: the story drafts are written here, and Opus writes them better.
+Sketches, pages and their revisions otherwise stay on the default: sketches are quick, and pages lean on the approved sheets and helpers. Passing the model explicitly works whatever model this session runs on.
 
 ### 4. Build
 1. **Cover:** the illustrator draws `art/cover.svg`; you build `cover.ts` with the title as HTML. Show it on the shelf and as the opened cover.
