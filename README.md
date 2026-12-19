@@ -45,11 +45,12 @@ One workflow, `.github/workflows/azure-static-web-apps.yml`, handles both pull r
 The build job runs these steps in order, and a failure stops the job so nothing is deployed:
 
 1. `pnpm install --frozen-lockfile`
-2. `pnpm art bake` bakes the book art into WebP layers. The result is cached, keyed on the SVGs and bake scripts, so only changed art is re-rendered.
-3. `pnpm ng test --watch=false` runs the unit tests.
-4. `pnpm art check` checks the art files.
-5. `pnpm build` makes the production build.
-6. The Azure action uploads `dist/boekie/browser` (the app is already built, so Azure skips its own build).
+2. `pnpm typecheck` type-checks the Node scripts in `scripts/`. Node runs them as TypeScript with the types stripped, so this is the only check of their types.
+3. `pnpm art bake` bakes the book art into WebP layers. The result is cached, keyed on the SVGs and bake scripts, so only changed art is re-rendered.
+4. `pnpm ng test --watch=false` runs the unit tests.
+5. `pnpm art check` checks the art files.
+6. `pnpm build` makes the production build.
+7. The Azure action uploads `dist/boekie/browser` (the app is already built, so Azure skips its own build).
 
 Things to know:
 
@@ -72,7 +73,7 @@ The app is hosted as an Azure Static Web App and deployed by the workflow above.
 - `.mcp.json` configures the Angular CLI MCP server.
 - `.claude/skills/` contains the official Angular agent skills (`angular-developer`, `angular-new-app`) and this project's `create-book` and `illustrate` skills.
 - `.claude/agents/illustrator.md` defines the agent that draws book art, following the `illustrate` skill.
-- `pnpm art` renders, checks and proofs illustrations (`scripts/art.mjs`). The proof command needs Chromium once: `pnpm exec playwright install chromium`.
+- `pnpm art` renders, checks and proofs illustrations (`scripts/art.ts`). The proof command needs Chromium once: `pnpm exec playwright install chromium`.
 - `CLAUDE.md` holds the project conventions.
 
 ## License
