@@ -32,6 +32,7 @@ Every gate is yes or no. Check them on the renders, not on the source. An illust
 - [ ] Proportions, colours and identifying details match the model sheet.
 - [ ] The expression and gesture fit the moment in the text.
 - [ ] Hands: each is attached at the wrist of its own arm, left and right are mirrors, the thumb is on the side the table in `anatomy-and-facing.md` gives, and the digit count matches the sheet.
+- [ ] **Hand table (every page that shows hands):** a written table with one row per visible hand, made from zoomed `--crop` renders: hand (left/right of the character), near/far (arm attached to the matching shoulder), view (palm/back), thumb where the pose spec says (page terms), finger direction, attached at the wrist. Every cell is a yes. "Looks fine" is not a pass.
 - [ ] Facing: head, torso, hips and feet agree with the pose spec; the near arm and near leg are the same body side and drawn in front.
 
 ## Story fidelity (manuscript)

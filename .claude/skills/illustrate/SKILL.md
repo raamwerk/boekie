@@ -16,7 +16,7 @@ The most common failure is drawing blind: writing coordinates in one pass, never
 - **Look at every change.** After each meaningful edit, render and read the PNGs. Never deliver art you have not looked at.
 - **Primitives are scaffolding, not art.** `<circle>`, `<ellipse>` and `<rect>` are fine for blocking in and for things that really are geometric (a window, a ball). Organic forms (bodies, heads, leaves, clouds, hills, hands) are hand-built `<path>`s with smooth Béziers. See [references/techniques.md](references/techniques.md).
 
-- **Build bodies, don't assemble them.** Characters are rigs (joints, a near and a far side, hands in a wrist frame, one facing flip per pose), and every page starts with a written pose spec: facing, hands, feet. This prevents swapped or upside-down hands and bodies whose parts face different ways. See [references/anatomy-and-facing.md](references/anatomy-and-facing.md).
+- **Build bodies, don't assemble them.** Characters are rigs (joints, a near and a far side, hands in a wrist frame, one facing flip per pose; one-page characters too), and every page starts with a written pose spec: facing, feet and, per visible hand, which hand, shape, view, thumb side on the page, what it holds and the elbow direction. Shape, view and side are three independent choices; one hand function takes all three. This prevents swapped or upside-down hands and bodies whose parts face different ways. See [references/anatomy-and-facing.md](references/anatomy-and-facing.md).
 
 ## Tooling
 
@@ -63,13 +63,13 @@ With each sheet, add or update the character's entry in `art/characters/manifest
 ### 3. Each illustration (cover and pages)
 Work in passes, rendering after each one:
 
-0. **Pose spec:** before drawing, write each character's pose spec as a comment at the top of the generator (facing of head, torso and feet; near and far arm with their hand shapes and what they hold; weight; gaze), using only views and hands that the model sheet offers. See [references/anatomy-and-facing.md](references/anatomy-and-facing.md).
+0. **Pose spec:** before drawing, write each character's pose spec as a comment at the top of the generator (facing of head, torso and feet; near and far arm, and per visible hand: left/right, near/far, shape, view, thumb side in page terms, what it holds, elbow direction; weight; gaze), using only views and hands that the model sheet offers. See [references/anatomy-and-facing.md](references/anatomy-and-facing.md).
 1. **Thumbnails:** in a scratch file, block in two or three different compositions with flat value shapes (camera distance, placement, the text zone from the style guide). Render them, choose the strongest for focal point, depth and readability, and note why. Delete the scratch file afterwards. Skip this step when the composition is already settled: the description or the human fixes it, or a revision keeps it.
 2. **Block-in:** set up the layers and lay down large shapes in their final colours. Check the grey render: is the focal point the area of highest contrast, and is the text zone calm?
 3. **Forms:** build the real shapes. Place characters as the manifest says (their pose function or `sheetPose`), marked `<!-- from characters/<name>.svg#pose-<pose> -->`. Check the silhouette render.
 4. **Light and shadow:** apply the shading model from the style guide. Every form gets light and shadow from the same direction, and characters get contact shadows.
 5. **Detail and texture:** put detail where the eye should go, and keep it sparse elsewhere.
-6. **Review:** go through every gate in the checklist using the renders. For a cover, check the thumbnail too: it has to work at shelf size.
+6. **Review:** go through every gate in the checklist using the renders, including the written per-hand table made from zoomed `--crop` renders. For a cover, check the thumbnail too: it has to work at shelf size.
 
 **Critique in writing after every render**: list concrete, fixable issues, e.g. "the tail is a single fat crescent: needs a taper and a lighter tip with fur breaks", or "background trees have as much contrast as the fox: push them lighter and bluer". Fix several issues per pass, then render once. Steps 2–5 may share passes when the shapes come from approved helpers and sheets. **Stop as soon as every checklist gate passes**, checked on the review image; no extra passes for their own sake. If gates still fail after about six passes, stop and report what is unresolved rather than delivering silently.
 
