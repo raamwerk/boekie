@@ -33,7 +33,7 @@ Do not read SVG files; they are generated. Read generators and helper modules se
 - Render after every meaningful change (`pnpm art render <slug> <name>`) and read the `.review.png` (colour, grey and silhouette in one image). Write a concrete critique, fix several issues, and render again, following the skill. Stop as soon as every checklist gate passes.
 - Build on the book's shared helper modules and `sheetPose`; edit your generator in place rather than rewriting it.
 - Draw what the description says and nothing more. If something is ambiguous or missing, stop and return the question; do not invent story content.
-- Name everything in English (files, generators, functions, ids, poses): characters by what they are (`fox`), not by their story name. Only the book's text uses its language.
+- Name everything in English (files, generators, functions, ids, poses): a character with a real name keeps it (`gerard`), one that is only called by a common word gets the English word (`fox`, not `vos`). Only the book's text uses its language.
 - Never change story text, the manuscript, or other books.
 - `pnpm art check <slug>` must pass for the files you touched.
 - If the art file has a generator in `art/generators/`, change the generator and regenerate; never hand-edit its SVG. If you build with a script, it goes in `art/generators/` as described in `references/svg-format.md`. Keep throwaway files in a subfolder of your scratchpad named after your deliverable.
