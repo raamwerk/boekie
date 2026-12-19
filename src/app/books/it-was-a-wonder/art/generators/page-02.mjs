@@ -166,59 +166,69 @@ function cow(o) {
   body += kb.stroke(Gp([[78, -236], [88, -228], [82, -218]]), { sw: 4, wob: 0.6 });
   parts.body = body;
 
-  // ---- the shears (cow-local coordinates, drawn with the same mapping)
+  // ---- the shears (cow-local coordinates, drawn with the same mapping), held like real hedge shears: two long
+  // handles, each held at its end by one hand, the hands far apart; the blades reach ahead of the cow. Two rigid
+  // halves cross at the pivot, so the upper handle carries the lower blade and the lower handle the upper blade.
+  // The far paw grips the upper handle high and forward (its forearm comes up from behind the chest), the near paw
+  // grips the lower handle low, near the body (its forearm lies across the front of the body).
   const sh = o.shears;
   const P = sh.pivot;
-  const phiBU = deg(sh.angle - sh.open); // the upper blade points up
-  const phiBL = deg(sh.angle + sh.open); // the lower blade points down
-  const phiHU = Math.PI + deg(sh.angle - sh.open - sh.bend); // its handle ends up lowest
-  const phiHL = Math.PI + deg(sh.angle + sh.open + sh.bend); // the lower blade's handle ends up highest
+  const phiBU = deg(sh.angle - sh.open); // the upper blade
+  const phiBL = deg(sh.angle + sh.open); // the lower blade
+  const phiHU = deg(sh.up); // the upper handle: up and back
+  const phiHL = deg(sh.low); // the lower handle: back and a little down
   const at = (phi, t, w = 0) => [P[0] + Math.cos(phi) * t - Math.sin(phi) * w, P[1] + Math.sin(phi) * t + Math.cos(phi) * w];
-  const handN = at(phiHU, sh.grip); // the near hand holds the lower handle, the far hand the upper one
-  const handF = at(phiHL, sh.grip);
+  const handF = at(phiHU, sh.grip); // the far paw, on the upper handle
+  const handN = at(phiHL, sh.grip); // the near paw, on the lower handle
   const bboxOf = (pts) => {
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
     return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) };
   };
-  const half = (id, phiB, phiH, sign, hand, cls) => {
-    const BP = (t, w) => at(phiB, t, w * sign);
+  // the approved flat paw (bears.mjs / style sample: same outline, three finger lines on the front edge) laid along
+  // the handle, the handle running under it and sticking out at the end; the finger lines are on the lower edge (the
+  // fingers wrap round the handle towards us), the thumb lies on top of the handle, pointing to the pivot
+  const PS = 0.74 / s; // the paw keeps the bears' canvas size
+  const gripPaw = (id, hand, phiH) => {
+    const d = [Math.cos(phiH), Math.sin(phiH)];
+    let n = [-d[1], d[0]];
+    if (n[1] < 0) n = [-n[0], -n[1]];
+    const Q = (u, v) => [hand[0] + (d[0] * u + n[0] * v) * PS, hand[1] + (d[1] * u + n[1] * v) * PS];
+    const outline = [[-24, -10], [-8, -18], [10, -18], [26, -8], [26, 8], [12, 14], [-12, 14], [-26, 6]].map(([u, v]) => Q(u, v));
+    const thumb = [[-18, -9], [-30, -10], [-40, -7], [-43, -2], [-38, 2], [-24, 2], [-16, 0]].map(([u, v]) => Q(u, v));
+    let g = kb.part(`${id}-thumb`, Gp(thumb), coat.base, { sw: 5, off: 2, gap: 'over', shade: coat.shade, depth: 3, shrink: 1 });
+    g += kb.part(`${id}-shape`, Gp(outline), coat.base, { sw: 6, off: 3, gap: 'over', shade: coat.shade, depth: 5 });
+    for (const t of [-1, 0, 1]) g += kb.stroke(Gp([Q(t * 11, 3), Q(t * 12, 13)]), { sw: 3.5, wob: 0.3 });
+    return { g, pts: Gp([...outline, ...thumb]) };
+  };
+  const half = (id, phiB, signB, phiH, hand, cls) => {
+    const BP = (t, w) => at(phiB, t, w * signB);
     const blade = [BP(-12, 6.5), BP(-14, -8), BP(sh.blade * 0.24, -13), BP(sh.blade * 0.6, -11), BP(sh.blade * 0.9, -5), BP(sh.blade, 2), BP(sh.blade * 0.55, 6.5), BP(sh.blade * 0.2, 6.5)];
-    const handleLine = [0, 0.34, 0.68, 1].map((t) => at(phiH, t * sh.handle));
-    const handle = tube(Gp(handleLine), [16 * s, 13 * s, 13 * s, 20 * s]);
-    // hand: a rounded fist around the handle, with three finger lines across it, open towards the arm
-    const hp = blob(kb.rnd, hand[0], hand[1], 28, 25, { n: 8, noise: 0.05, rot: phiH });
-    const fist = Gp(hp);
+    const handleLine = [0.1, 0.4, 0.7, 1].map((t) => at(phiH, t * sh.handle));
+    const handle = tube(Gp(handleLine), [17 * s, 14 * s, 14 * s, 19 * s]);
     let g = kb.part(`${id}-blade`, Gp(blade), C.steel, { sw: 5, off: 2, gap: 'over', shade: C.steelShade, depth: 4, shrink: 1 });
     g += kb.stroke(Gp([BP(14, -5), BP(sh.blade * 0.7, -4)]), { sw: 3, col: C.steelLight, wob: 0.3 });
     g += kb.part(`${id}-handle`, handle, C.pink, { sw: 5, off: 2, gap: 'over', shade: C.pinkShade, depth: 4, shrink: 1 });
-    g += kb.part(`${id}-fist`, fist, coat.base, { sw: 6, off: 3, gap: 'over', shade: coat.shade, depth: 5 * s, line: false });
-    // open line: skip the two points that face the arm (towards the shoulder)
-    const towards = Math.atan2(-30, -1 * 80);
-    const faceIdx = hp.map((p, i) => [Math.abs(Math.atan2(p[1] - hand[1], p[0] - hand[0]) - towards), i]).sort((a, b) => a[0] - b[0])[0][1];
-    g += openLine(fist, (faceIdx + 1) % fist.length, (faceIdx - 1 + fist.length) % fist.length, kj, 6, 1.5);
-    const fingerDir = [Math.cos(phiH), Math.sin(phiH)];
-    const nrm = [-fingerDir[1], fingerDir[0]];
-    for (const t of [-11, 0, 11]) {
-      const c0 = [hand[0] + fingerDir[0] * t + nrm[0] * 6 * sign, hand[1] + fingerDir[1] * t + nrm[1] * 6 * sign];
-      g += kb.stroke(Gp([[c0[0] - nrm[0] * 10, c0[1] - nrm[1] * 10], [c0[0] + nrm[0] * 8, c0[1] + nrm[1] * 8]]), { sw: 3.5, wob: 0.3 });
-    }
-    const box = bboxOf([...Gp(blade), ...handle, ...fist]);
+    const paw = gripPaw(`${id}-paw`, hand, phiH);
+    g += paw.g;
+    const box = bboxOf([...Gp(blade), ...handle, ...paw.pts]);
     return { svg: `<g id="${id}"><g class="${cls}">${g}</g></g>`, box, cls };
   };
-  const dirTag = f > 0 ? '' : 'r';
-  const halfUp = half(`${name}-shear-up`, phiBU, phiHU, 1, handN, `snip-up${dirTag}${late ? ' late' : ''}`); // near hand
-  const halfLow = half(`${name}-shear-low`, phiBL, phiHL, -1, handF, `snip-low${dirTag}${late ? ' late' : ''}`); // far hand
-  parts.shearUp = halfUp;
-  parts.shearLow = halfLow;
+  // closing: the upper handle swings down (counter-clockwise when facing right), the lower one up
+  const lateTag = late ? ' late' : '';
+  const halfU = half(`${name}-shear-u`, phiBL, -1, phiHU, handF, `${f > 0 ? 'snip-ccw' : 'snip-cw'}${lateTag}`);
+  const halfL = half(`${name}-shear-l`, phiBU, 1, phiHL, handN, `${f > 0 ? 'snip-cw' : 'snip-ccw'}${lateTag}`);
+  parts.shearU = halfU;
+  parts.shearL = halfL;
   const pw = G(...P);
   // the screw on top of both halves
   parts.screw = kb.part(`${name}-screw`, Gp(blob(kb.rnd, P[0], P[1], 11, 11, { n: 6, noise: 0.04 })), C.steelShade, { sw: 4.5, off: 0, gap: 'none', shade: undefined, shrink: 1 });
   parts.tips = { up: G(...at(phiBU, sh.blade)), low: G(...at(phiBL, sh.blade)), pivot: pw };
 
-  // ---- arms: tubes with the ink line left open at the shoulder, so they grow out of the body
-  const arm = (id, pts, kk) => {
-    const t = tube(Gp(pts), [54 * s, 48 * s, 42 * s]);
+  // ---- arms: tubes with the ink line left open at the shoulder, so they grow out of the body; each ends under its
+  // paw, deep enough that the paw still covers it when the shears snip
+  const arm = (id, pts) => {
+    const t = tube(Gp(pts), [54 * s, 48 * s, 40 * s]);
     const g = kb.part(id, t, coat.base, { sw: 7, off: 4, gap: 'over', shade: coat.shade, depth: 7 * s, line: false });
     const n = pts.length;
     const line = kj.stroke(t.slice(0, 2 * n + 1).map(([x, y]) => [x + 1.5, y + 1.5]), { sw: 7, wob: 2.5 });
@@ -226,8 +236,8 @@ function cow(o) {
   };
   const sNear = [18, -286];
   const sFar = [26, -292];
-  parts.armFar = arm(`${name}-arm-far`, [sFar, [sFar[0] + (handF[0] - sFar[0]) * 0.5, sFar[1] + (handF[1] - sFar[1]) * 0.5 + 16], handF], kb);
-  parts.armNear = arm(`${name}-arm-near`, [sNear, [sNear[0] + (handN[0] - sNear[0]) * 0.5, sNear[1] + (handN[1] - sNear[1]) * 0.5 + 20], handN], kb);
+  parts.armFar = arm(`${name}-arm-far`, [sFar, sh.elbowFar, handF]);
+  parts.armNear = arm(`${name}-arm-near`, [sNear, sh.elbowNear, handN]);
 
   // ---- head: far ear and horn behind, then head, patches, near ear, muzzle, face
   let head = '';
@@ -279,7 +289,7 @@ const cowA = cow({
     headPatches: [[40, -440, 46, 50]],
     earNear: C.cowBlack, earFar: C.cowBlack,
   },
-  shears: { pivot: [138, -250], angle: -6, open: 11, bend: 17, blade: 80, handle: 84, grip: 40 },
+  shears: { pivot: [160, -236], angle: -8, open: 9, up: 238, low: 142, blade: 82, handle: 106, grip: 76, elbowFar: [78, -232], elbowNear: [10, -206] },
 });
 const cowB = cow({
   name: 'cb', x0: 486, y0: GROUND, s: S, f: -1, seed: 302, expression: 'happy', late: true,
@@ -289,7 +299,7 @@ const cowB = cow({
     headPatches: [[-16, -456, 62, 52]],
     earNear: C.cowBrown,
   },
-  shears: { pivot: [138, -280], angle: -14, open: 11, bend: 17, blade: 80, handle: 84, grip: 40 },
+  shears: { pivot: [154, -214], angle: -16, open: 9, up: 238, low: 142, blade: 82, handle: 106, grip: 76, elbowFar: [76, -208], elbowNear: [10, -186] },
 });
 
 const subj = [];
@@ -303,8 +313,8 @@ function place(c, label) {
     ink(p.armFar + p.legs + p.body),
     ink(p.head),
     ink(p.armNear),
-    ink(p.shearLow.svg),
-    ink(p.shearUp.svg),
+    ink(p.shearU.svg),
+    ink(p.shearL.svg),
     ink(p.screw),
     `</g>`,
   ].join('');
@@ -312,19 +322,37 @@ function place(c, label) {
 subj.push(place(cowA, 'cow-a black-and-white cow on the left, facing right'));
 subj.push(place(cowB, 'cow-b brown-and-white cow on the right, facing left'));
 
-// clippings fly around the blades
-const bits = (id, cls, [px, py], dir, list) => {
-  let g = '';
-  list.forEach(([dx, dy, len, a, c], i) => {
-    g += k.part(`${id}-${i}`, leaf(px + dir * dx, py + dy, len, dir > 0 ? a : Math.PI - a, 0.3), c, { sw: 4, off: 1.5, gap: 'over', shrink: 1 });
-  });
-  return `<g id="${id}"><g class="${cls}">${ink(g)}</g></g>`;
-};
-const tipA = cowA.tips.up;
-const tipB = cowB.tips.up;
+// leaves raining down from the cuts only, like the rain in the grandpa-garden book: each leaf is its own small animated
+// group that falls, sways and turns, fading in at the blades and out near the lawn, with staggered delays so the shower
+// never stops. Each cow's leaves start at the blade tips
+// (cow A cuts at about x 296, y 518-538; cow B at about x 310, y 527-546) and drop straight down to the lawn; nothing
+// falls from the hedge top or the neat left hedge.
 const fg = [];
-fg.push(bits('bits-a', 'bits', tipA, 1, [[26, -34, 34, -0.6, C.hedgeLight], [54, -62, 28, 0.4, C.hedgeTop], [4, -74, 30, -1.2, C.hedgeLight], [52, 4, 26, 0.9, C.hedgeTop], [84, -26, 24, -0.2, C.hedgeLight], [40, 34, 24, 1.3, C.hedgeTop]]));
-fg.push(bits('bits-b', 'bits late', tipB, -1, [[12, -26, 36, -0.5, C.hedgeLight], [44, -56, 28, 0.5, C.hedgeTop], [-6, -72, 30, -1.1, C.hedgeTop], [46, 8, 26, 0.9, C.hedgeLight], [76, -30, 24, 0.1, C.hedgeLight], [22, 32, 24, 1.2, C.hedgeTop], [-4, -108, 22, 0.2, C.hedgeLight]]));
+const leafCols = [C.leafPale, C.leafLime, C.hedgeLight, C.leafPale, C.leafLime];
+// Each leaf rests somewhere on the stream (so the still image shows a shower) and falls along the same straight path
+// from the blades (FALL_TOP) to the lawn (FALL_BOTTOM) with its own keyframes.
+const FALL_TOP = 548, FALL_BOTTOM = 700;
+const rain = [
+  // [x, y at rest, length, angle, delay class]
+  [293, 572, 24, -0.5, 0], [288, 640, 22, 0.8, 2], [297, 600, 22, -1.1, 4], [291, 676, 24, 0.3, 1], [295, 556, 22, 1.0, 3],
+  [313, 590, 22, 0.6, 1], [318, 660, 24, -0.8, 3], [310, 624, 22, 1.1, 0], [316, 566, 22, -0.3, 4], [311, 688, 24, 0.9, 2],
+];
+const fallCss = [];
+rain.forEach(([x, y, len, a, d], i) => {
+  let g = k.part(`leaf-${i}`, leaf(x, y, len * 1.18, a, 0.34), leafCols[i % leafCols.length], { sw: 4, off: 1.5, gap: 'over', shrink: 1 });
+  g += k.stroke([[x - Math.cos(a) * len * 0.32, y - Math.sin(a) * len * 0.32], [x + Math.cos(a) * len * 0.3, y + Math.sin(a) * len * 0.3]], { sw: 2.5, col: C.hedgeShade, wob: 0.2 });
+  const top = FALL_TOP - y, mid = (FALL_TOP + FALL_BOTTOM) / 2 - y, bot = FALL_BOTTOM - y;
+  fallCss.push(`
+    @keyframes fall-${i} {
+      0% { transform: translate(0px, ${top}px) rotate(-30deg); opacity: 0; }
+      12% { opacity: 1; }
+      50% { transform: translate(5px, ${mid}px) rotate(10deg); }
+      85% { opacity: 1; }
+      100% { transform: translate(-4px, ${bot}px) rotate(50deg); opacity: 0; }
+    }
+    .fall-${i} { animation-name: fall-${i}; }`);
+  fg.push(`<g id="leaf-fall-${i}"><g class="fall fall-${i} d${d}">${ink(g)}</g></g>`);
+});
 
 // clippings that have landed, and tufts of grass
 let lawn = '';
@@ -345,20 +373,20 @@ const originOf = (c, half) => {
   return `${r1(((px - b.x0) / (b.x1 - b.x0)) * 100)}% ${r1(((py - b.y0) / (b.y1 - b.y0)) * 100)}%`;
 };
 const style = `
-    .snip-up, .snip-low, .snip-upr, .snip-lowr { transform-box: fill-box; animation: 0.42s ease-in-out infinite alternate; }
-    .snip-up { animation-name: close-cw; } .snip-upr { animation-name: close-ccw; }
-    .snip-low { animation-name: close-ccw; } .snip-lowr { animation-name: close-cw; }
-    #ca-shear-up .snip-up { transform-origin: ${originOf(cowA, cowA.parts.shearUp)}; }
-    #ca-shear-low .snip-low { transform-origin: ${originOf(cowA, cowA.parts.shearLow)}; }
-    #cb-shear-up .snip-upr { transform-origin: ${originOf(cowB, cowB.parts.shearUp)}; }
-    #cb-shear-low .snip-lowr { transform-origin: ${originOf(cowB, cowB.parts.shearLow)}; }
+    .snip-cw, .snip-ccw { transform-box: fill-box; animation: 0.42s ease-in-out infinite alternate; }
+    .snip-cw { animation-name: close-cw; } .snip-ccw { animation-name: close-ccw; }
+    #ca-shear-u > g { transform-origin: ${originOf(cowA, cowA.parts.shearU)}; }
+    #ca-shear-l > g { transform-origin: ${originOf(cowA, cowA.parts.shearL)}; }
+    #cb-shear-u > g { transform-origin: ${originOf(cowB, cowB.parts.shearU)}; }
+    #cb-shear-l > g { transform-origin: ${originOf(cowB, cowB.parts.shearL)}; }
     .late { animation-delay: -0.21s; }
     .swish { transform-box: fill-box; transform-origin: 50% 0%; animation: swish 1.4s ease-in-out infinite alternate; }
-    .bits { transform-box: fill-box; transform-origin: 50% 50%; animation: bits 1.5s ease-in-out infinite alternate; }
-    @keyframes close-cw { from { transform: rotate(0deg); } to { transform: rotate(9deg); } }
-    @keyframes close-ccw { from { transform: rotate(0deg); } to { transform: rotate(-9deg); } }
+    .fall { transform-box: fill-box; transform-origin: 50% 50%; animation: 2.2s linear infinite; }
+    .d1 { animation-delay: -0.44s; } .d2 { animation-delay: -0.88s; } .d3 { animation-delay: -1.32s; } .d4 { animation-delay: -1.76s; }
+    @keyframes close-cw { from { transform: rotate(0deg); } to { transform: rotate(6deg); } }
+    @keyframes close-ccw { from { transform: rotate(0deg); } to { transform: rotate(-6deg); } }
     @keyframes swish { from { transform: rotate(-7deg); } to { transform: rotate(8deg); } }
-    @keyframes bits { from { transform: translate(-3px, 5px) rotate(-6deg); } to { transform: translate(4px, -7px) rotate(8deg); } }
+    ${fallCss.join('')}
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
   `;
 

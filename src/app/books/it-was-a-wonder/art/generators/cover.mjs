@@ -1,62 +1,99 @@
-// Builds cover.svg: "Het was een wonder!" The two bears and the two sharks together, happy, on the turquoise of
-// page 1 and the back cover. The bears are sticky with jam and chocolate (as on page 4), the sharks wear the lemon
-// trousers they sewed (page 3). The title is HTML (Chewy) in the top third, so that zone holds only the page colour
-// and one big light shape.
+// Builds cover.svg: "Het was een wonder!" Only the heads of the two bears, side by side, giggling and clean (no jam
+// or chocolate stains), on the turquoise of page 1 and the back cover, among abstract candy shapes in the
+// Krabbel style (blobs, zigzags, waves, dots, confetti). The title is HTML (Chewy) in the top third, so that zone
+// holds only the page colour and one big light shape.
 // Run: node src/app/books/it-was-a-wonder/art/generators/cover.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Krabbel, smooth } from './krabbel.mjs';
-import { bearPose } from './bears.mjs';
-import { sharkPose } from './sharks.mjs';
+import { Krabbel, blob, smooth, r1 } from './krabbel.mjs';
+import { bearHead } from './bears.mjs';
 
 const OUT = process.argv[2] ?? new URL('../cover.svg', import.meta.url);
 const k = new Krabbel('cv', { seed: 23 });
-const FLOOR_Y = 640;
+
+// ---------------------------------------------------------------- helpers for the abstract shapes
+/** A sharp zigzag stroke from (x, y) along angle a: n teeth of amplitude amp over length len. */
+const zigzag = (x, y, len, amp, n, a, col, sw = 9) => {
+  const ca = Math.cos(a);
+  const sa = Math.sin(a);
+  let d = '';
+  for (let i = 0; i <= n * 2; i++) {
+    const t = (i / (n * 2)) * len;
+    const o = i % 2 ? -amp : amp;
+    const px = x + ca * t - sa * o + k.jit(1.5);
+    const py = y + sa * t + ca * o + k.jit(1.5);
+    d += `${i ? 'L' : 'M'}${r1(px)} ${r1(py)}`;
+  }
+  return `<path fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`;
+};
+/** A soft wave stroke from (x, y) along angle a. */
+const wave = (x, y, len, amp, n, a, col, sw = 9) => {
+  const ca = Math.cos(a);
+  const sa = Math.sin(a);
+  const pts = [];
+  for (let i = 0; i <= n * 2; i++) {
+    const t = (i / (n * 2)) * len;
+    const o = i % 2 ? -amp : amp;
+    pts.push([x + ca * t - sa * o, y + sa * t + ca * o]);
+  }
+  return k.stroke(pts, { sw, col, wob: 1.5 });
+};
+/** A short confetti dash. */
+const dash = (x, y, a, l, col, sw = 7) =>
+  k.stroke([[x, y], [x + Math.cos(a) * l * 0.5, y + Math.sin(a) * l * 0.5 - 3], [x + Math.cos(a) * l, y + Math.sin(a) * l]], { sw, col, wob: 1 });
 
 // ---------------------------------------------------------------- background
 const bg = [];
 bg.push(`<rect width="600" height="800" fill="${C.p1}"/>`);
-// one big light shape behind the title, cropped by the top and the left edge
+// one big light shape behind the title, cropped by the top and the side edges
 bg.push(k.flat([[-30, -30], [640, -30], [640, 120], [590, 150], [520, 236], [430, 262], [330, 250], [240, 282], [140, 270], [60, 300], [-30, 290]], C.p1Light, 'bg-light'));
-// confetti only below the title zone, in the gaps around the heads
-const confetti = [
-  [300, 300, 11, C.p1Confetti], [42, 330, 9, C.lemon], [560, 316, 12, C.p1Confetti], [580, 470, 6, C.lemon],
-  [34, 420, 7, C.p1Confetti], [572, 410, 8, C.lemon], [250, 330, 5, C.p1Light],
-];
-confetti.forEach(([x, y, r, c], i) => bg.push(k.dot(x, y, r, c, `confetti-${i}`)));
-for (const [x, y, a, l] of [[352, 312, 0.5, 20], [70, 372, -0.6, 18], [520, 372, 1.0, 18]]) {
-  bg.push(k.stroke([[x, y], [x + Math.cos(a) * l * 0.5, y + Math.sin(a) * l * 0.5 - 4], [x + Math.cos(a) * l, y + Math.sin(a) * l]], { sw: 6, col: C.p1Light }));
-}
-// floor
-const floorPts = [[-30, FLOOR_Y + 6], [150, FLOOR_Y - 4], [330, FLOOR_Y + 4], [480, FLOOR_Y - 3], [640, FLOOR_Y + 5], [640, 830], [-30, 830]];
-bg.push(`<path id="floor" fill="${C.p1Floor}" d="${smooth(floorPts, true)}"/>`);
-bg.push(k.stroke([[-20, FLOOR_Y + 2], [140, FLOOR_Y - 6], [300, FLOOR_Y + 1]], { sw: 6 }));
-bg.push(k.stroke([[360, FLOOR_Y + 1], [500, FLOOR_Y - 6], [620, FLOOR_Y + 2]], { sw: 6 }));
-for (const [x, y, l] of [[268, 782, 40], [30, 700, 30]]) bg.push(k.stroke([[x, y], [x + l, y - 2]], { sw: 5, col: C.p1Contact, wob: 1 }));
 
-// ---------------------------------------------------------------- characters
-// The sharks stand behind at the sides, turned in towards the bears, their faces above the bears' heads and their
-// fins free against the wall; the bears stand in front in the middle, so the near trouser leg and the tail of each
-// shark show on the outside of the bears. Each pair keeps one scale; the sharks are a little smaller because they
-// stand further back.
-const BEAR_S = 0.7;
-const SHARK_S = 0.66;
-const place = (x, y, s, comment, g) => `<!-- ${comment} --><g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+// ---------------------------------------------------------------- abstract shapes (midground)
+const mid = [];
+// big shapes cropped by the page edges, framing the heads
+mid.push(k.part('blob-lilac', blob(k.rnd, -24, 470, 64, 84, { n: 9, noise: 0.1 }), C.lilac, { sw: 6, off: 6, shade: C.lilacShade, light: C.lilacLight }));
+mid.push(k.part('blob-tangerine', blob(k.rnd, 630, 572, 62, 74, { n: 9, noise: 0.1 }), C.tangerine, { sw: 6, off: 6, shade: C.tangerineShade, light: C.tangerineLight }));
+// the bottom: a big pink wave cropped by the page edge, with cream polka dots
+const hill = [[-40, 712], [40, 690], [120, 706], [200, 684], [290, 702], [380, 680], [470, 700], [560, 678], [650, 696], [650, 840], [-40, 840]];
+mid.push(k.part('wave-pink', hill, C.pink, { sw: 7, off: 6, shade: C.pinkShade, depth: 14 }));
+for (const [x, y, r] of [[46, 754, 11], [150, 780, 9], [252, 742, 12], [356, 772, 10], [470, 746, 11], [560, 776, 9], [104, 734, 7], [410, 734, 7]]) {
+  mid.push(k.dot(x, y, r, C.pinkLight));
+}
+// a lemon blob in the lower left and a small lilac one on the right, sitting on the wave
+mid.push(k.part('blob-lemon', blob(k.rnd, 60, 690, 46, 38, { n: 8, noise: 0.12 }), C.lemon, { sw: 6, off: 5, shade: C.lemonShade, light: C.lemonLight }));
+mid.push(k.part('blob-lilac-small', blob(k.rnd, 540, 676, 34, 30, { n: 8, noise: 0.12 }), C.lilac, { sw: 6, off: 4, shade: C.lilacShade }));
+// zigzags and waves between the title zone and the heads, and below the chins
+mid.push(zigzag(34, 340, 110, 11, 4, 0.12, C.lemon));
+mid.push(zigzag(470, 316, 100, 10, 4, -0.1, C.pink));
+mid.push(wave(186, 650, 230, 9, 4, 0.02, C.lemon, 9));
+mid.push(zigzag(250, 312, 90, 9, 3, 0.05, C.lilacLight, 8));
+// confetti: dots and dashes in the gaps, none in the title zone
+const confetti = [
+  [300, 360, 10, C.lemon], [36, 420, 8, C.pinkLight], [574, 360, 9, C.lemon], [566, 600, 8, C.pinkLight],
+  [30, 612, 7, C.lemon], [160, 300, 6, C.pinkLight], [420, 300, 6, C.lemon], [300, 630, 7, C.pinkLight],
+];
+confetti.forEach(([x, y, r, c]) => mid.push(k.dot(x, y, r, c)));
+for (const [x, y, a, l, c] of [[130, 374, 0.6, 22, C.pink], [458, 372, -0.7, 22, C.lilac], [98, 640, -0.4, 20, C.pink], [488, 640, 0.5, 20, C.lemon], [556, 540, 1.3, 18, C.lemon]]) {
+  mid.push(dash(x, y, a, l, c));
+}
+
+// ---------------------------------------------------------------- the bears' heads
+// Head close-ups from the sheet, both at the same scale, side by side and tilted towards each other as if
+// giggling together. Origin at the bottom of the chin.
+const HEAD_S = 1.12;
+const place = (x, y, rot, comment, g) => `<!-- ${comment} --><g transform="translate(${x} ${y}) rotate(${rot})">${g}</g>`;
 const subj = [];
-subj.push(place(160, 650, SHARK_S, 'from characters/sharks.svg#pose-peri-turn + expression-peri-happy',
-  sharkPose('turn', { shark: 'peri', expression: 'happy', shadow: C.p1Contact, k, id: 'shark-peri' })));
-subj.push(place(440, 650, SHARK_S, 'from characters/sharks.svg#pose-lilac-turn + expression-lilac-cheeky',
-  sharkPose('turn', { shark: 'lilac', expression: 'cheeky', facing: 'left', shadow: C.p1Contact, k, id: 'shark-lilac' })));
-subj.push(place(214, 788, BEAR_S, 'from characters/bears.svg#pose-brown-stand + expression-brown-happy (sticky)',
-  bearPose('stand', { bear: 'brown', expression: 'happy', turn: 0.3, sticky: true, shadow: C.p1Contact, k, id: 'bear-brown' })));
-subj.push(place(386, 788, BEAR_S, 'from characters/bears.svg#pose-honey-stand + expression-honey-sticky',
-  bearPose('stand', { bear: 'honey', expression: 'sticky', turn: -0.3, sticky: true, shadow: C.p1Contact, k, id: 'bear-honey' })));
+subj.push(place(160, 630, 7, 'from characters/bears.svg#expression-brown-happy',
+  bearHead('happy', { bear: 'brown', s: HEAD_S, turn: 0.35, clean: true, k, id: 'bear-brown-head' })));
+subj.push(place(440, 616, -6, 'from characters/bears.svg#expression-honey-sticky (no jam)',
+  bearHead('sticky', { bear: 'honey', s: HEAD_S, turn: -0.35, clean: true, k, id: 'bear-honey-head' })));
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
   <defs>
 ${k.defs.join('\n')}
   </defs>
   <g id="background">${bg.join('')}</g>
+  <g id="midground">${mid.join('')}</g>
   <g id="subject">${subj.join('')}</g>
 </svg>
 `;

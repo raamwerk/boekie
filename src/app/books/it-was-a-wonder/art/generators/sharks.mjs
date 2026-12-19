@@ -54,6 +54,8 @@ const THREE = {
   tail: [[-108, -184], [-168, -188], [-206, -220], [-236, -266], [-238, -206], [-218, -160], [-248, -112], [-194, -122], [-158, -134], [-108, -138]],
   hole: [-125, -161, 7, 27], stitches: [[-114, -184], [-108, -160], [-114, -136]],
   gills: [12, -4, -20],
+  // without trousers: the cream belly runs on down to the lap (the hips and the thighs are plain body)
+  bellyBare: [[60, -368], [110, -378], [154, -366], [158, -320], [156, -262], [150, -228], [138, -168], [110, -126], [56, -106], [22, -116], [30, -176], [42, -230], [30, -280], [36, -336]],
   bust: [[-14, -562], [52, -556], [110, -534], [154, -498], [180, -460], [186, -430], [178, -404], [166, -384], [160, -350], [122, -316], [30, -306], [-60, -312], [-114, -334], [-124, -350], [-102, -446], [-68, -520]],
   bustBelly: [[60, -368], [110, -378], [154, -366], [160, -342], [132, -318], [70, -316], [40, -330], [36, -350]],
 };
@@ -85,12 +87,15 @@ function context(prefix, shark, seed, { x = 0, y = 0, s = 1, facing = 'right' } 
 // ---------------------------------------------------------------- body parts
 
 /** Head and torso in one bean, the cream belly, the open body line, and the gills. */
-function torso(c, V, dy) {
+function torso(c, V, dy, bare = false) {
   const { k, col, Gp, s, f } = c;
   let g = k.part(`${c.name}-body`, Gp(shift(V.body, dy)), col.base, { line: false, off: 8, shade: col.shade, light: col.light });
-  g += k.part(`${c.name}-belly`, Gp(shift(V.belly, dy)), C.sharkBelly, { line: false, off: 0, shade: C.sharkBellyShade, depth: 8 * s, shrink: 1 });
+  g += k.part(`${c.name}-belly`, Gp(shift(bare ? V.bellyBare : V.belly, dy)), C.sharkBelly, { line: false, off: 0, shade: C.sharkBellyShade, depth: 8 * s, shrink: 1 });
   const at = ([a, b]) => V.body.findIndex(([u, v]) => u === a && v === b);
-  const line = [V.lineFrom, ...V.body.slice(at(V.lineStart)), ...V.body.slice(0, at(V.lineEnd) + 1), V.lineTo];
+  // without trousers nothing closes the line at the waist: it runs all the way round the body
+  const line = bare
+    ? [...V.body.slice(at(V.lineStart)), ...V.body.slice(0, at(V.lineStart) + 2)]
+    : [V.lineFrom, ...V.body.slice(at(V.lineStart)), ...V.body.slice(0, at(V.lineEnd) + 1), V.lineTo];
   g += k.stroke(Gp(shift(line, dy)).map(([px, py]) => [px + 2 * f, py + 3]), { sw: 7, wob: 2.5 });
   g += gills(c, V, dy);
   return g;
@@ -430,16 +435,22 @@ const POSES = {
     // thigh half behind the near one; the shins dangle from the knees, the feet point forward
     p.body.splice(1, 0, tailFin(c, THREE, dy));
     p.body.push(leg(c, `${c.name}-shin-far`, [[200, -36], [203, 10], [206, 54]], [52, 48, 44]), foot(c, `${c.name}-foot-far`, [226, 68], { rx: 40, ry: 19 }));
-    p.body.push(c.k.part(`${c.name}-thigh-far`, c.Gp(tube([[60, -52], [130, -44], [200, -38]], [64, 62, 60])), C.lemon, { sw: 6, off: 3, shade: C.lemonShade, depth: 8 * c.s, shrink: 1 }));
-    p.body.push(c.k.stroke(c.Gp([[212, -62], [216, -40], [212, -14]]), { sw: 3.5, wob: 0.4 })); // the far hem
-    p.body.push(torso(c, THREE, dy));
-    p.body.push(c.k.part(`${c.name}-trousers`, c.Gp([[-130, -130], [10, -116], [154, -132], [158, -96], [150, -60], [110, -30], [60, 4], [0, 6], [-60, 2], [-112, -24], [-132, -76]]), C.lemon, { sw: 7, off: 3, gap: 'over', shade: C.lemonShade, depth: 10 * c.s, shrink: 1 }));
-    p.body.push(waistband(c, shift([[-130, -228], [10, -214], [154, -230]], dy), shift([[-131, -205], [10, -190], [154, -207]], dy)));
-    p.body.push(c.k.stroke(c.Gp([[98, -96], [92, -70], [70, -48]]), { sw: 4, wob: 0.5 })); // the front seam
-    p.body.push(tailHole(c, THREE, dy));
+    // bare (trousers: false): the thighs and the hips are plain body, no seat, waistband or hole; the tail comes out
+    // from behind the body at the back
+    const bare = o.trousers === false;
+    const [thighFill, thighShade] = bare ? [c.col.base, c.col.shade] : [C.lemon, C.lemonShade];
+    p.body.push(c.k.part(`${c.name}-thigh-far`, c.Gp(tube([[60, -52], [130, -44], [200, -38]], [64, 62, 60])), thighFill, { sw: 6, off: 3, shade: thighShade, depth: 8 * c.s, shrink: 1 }));
+    if (!bare) p.body.push(c.k.stroke(c.Gp([[212, -62], [216, -40], [212, -14]]), { sw: 3.5, wob: 0.4 })); // the far hem
+    p.body.push(torso(c, THREE, dy, bare));
+    if (!bare) {
+      p.body.push(c.k.part(`${c.name}-trousers`, c.Gp([[-130, -130], [10, -116], [154, -132], [158, -96], [150, -60], [110, -30], [60, 4], [0, 6], [-60, 2], [-112, -24], [-132, -76]]), C.lemon, { sw: 7, off: 3, gap: 'over', shade: C.lemonShade, depth: 10 * c.s, shrink: 1 }));
+      p.body.push(waistband(c, shift([[-130, -228], [10, -214], [154, -230]], dy), shift([[-131, -205], [10, -190], [154, -207]], dy)));
+      p.body.push(c.k.stroke(c.Gp([[98, -96], [92, -70], [70, -48]]), { sw: 4, wob: 0.5 })); // the front seam
+      p.body.push(tailHole(c, THREE, dy));
+    }
     p.body.push(leg(c, `${c.name}-shin-near`, [[150, -24], [154, 22], [158, 66]], [56, 50, 46]), foot(c, `${c.name}-foot-near`, [180, 82], { rx: 44, ry: 21 }));
-    p.body.push(openTube(c, `${c.name}-thigh-near`, [[10, -40], [80, -30], [152, -22]], [74, 72, 68], C.lemon, C.lemonShade, { depth: 8 }));
-    p.body.push(c.k.stroke(c.Gp([[150, -52], [156, -22], [150, 8]]), { sw: 3.5, wob: 0.4 })); // the near hem
+    p.body.push(openTube(c, `${c.name}-thigh-near`, [[10, -40], [80, -30], [152, -22]], [74, 72, 68], thighFill, thighShade, { depth: 8 }));
+    if (!bare) p.body.push(c.k.stroke(c.Gp([[150, -52], [156, -22], [150, 8]]), { sw: 3.5, wob: 0.4 })); // the near hem
     p.body.push(face(c, 'three', dy, o.expression));
     if (sew) {
       const work = sew.work ?? [168, -174];
@@ -477,6 +488,7 @@ const POSES = {
  *   facing: 'right' (default) | 'left', mirrored before shading;
  *   shadow: contact-shadow colour (the page's contact colour), or none;
  *   k: the page's Krabbel: the defs go into k.defs (otherwise the group carries its own <defs>);
+ *   sit only: trousers: false for a bare shark (default true: lemon trousers on);
  *   sit only: sew { work, thread, armClass } for the sewing table, and layers: true to get { defs, body, hold, sew }
  *   strings to put the table and the work between them.
  */

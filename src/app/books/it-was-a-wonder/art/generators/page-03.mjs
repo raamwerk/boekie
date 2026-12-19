@@ -1,11 +1,13 @@
-// Builds page-03.svg: "Ik zag twee haaien broekjes naaien". The reader sits across a long aqua table; the periwinkle
+// Builds page-03.svg: "Ik zag twee haaien broekjes naaien". The reader sits across a wide aqua table; the periwinkle
 // shark and the lilac shark sit side by side behind it on two tangerine stools (both turned the same way, the
-// approved `sit` pose with `sew`), each pulling a needle and a red thread through a small pair of lemon trousers
-// that lies flat on the table. A spool of thread and one finished pair lie at the left end of the table.
+// approved `sit` pose with `sew`), WITHOUT trousers (they wear the pairs they sew on page 6). Each pulls a needle and
+// a thread through its own big pair of trousers lying flat on the table: the periwinkle shark's are tomato red with
+// cream dots (yellow thread), the lilac shark's sunny yellow with cobalt stripes (red thread). Two spools of thread
+// lie at the left end of the table.
 // Run: node src/app/books/it-was-a-wonder/art/generators/page-03.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Krabbel, blob, smooth, tube, roundedPoly } from './krabbel.mjs';
+import { Krabbel, blob, smooth, tube, roundedPoly, scalePts, r1 } from './krabbel.mjs';
 import { sharkPose } from './sharks.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-03.svg', import.meta.url);
@@ -14,8 +16,8 @@ const FLOOR_Y = 660;
 const S = 0.7; // both sharks at the same scale (manifest: 0.7..1.2)
 const SEAT_Y = 525; // seat tops
 const SHARKS = [
-  { shark: 'peri', x: 190, armClass: 'sew' },
-  { shark: 'lilac', x: 392, armClass: 'sew late' },
+  { shark: 'peri', x: 184, armClass: 'sew', pants: 'A', thread: C.pantsB },
+  { shark: 'lilac', x: 380, armClass: 'sew late', pants: 'B', thread: C.jam },
 ];
 // local shark point -> page
 const PX = (sh, lx) => sh.x + lx * S;
@@ -49,10 +51,11 @@ for (const [x, y, l] of [[56, 722, 40], [520, 770, 36], [300, 786, 44]]) bg.push
 const mid = []; // stools and the back legs of the table
 const subj = []; // sharks, table, work
 
-// the table: seen from the reader's side, slightly from above. Its top is a shallow trapezoid; the sharks' flippers
-// rest on it at about local y -160..-180, so its back edge sits at local -225 and its front edge at local -100.
-const TB = PY(-225); // back edge
-const TF = PY(-100); // front edge
+// the table: seen from the reader's side, slightly from above, with a deep top for the big trousers. The sharks'
+// flippers rest on it at about page y 400..415 (local -160..-180), so its back edge sits at y 346 and its front edge
+// at y 482 (just above the sharks' thighs).
+const TB = 346; // back edge
+const TF = 482; // front edge
 const T = { bl: [14, TB], br: [586, TB], fr: [618, TF], fl: [-18, TF], apron: 15 };
 
 function tableLegs() {
@@ -76,8 +79,8 @@ function tableFront() {
   const top = roundedPoly([T.bl, T.br, T.fr, T.fl], 14);
   g += k.part('table-top', top, C.aqua, { sw: 7, off: 5, gap: 'over', shade: C.aquaShade, depth: 5, shrink: 0.985 });
   // polka dots, foreshortened
-  for (const [x, y, r] of [[40, 406, 5], [112, 454, 5], [226, 398, 4], [340, 466, 5], [436, 398, 5], [540, 402, 5], [560, 458, 6], [20, 462, 6], [276, 452, 4], [166, 466, 4], [500, 464, 4]]) {
-    g += k.flat(blob(k.rnd, x, y, r, r * 0.5, { n: 6, noise: 0.08 }), C.aquaLight);
+  for (const [x, y, r] of [[34, 372, 6], [196, 368, 5], [200, 446, 6], [404, 362, 6], [406, 426, 5], [330, 472, 6], [150, 474, 6], [30, 458, 7], [596, 368, 6], [596, 440, 6], [262, 352, 5], [454, 476, 5], [100, 366, 5]]) {
+    g += k.flat(blob(k.rnd, x, y, r, r * 0.55, { n: 6, noise: 0.08 }), C.aquaLight);
   }
   return `<g id="table">${g}</g>`;
 }
@@ -94,53 +97,68 @@ function stool(id, x) {
 }
 
 // ---------------------------------------------------------------- trousers and thread
-const rotPts = (pts, deg) => {
-  const a = (deg * Math.PI) / 180;
-  return pts.map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]);
+// A pair of trousers lying flat on the table, seen from slightly above: waist at the back, the legs towards the
+// reader. (cx, cy): centre; sc: size; kind: 'A' (tomato, cream dots) or 'B' (sunny yellow, cobalt stripes); thread:
+// the colour of the stitches. The right leg's seam is sewn, the left one is half sewn with the chalk line still to go.
+const PANTS = {
+  A: { fill: C.pantsA, shade: C.pantsAShade, light: C.pantsALight },
+  B: { fill: C.pantsB, shade: C.pantsBShade, light: C.pantsBLight },
 };
-
-// A small pair of trousers lying flat on the table, seen from slightly above: waist at the back, the legs towards the
-// reader. (cx, cy): centre; sc: size; done: every seam is stitched (the finished pair).
-function trousers(id, cx, cy, sc = 1, { rot = 0, done = false } = {}) {
-  const P = (pts) => rotPts(pts, rot).map(([x, y]) => [cx + x * sc, cy + y * sc]);
-  let g = k.contact(cx + 8, cy + 38 * sc, 58 * sc, 7 * sc, C.aquaShade);
-  const shape = roundedPoly([[-54, -35], [54, -35], [61, 36], [10, 39], [4, 4], [-4, 39], [-59, 36]], 6);
-  g += k.part(`${id}-cloth`, P(shape), C.lemon, { sw: 6, off: 2.5, gap: 'over', shade: C.lemonShade, depth: 6 * sc, shrink: 1 });
+const SHAPE = [[-54, -35], [54, -35], [61, 36], [10, 39], [4, 4], [-4, 39], [-59, 36]];
+function trousers(id, cx, cy, sc, kind, thread) {
+  const col = PANTS[kind];
+  const P = (pts) => pts.map(([x, y]) => [cx + x * sc, cy + y * sc]);
+  let g = k.contact(cx + 10, cy + 40 * sc, 62 * sc, 7 * sc, C.aquaShade);
+  g += k.part(`${id}-cloth`, P(roundedPoly(SHAPE, 6)), col.fill, { sw: 6, off: 2.5, gap: 'over', shade: col.shade, depth: 7 * sc, shrink: 1 });
+  // the pattern, clipped to the cloth (a little inside its line)
+  const inner = scalePts(P(roundedPoly(SHAPE, 6)), cx, cy, 0.95);
+  k.defs.push(`<clipPath id="${id}-clip"><path d="${smooth(inner, true)}"/></clipPath>`);
+  let pat = '';
+  if (kind === 'A') {
+    for (const [y, xs] of [[-17, [-40, -14, 14, 40]], [3, [-50, 50]], [23, [-40, -14, 14, 40]]]) {
+      for (const x of xs) pat += k.flat(blob(k.rnd, cx + x * sc, cy + y * sc, 4.6 * sc, 4 * sc, { n: 7, noise: 0.08 }), C.pantsADot);
+    }
+  } else {
+    for (const x of [-44, -15, 15, 44]) {
+      const q = P([[x - 3.2, -40], [x + 3.2, -40], [x + 3.6, 44], [x - 3.6, 44]]);
+      pat += `<path fill="${C.pantsBStripe}" d="M${q.map(([a, b]) => `${r1(a)} ${r1(b)}`).join('L')}Z"/>`;
+    }
+  }
+  g += `<g clip-path="url(#${id}-clip)">${pat}</g>`;
   // the waistband, and a hem line round each trouser leg
-  g += k.part(`${id}-waist`, P(roundedPoly([[-54, -35], [54, -35], [55, -22], [-55, -22]], 3)), C.lemonShade, { sw: 4, off: 0, gap: 'none', shrink: 1 });
+  g += k.part(`${id}-waist`, P(roundedPoly([[-54, -35], [54, -35], [55, -22], [-55, -22]], 3)), col.shade, { sw: 4, off: 0, gap: 'none', shrink: 1 });
   g += k.stroke(P([[10, 26], [36, 28], [60, 26]]), { sw: 3.5, wob: 0.3 }) + k.stroke(P([[-59, 26], [-34, 28], [-5, 28]]), { sw: 3.5, wob: 0.3 });
-  // stitches: dashes of red thread down the middle of each leg
+  // stitches: dashes of thread down the middle of each leg
   const dash = (x, y0, y1) => {
     let s = '';
-    for (let y = y0; y < y1 - 2; y += 8) s += k.stroke(P([[x, y], [x + 0.4, Math.min(y + 4.5, y1)]]), { sw: 3.2 * Math.max(sc, 0.9), col: C.jam, wob: 0.2 });
+    for (let y = y0; y < y1 - 2; y += 8) s += k.stroke(P([[x, y], [x + 0.4, Math.min(y + 4.5, y1)]]), { sw: 3.6, col: thread, wob: 0.2 });
     return s;
   };
-  g += dash(31, -16, 20);
-  g += dash(-31, -16, done ? 20 : 4);
-  if (!done) {
-    // the chalk line still to sew
-    for (let y = 11; y < 22; y += 6) g += k.stroke(P([[-31, y], [-31, y + 2.5]]), { sw: 2.6, col: C.lemonShade, wob: 0.1 });
-  }
+  g += dash(SEAM, -16, 22);
+  g += dash(-SEAM, -16, 4);
+  // the chalk line still to sew
+  for (let y = 11; y < 24; y += 6) g += k.stroke(P([[-SEAM, y], [-SEAM, y + 2.5]]), { sw: 2.8, col: kind === 'A' ? C.pantsADot : C.pantsBShade, wob: 0.1 });
   return `<g id="${id}">${g}</g>`;
 }
+const SEAM = 26; // where the seams run (local trousers x)
 
-// the spool of thread, standing on the table
-function spool(id, x, by) {
+// a spool of thread standing on the table
+function spool(id, x, by, { thread, shade, light }) {
   let g = k.contact(x + 9, by + 3, 26, 5, C.aquaShade);
   g += k.part(`${id}-base`, roundedPoly([[x - 22, by - 9], [x + 22, by - 9], [x + 22, by], [x - 22, by]], 4), C.handle, { sw: 5, off: 2, shade: C.handleShade, depth: 3, shrink: 1 });
-  g += k.part(`${id}-thread`, roundedPoly([[x - 16, by - 42], [x + 16, by - 42], [x + 16, by - 9], [x - 16, by - 9]], 3), C.jam, { sw: 5, off: 2, gap: 'over', shade: C.jamShade, depth: 6, shrink: 1 });
-  for (const y of [-33, -24, -15]) g += k.stroke([[x - 14, by + y + 2], [x, by + y - 1], [x + 14, by + y + 2]], { sw: 2.6, col: C.jamLight, wob: 0.3 });
+  g += k.part(`${id}-thread`, roundedPoly([[x - 16, by - 42], [x + 16, by - 42], [x + 16, by - 9], [x - 16, by - 9]], 3), thread, { sw: 5, off: 2, gap: 'over', shade, depth: 6, shrink: 1 });
+  for (const y of [-33, -24, -15]) g += k.stroke([[x - 14, by + y + 2], [x, by + y - 1], [x + 14, by + y + 2]], { sw: 2.6, col: light, wob: 0.3 });
   g += k.part(`${id}-top`, roundedPoly([[x - 22, by - 52], [x + 22, by - 52], [x + 22, by - 42], [x - 22, by - 42]], 4), C.handle, { sw: 5, off: 2, shade: C.handleShade, depth: 3, shrink: 1 });
   g += k.flat(blob(k.rnd, x - 3, by - 51, 9, 2.4, { n: 6, noise: 0.05 }), C.lemonLight);
   // the loose end of the thread curls off over the table
-  g += k.stroke([[x + 16, by - 20], [x + 30, by - 12], [x + 34, by - 2], [x + 46, by + 4], [x + 60, by + 1]], { sw: 4, col: C.jam, wob: 0.5 });
+  g += k.stroke([[x + 16, by - 20], [x + 30, by - 12], [x + 34, by - 2], [x + 46, by + 4], [x + 60, by + 1]], { sw: 4, col: thread, wob: 0.5 });
   return `<g id="${id}">${g}</g>`;
 }
 
 // ---------------------------------------------------------------- compose
-// both sharks (the left one first: its trousers and legs are in front of the right one's tail), the pose pieces apart
+// both sharks (without trousers: they wear the pairs on page 6), the pose pieces apart
 const parts = SHARKS.map((sh, i) =>
-  sharkPose('sit', { shark: sh.shark, expression: 'concentrating', k, layers: true, sew: { work: [112, -166], armClass: sh.armClass }, id: `shark-${sh.shark}` }),
+  sharkPose('sit', { shark: sh.shark, expression: 'concentrating', k, layers: true, sew: { work: [112, -166], thread: sh.thread, armClass: sh.armClass }, trousers: false, id: `shark-${sh.shark}` }),
 );
 const at = (sh, g) => `<g transform="translate(${sh.x} ${SEAT_Y}) scale(${S})">${g}</g>`;
 
@@ -152,11 +170,12 @@ subj.push(at(SHARKS[1], parts[1].body));
 subj.push('<!-- from characters/sharks.svg#pose-peri-sit + expression-peri-concentrating -->');
 subj.push(at(SHARKS[0], parts[0].body));
 subj.push(tableFront());
-// the work on the table
-const WORK_CY = PY(-165);
-SHARKS.forEach((sh, i) => subj.push(trousers(`work-${sh.shark}`, PX(sh, 118 / S + 0), WORK_CY, 1, {})));
-subj.push(trousers('finished', 74, TB + 53, 0.78, { rot: -7, done: true }));
-subj.push(spool('spool', 144, TB + 42));
+// the work on the table: the needle point (local [124, -160]) goes into the half-sewn seam of each pair
+const SC = 1.35;
+const WORK_CY = PY(-160) - 8;
+SHARKS.forEach((sh) => subj.push(trousers(`work-${sh.shark}`, PX(sh, 124) + SEAM * SC, WORK_CY, SC, sh.pants, sh.thread)));
+subj.push(spool('spool-red', 64, 438, { thread: C.jam, shade: C.jamShade, light: C.jamLight }));
+subj.push(spool('spool-yellow', 128, 452, { thread: C.pantsB, shade: C.pantsBShade, light: C.pantsBLight }));
 subj.push(at(SHARKS[1], parts[1].hold), at(SHARKS[0], parts[0].hold));
 subj.push(at(SHARKS[1], parts[1].sew), at(SHARKS[0], parts[0].sew));
 

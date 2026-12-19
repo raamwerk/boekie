@@ -47,6 +47,8 @@ export const C = {
   cowPink: '#ffa3b8', cowPinkShade: '#ee7a9e',
   cowHoof: '#5b4590', cowHoofShade: '#3f2f70',
   hedge: '#2fbf71', hedgeShade: '#1a9a78', hedgeLight: '#7be3a0', hedgeDeep: '#14806a', hedgeTop: '#5ddb8e',
+  // the leaves raining down from the cuts: candy lime and pale lime-yellow, light enough to show on the hedge
+  leafLime: '#b4ec4c', leafPale: '#e6f98c',
 
   // furniture (page 1)
   pink: '#ff4f9a', pinkShade: '#d4318a', pinkLight: '#ff8ac0', // table
@@ -56,4 +58,10 @@ export const C = {
   // furniture (page 3, on bubblegum: no pink; no lilac either, the lilac shark sits there)
   aqua: '#25d3c4', aquaShade: '#16b4b8', aquaLight: '#7debdf', // the sewing table
   tangerine: '#ff9a3c', tangerineShade: '#ef7b2f', tangerineLight: '#ffc58a', // the stools
+
+  // the two pairs of trousers the sharks sew (page 3) and then wear (page 6), one pair per shark: the periwinkle
+  // shark's are tomato red with cream dots (sewn with sunny yellow thread), the lilac shark's are sunny yellow with
+  // cobalt stripes (sewn with jam red thread). Both stand out on bubblegum (p3) and lime (p6), on aqua and on the sharks.
+  pantsA: '#ff4a36', pantsAShade: '#d92d52', pantsALight: '#ff8466', pantsADot: '#fff8ea',
+  pantsB: '#ffd23c', pantsBShade: '#f0a23a', pantsBLight: '#fff0a0', pantsBStripe: '#2f64ee',
 };

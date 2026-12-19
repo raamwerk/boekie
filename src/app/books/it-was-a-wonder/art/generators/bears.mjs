@@ -64,7 +64,7 @@ function body(c, dy, { yaw = 0, turn = 0 } = {}) {
 }
 
 /** Ears, head, tuft and face. yaw 0..1 turns the head towards the facing side (three-quarter view at 1). */
-function head(c, dy, { yaw = 0, turn = 0, expression = 'happy', sticky = false } = {}) {
+function head(c, dy, { yaw = 0, turn = 0, expression = 'happy', sticky = false, clean = false } = {}) {
   const { k, col, Gp, B, s } = c;
   const hx = turn * 6 + yaw * 4;
   let g = '';
@@ -81,11 +81,11 @@ function head(c, dy, { yaw = 0, turn = 0, expression = 'happy', sticky = false }
   g += k.part(`${c.name}-head`, Gp(hp), col.fur, { sw: 7, off: 6, shade: col.shade, light: col.light, depth: 16 * s });
   g += k.stroke(Gp([[hx - 12 + yaw * 8, -380 + dy], [hx - 6 + yaw * 8, -398 + dy], [hx + 2 + yaw * 8, -384 + dy]]), { sw: 4.5, wob: 0.5 });
   g += k.stroke(Gp([[hx + 4 + yaw * 8, -383 + dy], [hx + 14 + yaw * 8, -396 + dy], [hx + 16 + yaw * 8, -380 + dy]]), { sw: 4.5, wob: 0.5 });
-  g += face(c, dy, { yaw, turn, expression, sticky });
+  g += face(c, dy, { yaw, turn, expression, sticky, clean });
   return g;
 }
 
-function face(c, dy, { yaw, turn, expression, sticky }) {
+function face(c, dy, { yaw, turn, expression, sticky, clean }) {
   const { kf: k, col, G, Gp, B, s } = c;
   const hx = turn * 10 + yaw * 38;
   const Y = (v) => v + dy;
@@ -162,7 +162,7 @@ function face(c, dy, { yaw, turn, expression, sticky }) {
     g += k.part(`${c.name}-mouth`, Gp(m.map(([a, b]) => [a, Y(b)])), C.mouth, { sw: 4, off: 0, gap: 'none' });
     g += k.flat(Gp([[nx - 16, Y(-232)], [nx, Y(-242)], [nx + 16, Y(-232)], [nx + 6, Y(-224)], [nx - 6, Y(-224)]]), C.tongue);
   }
-  if (sticky || expression === 'sticky') {
+  if (!clean && (sticky || expression === 'sticky')) {
     // jam and chocolate on the muzzle and cheek, a blob of jam on the head
     const jamOnFur = c.bear === 'honey';
     g += splat(c, `${c.name}-face-jam`, hx - 40, Y(-276), 10, 'jam', { drip: 12 });
@@ -429,13 +429,13 @@ export function bearPose(pose, opts = {}) {
 
 /** A head close-up (ears, head, face) around the bottom of the chin, for expressions; s scales it. */
 export function bearHead(expression, opts = {}) {
-  const { bear = 'brown', facing = 'right', k: shared = null, turn = 0, yaw = 0, sticky = false } = opts;
+  const { bear = 'brown', facing = 'right', k: shared = null, turn = 0, yaw = 0, sticky = false, clean = false } = opts;
   const id = opts.id ?? `bear-${bear}-head-${expression}`;
   const key = opts.key ?? `${bear[0]}h${EXPR_CODE[expression]}`;
   const c = context(`bear${key.slice(1)}`, bear, POSE_SEED.head, { facing, s: opts.s ?? 1 });
   c.name = key;
   c.bear = bear;
-  const g = head(c, 210, { expression, turn, yaw, sticky });
+  const g = head(c, 210, { expression, turn, yaw, sticky, clean });
   const defs = c.defs().map(compact);
   if (shared) for (const d of defs) if (!shared.defs.includes(d)) shared.defs.push(d);
   return `<g id="${id}">${!shared && defs.length ? `<defs>${defs.join('')}</defs>` : ''}<g ${LINE}>${unwrap(compact(g))}</g></g>`;

@@ -57,7 +57,7 @@ All pages are wordless. "Song line" is what the parent says; it is not shown in 
 
 **Song line:** Ik zag twee haaien broekjes naaien
 
-**Illustration:** Two sharks sew small trousers (with needle and thread, maybe at a sewing machine). The sharks are the ones we meet again on page 6.
+**Illustration:** Two sharks sew small trousers (with needle and thread, maybe at a sewing machine). The sharks do not wear trousers on this page. The two pairs they sew are two different colours, and large on the table. The sharks are the ones we meet again on page 6, where each wears the pair it sewed here.
 
 ### Page 4
 
@@ -81,7 +81,7 @@ All pages are wordless. "Song line" is what the parent says; it is not shown in 
 
 **Song line:** Ik zag twee slangen haaien vangen
 
-**Illustration:** Two snakes catch the same two sharks from page 3 with fishing nets (visnetjes). The sharks wear the trousers they sewed on page 3.
+**Illustration:** Two snakes catch the same two sharks from page 3 with fishing nets (visnetjes). Each shark wears one of the two differently coloured pairs of trousers it sewed on page 3.
 
 ## Art brief
 
@@ -102,3 +102,4 @@ Draft, decided so far (2026-12-19):
 - Decided: separate scenes per page (own place and colour each); only the bears and sharks return.
 - Title changed from "Twee beren" to "Het was een wonder!" (slug it-was-a-wonder). Manuscript approved by the human as it stands.
 - Status 2026-12-19 (WIP): cover and pages 1-3 are drawn, built and readable. Pages 4-6 are still to draw (their page components were removed; re-add them to `pages.ts` with the art). Human wants some changes to the cover and pages 1-3 later (not yet specified). Open in page 2: cows face each other, lawn golden; page 3: aqua table, tangerine stools.
+- 2026-12-19 (human feedback round 1): cover without sharks, only the bears' heads plus abstract shapes; page 2 hands/arms like real shears use, leaves rain down (like the rain in grandpa-garden); page 3 sharks have no trousers yet, two pairs in two different colours, bigger table and trousers; page 6 sharks wear those two coloured pairs.
