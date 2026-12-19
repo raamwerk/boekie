@@ -57,6 +57,13 @@ All drawing follows the `illustrate` skill and is done by the **`illustrator` ag
 1. Ask the illustrator for three **style sketches** (parallel runs), and let the human choose. Sketches are quick (one or two passes, no full checklist), so three of them cost about as much as one finished drawing. Then ask for the **style guide and style sample**, based on the art brief and the chosen sketch. Show the human the style sample render and summarise the guide: style, palette, light, shading, the app colours (backdrop, endpaper, back cover), and where text sits. Ask what to keep and what to change, with options where it helps (e.g. "warmer / as is / more muted"). Repeat until they approve.
 2. For each recurring character: three **character sketches** (parallel runs) to choose from, then the **model sheet** from the chosen one. Show each sheet and get approval, again asking concretely what to change. Once approved, the sheets are the reference for every page.
 
+**Models.** The illustrator runs on Sonnet by default. Pass `model: "opus"` when you start it for:
+- the style guide and style sample, the character model sheets and the cover: every page builds on them;
+- a page that comes back with checklist gates still failing after its passes, or that the human has rejected twice;
+- a revision of any deliverable that was drawn with Opus.
+
+Sketches, pages and their revisions otherwise stay on the default: sketches are quick, and pages lean on the approved sheets and helpers. This session needs no more than Sonnet, except when writing together: the story drafts are written here, and Opus writes them better.
+
 ### 4. Build
 1. **Cover:** the illustrator draws `art/cover.svg`; you build `cover.ts` with the title as HTML. Show it on the shelf and as the opened cover.
 2. **Pages**, in batches of 2–4: the illustrator draws `art/page-NN.svg`. Independent pages can run as parallel illustrator runs. You build each `pages/page-NN.ts` (art image plus verbatim text from the approved manuscript) following the technical contract below. Show each batch to the human before starting the next: the review images, plus one `pnpm art proof <slug>` per batch for the facing pages with text, not per page.
