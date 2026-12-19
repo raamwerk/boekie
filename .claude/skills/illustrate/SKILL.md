@@ -16,7 +16,7 @@ The most common failure is drawing blind: writing coordinates in one pass, never
 - **Look at every change.** After each meaningful edit, render and read the PNGs. Never deliver art you have not looked at.
 - **Primitives are scaffolding, not art.** `<circle>`, `<ellipse>` and `<rect>` are fine for blocking in and for things that really are geometric (a window, a ball). Organic forms (bodies, heads, leaves, clouds, hills, hands) are hand-built `<path>`s with smooth Béziers. See [references/techniques.md](references/techniques.md).
 
-- **Build bodies, don't assemble them.** Characters are rigs (joints, a near and a far side, hands in a wrist frame, one facing flip per pose; one-page characters too), and every page starts with a written pose spec: facing, feet and, per visible hand, which hand, shape, view, thumb side on the page, what it holds and the elbow direction. Shape, view and side are three independent choices; one hand function takes all three. This prevents swapped or upside-down hands and bodies whose parts face different ways. See [references/anatomy-and-facing.md](references/anatomy-and-facing.md).
+- **Build bodies, don't assemble them.** Characters are rigs (joints, a near and a far side, hands in a wrist frame, one facing flip per pose; main and side characters alike, one-page characters too), and every page starts with a written pose spec: facing, feet and, per visible hand, which hand, shape, view, thumb side on the page, what it holds and the elbow direction. Shape, view and side are three independent choices; one hand function takes all three. This prevents swapped or upside-down hands and bodies whose parts face different ways. See [references/anatomy-and-facing.md](references/anatomy-and-facing.md).
 
 ## Tooling
 

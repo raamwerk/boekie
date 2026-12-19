@@ -22,7 +22,7 @@ Draft **three directions** that take the same idea somewhere really different: a
 Let the human pick one, combine them ("the first, but at night"), describe their own, or ask for three others (always offer that). If none fits, ask what is missing and draft three new ones.
 
 ### 3. Characters
-Work out who the characters are with [characters.md](characters.md) (*Who they are*): the cast, what the main character wants, the trait that drives the story, how they change, names. Write each one's card into the manuscript. Their look comes later, during art direction.
+Work out who the characters are with [characters.md](characters.md) (*Who they are*): the cast, what each main character wants (one, or each of a duo or group), the trait that drives the story, how they change, names. Write each one's card into the manuscript. Their look comes later, during art direction.
 
 ### 4. Page plan
 Draft the story beat by beat, one line per page, grouped in spreads, before any real text: what happens, and what the page turn reveals. Show it as a short list.
