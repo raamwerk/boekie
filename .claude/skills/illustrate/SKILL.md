@@ -16,11 +16,13 @@ The most common failure is drawing blind: writing coordinates in one pass, never
 - **Look at every change.** After each meaningful edit, render and read the PNGs. Never deliver art you have not looked at.
 - **Primitives are scaffolding, not art.** `<circle>`, `<ellipse>` and `<rect>` are fine for blocking in and for things that really are geometric (a window, a ball). Organic forms (bodies, heads, leaves, clouds, hills, hands) are hand-built `<path>`s with smooth Béziers. See [references/techniques.md](references/techniques.md).
 
+- **Build bodies, don't assemble them.** Characters are rigs (joints, a near and a far side, hands in a wrist frame, one facing flip per pose), and every page starts with a written pose spec: facing, hands, feet. This prevents swapped or upside-down hands and bodies whose parts face different ways. See [references/anatomy-and-facing.md](references/anatomy-and-facing.md).
+
 ## Tooling
 
 | Command | What it gives you |
 | --- | --- |
-| `pnpm art render <slug> <name> [--crop=x,y,w,h] [--full]` | `.art-proofs/<slug>/<name>.review.png`: one image with the colour render, the greyscale render (values) and the silhouette (subject layer in black) side by side, plus for covers the shelf-size thumbnail. `--crop` adds `.crop.png`: a zoomed region in canvas units, to judge faces and fine detail (in PowerShell, quote it: `'--crop=x,y,w,h'`). `--full` also writes each view at full size (`.png`, `.grey.png`, `.silhouette.png`, `.thumb.png`). `<name>` is e.g. `page-03`, `cover`, `characters/fox`. |
+| `pnpm art render <slug> <name> [--crop=x,y,w,h] [--full]` | `.art-proofs/<slug>/<name>.review.png`: one image with the colour render, the greyscale render (values) and the silhouette (subject layer in black) side by side, plus for covers the shelf-size thumbnail. `--crop` adds `.crop.png`: a zoomed region in canvas units, to judge faces and fine detail (in PowerShell, quote it: `'--crop=x,y,w,h'`). `--full` also writes each view at full size (`.png`, `.grey.png`, `.silhouette.png`, `.thumb.png`). `<name>` is e.g. `page-03`, `cover`, `characters/<name>`. |
 | `pnpm art sheet <slug>` | Contact sheet of cover and pages, in colour and greyscale: consistency across the book. |
 | `pnpm art proof <slug>` | Screenshots of the real reader with text, as spreads and single pages. |
 | `pnpm art check [slug]` | Lint: canvas, layers, forbidden elements, ids, size budget, wiring into page components. Must pass. |
@@ -52,15 +54,16 @@ Create `src/app/books/<slug>/art/style-guide.md` from [references/style-guide-te
 Prove it with a **style sample**: one small vignette (`art/characters/style-sample.svg`) that shows palette, shading, edges and texture together. Render it and critique it before presenting. **The human approves the style guide and sample before anything else is drawn.**
 
 ### 2. Character model sheets (once per character)
-For every recurring character, make `art/characters/<name>.svg` from the chosen sketch and the character's card in the manuscript: the character in about three poses the book needs, plus about three expressions (head close-ups). Follow the construction method in the techniques reference: gesture line → masses → refined silhouette → features → light and shadow → detail.
+For every recurring character, make `art/characters/<name>.svg` from the chosen sketch and the character's card in the manuscript: the character in about three poses the book needs, plus about three expressions (head close-ups). Follow the construction method in the techniques reference: gesture line → masses → refined silhouette → features → light and shadow → detail. Build the character as a rig as described in [references/anatomy-and-facing.md](references/anatomy-and-facing.md), and include a turnaround (the views the pages need: at least front, 3/4 and side) and the set of hand shapes.
 
 The silhouette render must make each pose readable, and the grey render must show the light structure. **The human approves each sheet.** From then on the sheet is the source of truth: proportions, colours, shapes and details stay the same on every page.
 
-With each sheet, add or update the character's entry in `art/characters/manifest.md`: how to place it (its pose function, or `sheetPose`), the poses and expressions, the origin, the facing, the bounds of each pose at scale 1, and its size relative to the other characters.
+With each sheet, add or update the character's entry in `art/characters/manifest.md`: how to place it (its pose function, or `sheetPose`), the poses and expressions, the origin, the facings and hand shapes available, the digit count, the bounds of each pose at scale 1, and its size relative to the other characters.
 
 ### 3. Each illustration (cover and pages)
 Work in passes, rendering after each one:
 
+0. **Pose spec:** before drawing, write each character's pose spec as a comment at the top of the generator (facing of head, torso and feet; near and far arm with their hand shapes and what they hold; weight; gaze), using only views and hands that the model sheet offers. See [references/anatomy-and-facing.md](references/anatomy-and-facing.md).
 1. **Thumbnails:** in a scratch file, block in two or three different compositions with flat value shapes (camera distance, placement, the text zone from the style guide). Render them, choose the strongest for focal point, depth and readability, and note why. Delete the scratch file afterwards. Skip this step when the composition is already settled: the description or the human fixes it, or a revision keeps it.
 2. **Block-in:** set up the layers and lay down large shapes in their final colours. Check the grey render: is the focal point the area of highest contrast, and is the text zone calm?
 3. **Forms:** build the real shapes. Place characters as the manifest says (their pose function or `sheetPose`), marked `<!-- from characters/<name>.svg#pose-<pose> -->`. Check the silhouette render.
@@ -68,7 +71,7 @@ Work in passes, rendering after each one:
 5. **Detail and texture:** put detail where the eye should go, and keep it sparse elsewhere.
 6. **Review:** go through every gate in the checklist using the renders. For a cover, check the thumbnail too: it has to work at shelf size.
 
-**Critique in writing after every render**: list concrete, fixable issues, e.g. "the fox's tail is a single fat crescent: needs a taper and a white tip with fur breaks", or "background trees have as much contrast as the fox: push them lighter and bluer". Fix several issues per pass, then render once. Steps 2–5 may share passes when the shapes come from approved helpers and sheets. **Stop as soon as every checklist gate passes**, checked on the review image; no extra passes for their own sake. If gates still fail after about six passes, stop and report what is unresolved rather than delivering silently.
+**Critique in writing after every render**: list concrete, fixable issues, e.g. "the tail is a single fat crescent: needs a taper and a lighter tip with fur breaks", or "background trees have as much contrast as the fox: push them lighter and bluer". Fix several issues per pass, then render once. Steps 2–5 may share passes when the shapes come from approved helpers and sheets. **Stop as soon as every checklist gate passes**, checked on the review image; no extra passes for their own sake. If gates still fail after about six passes, stop and report what is unresolved rather than delivering silently.
 
 ### 4. Whole book
 When pages are done:
