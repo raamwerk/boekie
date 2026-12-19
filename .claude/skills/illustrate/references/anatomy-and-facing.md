@@ -29,6 +29,12 @@ Check each hand against this table before choosing its shape; the first two line
 | Holding something | The fingers wrap round the object on its far side from the viewer, so what you see is the back of the fingers and the thumb on the near side; the object sits in the palm, not behind the wrist. |
 | Left and right hand together | They mirror each other; when one shows the palm the other normally shows the palm too (palms facing each other, or both facing the viewer). |
 
+**Gripping an object (broom, handle, rope, branch):** the hand is oriented to the object, not the other way round. The fingers curl around an axis; the object's long axis must be **parallel to that curl axis**, which in the wrist frame runs across the palm, roughly perpendicular to the forearm. A hand rotated 90 degrees from this has its fingers cutting through the shaft instead of wrapping it.
+1. Write the object's axis in page terms ("broom shaft vertical, bristles down") and convert it to the wrist frame; the grip's curl axis must match it.
+2. The grip function takes the object's axis angle as an argument and rotates the hand about the object (`hand({ side, view, shape: 'grip', objectAxis })`); the forearm then follows from the wrist, not the reverse.
+3. The shaft passes through the closed hand between palm and fingers: palm and the thumb's base on the near side, fingertips and thumb tip closing round the far side. Draw the object so the fingers overlap it where they wrap (in front of it) and the palm sits behind it, so the fingers never pass through it.
+4. Check in the crop: the shaft enters and leaves the hand on opposite sides, parallel to the knuckle line.
+
 Every hand shape has a **readable thumb**, also the relaxed hand (a hand without a thumb cannot be checked). Draw it as part of the palm's one outline, not as a separate blob: the thumb base widens out of the palm, with notches only at the tip and at the web between thumb and index finger. Also: keep a visible gap between the thumb and the fingers (a thumb pressed into the fingers turns the silhouette into a blob); fingers differ a little in length and spacing, never a perfect starfish; fingers never bend backwards; the thumb attaches on the wrist side of the palm, closer to the wrist than the fingers; the hand is about as long as the face is tall (stylised smaller for children's books, but not smaller than a quarter of the forearm).
 
 ### Elbow first (when the arm is bent or the palm matters)
@@ -54,7 +60,7 @@ Write a **pose spec** for every character on the page *before* drawing, as a com
 //      Feet: both point right (the way the hips face). Tail: behind him, to the left.
 ```
 
-**Per visible hand, the spec must say:** which hand (left or right of the character's own body, and near or far), shape, view (palm or back, as seen by the viewer), the thumb side **in page terms**, what it holds, and the elbow direction. A hand described only as a shape ("thumb on top, finger lines below") does not count: nothing forces you to derive the thumb side. Example:
+**Per visible hand, the spec must say:** which hand (left or right of the character's own body, and near or far), shape, view (palm or back, as seen by the viewer), the thumb side **in page terms**, what it holds (for a grip: the object's axis in page terms, parallel to the hand's curl axis), and the elbow direction. A hand described only as a shape ("thumb on top, finger lines below") does not count: nothing forces you to derive the thumb side. Example:
 
 ```
 //   Near arm = his right (we see his right side). Elbow points down-back.
