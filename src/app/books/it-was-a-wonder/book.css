@@ -1,0 +1,16 @@
+/* "Het was een wonder!": a wordless book, so pages hold only the art
+   (see art/style-guide.md). Chewy is for the cover title. */
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: #fff8ea;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

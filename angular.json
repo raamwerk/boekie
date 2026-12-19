@@ -39,6 +39,11 @@
                 "output": "fonts/fraunces"
               },
               {
+                "glob": "chewy-latin-400-normal.woff2",
+                "input": "node_modules/@fontsource/chewy/files",
+                "output": "fonts/chewy"
+              },
+              {
                 "glob": "lilita-one-latin-400-normal.woff2",
                 "input": "node_modules/@fontsource/lilita-one/files",
                 "output": "fonts/lilita-one"
