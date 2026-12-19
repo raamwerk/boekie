@@ -1,10 +1,10 @@
-// Generator for src/app/books/fox-friend/art/characters/vos.svg
+// Generator for src/app/books/fox-friend/art/characters/fox.svg
 // All geometry is baked into pose-local coordinates (origin at the feet), so each pose group is self-contained.
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { POSES, EXPRESSIONS, LAYOUT } from './vos-poses.mjs';
+import { POSES, EXPRESSIONS, LAYOUT } from './fox-poses.mjs';
 
-const OUT = process.argv[2] ?? new URL('../characters/vos.svg', import.meta.url);
+const OUT = process.argv[2] ?? new URL('../characters/fox.svg', import.meta.url);
 
 const COL = {
   fur: '#e2702c', furSh: '#b0493c', furLt: '#f6a25a',
@@ -316,7 +316,7 @@ const BIB = 'M-14 -20 C-4 -26 12 -24 20 -14 C26 -4 24 10 16 22 L12 14 L8 26 L2 1
 
 function pose(name, raw, [ox, oy]) {
   const p = mirrorPose(raw);
-  const pid = `vos-${name}`;
+  const pid = `fox-${name}`;
   let body = '';
   const L = p.legs;
   // contact shadow
@@ -351,7 +351,7 @@ function pose(name, raw, [ox, oy]) {
 }
 
 function expression(name, expr, [ox, oy], s) {
-  const pid = `vos-x-${name}`;
+  const pid = `fox-x-${name}`;
   const { out } = head(pid, { pos: [0, 0], s, expr });
   return `<g id="expression-${name}" transform="translate(${ox} ${oy})">${out}</g>`;
 }
@@ -378,18 +378,18 @@ function compact(d) {
 
 /**
  * One pose as a self-contained group for use in a page generator, optionally with
- * another approved expression than the pose's own: vosPose('sit-sad', { expression: 'hopeful' }).
+ * another approved expression than the pose's own: foxPose('sit-sad', { expression: 'hopeful' }).
  * The origin is at the feet; the caller places it with `transform`. Ids are prefixed
  * with `id`, so the same pose can appear twice on a page.
  */
-export function vosPose(
+export function foxPose(
   name,
-  { expression, facing, id = `vos-${name}${expression ? `-${expression}` : ''}${facing ? `-${facing}` : ''}` } = {},
+  { expression, facing, id = `fox-${name}${expression ? `-${expression}` : ''}${facing ? `-${facing}` : ''}` } = {},
 ) {
   const raw = POSES[name];
-  if (!raw) throw new Error(`Unknown Vos pose "${name}". Known: ${Object.keys(POSES).join(', ')}`);
+  if (!raw) throw new Error(`Unknown Fox pose "${name}". Known: ${Object.keys(POSES).join(', ')}`);
   if (expression && !EXPRESSIONS[expression]) {
-    throw new Error(`Unknown Vos expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(', ')}`);
+    throw new Error(`Unknown Fox expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(', ')}`);
   }
   if (facing && facing !== 'left' && facing !== 'right') {
     throw new Error(`facing must be "left" or "right", not "${facing}"`);
@@ -400,7 +400,7 @@ export function vosPose(
   if (expression) p = { ...p, head: { ...p.head, expr: expression } };
   const saved = DEFS;
   DEFS = [];
-  const g = pose(id.replace(/^vos-/, ''), p, [0, 0]);
+  const g = pose(id.replace(/^fox-/, ''), p, [0, 0]);
   const defs = DEFS;
   DEFS = saved;
   const svg = g
@@ -428,7 +428,7 @@ for (const [name, at] of Object.entries(LAYOUT.expressions)) {
 }
 const [W, Hh] = LAYOUT.size;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}">
-<!-- Vos model sheet. Poses: origin at the feet (0,0), facing right except pose-sit-sad (faces left). Light from the upper right. -->
+<!-- Fox model sheet. Poses: origin at the feet (0,0), facing right except pose-sit-sad (faces left). Light from the upper right. -->
 <g id="background"><rect width="${W}" height="${Hh}" fill="${COL.bg}"/></g>
 <g id="subject">
 ${groups.join('\n')}

@@ -1,15 +1,15 @@
 // Generator for src/app/books/fox-friend/art/page-05.svg
 // Page 5: "Daar is Vogel! Maar Vogel vliegt weg, hoog in de lucht."
-// Wide, vertical shot: Vos stands small at the lower left, looking up; Vogel flies away up and to the right, high in
+// Wide, vertical shot: Fox stands small at the lower left, looking up; Bird flies away up and to the right, high in
 // the open, sunlit haze just below the text card (HTML, y 40-250). Morning light from the upper right (pages 1-5 key).
 // Forest helpers come from forest.mjs.
-// Vos comes from vosPose() in vos.mjs; Vogel's pose-fly group is copied unchanged from characters/vogel.svg.
+// Fox comes from foxPose() in fox.mjs; Bird's pose-fly group is copied unchanged from characters/bird.svg.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { vosPose } from './vos.mjs';
+import { foxPose } from './fox.mjs';
 import { f, tuft, stem, leaf, fern, forest } from './forest.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-05.svg', import.meta.url);
-const VOGEL_SHEET = new URL('../characters/vogel.svg', import.meta.url);
+const BIRD_SHEET = new URL('../characters/bird.svg', import.meta.url);
 
 // ── palette (style guide) ──
 const P = {
@@ -31,11 +31,11 @@ const { foliage, trunk, barkMarks, flower } = forest(P, defs);
 const lens = (x0, x1, y, h) => `M${f(x0)} ${f(y)} C${f(x0 + (x1 - x0) * 0.25)} ${f(y - h)} ${f(x1 - (x1 - x0) * 0.25)} ${f(y - h)} ${f(x1)} ${f(y)} C${f(x1 - (x1 - x0) * 0.25)} ${f(y + h * 0.8)} ${f(x0 + (x1 - x0) * 0.25)} ${f(y + h * 0.8)} ${f(x0)} ${f(y)} Z`;
 
 // ── composition ──
-// Vos stands small at the lower left, looking up along one long diagonal of
-// sunlight to Vogel, who flies up and to the right in the open haze below the text card, towards the page edge.
+// Fox stands small at the lower left, looking up along one long diagonal of
+// sunlight to Bird, who flies up and to the right in the open haze below the text card, towards the page edge.
 const HORIZON = 604; // matches page 4 opposite (about 600), so the 4|5 spread shares one horizon
-const VOS = { x: 160, y: 706, s: 0.5, expression: 'sad' };
-const VOGEL = { x: 492, y: 336, s: 0.5 }; // origin at the centre of Vogel's body
+const FOX = { x: 160, y: 706, s: 0.5, expression: 'sad' };
+const BIRD = { x: 492, y: 336, s: 0.5 }; // origin at the centre of Bird's body
 
 // ── background: sky, sun glow, far trunks, far bushes, haze, sun shafts ──
 const bg = [];
@@ -58,14 +58,14 @@ bg.push('<g id="far-bushes">');
 });
 bg.push('</g>');
 bg.push(`<rect y="452" width="600" height="190" fill="url(#horizon-haze)"/>`);
-// one long shaft of morning light from the upper right: it runs past Vogel and lands where Vos stands
+// one long shaft of morning light from the upper right: it runs past Bird and lands where Fox stands
 bg.push('<path id="sun-shaft" d="M880 -10 L730 -10 L84 712 L256 712 Z" fill="url(#shaft)"/>');
 bg.push('<path id="sun-shaft-thin" d="M640 210 L620 196 L424 660 L454 660 Z" fill="url(#shaft)" opacity="0.5"/>');
 
 // ── midground: ground, light pool, mid trunks, bushes, flowers, tufts ──
 const mid = [];
 defs.push(`<linearGradient id="ground-g" x1="0" y1="${HORIZON}" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundTop}"/><stop offset="1" stop-color="${P.groundLow}"/></linearGradient>`);
-defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(${VOS.x + 20} ${VOS.y - 6}) scale(180 50)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
+defs.push(`<radialGradient id="light-pool" cx="0" cy="0" r="1" gradientTransform="translate(${FOX.x + 20} ${FOX.y - 6}) scale(180 50)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.groundLight}"/><stop offset="0.6" stop-color="${P.groundLight}" stop-opacity="0.6"/><stop offset="1" stop-color="${P.groundLight}" stop-opacity="0"/></radialGradient>`);
 mid.push(`<path id="ground" d="M-10 ${HORIZON + 2} C110 ${HORIZON - 5} 230 ${HORIZON - 1} 330 ${HORIZON + 2} C440 ${HORIZON + 5} 530 ${HORIZON - 3} 610 ${HORIZON} V810 H-10 Z" fill="url(#ground-g)"/>`);
 mid.push(`<rect y="${HORIZON}" width="600" height="${800 - HORIZON}" fill="url(#light-pool)"/>`);
 // tall mid trunks lean in a little towards the top (seen from below), so the verticals carry the eye up
@@ -90,25 +90,25 @@ mid.push(flower(266, 687, 4.6, -8, P.butter, P.butterShade, 1));
 mid.push(flower(281, 691, 3.8, 10, P.rose, P.roseShade, 2));
 mid.push(`<path d="${tuft(76, 680, 12, 3) + tuft(236, 650, 8, 4, 4) + tuft(400, 664, 10, 5) + tuft(516, 694, 14, 6) + tuft(318, 716, 9, 15, 4)}" fill="${P.grassLight}"/>`);
 
-// ── subject: Vogel (copied unchanged from its model sheet) and Vos (vosPose) ──
-const vsheet = readFileSync(VOGEL_SHEET, 'utf8');
+// ── subject: Bird (copied unchanged from its model sheet) and Fox (foxPose) ──
+const vsheet = readFileSync(BIRD_SHEET, 'utf8');
 // only the sheet's own <defs> block: pose-fly itself also contains a path with an fl- id (fl-beak)
 const vdefs = vsheet.slice(vsheet.indexOf('<defs>'), vsheet.indexOf('</defs>')).split('\n').map((l) => l.trim()).filter((l) => /^<(path|clipPath) id="(fth|fth-e|fl-[^"]*)"/.test(l));
 const vstart = vsheet.indexOf('<g id="pose-fly"');
-if (vstart < 0) throw new Error('pose-fly not found in characters/vogel.svg');
+if (vstart < 0) throw new Error('pose-fly not found in characters/bird.svg');
 let depth = 0, vend = -1;
 for (const m of vsheet.slice(vstart).matchAll(/<(\/?)g\b[^>]*>/g)) {
   depth += m[1] ? -1 : 1;
   if (depth === 0) { vend = vstart + m.index + m[0].length; break; }
 }
-const vogel = vsheet.slice(vstart, vend)
-  .replace(/^<g id="pose-fly" transform="[^"]*">/, `<g id="vogel" transform="translate(${VOGEL.x} ${VOGEL.y}) scale(${VOGEL.s})"><defs>${vdefs.join('')}</defs>`);
-const vos = `<g id="vos" transform="translate(${VOS.x} ${VOS.y}) scale(${VOS.s})">${vosPose('look-up', { expression: VOS.expression })}</g>`;
+const bird = vsheet.slice(vstart, vend)
+  .replace(/^<g id="pose-fly" transform="[^"]*">/, `<g id="bird" transform="translate(${BIRD.x} ${BIRD.y}) scale(${BIRD.s})"><defs>${vdefs.join('')}</defs>`);
+const fox = `<g id="fox" transform="translate(${FOX.x} ${FOX.y}) scale(${FOX.s})">${foxPose('look-up', { expression: FOX.expression })}</g>`;
 const subject = [
-  '<!-- from characters/vogel.svg#pose-fly (placed and scaled only) -->',
-  vogel,
-  `<!-- from characters/vos.svg#pose-look-up + expression-${VOS.expression} -->`,
-  vos,
+  '<!-- from characters/bird.svg#pose-fly (placed and scaled only) -->',
+  bird,
+  `<!-- from characters/fox.svg#pose-look-up + expression-${FOX.expression} -->`,
+  fox,
 ].join('\n    ');
 
 // ── foreground: darker ground, ferns ──

@@ -1,12 +1,12 @@
 // Builds page-01.svg: "Opa zwaait bij het hekje van zijn tuin. Het kind loopt naar hem toe."
-// Wide shot: the picket fence with its little gate across the page, opa behind the gate waving (facing left),
+// Wide shot: the picket fence with its little gate across the page, grandpa behind the gate waving (facing left),
 // the child walking in from the left along a sandy path towards him. Text zone: top (y 40-260), sky only.
 // Run: node src/app/books/grandpa-garden/art/generators/page-01.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
 import { Crayon, r, rng, smooth, roundForm, leaf, tube, waxFilter, paperDefs, paperBase, paper } from './crayon.mjs';
 import { childPose } from './child.mjs';
-import { opaPose } from './opa.mjs';
+import { grandpaPose } from './grandpa.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-01.svg', import.meta.url);
 const P = 'p1';
@@ -20,7 +20,7 @@ const wax = (id, body) => `<g id="${id}" filter="url(#${P}-wax)">${body}</g>`;
 
 // Placement (see characters/manifest.md): both at the same scale.
 const S = 0.88;
-const OPA = [432, 652]; // behind the gate
+const GRANDPA = [432, 652]; // behind the gate
 const KID = [208, 746]; // on the path, outside the fence
 const FENCE_TOP = 548;
 const FENCE_FOOT = 664;
@@ -95,7 +95,7 @@ bg.push(
 
 // ---------- midground: the fence with its gate, the lawn and path in front of it ----------
 const mid = [];
-const fenceShapes = []; // everything that hides opa: also used for his mask
+const fenceShapes = []; // everything that hides grandpa: also used for his mask
 const woodStyle = { fill: C.wood, shade: C.woodShade, light: C.woodLight, line: C.woodLine, lw: 1.9, depth: 8, shadeOpacity: 0.4, texOpacity: 0.25 };
 
 // rails (behind the pickets), left and right of the gate
@@ -169,17 +169,17 @@ mid.push(
   ),
 );
 
-// ---------- subject: opa behind the gate, the child on the path ----------
-// Opa stands behind the fence: a mask cuts him off where the fence and the front lawn are (with a margin for
+// ---------- subject: grandpa behind the gate, the child on the path ----------
+// Grandpa stands behind the fence: a mask cuts him off where the fence and the front lawn are (with a margin for
 // the crayon wobble), so his legs only show between the pickets.
 c.defs.push(
   `<mask id="${P}-behind-fence" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="800"><rect width="600" height="800" fill="#fff"/>` +
     `<g fill="#000" stroke="#000" stroke-width="4" stroke-linejoin="round">${fenceShapes.map((d) => `<path d="${d}"/>`).join('')}</g></mask>`,
 );
 const subject = [
-  `<g mask="url(#${P}-behind-fence)"><g transform="translate(${OPA[0]} ${OPA[1]}) scale(${S})">` +
-    `<!-- from characters/opa.svg#pose-wave + expression-smile -->` +
-    opaPose('wave', { expression: 'smile', facing: 'left', crayon: c }) +
+  `<g mask="url(#${P}-behind-fence)"><g transform="translate(${GRANDPA[0]} ${GRANDPA[1]}) scale(${S})">` +
+    `<!-- from characters/grandpa.svg#pose-wave + expression-smile -->` +
+    grandpaPose('wave', { expression: 'smile', facing: 'left', crayon: c }) +
     `</g></g>`,
   `<g transform="translate(${KID[0]} ${KID[1]}) scale(${S})">` +
     `<!-- from characters/child.svg#pose-walk + expression-happy -->` +

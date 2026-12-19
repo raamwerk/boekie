@@ -1,13 +1,13 @@
 // Builds page-08.svg: "Opa en het kind zitten op een bankje en eten zonnebloempitjes. Een vogeltje kijkt mee."
 // Medium shot in the late-afternoon warm key: a wooden garden bench across the lower half; the child on the left
-// (sit-eat, facing right) and opa on the right (sit, facing left), turned towards each other; the ripe seed head
+// (sit-eat, facing right) and grandpa on the right (sit, facing left), turned towards each other; the ripe seed head
 // on the seat between them; the little bird on the left end of the bench, watching. Text zone: top (y 40-260), sky.
 // Run: node src/app/books/grandpa-garden/art/generators/page-08.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
 import { Crayon, rng, smooth, roundForm, leaf, tube, waxFilter, paperDefs, paperBase, paper } from './crayon.mjs';
 import { childPose } from './child.mjs';
-import { opaPose } from './opa.mjs';
+import { grandpaPose } from './grandpa.mjs';
 import { sunflower } from './sunflower.mjs';
 import { birdPose } from './bird.mjs';
 
@@ -22,12 +22,12 @@ c.defs.push(
 );
 const wax = (id, body) => `<g id="${id}" filter="url(#${P}-wax)">${body}</g>`;
 
-// Placement (see characters/manifest.md): opa and the child at the same scale, the bench seat top through
-// opa's y = -110 and the child's origin.
+// Placement (see characters/manifest.md): grandpa and the child at the same scale, the bench seat top through
+// grandpa's y = -110 and the child's origin.
 const S = 1.08;
-const GROUND = 756; // opa's feet
+const GROUND = 756; // grandpa's feet
 const SEAT = GROUND - 110 * S; // seat top under the hips
-const OPA = [490, GROUND];
+const GRANDPA = [490, GROUND];
 const KID = [180, SEAT];
 const HEAD = [338, SEAT - 50]; // seed head: disk centre
 const BIRD = [66, SEAT - 6];
@@ -124,7 +124,7 @@ const mid = [
   ),
 ];
 // Contact shadows on the seat (clipped to it), falling a little to the right: under the child's hips, the
-// seed head and the bird. Opa's hips are hidden by his own legs.
+// seed head and the bird. Grandpa's hips are hidden by his own legs.
 c.defs.push(`<clipPath id="${P}-seat"><path d="${seatTop}"/></clipPath>`);
 mid.push(
   `<g id="seat-shadows" clip-path="url(#${P}-seat)">` +
@@ -134,7 +134,7 @@ mid.push(
     `</g>`,
 );
 
-// ---------- subject: the child, the seed head, opa, the bird ----------
+// ---------- subject: the child, the seed head, grandpa, the bird ----------
 const subject = [
   `<g transform="translate(${KID[0]} ${KID[1]}) scale(${S})">` +
     `<!-- from characters/child.svg#pose-sit-eat + expression-happy -->` +
@@ -144,9 +144,9 @@ const subject = [
     `<!-- from characters/sunflower.svg#pose-seedhead-cut -->` +
     sunflower('seedhead-cut', { c }) +
     `</g>`,
-  `<g transform="translate(${OPA[0]} ${OPA[1]}) scale(${S})">` +
-    `<!-- from characters/opa.svg#pose-sit + expression-chewing -->` +
-    opaPose('sit', { expression: 'chewing', facing: 'left', crayon: c }) +
+  `<g transform="translate(${GRANDPA[0]} ${GRANDPA[1]}) scale(${S})">` +
+    `<!-- from characters/grandpa.svg#pose-sit + expression-chewing -->` +
+    grandpaPose('sit', { expression: 'chewing', facing: 'left', crayon: c }) +
     `</g>`,
   `<g transform="translate(${BIRD[0]} ${BIRD[1]}) scale(1.15)">` +
     `<!-- from characters/bird.svg#pose-cock -->` +

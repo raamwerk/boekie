@@ -1,7 +1,7 @@
-// Generator for src/app/books/fox-friend/art/characters/haas.svg
+// Generator for src/app/books/fox-friend/art/characters/hare.svg
 import { writeFileSync } from 'node:fs';
 
-const OUT = process.argv[2] ?? new URL('../characters/haas.svg', import.meta.url);
+const OUT = process.argv[2] ?? new URL('../characters/hare.svg', import.meta.url);
 
 // palette (style guide)
 const C = {
@@ -229,7 +229,7 @@ sub.push(`<g id="expression-happy" transform="translate(500 600) scale(1.6)">${e
 sub.push(`<g id="expression-curious" transform="translate(800 600) scale(1.6)">${expression('curious')}</g>`);
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
-<!-- Vos zoekt een vriendje: model sheet for Haas (hare). Light from the upper right. Poses face left, origin at the feet. -->
+<!-- Vos zoekt een vriendje: model sheet for Hare (hare). Light from the upper right. Poses face left, origin at the feet. -->
 <defs>
 ${defs.join('\n')}
 </defs>

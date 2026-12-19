@@ -31,6 +31,8 @@ Every gate is yes or no. Check them on the renders, not on the source. An illust
 ## Characters (colour render next to the model sheet)
 - [ ] Proportions, colours and identifying details match the model sheet.
 - [ ] The expression and gesture fit the moment in the text.
+- [ ] Hands: each is attached at the wrist of its own arm, left and right are mirrors, the thumb is on the side the table in `anatomy-and-facing.md` gives, and the digit count matches the sheet.
+- [ ] Facing: head, torso, hips and feet agree with the pose spec; the near arm and near leg are the same body side and drawn in front.
 
 ## Story fidelity (manuscript)
 - [ ] Everything in the illustration description is in the image.

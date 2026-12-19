@@ -1,12 +1,12 @@
 // Generator for src/app/books/fox-friend/art/page-06.svg
 // Page 6: "Vos gaat zitten. Vos is een beetje verdrietig."
-// Close shot at dusk: Vos sits sadly on a wide beech stump, facing left/down (hesitating, away from the page turn).
+// Close shot at dusk: Fox sits sadly on a wide beech stump, facing left/down (hesitating, away from the page turn).
 // Dusk key (style guide, page 6 exception): sky #c9c2d6 -> #e6d9cf, lilac haze #d9d0dc, everything one value step lower,
-// no sun shafts; Vos is the only warm thing. The text (HTML) covers y 40-250. Facing page 7 sits on the right of the spine.
+// no sun shafts; Fox is the only warm thing. The text (HTML) covers y 40-250. Facing page 7 sits on the right of the spine.
 // Forest helpers come from forest.mjs, re-keyed for dusk through the palette.
-// Vos comes from vosPose('sit-sad') in vos.mjs, placed with a transform only.
+// Fox comes from foxPose('sit-sad') in fox.mjs, placed with a transform only.
 import { writeFileSync } from 'node:fs';
-import { vosPose } from './vos.mjs';
+import { foxPose } from './fox.mjs';
 import { f, rng, tuft, fern, forest } from './forest.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-06.svg', import.meta.url);
@@ -45,7 +45,7 @@ function ovalD(cx, cy, rx, ry, seed, wob = 0.04) {
 // ── composition ──
 const HORIZON = 612; // close shot: a little lower than pages 2-3 (600)
 const STUMP = { cx: 304, cy: 660, rx: 176, ry: 30, yb: 744 };
-const VOS = { x: 284, y: 668, s: 1.68 }; // feet of Vos on the stump's cut top
+const FOX = { x: 284, y: 668, s: 1.68 }; // feet of Fox on the stump's cut top
 
 // ── background: dusk sky, far trunks, far bushes, lilac haze (no sun shafts) ──
 const bg = [];
@@ -84,7 +84,7 @@ defs.push(`<linearGradient id="ground-haze" x1="0" y1="600" x2="0" y2="720" grad
 mid.push(`<rect y="600" width="600" height="120" fill="url(#ground-haze)"/>`);
 mid.push(`<rect y="560" width="600" height="240" fill="url(#dusk-low)" style="mix-blend-mode:multiply"/>`);
 
-// ── subject: the stump and Vos ──
+// ── subject: the stump and Fox ──
 const subj = [];
 {
   const { cx, cy, rx, ry, yb } = STUMP;
@@ -115,7 +115,7 @@ const subj = [];
     });
     subj.push(`<path d="${d}" fill="${P.barkDark}" opacity="0.42"/>`);
   }
-  // dusk cools the bark: Vos stays the only warm thing
+  // dusk cools the bark: Fox stays the only warm thing
   subj.push(`<rect x="${L - 90}" y="${cy - 10}" width="${rx * 2 + 160}" height="${yb - cy + 60}" fill="${P.shadow}" opacity="0.22" style="mix-blend-mode:multiply"/>`);
   // ambient occlusion along the base, where the stump meets the ground
   subj.push(`<path d="${lens(L - 60, R + 30, yb + 30, 12)}" fill="${P.shadow}" opacity="0.3" style="mix-blend-mode:multiply"/>`);
@@ -144,8 +144,8 @@ const subj = [];
   subj.push('</g>');
   subj.push('</g>');
 }
-subj.push(`<!-- from characters/vos.svg#pose-sit-sad (placed and scaled only) -->`);
-subj.push(`<g id="vos" transform="translate(${VOS.x} ${VOS.y}) scale(${VOS.s})">${vosPose('sit-sad')}</g>`);
+subj.push(`<!-- from characters/fox.svg#pose-sit-sad (placed and scaled only) -->`);
+subj.push(`<g id="fox" transform="translate(${FOX.x} ${FOX.y}) scale(${FOX.s})">${foxPose('sit-sad')}</g>`);
 
 // ── foreground: darker corners, ferns and tufts at the stump's foot ──
 const fg = [];
@@ -155,7 +155,7 @@ fg.push(`<path d="M610 770 C574 766 540 780 524 800 L520 812 H610 Z" fill="url(#
 fg.push(`<g id="ferns-left">${fern(-24, 814, 200, -30, 40, 31, P.grass)}${fern(-14, 820, 150, -52, 28, 32, P.grassAlt)}</g>`);
 fg.push(`<g id="ferns-right">${fern(628, 810, 160, -150, -30, 33, P.grassAlt)}${fern(616, 818, 120, -128, -20, 34, P.grass)}</g>`);
 fg.push(`<path d="${tuft(STUMP.cx - STUMP.rx - 40, STUMP.yb + 18, 18, 35, 5) + tuft(STUMP.cx + 40, STUMP.yb + 30, 16, 36, 4) + tuft(STUMP.cx + STUMP.rx + 50, STUMP.yb + 16, 15, 37, 4)}" fill="${P.grass}"/>`);
-// dusk veil over the lower picture, Vos included: the gloom rises from the ground, so he sits in shadow-heavy light
+// dusk veil over the lower picture, Fox included: the gloom rises from the ground, so he sits in shadow-heavy light
 defs.push(`<linearGradient id="dusk-veil-g" x1="0" y1="540" x2="0" y2="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.shadow}" stop-opacity="0"/><stop offset="1" stop-color="${P.shadow}" stop-opacity="0.36"/></linearGradient>`);
 fg.push(`<rect id="dusk-veil" y="540" width="600" height="260" fill="url(#dusk-veil-g)" style="mix-blend-mode:multiply"/>`);
 // ── texture: one paper grain (style guide) ──
@@ -163,7 +163,7 @@ defs.push(`<filter id="grain-f" x="0" y="0" width="200" height="200" filterUnits
 defs.push(`<pattern id="grain" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" filter="url(#grain-f)"/></pattern>`);
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
-  <!-- Vos zoekt een vriendje: page 6. Close shot at dusk: Vos sits sadly on a tree stump, facing left. Dusk key, dim light from the upper right, no sun shafts. The text (HTML) covers y 40-250. -->
+  <!-- Vos zoekt een vriendje: page 6. Close shot at dusk: Fox sits sadly on a tree stump, facing left. Dusk key, dim light from the upper right, no sun shafts. The text (HTML) covers y 40-250. -->
   <defs>
     ${defs.join('\n    ')}
   </defs>

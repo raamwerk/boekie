@@ -1,4 +1,4 @@
-// Pose and expression data for Vos. Coordinates: origin at the feet, y up is negative, facing right.
+// Pose and expression data for Fox. Coordinates: origin at the feet, y up is negative, facing right.
 const tufts = (g) => g.map(([side, at, len, along]) => ({ side, g: at, len, along }));
 // standard leg width profiles: [top, elbow/knee, wrist/hock, paw ball, toe]
 const FRONT = { wa: [11, 10, 5, 5, 4.5], wb: [12, 8, 5, 6.5, 5], toes: true };

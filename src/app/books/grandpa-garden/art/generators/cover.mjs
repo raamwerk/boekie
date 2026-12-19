@@ -1,12 +1,12 @@
-// Builds cover.svg: opa and the child, small in the lower half, looking up at the sunflower in full bloom, with the
-// picket fence behind them. Left to right they climb in height (child, opa, flower), and the flower turns its head
+// Builds cover.svg: grandpa and the child, small in the lower half, looking up at the sunflower in full bloom, with the
+// picket fence behind them. Left to right they climb in height (child, grandpa, flower), and the flower turns its head
 // down towards them. The HTML title sits over the sky at the top (y 40-300), so the flower head stays below it.
 // Run: node src/app/books/grandpa-garden/art/generators/cover.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
 import { Crayon, rng, smooth, roundForm, tube, leaf, waxFilter, paperDefs, paperBase, paper } from './crayon.mjs';
 import { childPose } from './child.mjs';
-import { opaPose } from './opa.mjs';
+import { grandpaPose } from './grandpa.mjs';
 import { sunflower } from './sunflower.mjs';
 
 const OUT = process.argv[2] ?? new URL('../cover.svg', import.meta.url);
@@ -20,7 +20,7 @@ c.defs.push(
 // Placement (one scale for everyone, as the manifest asks): ground about y 700-745.
 const S = 0.84;
 const FLOWER = [448, 736];
-const OPA = [262, 748];
+const GRANDPA = [262, 748];
 const CHILD = [116, 774];
 
 // ---------- background: sky, sun, far hedge ----------
@@ -120,14 +120,14 @@ mid.push(
     `</g>`,
 );
 
-// ---------- subject: the sunflower, opa and the child ----------
+// ---------- subject: the sunflower, grandpa and the child ----------
 const place = ([x, y], body) => `<g transform="translate(${x} ${y}) scale(${S})">${body}</g>`;
 const flower = sunflower('bloom', { facing: 'left', c, id: 'sunflower' });
 const subject = [
   `<!-- from characters/sunflower.svg#pose-bloom -->`,
   place(FLOWER, flower),
-  `<!-- from characters/opa.svg#pose-look-up + expression-proud -->`,
-  place(OPA, opaPose('look-up', { crayon: c, id: 'opa' })),
+  `<!-- from characters/grandpa.svg#pose-look-up + expression-proud -->`,
+  place(GRANDPA, grandpaPose('look-up', { crayon: c, id: 'grandpa' })),
   `<!-- from characters/child.svg#pose-look-up + expression-wonder -->`,
   place(CHILD, childPose('look-up', { c, id: 'child' })),
 ];
