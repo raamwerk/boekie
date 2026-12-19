@@ -9,7 +9,7 @@
  *   pnpm art sheet <slug>             Contact sheet of the cover and all pages (colour and greyscale)
  *   pnpm art check [slug...]          Lint art files and their wiring into page components
  *   pnpm art proof <slug>             Screenshot the book in the real reader, in spread and single layout
- *   pnpm art bake [slug...]           Bake covers and pages into the WebP layers the app shows (see scripts/bake.mjs)
+ *   pnpm art bake [slug...]           Bake covers and pages into the WebP layers the app shows (see scripts/bake.ts)
  *
  * Art lives in src/app/books/<slug>/art/ (cover.svg, page-NN.svg, characters/*.svg).
  * Output goes to .art-proofs/<slug>/ (gitignored).
@@ -17,11 +17,13 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
-import { createServer } from 'node:http';
+import { createServer, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import path from 'node:path';
 import { crc32, deflateSync } from 'node:zlib';
 import { Resvg } from '@resvg/resvg-js';
-import { bake as bakeBooks } from './bake.mjs';
+import type { Browser, Page } from 'playwright';
+import { bake as bakeBooks } from './bake.ts';
 
 const ROOT = process.cwd();
 const BOOKS = path.join(ROOT, 'src', 'app', 'books');
@@ -33,10 +35,19 @@ const MAX_CROP_RENDER = 3000;
 const REQUIRED_LAYERS = ['background', 'subject'];
 const HIDDEN_IN_SILHOUETTE = ['background', 'midground', 'foreground', 'texture'];
 
-const commands = { render, sheet, check, proof, bake };
+/** An art file of a book: `cover`, `page-NN` or `characters/<name>`, and its path. */
+interface ArtFile {
+  name: string;
+  path: string;
+}
+
+const commands = { render, sheet, check, proof, bake } satisfies Record<
+  string,
+  (args: string[]) => Promise<void>
+>;
 
 const [command, ...args] = process.argv.slice(2);
-if (!commands[command]) {
+if (!command || !Object.hasOwn(commands, command)) {
   console.log(
     'Usage: pnpm art <render|sheet|check|proof|bake> ...\n' +
       '  render <slug> [name...] [--crop=x,y,w,h] [--full]  e.g. pnpm art render fox-friend page-03 --crop=200,300,200,200\n' +
@@ -47,18 +58,18 @@ if (!commands[command]) {
   );
   process.exit(command ? 1 : 0);
 }
-await commands[command](args);
+await commands[command as keyof typeof commands](args);
 
 // ─── bake ──────────────────────────────────────────────────────────────────────
 
-async function bake(slugs) {
+async function bake(slugs: string[]): Promise<void> {
   const selected = slugs.length ? slugs.map(requireSlug) : await bookSlugs();
   await bakeBooks(selected, { booksDir: BOOKS, launchBrowser });
 }
 
 // ─── render ──────────────────────────────────────────────────────────────────
 
-async function render([slug, ...rest]) {
+async function render([slug, ...rest]: string[]): Promise<void> {
   const crop = rest.find((a) => a.startsWith('--crop='))?.slice('--crop='.length);
   const full = rest.includes('--full');
   const names = rest.filter((a) => !a.startsWith('--'));
@@ -73,10 +84,8 @@ async function render([slug, ...rest]) {
     const svg = await readFile(file.path, 'utf8');
     const out = path.join(PROOFS, slug, file.name);
     await mkdir(path.dirname(out), { recursive: true });
-    const written = [];
-  // Stale screenshots from a longer earlier run would mix with this one.
-  await rm(path.join(PROOFS, slug, 'proof'), { recursive: true, force: true });
-    const write = async (suffix, png) => {
+    const written: string[] = [];
+    const write = async (suffix: string, png: Buffer) => {
       await writeFile(out + suffix, png);
       written.push(path.relative(ROOT, out + suffix));
     };
@@ -98,7 +107,7 @@ async function render([slug, ...rest]) {
  * image instead of three. Portrait art sits side by side, landscape art
  * (character sheets) is stacked. Covers also get their shelf-size thumbnail.
  */
-function reviewPng(svg, withThumb) {
+function reviewPng(svg: string, withThumb: boolean): Buffer {
   const [, , canvasWidth, canvasHeight] = viewBoxOf(svg);
   const portrait = canvasHeight >= canvasWidth;
   const panelWidth = portrait ? 400 : 700;
@@ -141,7 +150,7 @@ function reviewPng(svg, withThumb) {
 
 // ─── sheet ───────────────────────────────────────────────────────────────────
 
-async function sheet([slug]) {
+async function sheet([slug]: string[]): Promise<void> {
   const files = (await artFiles(requireSlug(slug))).filter((f) => !f.name.includes('/'));
   if (!files.length) fail(`No cover or page art in ${slug}.`);
 
@@ -151,11 +160,12 @@ async function sheet([slug]) {
   const width = columns * cell.width + (columns + 1) * cell.gap;
   const height = rows * (cell.height + cell.label) + (rows + 1) * cell.gap;
 
-  for (const [suffix, transform] of [
+  const variants: [string, (svg: string) => string][] = [
     ['', (svg) => svg],
     ['.grey', greyscale],
-  ]) {
-    const cells = [];
+  ];
+  for (const [suffix, transform] of variants) {
+    const cells: string[] = [];
     for (const [i, file] of files.entries()) {
       const svg = transform(await readFile(file.path, 'utf8'));
       const png = toPng(svg, cell.width * 2).toString('base64');
@@ -179,9 +189,9 @@ async function sheet([slug]) {
 
 // ─── check ───────────────────────────────────────────────────────────────────
 
-async function check(slugs) {
+async function check(slugs: string[]): Promise<void> {
   const books = slugs.length ? slugs.map(requireSlug) : await bookSlugs();
-  const problems = [];
+  const problems: string[] = [];
   let checked = 0;
 
   for (const slug of books) {
@@ -203,8 +213,8 @@ async function check(slugs) {
   console.log(`✓ ${checked} art file(s) OK.`);
 }
 
-async function checkArtFile(file) {
-  const problems = [];
+async function checkArtFile(file: ArtFile): Promise<string[]> {
+  const problems: string[] = [];
   const svg = await readFile(file.path, 'utf8');
   const isCanvas = !file.name.includes('/');
 
@@ -215,7 +225,7 @@ async function checkArtFile(file) {
   try {
     new Resvg(svg);
   } catch (error) {
-    problems.push(`does not parse: ${error.message}`);
+    problems.push(`does not parse: ${(error as Error).message}`);
     return problems;
   }
 
@@ -229,7 +239,7 @@ async function checkArtFile(file) {
     }
   }
 
-  const forbidden = [
+  const forbidden: [RegExp, string][] = [
     [/<text\b/, '<text> (letter words in the page component, or convert to paths)'],
     [/<image\b/, '<image>'],
     [/<script\b/, '<script>'],
@@ -259,21 +269,21 @@ async function checkArtFile(file) {
  * without a reference still draw inline (not yet redrawn), so a book can switch
  * over page by page.
  */
-async function checkWiring(slug, files) {
-  const problems = [];
+async function checkWiring(slug: string, files: ArtFile[]): Promise<string[]> {
+  const problems: string[] = [];
   const names = new Set(files.map((f) => f.name));
-  const components = [
+  const components: [string, string][] = [
     ['cover', path.join(BOOKS, slug, 'cover.ts')],
     ...(await readdirSafe(path.join(BOOKS, slug, 'pages')))
       .filter((f) => /^page-\d+\.ts$/.test(f))
-      .map((f) => [f.replace(/\.ts$/, ''), path.join(BOOKS, slug, 'pages', f)]),
+      .map((f): [string, string] => [f.replace(/\.ts$/, ''), path.join(BOOKS, slug, 'pages', f)]),
   ];
 
   for (const [name, file] of components) {
     const source = await readFile(file, 'utf8').catch(() => null);
     if (source === null) continue;
     const src = `${name}.svg`;
-    const exportName = name.replace(/-(\w)/g, (_, c) => c.toUpperCase());
+    const exportName = name.replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
     const shown = new RegExp(`import \\{ ${exportName} \\} from '[./]*/art/baked';`).test(source);
     if (!shown) {
       if (names.has(name)) problems.push(`${path.basename(file)} does not show ${src} (import { ${exportName} } from art/baked)`);
@@ -295,8 +305,10 @@ async function checkWiring(slug, files) {
 
 // ─── proof ───────────────────────────────────────────────────────────────────
 
-async function proof([slug]) {
+async function proof([slug]: string[]): Promise<void> {
   requireSlug(slug);
+  // Stale screenshots from a longer earlier run would mix with this one.
+  await rm(path.join(PROOFS, slug, 'proof'), { recursive: true, force: true });
   await bake([]);
   const outDir = path.join(PROOFS, '.build');
   const build = spawnSync(
@@ -306,9 +318,9 @@ async function proof([slug]) {
   if (build.status !== 0) fail('Build failed.');
 
   const server = await serve(path.join(outDir, 'browser'));
-  const base = `http://localhost:${server.address().port}`;
+  const base = `http://localhost:${(server.address() as AddressInfo).port}`;
   const browser = await launchBrowser();
-  const written = [];
+  const written: string[] = [];
 
   try {
     for (const layout of [
@@ -323,7 +335,7 @@ async function proof([slug]) {
         reducedMotion: 'reduce',
       });
       await context.addInitScript(() => {
-        delete Document.prototype.startViewTransition;
+        delete (Document.prototype as Partial<Document>).startViewTransition;
       });
       const page = await context.newPage();
       await page.goto(`${base}/book/${slug}`);
@@ -341,7 +353,7 @@ async function proof([slug]) {
         await page.screenshot({ path: file, animations: 'disabled' });
         written.push(path.relative(ROOT, file));
         const finished = await page.evaluate(() =>
-          [...document.querySelectorAll('.leaf')].every(
+          [...document.querySelectorAll<HTMLElement>('.leaf')].every(
             (leaf) => leaf.style.transform === 'rotateY(-180deg)',
           ),
         );
@@ -362,7 +374,7 @@ async function proof([slug]) {
  * like a real browser. Playwright's bundled headless shell only renders on
  * demand and can hang on screenshots, so it is the last resort.
  */
-async function launchBrowser() {
+async function launchBrowser(): Promise<Browser> {
   const { chromium } = await import('playwright');
   for (const channel of ['msedge', 'chrome']) {
     try {
@@ -375,7 +387,7 @@ async function launchBrowser() {
 }
 
 /** Waits until the new page is rendered: fonts and all art loaded, images decoded. */
-async function settle(page) {
+async function settle(page: Page): Promise<void> {
   await page.waitForTimeout(100);
   await page.waitForFunction(() => [...document.images].every((img) => img.complete), null, {
     timeout: 15000,
@@ -386,8 +398,8 @@ async function settle(page) {
   });
 }
 
-function serve(dir) {
-  const types = {
+function serve(dir: string): Promise<Server> {
+  const types: Record<string, string> = {
     '.html': 'text/html',
     '.js': 'text/javascript',
     '.css': 'text/css',
@@ -400,7 +412,7 @@ function serve(dir) {
     '.ico': 'image/x-icon',
   };
   const server = createServer(async (req, res) => {
-    const url = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    const url = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
     let file = path.join(dir, url);
     if (!file.startsWith(dir) || !existsSync(file) || (await stat(file)).isDirectory()) {
       file = path.join(dir, 'index.html'); // SPA fallback
@@ -413,7 +425,7 @@ function serve(dir) {
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 
-function toPng(svg, width) {
+function toPng(svg: string, width: number): Buffer {
   const resvg = new Resvg(svg, {
     fitTo: { mode: 'width', value: width },
     font: { loadSystemFonts: true, defaultFontFamily: 'Arial' },
@@ -421,16 +433,16 @@ function toPng(svg, width) {
   return resvg.render().asPng();
 }
 
-function splitRoot(svg) {
+function splitRoot(svg: string): { head: string; body: string; tail: string } {
   const open = svg.match(/<svg\b[^>]*>/);
   if (!open) fail('Not an SVG file.');
-  const start = open.index + open[0].length;
+  const start = (open.index ?? 0) + open[0].length;
   const end = svg.lastIndexOf('</svg>');
   return { head: svg.slice(0, start), body: svg.slice(start, end), tail: svg.slice(end) };
 }
 
 /** Same drawing without colour, to judge the value (light/dark) structure. */
-function greyscale(svg) {
+function greyscale(svg: string): string {
   const { head, body, tail } = splitRoot(svg);
   return (
     head +
@@ -441,7 +453,7 @@ function greyscale(svg) {
 }
 
 /** Only the subject layer, in solid black on white, to judge whether the shapes read. */
-function silhouette(svg) {
+function silhouette(svg: string): string {
   const hidden = new RegExp(`<g\\b[^>]*\\bid="(${HIDDEN_IN_SILHOUETTE.join('|')})"[^>]*>`, 'g');
   const { head, body, tail } = splitRoot(svg);
   return (
@@ -461,7 +473,7 @@ function silhouette(svg) {
  * px on its long side (larger renders with filters crash resvg), so small
  * regions come out smaller than `width`.
  */
-function croppedPng(svg, region, width) {
+function croppedPng(svg: string, region: string, width: number): Buffer {
   const [x, y, w, h] = region.split(',').map(Number);
   const [, , canvasWidth, canvasHeight] = viewBoxOf(svg);
   const scale = Math.min(width / w, MAX_CROP_RENDER / Math.max(canvasWidth, canvasHeight));
@@ -485,8 +497,8 @@ function croppedPng(svg, region, width) {
 }
 
 /** Minimal PNG encoder for 8-bit RGBA scanlines (each row prefixed with filter byte 0). */
-function encodePng(width, height, scanlines) {
-  const chunk = (type, data) => {
+function encodePng(width: number, height: number, scanlines: Buffer): Buffer {
+  const chunk = (type: string, data: Buffer) => {
     const length = Buffer.alloc(4);
     length.writeUInt32BE(data.length);
     const typed = Buffer.concat([Buffer.from(type, 'ascii'), data]);
@@ -506,18 +518,18 @@ function encodePng(width, height, scanlines) {
   ]);
 }
 
-function viewBoxOf(svg) {
+function viewBoxOf(svg: string): number[] {
   return (svg.match(/<svg\b[^>]*\bviewBox="([^"]+)"/)?.[1] ?? CANVAS_VIEWBOX)
     .split(/[\s,]+/)
     .map(Number);
 }
 
-function hasLayer(svg, layer) {
+function hasLayer(svg: string, layer: string): boolean {
   return new RegExp(`<g\\b[^>]*\\bid="${layer}"`).test(svg);
 }
 
 /** cover, page-NN and characters/<name> files of a book, in reading order. */
-async function artFiles(slug) {
+async function artFiles(slug: string): Promise<ArtFile[]> {
   const dir = path.join(BOOKS, slug, 'art');
   const top = (await readdirSafe(dir))
     .filter((f) => /^(cover|page-\d+)\.svg$/.test(f))
@@ -532,7 +544,7 @@ async function artFiles(slug) {
   }));
 }
 
-async function bookSlugs() {
+async function bookSlugs(): Promise<string[]> {
   const entries = await readdir(BOOKS, { withFileTypes: true });
   return entries
     .filter((e) => e.isDirectory())
@@ -540,16 +552,16 @@ async function bookSlugs() {
     .sort();
 }
 
-function requireSlug(slug) {
+function requireSlug(slug: string | undefined): string {
   if (!slug || !existsSync(path.join(BOOKS, slug))) fail(`Unknown book "${slug ?? ''}".`);
   return slug;
 }
 
-async function readdirSafe(dir) {
+async function readdirSafe(dir: string): Promise<string[]> {
   return existsSync(dir) ? readdir(dir) : [];
 }
 
-function fail(message) {
+function fail(message: string): never {
   console.error(message);
   process.exit(1);
 }
