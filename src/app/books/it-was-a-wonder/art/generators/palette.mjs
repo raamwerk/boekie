@@ -59,6 +59,16 @@ export const C = {
   aqua: '#25d3c4', aquaShade: '#16b4b8', aquaLight: '#7debdf', // the sewing table
   tangerine: '#ff9a3c', tangerineShade: '#ef7b2f', tangerineLight: '#ffc58a', // the stools
 
+  // page 4 (lilac): the badgers (slate-grey coat with a lighter belly, cream face with two dark plum stripes; the
+  // coat is darker than the page so they read in the grey render), soap foam and bubbles; the tub is aqua, the
+  // sponge lemon and the brush tangerine
+  p4Confetti: '#ff8ac0', p4Confetti2: '#ffd84a',
+  badger: '#7b7fa0', badgerShade: '#5c6088', badgerLight: '#a3a7c6',
+  badgerBelly: '#b4b8d6', badgerBellyShade: '#9599bf',
+  badgerFace: '#fff3df', badgerFaceShade: '#e6d2e6',
+  badgerStripe: '#51428a', badgerStripeShade: '#3d2f78',
+  foam: '#fff8ea', foamShade: '#e2d2f6',
+
   // the two pairs of trousers the sharks sew (page 3) and then wear (page 6), one pair per shark: the periwinkle
   // shark's are tomato red with cream dots (sewn with sunny yellow thread), the lilac shark's are sunny yellow with
   // cobalt stripes (sewn with jam red thread). Both stand out on bubblegum (p3) and lime (p6), on aqua and on the sharks.
