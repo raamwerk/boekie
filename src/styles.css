@@ -3,6 +3,7 @@
 /* Book fonts, declared once for the whole app (see a book's fonts.css). */
 @import './app/books/fox-friend/fonts.css';
 @import './app/books/grandpa-garden/fonts.css';
+@import './app/books/it-was-a-wonder/fonts.css';
 @import './app/books/sleepy-moon/fonts.css';
 
 /* Shared UI font; books bring their own fonts in their fonts.css. */
