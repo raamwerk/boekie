@@ -27,7 +27,7 @@ const book: Book = {
   loadPages: async () => [PageA, PageB, PageC],
 };
 
-async function setup(mode: LayoutMode) {
+async function setup(mode: LayoutMode, overrides: Partial<Book> = {}) {
   const layoutMode = signal<LayoutMode>(mode);
   TestBed.configureTestingModule({
     providers: [
@@ -36,7 +36,7 @@ async function setup(mode: LayoutMode) {
     ],
   });
   const fixture = TestBed.createComponent(Reader);
-  fixture.componentRef.setInput('book', book);
+  fixture.componentRef.setInput('book', { ...book, ...overrides });
   fixture.componentRef.setInput('pages', [PageA, PageB, PageC]);
   await fixture.whenStable();
 
@@ -45,8 +45,8 @@ async function setup(mode: LayoutMode) {
     await fixture.whenStable();
   };
   const angles = () =>
-    [...fixture.nativeElement.querySelectorAll('.leaf')].map((leaf: HTMLElement) =>
-      leaf.style.transform.match(/rotateY\((.*)\)/)?.[1],
+    [...fixture.nativeElement.querySelectorAll('.leaf')].map(
+      (leaf: HTMLElement) => leaf.style.transform.match(/rotateY\((.*)\)/)?.[1],
     );
   const visibleText = () =>
     [...fixture.nativeElement.querySelectorAll('.face:not([aria-hidden="true"])')]
@@ -92,6 +92,22 @@ describe('Reader', () => {
     layoutMode.set('spread');
     await fixture.whenStable();
     expect(visibleText()).toEqual(['Pagina B', 'Pagina C']);
+  });
+
+  it('advises landscape in portrait, but lets the reader continue', async () => {
+    const { fixture, layoutMode, press, visibleText } = await setup('single', {
+      firstPage: 'left',
+      preferredOrientation: 'landscape',
+    });
+    await press('ArrowRight');
+    expect(visibleText()[0]).toContain('liggend');
+    await press('ArrowRight');
+    expect(visibleText()).toEqual(['Pagina A']);
+
+    await press('ArrowLeft');
+    layoutMode.set('spread');
+    await fixture.whenStable();
+    expect(visibleText()).toEqual(['Pagina A', 'Pagina B']);
   });
 
   it('turns pages without 3D animation when reduced motion is preferred', async () => {

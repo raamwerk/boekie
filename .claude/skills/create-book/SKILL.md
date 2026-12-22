@@ -119,6 +119,9 @@ Register the book by adding it to the array in `src/app/books/registry.ts`, in t
 
 The `Book` interface lives in `src/app/core/book.ts`. The shared UI (shelf, reader, page turning) needs no changes for a new book.
 
+### Text beside the art
+By default the first page is on the right, facing the inside of the cover. A book with much text per picture can put the text on a page of its own, left of the art: set `firstPage: 'left'` in `book.ts` and list the pages in pairs (text, art). Such a book reads best with both pages visible, so also set `preferredOrientation: 'landscape'`: in portrait the reader then shows a page after the cover that advises turning the device. The background of a text page is `art/text-NN.svg`, shown by `pages/text-NN.ts` without a label. `it-was-a-wonder` is the example.
+
 ### The page canvas
 Every page and the cover are designed on a fixed **3:4 portrait canvas**. The art is a standalone SVG file (`viewBox="0 0 600 800"`), baked into image layers by `pnpm art bake` and shown filling the page; the page component adds the text on top. The reader scales the page to the screen, so it looks identical on every device.
 

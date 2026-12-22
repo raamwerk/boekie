@@ -73,6 +73,50 @@ describe('locations', () => {
   });
 });
 
+describe('books with text and art side by side', () => {
+  const layout = { firstPage: 'left', preferredOrientation: 'landscape' } as const;
+
+  it('shows the pages in pairs, from the inside of the cover to that of the back cover', () => {
+    const leaves = buildLeaves(4, 'spread', layout);
+    expect(leaves).toEqual([
+      { front: { kind: 'cover' }, back: { kind: 'page', index: 0 } },
+      { front: { kind: 'page', index: 1 }, back: { kind: 'page', index: 2 } },
+      { front: { kind: 'page', index: 3 }, back: { kind: 'back-cover' } },
+    ]);
+  });
+
+  it('closes an odd page count with an endpaper', () => {
+    expect(buildLeaves(3, 'spread', layout).at(-1)).toEqual({
+      front: { kind: 'endpaper' },
+      back: { kind: 'back-cover' },
+    });
+  });
+
+  it('advises turning the device after the cover, in single mode only', () => {
+    expect(buildLeaves(2, 'single', layout).map((leaf) => leaf.front.kind)).toEqual([
+      'cover',
+      'orientation-hint',
+      'page',
+      'page',
+    ]);
+  });
+
+  it('opens the first pair when the device is turned on the hint', () => {
+    const location = locationOf(1, 'single', 4, layout);
+    expect(turnedFor(location, 'spread', 4, layout)).toBe(1);
+  });
+
+  it('keeps the pair in view when switching, and skips the hint on the way back', () => {
+    for (let index = 0; index < 4; index++) {
+      const turned = turnedFor({ kind: 'page', index }, 'spread', 4, layout);
+      expect(turned).toBe(Math.floor(index / 2) + 1);
+      const first = index - (index % 2);
+      expect(locationOf(turned, 'spread', 4, layout)).toEqual({ kind: 'page', index: first });
+      expect(turnedFor({ kind: 'page', index: first }, 'single', 4, layout)).toBe(first + 2);
+    }
+  });
+});
+
 describe('visibleFaces', () => {
   it('shows the endpaper and first page right after opening a spread', () => {
     const leaves = buildLeaves(8, 'spread');

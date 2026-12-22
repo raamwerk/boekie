@@ -19,6 +19,7 @@ import { LayoutMode, baseFace, buildLeaves, locationOf, turnedFor } from '../../
 import { RouteTransition } from '../../core/route-transition';
 import { Viewport } from '../../core/viewport';
 import { CoverArt } from '../../shared/cover-art';
+import { OrientationHint } from './orientation-hint';
 
 type Direction = 'next' | 'prev';
 
@@ -68,7 +69,7 @@ interface Turn {
  */
 @Component({
   selector: 'app-reader',
-  imports: [NgComponentOutlet, NgTemplateOutlet, CoverArt],
+  imports: [NgComponentOutlet, NgTemplateOutlet, CoverArt, OrientationHint],
   templateUrl: './reader.html',
   styleUrl: './reader.css',
   host: {
@@ -92,7 +93,9 @@ export class Reader {
   protected readonly mode = this.viewport.layoutMode;
   /** With reduced motion, pages cross-fade (see `turn`) instead of turning in 3D. */
   protected readonly reducedMotion = this.viewport.reducedMotion;
-  protected readonly leaves = computed(() => buildLeaves(this.pages().length, this.mode()));
+  protected readonly leaves = computed(() =>
+    buildLeaves(this.pages().length, this.mode(), this.book()),
+  );
   protected readonly base = computed(() => baseFace(this.mode()));
 
   /**
@@ -107,7 +110,8 @@ export class Reader {
     const { turned, mode } = this.position();
     if (mode === this.mode()) return turned;
     const pageCount = this.pages().length;
-    return turnedFor(locationOf(turned, mode, pageCount), this.mode(), pageCount);
+    const book = this.book();
+    return turnedFor(locationOf(turned, mode, pageCount, book), this.mode(), pageCount, book);
   });
 
   private readonly drag = signal<Drag | null>(null);

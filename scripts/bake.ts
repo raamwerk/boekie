@@ -32,7 +32,7 @@ const SCALE = WIDTHS.at(-1)! / CANVAS.width;
 /** Layer boxes snap to this many pixels at the largest width, so every width crops whole pixels. */
 const SNAP = 12;
 const QUALITY = 0.86;
-const ART_FILE = /^(cover|page-\d+)\.svg$/;
+const ART_FILE = /^(cover|(page|text)-\d+)\.svg$/;
 
 /** What cache.json keeps per art file. */
 interface CachedArt {

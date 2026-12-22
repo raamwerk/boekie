@@ -10,6 +10,8 @@ export const itWasAWonder: Book = {
     endpaper: '#ff4f9a',
     backCover: '#25d3c4',
   },
+  firstPage: 'left',
+  preferredOrientation: 'landscape',
   cover: ItWasAWonderCover,
   loadPages: () => import('./pages').then((m) => m.pages),
 };

@@ -1,5 +1,5 @@
-/* "Het was een wonder!": a wordless book, so pages hold only the art
-   (see art/style-guide.md). Chewy is for the cover title. */
+/* "Het was een wonder!": every verse is a text page (pages/verse.ts)
+   and an art page (see art/style-guide.md). */
 :host {
   position: absolute;
   inset: 0;

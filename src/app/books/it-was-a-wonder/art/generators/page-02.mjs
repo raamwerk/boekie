@@ -5,6 +5,7 @@
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
 import { Scribble, blob, smooth, tube, roundedPoly, LINE, compact } from './scribble.mjs';
+import { leaf, fallenLeaf, tuft } from './page-02-lawn.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-02.svg', import.meta.url);
 const k = new Scribble('p2', { seed: 23 });
@@ -15,14 +16,14 @@ const r1 = (n) => Math.round(n * 10) / 10;
 // ---------------------------------------------------------------- background
 const bg = [];
 bg.push(`<rect width="600" height="800" fill="${C.p2}"/>`);
-for (const [x, y, r] of [[30, 20, 84], [130, 44, 70], [215, 14, 82], [296, -14, 64], [90, -20, 70]]) bg.push(k.flat(blob(k.rnd, x, y, r, r * 0.82, { n: 9, noise: 0.05 }), C.p2Light));
-for (const [x, y, r] of [[470, 6, 62], [540, 40, 66], [610, 8, 78], [420, -20, 60]]) bg.push(k.flat(blob(k.rnd, x, y, r, r * 0.8, { n: 9, noise: 0.05 }), C.p2Light));
+for (const [x, y, r] of [[30, 2, 84], [130, 24, 70], [215, -4, 82], [296, -32, 64], [90, -38, 70]]) bg.push(k.flat(blob(k.rnd, x, y, r, r * 0.82, { n: 9, noise: 0.05 }), C.p2Light));
+for (const [x, y, r] of [[470, -12, 62], [540, 20, 66], [610, -10, 78], [420, -38, 60]]) bg.push(k.flat(blob(k.rnd, x, y, r, r * 0.8, { n: 9, noise: 0.05 }), C.p2Light));
 const confetti = [
-  [70, 190, 11, C.p2Confetti], [520, 200, 9, C.p2Confetti2], [250, 40, 8, C.p2Confetti2], [400, 120, 12, C.p2Confetti],
-  [150, 90, 7, C.p2Confetti], [560, 70, 8, C.p2Confetti2],
+  [44, 58, 11, C.p2Confetti], [462, 50, 9, C.p2Confetti2], [250, 30, 8, C.p2Confetti2], [354, 46, 10, C.p2Confetti],
+  [150, 52, 7, C.p2Confetti], [574, 30, 8, C.p2Confetti2],
 ];
 confetti.forEach(([x, y, r, c], i) => bg.push(k.dot(x, y, r, c, `confetti-${i}`)));
-for (const [x, y, a, l] of [[30, 120, -0.5, 24], [330, 150, 0.6, 22], [470, 170, -0.3, 20]]) {
+for (const [x, y, a, l] of [[92, 66, -0.5, 24], [316, 24, 0.6, 22], [434, 30, -0.3, 20]]) {
   bg.push(k.stroke([[x, y], [x + Math.cos(a) * l * 0.5, y + Math.sin(a) * l * 0.5 - 4], [x + Math.cos(a) * l, y + Math.sin(a) * l]], { sw: 6, col: C.p2Light }));
 }
 
@@ -36,14 +37,7 @@ for (const [x, y, l] of [[30, 760, 40], [270, 782, 46], [520, 750, 36], [380, 73
 // clean horizontal cuts), on the right the shaggy one (lumpy top, sprigs sticking out) that is still being cut.
 const mid = [];
 const SEAM = 190;
-const NEAT_TOP = 196;
-function leaf(cx, cy, len, ang, w = 0.26) {
-  const ca = Math.cos(ang);
-  const sa = Math.sin(ang);
-  const P = (u, v) => [cx + (u * ca - v * sa) * len, cy + (u * sa + v * ca) * len];
-  return [P(0.5, 0), P(0.16, -w), P(-0.36, -w * 0.5), P(-0.5, 0), P(-0.36, w * 0.5), P(0.16, w)];
-}
-
+const NEAT_TOP = 92; // the same height on text-02
 function neatHedge() {
   const top = roundedPoly([[-30, NEAT_TOP], [SEAM + 12, NEAT_TOP], [SEAM + 12, FLOOR_Y + 4], [-30, FLOOR_Y + 4]], 22);
   let g = k.part('hedge-neat-block', top, C.hedge, { sw: 7, off: 5, gap: 'over', shade: C.hedgeShade, depth: 14, shrink: 1 });
@@ -55,14 +49,16 @@ function neatHedge() {
   for (const [y, a, b] of [[318, -10, 210], [392, 70, SEAM - 14], [470, -10, 160], [548, 110, SEAM - 14], [620, -10, 230]]) {
     g += k.stroke([[a, y], [(a + b) / 2, y + 2], [b, y - 1]], { sw: 6, col: C.hedgeLight, wob: 0.6 });
   }
+  // one more cut on the upper face, short of the fold (its own generator, so nothing else shifts)
+  g += new Scribble('p2c', { seed: 5 }).stroke([[44, 222], [110, 225], [178, 221]], { sw: 6, col: C.hedgeLight, wob: 0.6 });
   for (const [x, y] of [[60, 350], [150, 352], [250, 430], [40, 430], [180, 512], [270, 590], [80, 590], [140, 650]]) g += k.dot(x, y, 4.5, C.hedgeShade);
   return `<g id="hedge-neat">${g}</g>`;
 }
 
 function shaggyHedge() {
   const x0 = SEAM - 22;
-  const base = 176;
-  const pts = [[x0 + 8, FLOOR_Y + 4], [x0 - 2, 560], [x0 + 6, 470], [x0 - 4, 380], [x0 + 4, 300], [x0 + 6, 220]];
+  const base = NEAT_TOP - 20; // still sticks out above the neat part
+  const pts = [[x0 + 8, FLOOR_Y + 4], [x0 - 2, 548], [x0 + 6, 440], [x0 - 4, 330], [x0 + 4, 230], [x0 + 6, 130]];
   // the lumpy top: round bumps of different widths and heights, dips between them
   const crowns = [];
   let bx = x0 + 6;
@@ -79,7 +75,7 @@ function shaggyHedge() {
   const rnd = k.rnd;
   for (let i = 0; i < 40; i++) {
     const x = x0 + 14 + rnd() * 340;
-    const y = 220 + rnd() * 430;
+    const y = 120 + rnd() * 530;
     g += k.flat(leaf(x, y, 24 + rnd() * 14, -0.9 + rnd() * 1.8 + (i % 2) * Math.PI * 0.5), i % 4 ? C.hedgeShade : C.hedgeTop);
   }
   // sprigs sticking out of the top and the left edge
@@ -357,12 +353,10 @@ rain.forEach(([x, y, len, a, d], i) => {
 // clippings that have landed, and tufts of grass
 let lawn = '';
 for (const [x, y, len, a, c] of [[250, 700, 24, 0.3, C.hedgeShade], [330, 718, 22, -0.4, C.hedge], [368, 700, 20, 0.8, C.hedgeShade], [286, 740, 18, -0.9, C.hedge], [214, 752, 20, 0.2, C.hedge]]) {
-  lawn += k.part(`fallen-${x}`, leaf(x, y, len, a, 0.3), c, { sw: 4, off: 1.5, gap: 'over', shrink: 1 });
+  lawn += fallenLeaf(k, `fallen-${x}`, x, y, len, a, c);
 }
 for (const [x, y, h] of [[40, 770, 28], [150, 786, 24], [560, 782, 28], [440, 768, 22], [20, 712, 22]]) {
-  lawn += k.stroke([[x - 12, y], [x - 8, y - h * 0.7], [x - 4, y - h]], { sw: 5, col: C.hedgeDeep, wob: 1 });
-  lawn += k.stroke([[x, y], [x + 1, y - h * 1.1], [x + 4, y - h * 1.2]], { sw: 5, col: C.hedgeDeep, wob: 1 });
-  lawn += k.stroke([[x + 10, y], [x + 8, y - h * 0.6], [x + 14, y - h * 0.9]], { sw: 5, col: C.hedgeDeep, wob: 1 });
+  lawn += tuft(k, x, y, h);
 }
 fg.push(`<g id="lawn">${lawn}</g>`);
 
