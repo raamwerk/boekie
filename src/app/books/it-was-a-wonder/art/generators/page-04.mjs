@@ -17,7 +17,7 @@
 //     sponge, finger lines on the lower edge (fingers wrap under). Far leg and foot: behind the near ones, a little
 //     higher and ahead (toe peeking out right). Tail: short tuft behind him on the left.
 //   Badger B (right): the same construction, facing LEFT (mirrored as a whole before shading), towards the honey bear.
-//     Near side = its right side = the viewer's right. Both hands on the brush handle: the near arm crosses the front
+//     Near side = its LEFT side = the viewer's right (a left-facing 3/4 view). Both hands on the brush handle: the near arm crosses the front
 //     of the chest to the butt end (hand `grip`), the far arm comes out from behind the torso to the middle of the
 //     handle (hand `grip`, thumbs towards the brush head). Feet point left, tail on the right.
 //   HANDS (decided per arm, before drawing). hand(shape, view, side) are three independent parameters: the outline is
@@ -26,7 +26,8 @@
 //   Rule for the back view, as seen on the page: the RIGHT hand has its thumb on the left of the direction of travel
 //   (along the fingers), the LEFT hand on the right of it; the palm view is the other way round.
 //     Badger A, RIGHT arm = near arm (viewer's left, near shoulder): hangs, forearm down and a little forward, back of
-//       the hand towards us, thumb points FORWARD (page right), elbow behind. (Unchanged, approved.)
+//       the hand towards us ('relax', back view: finger lines and claws at the fingertips, no pad or palm lines), thumb
+//       a short stub pointing FORWARD (page right), elbow behind.
 //     Badger A, LEFT arm = far arm (from behind the torso, far shoulder). Skeleton, vectors (x right, y UP, z to the
 //       viewer), page pixels; leftArmSkeleton() computes these and stops the drawing if the thumb side disagrees:
 //         shoulder S = (99.1, -599.3, -8)  wrist W = (148, -583, 0)  upper arm 42, forearm 40
@@ -41,9 +42,12 @@
 //         palm normal n = (0.73, 0.44, -0.52)  -> n.z < 0: we see the BACK of the hand
 //         left hand: thumb = n x a = (0.55, -0.83, 0.08)  -> on the page (0.55, 0.83): down and to the right,
 //           the right of travel along the page direction of the fingers (up and right): consistent with the back-view rule
-//     Badger B (faces left, mirrored as a whole): its paws are the first approved version (a flat paw laid on the
-//       handle along the forearm, thumb on the upper side), kept exactly: RIGHT arm = near arm (viewer's right),
-//       LEFT arm = far arm (viewer's left, out from behind the torso).
+//     Badger B (faces left): NOTE a left-facing 3/4 view shows the badger's LEFT side to us, so its near arm (viewer's
+//       right) is its LEFT arm and its far arm (viewer's left, out from behind the torso) is its RIGHT arm. Both hands
+//       lie on the handle with the back towards us, fingers wrapping under it. Paws are the first approved version
+//       (flat paw along the forearm, thumb on the side of the tool): left hand (near, page right) thumb on the upper
+//       side of the handle; right hand (far, page left) Y-flipped in its wrist frame (outline and thumb swap side:
+//       thumb now a little lower, finger lines on the upper side).
 //
 // Run: node src/app/books/it-was-a-wonder/art/generators/page-04.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
@@ -258,16 +262,16 @@ function badger(o) {
   // holding left hand and an empty right hand, or a palm on one side and a back on the other, are just different arguments.
   const HANDS = {
     relax: {
-      outline: [[-5, -8], [2, -15], [10, -21], [19, -25], [27, -24], [29, -19], [23, -15], [17, -12], [24, -11], [31, -9], [35, -4], [32, 0], [36, 4], [34, 8], [29, 10], [22, 11], [12, 12], [2, 11], [-5, 7], [-6, 0]],
-      lines: [[[24, -3], [32, -3]], [[24, 4], [32, 5]]],
-      crease: [[17, -12], [10, -9], [5, -4]],
+      outline: [[-5, -8], [3, -12], [10, -16], [17, -18], [23, -16], [24, -12], [20, -10], [26, -10], [32, -8], [35, -3], [32, 1], [36, 5], [34, 9], [28, 11], [21, 12], [12, 12], [2, 11], [-5, 7], [-6, 0]],
+      lines: [[[24, -2], [32, -2]], [[24, 4.5], [32, 5]]],
+      nails: [[31, -5], [32, 3], [30, 8]],
       pad: [14, 1, 9, 8],
       beans: [[27, -5], [29, 2], [26, 8]],
     },
     grip: {
-      outline: [[-5, -8], [2, -15], [10, -19], [19, -20], [27, -18], [31, -12], [32, -4], [33, 3], [31, 9], [25, 12], [14, 13], [3, 11], [-5, 7], [-6, 0]],
+      outline: [[-5, -8], [3, -12], [11, -15], [19, -16], [26, -14], [30, -9], [32, -3], [33, 3], [31, 9], [25, 12], [14, 13], [3, 11], [-5, 7], [-6, 0]],
       lines: [[[23, -6], [31, -6]], [[23, 0], [32, 0]], [[23, 6], [31, 6]]],
-      crease: [[8, -13], [17, -9], [27, -10]],
+      nails: [],
       pad: [14, 2, 9, 8],
       beans: [[27, -5], [29, 2], [26, 8]],
     },
@@ -283,7 +287,7 @@ function badger(o) {
     let g = part(kb, `${id}-hand`, H.outline.map(Q), C.badger, { sw: 4.5, off: 2, wob: 1, shade: C.badgerShade, depth: 3 });
     if (view === 'back') {
       for (const [a, b] of H.lines) g += kb.stroke([Q(a), Q(b)], { sw: 3, wob: 0.2 });
-      g += kb.stroke(H.crease.map(Q), { sw: 3, wob: 0.2 });
+      for (const [nx0, ny0] of H.nails) g += kb.flat(blob(kb.rnd, 0, 0, 3.4, 2.5, { n: 6, noise: 0.05 }).map(([x, y]) => Q([x + nx0, y + ny0])), C.cream);
     } else {
       const [px, py, rx, ry] = H.pad;
       g += part(kb, `${id}-pad`, blob(kb.rnd, 0, 0, rx, ry, { n: 7, noise: 0.06 }).map(([x, y]) => Q([x + px, y + py])), C.muzzle, { sw: 3, off: 0, wob: 0.3, gap: 'none', shrink: 1 });
@@ -297,10 +301,11 @@ function badger(o) {
   // Badger B's paws are the construction the human approved on the first version of this page: kept exactly as they
   // were (a flat paw laid on the tool along the forearm direction, thumb on the upper side).
   const PS = 0.56;
-  const legacyGripPaw = (id, hand, d) => {
+  const legacyGripPaw = (id, hand, d, flipY = false) => {
     let n = [-d[1], d[0]];
     if (n[1] < 0) n = [-n[0], -n[1]];
-    const Q = (u, v) => [hand[0] + (d[0] * u + n[0] * v) * PS, hand[1] + (d[1] * u + n[1] * v) * PS];
+    const fy = flipY ? -1 : 1; // a Y-flip in the wrist frame: outline, thumb and finger lines all swap side of the handle
+    const Q = (u, v, f2 = fy) => [hand[0] + (d[0] * u + n[0] * v * f2) * PS, hand[1] + (d[1] * u + n[1] * v * f2) * PS];
     const outline = [[-24, -10], [-8, -18], [10, -18], [26, -8], [26, 8], [12, 14], [-12, 14], [-26, 6]].map(([u, v]) => Q(u, v));
     const thumb = [[-18, -10], [-27, -14], [-35, -12], [-39, -6], [-35, 0], [-24, 3], [-16, 1]].map(([u, v]) => Q(u, v));
     let g = part(kb, `${id}-thumb`, thumb, C.badger, { sw: 4, off: 1.5, wob: 0.8, shade: C.badgerShade, depth: 2, shrink: 1 });
@@ -465,7 +470,7 @@ let beltB = '';
   const nearArm = bB.arm('bb-arm-near', SHOULDER_NEAR, handNear, { endOver: 8 });
   const br = brush(kt, 'brush', butt, neck, u);
   const back = [-u[0], -u[1]];
-  let g = br.g + bB.legacyGripPaw('bb-paw-near', handNear, back) + bB.legacyGripPaw('bb-paw-far', handFar, back);
+  let g = br.g + bB.legacyGripPaw('bb-paw-near', handNear, back) + bB.legacyGripPaw('bb-paw-far', handFar, back, true);
   g += bubbleDots(neck[0] - 24, neck[1] - 2, [[0, 0, 7], [-10, 8, 5], [3, -13, 5], [-4, 17, 4.5], [-18, -6, 4]]);
   bB.scrub = `<g id="badger-b-scrubbing"><g class="scrub-b">${ink(g)}</g></g>`;
   bB.farArm = farArm.svg;
