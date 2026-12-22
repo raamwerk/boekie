@@ -72,12 +72,13 @@ All drawing follows the `illustrate` skill and is done by the **`illustrator` ag
 1. Ask the illustrator for three **style sketches** (parallel runs), and let the human choose (always with the option to see three others). Sketches are quick (one or two passes, no full checklist), so three of them cost about as much as one finished drawing. Then ask for the **style guide and style sample**, based on the art brief and the chosen sketch. Show the human the style sample render and summarise the guide: style, palette, light, shading, the app colours (backdrop, endpaper, back cover), and where text sits. Ask what to keep and what to change, with options where it helps (e.g. "warmer / as is / more muted"). Repeat until they approve.
 2. For each recurring character: three **character sketches** (parallel runs) to choose from, then the **model sheet** from the chosen one. Show each sheet and get approval, again asking concretely what to change. Once approved, the sheets are the reference for every page.
 
-**Models.** The illustrator runs on Sonnet by default. Pass `model: "opus"` when you start it for:
-- the style guide and style sample, the character model sheets and the cover: every page builds on them;
-- a page that comes back with checklist gates still failing after its passes, or that the human has rejected twice;
-- a revision of any deliverable that was drawn with Opus.
+**Models.** The illustrator runs on Opus by default: a difficult page drawn on Sonnet can cost more in correction rounds than Opus costs in the first place. Pass `model: "sonnet"` when you start it only for:
+- first-round style and character sketches;
+- a small, exact revision that needs no judgement about form ("remove the stains", "make the grass yellow"), whichever model drew the original.
 
-Sketches, pages and their revisions otherwise stay on the default: sketches are quick, and pages lean on the approved sheets and helpers. Passing the model explicitly works whatever model this session runs on.
+Anything that touches hands, poses, facing or how clothes sit on a body stays on Opus, also when the change looks small. So does a sketch that the human sent back because the drawing is wrong.
+
+A resumed run keeps the model it started with. To switch models, start a **new** illustrator run and give it the files, the human's feedback and what was already tried; do not send the correction to the old run.
 
 ### 4. Choose the production approach
 Once the manuscript, the art style and the characters are approved, and **before any cover or page is drawn**, ask the human how they want the pages produced. They are the ones who review, so the pace is theirs. Ask one question (`AskUserQuestion`), recommending the option that fits (a short book: everything at once; a first book in a new style: one page at a time or batches of 3):
