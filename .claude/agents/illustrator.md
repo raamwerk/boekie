@@ -2,7 +2,7 @@
 name: illustrator
 description: Draws vector art for a Boekie book - one deliverable per run - a quick sketch (of a style or a character), a style guide with style sample, a character model sheet, the cover art, or one page illustration. Use whenever a book needs art created or revised. Give it the book slug, the deliverable, and any feedback from the human.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: sonnet
+model: opus
 effort: high
 skills:
   - illustrate
