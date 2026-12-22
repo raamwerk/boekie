@@ -101,6 +101,6 @@ Draft, decided so far (2026-12-19):
 - Decided: age 2–4, silly and loud; the bears are sticky with sandwich spread on page 4 and the sharks wear the trousers they sewed on page 6 so they are recognisable; exactly six pages, no closing page.
 - Decided: separate scenes per page (own place and colour each); only the bears and sharks return.
 - Title changed from "Twee beren" to "Het was een wonder!" (slug it-was-a-wonder). Manuscript approved by the human as it stands.
-- Status 2026-12-19 (WIP): cover and pages 1-5 are drawn, built and approved (page 5 on 2026-12-22). Page 6 is still to draw; wait for the human before starting it. Open in page 2: cows face each other, lawn golden; page 3: aqua table, tangerine stools.
+- Status 2026-12-22: cover and all six pages are drawn, built and approved. Open in page 2: cows face each other, lawn golden; page 3: aqua table, tangerine stools.
 - 2026-12-19 (human feedback round 1): cover without sharks, only the bears' heads plus abstract shapes; page 2 hands/arms like real shears use, leaves rain down (like the rain in grandpa-garden); page 3 sharks have no trousers yet, two pairs in two different colours, bigger table and trousers; page 6 sharks wear those two coloured pairs.
 - 2026-12-19: Production approach: batches, as the human directs (pages 5 and 6 wait until page 4 is approved). Page 4 redesigned from scratch on the human's request: the bears are bigger than the badgers (badgers clearly smaller), same verse as before.

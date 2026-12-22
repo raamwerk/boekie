@@ -31,7 +31,7 @@
 // Run: node src/app/books/it-was-a-wonder/art/generators/page-05.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Scribble, blob, smooth, tube, roundedPoly, LINE, compact, r1 } from './scribble.mjs';
+import { Scribble, blob, smooth, tube, roundedPoly, rod, part, LINE, compact, r1 } from './scribble.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-05.svg', import.meta.url);
 const k = new Scribble('p5', { seed: 57 });
@@ -52,19 +52,6 @@ function furry(pts) {
     const near = (q) => [p[0] + (q[0] - p[0]) * 0.1, p[1] + (q[1] - p[1]) * 0.1];
     return [near(pts[(i + n - 1) % n]), [p[0], p[1]], near(pts[(i + 1) % n])];
   });
-}
-/** A straight rod from a to b (pole, shaft): extra points near the ends keep the curve from overshooting them. */
-function rod(a, b, w0, w1 = w0) {
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const ts = [0, 6 / l, 20 / l, 0.5, 1 - 20 / l, 1 - 6 / l, 1];
-  return tube(ts.map((t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]), ts.map((t) => w0 + (w1 - w0) * t));
-}
-/** A form with a drifting line that wobbles less than Scribble.part's fixed wobble (small parts and fur points). */
-function part(kk, id, pts, fill, { sw = 6, off = 4, wob = 1.6, gap = 'over', ...rest } = {}) {
-  const g = kk.part(id, pts, fill, { ...rest, sw, off, gap, line: false });
-  const a = kk.rnd() * Math.PI * 2;
-  const m = off * (0.7 + kk.rnd() * 0.6) * 0.6;
-  return g.replace(/<\/g>$/, `${kk.outline(pts, { sw, gap, ox: Math.cos(a) * m, oy: Math.sin(a) * m, wob })}</g>`);
 }
 
 // ---------------------------------------------------------------- the putt in time (one loop, fractions of it)

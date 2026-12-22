@@ -4,8 +4,6 @@ import { Page02 } from './pages/page-02';
 import { Page03 } from './pages/page-03';
 import { Page04 } from './pages/page-04';
 import { Page05 } from './pages/page-05';
+import { Page06 } from './pages/page-06';
 
-// Work in progress: page 6 (snakes catching
-// the sharks) still has to be drawn; see the
-// manuscript in manuscripts/it-was-a-wonder.md.
-export const pages: BookPages = [Page01, Page02, Page03, Page04, Page05];
+export const pages: BookPages = [Page01, Page02, Page03, Page04, Page05, Page06];

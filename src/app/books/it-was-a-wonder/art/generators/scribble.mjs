@@ -231,6 +231,20 @@ export class Scribble {
   }
 }
 
+/** A straight rod from a to b (pole, shaft): extra points near the ends keep the curve from overshooting them. */
+export function rod(a, b, w0, w1 = w0) {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const ts = [0, 6 / l, 20 / l, 0.5, 1 - 20 / l, 1 - 6 / l, 1];
+  return tube(ts.map((t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]), ts.map((t) => w0 + (w1 - w0) * t));
+}
+/** A form with a drifting line that wobbles less than Scribble.part's fixed wobble (small parts and fur points). */
+export function part(kk, id, pts, fill, { sw = 6, off = 4, wob = 1.6, gap = 'over', ...rest } = {}) {
+  const g = kk.part(id, pts, fill, { ...rest, sw, off, gap, line: false });
+  const a = kk.rnd() * Math.PI * 2;
+  const m = off * (0.7 + kk.rnd() * 0.6) * 0.6;
+  return g.replace(/<\/g>$/, `${kk.outline(pts, { sw, gap, ox: Math.cos(a) * m, oy: Math.sin(a) * m, wob })}</g>`);
+}
+
 // ---------------------------------------------------------------- compact markup (characters)
 
 // Line attributes shared by every stroke of a character, set once on a wrapping group instead of on each path.
@@ -238,15 +252,16 @@ export const LINE = 'fill="none" stroke-width="7" stroke-linecap="round" stroke-
 
 /**
  * Makes character markup smaller without changing the drawing: path data in whole units with relative commands, and
- * the shared line attributes dropped from the strokes (they inherit them from a LINE group).
+ * the shared line attributes dropped from the strokes (they inherit them from a LINE group). `digits: 1` keeps one
+ * decimal, for long smooth lines that would get bumpy in whole units.
  */
-export function compact(svg) {
+export function compact(svg, { digits = 0 } = {}) {
   return svg
     .replace(/ fill="none"(?= stroke=)/g, '')
     .replace(/ stroke-linecap="round"/g, '')
     .replace(/ stroke-linejoin="round"/g, '')
     .replace(/(stroke="[^"]+") stroke-width="7"/g, '$1')
-    .replace(/ d="([^"]+)"/g, (_, d) => ` d="${relPath(d)}"`);
+    .replace(/ d="([^"]+)"/g, (_, d) => ` d="${relPath(d, 10 ** digits)}"`);
 }
 
 /** Drops the inner part ids and the bare groups they leave behind (the pose and layer groups keep their ids). */
@@ -261,7 +276,7 @@ export function unwrap(svg) {
 }
 
 const ARGS = { M: 2, L: 2, C: 6, Q: 4, Z: 0 };
-function relPath(d) {
+function relPath(d, unit) {
   if (/[mlcqz]/.test(d)) return d; // already compact
   const toks = d.match(/[MLCQZ]|-?\d*\.?\d+(?:e-?\d+)?/gi);
   let out = '';
@@ -271,7 +286,7 @@ function relPath(d) {
   let sy = 0;
   let i = 0;
   let first = true;
-  const num = (v) => String(v);
+  const num = (v) => String(v / unit);
   const join = (vals) => vals.map(num).join(' ').replace(/ -/g, '-');
   while (i < toks.length) {
     const cmd = toks[i++];
@@ -283,7 +298,7 @@ function relPath(d) {
       cy = sy;
       continue;
     }
-    const vals = toks.slice(i, i + n).map((t) => Math.round(Number(t)));
+    const vals = toks.slice(i, i + n).map((t) => Math.round(Number(t) * unit));
     i += n;
     if (cmd === 'M' && first) {
       out += `M${join(vals)}`;

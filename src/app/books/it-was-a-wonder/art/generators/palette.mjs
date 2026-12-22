@@ -76,6 +76,14 @@ export const C = {
   wolfB: '#d3cdf0', wolfBShade: '#a99ddb', wolfBLight: '#f4f0ff', wolfBMark: '#b3a8de',
   wolfMask: '#fff3df', wolfMaskShade: '#e6d2e6', wolfEar: '#ffa3b8',
 
+  // page 6 (lime): snake A tangerine with cream-yellow bands, snake B hot pink with lemon bands, both with a pale
+  // belly; the hill behind; the nets: a handle and hoop, and a darker netting that stays readable on shark and cloth
+  p6Hill: '#93d942', p6Confetti: '#ff8ac0', p6Confetti2: '#fff0a0',
+  snakeA: '#ff8f2e', snakeAShade: '#e0604a', snakeABand: '#fff0a0', snakeABandShade: '#f3c06a',
+  snakeB: '#ff4f9a', snakeBShade: '#cf2f8e', snakeBBand: '#ffd84a', snakeBBandShade: '#ee9a4c',
+  snakeBelly: '#fff0dc', snakeBellyShade: '#efc9d0',
+  netA: '#25d3c4', netAShade: '#0f8a9e', netB: '#6f8cff', netBShade: '#3446b8',
+
   // the two pairs of trousers the sharks sew (page 3) and then wear (page 6), one pair per shark: the periwinkle
   // shark's are tomato red with cream dots (sewn with sunny yellow thread), the lilac shark's are sunny yellow with
   // cobalt stripes (sewn with jam red thread). Both stand out on bubblegum (p3) and lime (p6), on aqua and on the sharks.

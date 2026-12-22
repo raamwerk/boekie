@@ -12,7 +12,7 @@
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { C } from './palette.mjs';
-import { Scribble, blob, tube, roundedPoly, r1, LINE, compact, unwrap } from './scribble.mjs';
+import { Scribble, blob, smooth, tube, roundedPoly, r1, LINE, compact, unwrap } from './scribble.mjs';
 
 const OUT = process.argv[2] ?? new URL('../characters/sharks.svg', import.meta.url);
 
@@ -60,6 +60,31 @@ const THREE = {
   bustBelly: [[60, -368], [110, -378], [154, -366], [160, -342], [132, -318], [70, -316], [40, -330], [36, -350]],
 };
 
+// ---------------------------------------------------------------- the trousers' cloth
+// Default: plain lemon. 'A' and 'B' are the two pairs sewn on page 3: tomato with cream dots (yellow thread) and
+// sunny yellow with cobalt stripes (jam-red thread). Like there, their waistband is plain and their hem is one line.
+const LEMON = { fill: C.lemon, shade: C.lemonShade };
+const PANTS = {
+  A: { fill: C.pantsA, shade: C.pantsAShade, thread: C.pantsB, dots: C.pantsADot },
+  B: { fill: C.pantsB, shade: C.pantsBShade, thread: C.jam, stripes: C.pantsBStripe },
+};
+// The patterns as worn in three-quarter view (local coordinates of THREE, dy = 0). `near`: seat, waist and near leg;
+// `far`: the far leg. They follow the cloth: rows bend with the waist, columns run down the legs, and everything gets
+// narrower towards the edges, where the cloth turns away from the reader. Dots: [x, y, rx]; stripes: [x, y, width].
+const DOTS = {
+  near: [[-118, -184, 7], [-78, -178, 11], [-14, -170, 12], [52, -170, 12], [120, -182, 9], [-100, -144, 9], [-42, -138, 12], [24, -134, 12], [88, -142, 11], [-40, -98, 11], [2, -100, 11], [-18, -70, 11]],
+  far: [[46, -88, 8]],
+};
+const STRIPES = {
+  near: [
+    [[-110, -212, 12], [-114, -188, 12], [-103, -148, 13], [-80, -112, 13], [-62, -84, 12]],
+    [[-32, -198, 17], [-33, -160, 17], [-34, -105, 15], [-35, -50, 14]],
+    [[46, -198, 17], [42, -165, 17], [22, -115, 15], [4, -84, 14], [0, -50, 14]],
+    [[126, -212, 13], [124, -178, 13], [104, -132, 13], [74, -92, 13]],
+  ],
+  far: [[[44, -130, 12], [43, -90, 12], [40, -54, 12]]],
+};
+
 const shift = (pts, dy, dx = 0) => pts.map(([a, b]) => [a + dx, b + dy]);
 /** Rotate points around (cx, cy) by deg (positive: clockwise on screen, before mirroring). */
 const rot = (pts, [cx, cy], deg) => {
@@ -77,11 +102,12 @@ function context(prefix, shark, seed, { x = 0, y = 0, s = 1, facing = 'right' } 
   const k = new Scribble(prefix, { seed: 3000 + seed });
   const kf = new Scribble(`${prefix}f`, { seed: 3500 + seed });
   const kj = new Scribble(`${prefix}j`, { seed: 3900 + seed });
+  const kp = new Scribble(`${prefix}p`, { seed: 3700 + seed }); // the pattern on the trousers
   const f = facing === 'left' ? -1 : 1;
   const G = (lx, ly) => [x + f * lx * s, y + ly * s];
   const Gp = (pts) => pts.map(([a, b]) => G(a, b));
   const B = (kk, cx, cy, rx, ry, opt) => Gp(blob(kk.rnd, cx, cy, rx, ry, opt));
-  return { k, kf, kj, col, s, f, G, Gp, B, defs: () => [...k.defs, ...kf.defs, ...kj.defs] };
+  return { k, kf, kj, kp, cloth: LEMON, col, s, f, G, Gp, B, defs: () => [...k.defs, ...kf.defs, ...kj.defs] };
 }
 
 // ---------------------------------------------------------------- body parts
@@ -116,7 +142,7 @@ function tailHole(c, V, dy) {
   const { k, Gp, B } = c;
   const [hx, hy, hrx, hry] = V.hole;
   let g = k.part(`${c.name}-tail-hole`, B(k, hx, hy + dy, hrx, hry, { n: 8, noise: 0.05 }), C.ink, { line: false, off: 0, shrink: 1 });
-  for (const [a, b] of V.stitches) g += k.stroke(Gp([[a, b + dy], [a + 10, b + dy]]), { sw: 3.5, wob: 0.3 });
+  for (const [a, b] of V.stitches) g += k.stroke(Gp([[a, b + dy], [a + 10, b + dy]]), { sw: 3.5, wob: 0.3, col: c.cloth.thread });
   return g;
 }
 
@@ -174,8 +200,9 @@ function foot(c, id, [lx, ly], { rx = 46, ry = 21, tilt = 0 } = {}) {
 /** A waistband (top and bottom edge as three points each) with its stitches. */
 function waistband(c, top, bottom) {
   const { k, Gp } = c;
-  let g = k.flat(Gp([...top, ...[...bottom].reverse()]), C.lemonShade);
+  let g = k.flat(Gp([...top, ...[...bottom].reverse()]), c.cloth.shade);
   g += k.stroke(Gp(bottom), { sw: 4, wob: 0.4 });
+  if (c.cloth !== LEMON) return g;
   const [a, m, b] = top;
   for (let i = 0; i < 7; i++) {
     const t = (i + 0.5) / 7;
@@ -184,6 +211,20 @@ function waistband(c, top, bottom) {
     g += k.stroke(Gp([[x - 6, yTop + 10], [x + 7, yTop + 10]]), { sw: 3.5, wob: 0.4 });
   }
   return g;
+}
+
+/** The pattern of the trousers, clipped to the cloth of the part that was drawn last. */
+function pattern(c, piece, dy) {
+  const { k, kp, Gp, G, s, cloth } = c;
+  let g = '';
+  if (cloth.dots) for (const [x, y, rx] of DOTS[piece]) g += kp.flat(blob(kp.rnd, ...G(x, y + dy), rx * s, 11 * s, { n: 7, noise: 0.08 }), cloth.dots);
+  if (cloth.stripes) {
+    for (const stripe of STRIPES[piece]) {
+      const side = (d) => stripe.map(([x, y, w]) => [x + (d * w) / 2, y + dy]);
+      g += `<path fill="${cloth.stripes}" d="${smooth(Gp(side(-1)), false)}${smooth(Gp(side(1).reverse()), false).replace('M', 'L')}Z"/>`;
+    }
+  }
+  return g && `<g clip-path="url(#${k.prefix}-s${k.n}-c)">${g}</g>`;
 }
 
 /** Hem stitches across a trouser leg (from x0, three dashes). */
@@ -213,13 +254,20 @@ function trousersSide(c) {
  * centre) to the crotch, the side seam down the near side; the seat with the hole is round the back (left edge).
  */
 function trousersThree(c, dy) {
-  const { k, Gp, s } = c;
+  const { k, Gp, s, cloth } = c;
   // the far trouser leg behind, then seat, waist and near trouser leg as one piece
-  let g = k.part(`${c.name}-trouser-far`, Gp(shift(roundedPoly([[4, -126], [64, -118], [60, -62], [14, -64]], 10), dy)), C.lemon, { sw: 6, off: 3, shade: C.lemonShade, depth: 8 * s, shrink: 1 });
+  let g = k.part(`${c.name}-trouser-far`, Gp(shift(roundedPoly([[4, -126], [64, -118], [60, -62], [14, -64]], 10), dy)), cloth.fill, { sw: 6, off: 3, shade: cloth.shade, depth: 8 * s, shrink: 1 });
+  g += pattern(c, 'far', dy);
   const pts = shift([[-130, -228], [10, -214], [154, -230], [152, -178], [136, -136], [104, -112], [60, -100], [26, -92], [20, -58], [-58, -58], [-66, -100], [-102, -128], [-124, -158], [-132, -192]], dy);
-  g += k.part(`${c.name}-trousers`, Gp(pts), C.lemon, { sw: 7, off: 3, gap: 'over', shade: C.lemonShade, depth: 10 * s, shrink: 1 });
+  g += k.part(`${c.name}-trousers`, Gp(pts), cloth.fill, { sw: 7, off: 3, gap: 'over', shade: cloth.shade, depth: 10 * s, shrink: 1 });
+  g += pattern(c, 'near', dy);
   g += waistband(c, shift([[-130, -228], [10, -214], [154, -230]], dy), shift([[-131, -205], [10, -190], [154, -207]], dy));
   g += k.stroke(Gp(shift([[98, -194], [88, -146], [60, -108], [28, -94]], dy)), { sw: 4, wob: 0.5 });
+  if (cloth !== LEMON) {
+    // the side seam in dashes of the thread it was sewn with, and a hem line round each trouser leg, as on page 3
+    for (let y = -192; y < -84; y += 20) g += k.stroke(Gp(shift([[-66 + (y + 192) * 0.06, y], [-65 + (y + 192) * 0.06, y + 10]], dy)), { sw: 5, col: cloth.thread, wob: 0.3 });
+    return g + k.stroke(Gp(shift([[-60, -76], [-20, -72], [22, -76]], dy)), { sw: 4, wob: 0.4 }) + k.stroke(Gp(shift([[27, -78], [44, -77], [60, -80]], dy)), { sw: 4, wob: 0.4 });
+  }
   g += k.stroke(Gp(shift([[-64, -194], [-60, -130], [-54, -66]], dy)), { sw: 4, wob: 0.5 });
   g += hem(c, -46, -71 + dy, 20) + hem(c, 30, -75 + dy, 11);
   return g;
@@ -488,6 +536,8 @@ const POSES = {
  *   facing: 'right' (default) | 'left', mirrored before shading;
  *   shadow: contact-shadow colour (the page's contact colour), or none;
  *   k: the page's Scribble: the defs go into k.defs (otherwise the group carries its own <defs>);
+ *   turn and startled only: pants: 'A' (tomato, cream dots) or 'B' (sunny yellow, cobalt stripes): the pairs sewn on
+ *   page 3, instead of the lemon trousers;
  *   sit only: trousers: false for a bare shark (default true: lemon trousers on);
  *   sit only: sew { work, thread, armClass } for the sewing table, and layers: true to get { defs, body, hold, sew }
  *   strings to put the table and the work between them.
@@ -502,6 +552,11 @@ export function sharkPose(pose, opts = {}) {
   const c = context(`shk${key.slice(1)}`, shark, POSE_SEED[pose], { facing });
   c.name = key;
   c.shark = shark;
+  if (opts.pants) {
+    if (!PANTS[opts.pants]) throw new Error(`unknown trousers ${opts.pants}`);
+    if (pose !== 'turn' && pose !== 'startled') throw new Error(`the page 3 trousers have no pattern for pose ${pose}`);
+    c.cloth = PANTS[opts.pants];
+  }
   const out = POSES[pose](c, { ...opts, expression });
   const defs = c.defs().map(compact);
   if (shared) for (const d of defs) if (!shared.defs.includes(d)) shared.defs.push(d);
