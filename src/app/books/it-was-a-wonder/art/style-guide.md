@@ -5,7 +5,7 @@
 Style sample: `characters/style-sample.svg` (generator `generators/style-sample.mjs`), page 1: two bears side by side behind a table, facing the reader, spreading sandwiches. Shared drawing helpers: `generators/scribble.mjs`. Palette: `generators/palette.mjs`. Generators use the palette's names, never loose hex values.
 
 ## Intent
-A loud, silly sing-along book for 2–4-year-olds with no printed words: every page has to explain its song line in one glance. Each page is a separate scene on its own bright candy colour, with big flat shapes and a fat, wobbly marker line that drifts off the colour, as if a child scribbled the line over neatly cut paper. Underneath the scribble the drawing is careful: whole animals with legs, clear faces, tools and objects shown from the angle that explains what is going on.
+A loud, silly sing-along book for 2–4-year-olds with the verse on the left page and its illustration on the right: every illustration has to explain its song line in one glance. Each page is a separate scene on its own bright candy colour, with big flat shapes and a fat, wobbly marker line that drifts off the colour, as if a child scribbled the line over neatly cut paper. Underneath the scribble the drawing is careful: whole animals with legs, clear faces, tools and objects shown from the angle that explains what is going on.
 
 ## Influences
 - Contemporary bold-line children's illustration: flat candy fills, one dark line colour, the line drawn loosely and off-register on purpose.
@@ -123,7 +123,8 @@ Separate scenes, one per page, each in its own page colour (see the table). The 
 - page 6: fishing nets.
 
 ## Composition
-- **No text on the pages.** The song lines are not printed, so every page uses the full canvas. Keep the focal action (the tool on the object) between y 380 and 640, never in a corner.
+- **Text pages (`text-NN.svg`, left of `page-NN.svg`).** The verse is HTML in ink (`pages/verse.ts`), centred, about x 30–570 and y 150–650. The art is only a calm background: the scene of the facing page continues over the fold (shapes, colours and the ground line meet at its left edge), without objects, characters or animation. Keep the text zone even in value and free of confetti, ink lines and marks; a few confetti dots may sit near the edges.
+- **No text on the art pages.** Every illustration uses the full canvas. Keep the focal action (the tool on the object) between y 380 and 640, never in a corner.
 - **Cover:** the HTML title "Het was een wonder!" sits at the top, about y 40–260 (the top third), on the page colour and one big light shape: no faces, confetti or action in that zone. The bears (and perhaps the sharks) sit in the lower two thirds. Title: **Chewy** (approved by the human; self-hosted via `@fontsource/chewy`), cream `#fff8ea` letters with a fat aubergine ink `#2a1650` outline (`paint-order: stroke`, about 1.2cqw), slightly tilted (−3°).
 - **Camera plan:**
   - page 1, medium, front-on (the sample): the reader sits across the table; the two bears sit side by side behind it on two stools, facing the reader, their slices lying flat on the table in front of them, their legs dangling under the table top;

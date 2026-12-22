@@ -10,6 +10,7 @@ src/app/books/<slug>/art/
   characters/manifest.md    how to place each character: poses, expressions, origin, facing, bounds (not shipped)
   cover.svg                 cover art, without the title (the title is HTML)
   page-01.svg, page-02.svg  one illustration per content page
+  text-01.svg               optional: calm background of a text page left of page-01.svg
   generators/<name>.mjs     optional: the script that builds <name>.svg (not shipped)
   generators/<module>.mjs   shared helpers the generators import (not shipped)
 ```

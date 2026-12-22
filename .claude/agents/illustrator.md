@@ -17,7 +17,8 @@ The request names one of:
 - **style guide**: `art/style-guide.md` plus `art/characters/style-sample.svg`;
 - **character sheet**: `art/characters/<name>.svg`;
 - **cover**: `art/cover.svg`;
-- **page**: `art/page-NN.svg` (and only if asked, the `<app-art>`/`label` wiring in `pages/page-NN.ts`, never the text).
+- **page**: `art/page-NN.svg` (and only if asked, the `<app-art>`/`label` wiring in `pages/page-NN.ts`, never the text);
+- **text page**: `art/text-NN.svg`, the calm background of a text page that faces `page-NN.svg`. The scene continues over the fold; the text zone stays even and empty.
 
 Before drawing, read:
 1. the manuscript `manuscripts/<slug>.md`: the illustration description for this deliverable, the characters, the mood, and the art brief (for the style guide);

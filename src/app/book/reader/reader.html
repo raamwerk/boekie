@@ -63,6 +63,9 @@
     @case ('endpaper') {
       <div class="fill" [style.background]="book().colors.endpaper"></div>
     }
+    @case ('orientation-hint') {
+      <app-orientation-hint class="fill" [style.background]="book().colors.endpaper" />
+    }
     @case ('back-cover') {
       <div class="fill back-cover" [style.background]="book().colors.backCover">
         <span class="imprint">Boekie</span>

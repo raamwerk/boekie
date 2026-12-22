@@ -10,10 +10,27 @@
 /** `spread` shows two pages side by side; `single` shows one page at a time. */
 export type LayoutMode = 'spread' | 'single';
 
+/** How a book wants its pages laid out. */
+export interface PageLayout {
+  /**
+   * Side of the spread the first page is on. `right` (the default) faces the
+   * inside of the cover; `left` is on the inside of the cover, for books whose
+   * pages belong together in pairs.
+   */
+  readonly firstPage?: 'left' | 'right';
+  /**
+   * Set when a book reads best in one orientation. In portrait, a landscape book
+   * starts with a page that advises turning the device. Unset: both are fine.
+   */
+  readonly preferredOrientation?: 'landscape';
+}
+
 export type Face =
   | { readonly kind: 'cover' }
   | { readonly kind: 'page'; readonly index: number }
   | { readonly kind: 'endpaper' }
+  /** Advice to turn the device to the book's preferred orientation. */
+  | { readonly kind: 'orientation-hint' }
   | { readonly kind: 'back-cover' }
   /** Reverse side of a page in single mode. */
   | { readonly kind: 'blank' };
@@ -32,27 +49,31 @@ export type Location =
 const cover: Face = { kind: 'cover' };
 const endpaper: Face = { kind: 'endpaper' };
 const backCover: Face = { kind: 'back-cover' };
+const orientationHint: Face = { kind: 'orientation-hint' };
 const blank: Face = { kind: 'blank' };
 const page = (index: number): Face => ({ kind: 'page', index });
 
 /**
  * Spread: the cover leaf, then content pages two per leaf, then a closing leaf
- * whose back is the back cover. In single mode every page is its own leaf and
- * the back cover lies underneath all leaves (see {@link baseFace}).
+ * whose back is the back cover. When the first page is on the left, the inside
+ * of the cover holds it, and the inside of the back cover can hold the last. In
+ * single mode every page is its own leaf and the back cover lies underneath all
+ * leaves (see {@link baseFace}).
  */
-export function buildLeaves(pageCount: number, mode: LayoutMode): Leaf[] {
+export function buildLeaves(pageCount: number, mode: LayoutMode, layout: PageLayout = {}): Leaf[] {
+  const pages = Array.from({ length: pageCount }, (_, i) => page(i));
   if (mode === 'single') {
-    return [
-      { front: cover, back: blank },
-      ...Array.from({ length: pageCount }, (_, i) => ({ front: page(i), back: blank })),
-    ];
+    const hint = layout.preferredOrientation === 'landscape' ? [orientationHint] : [];
+    return [cover, ...hint, ...pages].map((front) => ({ front, back: blank }));
   }
-  const leaves: Leaf[] = [{ front: cover, back: endpaper }];
-  for (let i = 0; i < pageCount; i += 2) {
-    leaves.push({ front: page(i), back: i + 1 < pageCount ? page(i + 1) : endpaper });
-  }
-  leaves.push({ front: endpaper, back: backCover });
-  return leaves;
+  const faces = layout.firstPage === 'left' ? [cover, ...pages] : [cover, endpaper, ...pages];
+  if (layout.firstPage !== 'left' && faces.length % 2 === 1) faces.push(endpaper);
+  if (faces.length % 2 === 0) faces.push(endpaper);
+  faces.push(backCover);
+  return Array.from({ length: faces.length / 2 }, (_, i) => ({
+    front: faces[2 * i],
+    back: faces[2 * i + 1],
+  }));
 }
 
 /** What is visible underneath the last leaf, if anything. */
@@ -60,29 +81,43 @@ export function baseFace(mode: LayoutMode): Face | null {
   return mode === 'single' ? backCover : null;
 }
 
-export function locationOf(turned: number, mode: LayoutMode, pageCount: number): Location {
-  const leafCount = buildLeaves(pageCount, mode).length;
+/**
+ * In a spread this is the left page, so a reader who switches to single mode
+ * continues where their eyes started. The orientation hint counts as the first
+ * page, and a spread of only endpapers (after an odd last page) as the last.
+ */
+export function locationOf(
+  turned: number,
+  mode: LayoutMode,
+  pageCount: number,
+  layout: PageLayout = {},
+): Location {
+  const leaves = buildLeaves(pageCount, mode, layout);
   if (turned <= 0) return { kind: 'cover' };
-  if (turned >= leafCount) return { kind: 'back-cover' };
-  // Single: leaf n (n >= 1) holds page n - 1. Spread: after turning t leaves the
-  // left page is 2t - 3 and the right page 2t - 2; we keep the left one so a
-  // reader who switches to single mode continues where their eyes started. With
-  // an odd page count the spread after the last page shows only endpapers; it
-  // maps to the last page.
-  const index = mode === 'single' ? turned - 1 : Math.max(2 * turned - 3, 0);
-  return { kind: 'page', index: Math.min(index, pageCount - 1) };
+  if (turned >= leaves.length) return { kind: 'back-cover' };
+  const faces = visibleFaces(leaves, turned, mode);
+  if (faces.some((face) => face.kind === 'orientation-hint')) return { kind: 'page', index: 0 };
+  return faces.find((face) => face.kind === 'page') ?? { kind: 'page', index: pageCount - 1 };
 }
 
-export function turnedFor(location: Location, mode: LayoutMode, pageCount: number): number {
-  const leafCount = buildLeaves(pageCount, mode).length;
+export function turnedFor(
+  location: Location,
+  mode: LayoutMode,
+  pageCount: number,
+  layout: PageLayout = {},
+): number {
+  const leaves = buildLeaves(pageCount, mode, layout);
   switch (location.kind) {
     case 'cover':
       return 0;
     case 'back-cover':
-      return leafCount;
+      return leaves.length;
     case 'page': {
       const index = Math.min(Math.max(location.index, 0), pageCount - 1);
-      return mode === 'single' ? index + 1 : Math.floor((index + 1) / 2) + 1;
+      const isPage = (face: Face) => face.kind === 'page' && face.index === index;
+      const leaf = leaves.findIndex(({ front, back }) => isPage(front) || isPage(back));
+      // A page on the back of a leaf shows once that leaf is turned.
+      return isPage(leaves[leaf].front) ? leaf : leaf + 1;
     }
   }
 }

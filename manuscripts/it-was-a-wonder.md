@@ -9,9 +9,9 @@
 
 ## Concept
 
-A wordless picture book. The book shows no text: the parent recognises the rhythm of the song "Ik zag twee beren…" and sings or says the line that belongs to each picture. It is a reinvention of the song with new verses. Every page is one verse, drawn exactly as the line describes.
+A sing-along picture book: a reinvention of the song "Ik zag twee beren…" with new verses. Every verse has two pages: the full text on the left and the illustration on the right, drawn exactly as the first line describes. In landscape both are visible together, so a child sees one verse at a time.
 
-The song lines below are the "text" of the book, but they are **not printed**. They are the guide for the parent and for the illustrator.
+The book prefers landscape. In portrait, a page after the cover advises turning the device; readers may continue in portrait, where text and illustration alternate.
 
 ## Characters
 
@@ -33,53 +33,101 @@ The song lines below are the "text" of the book, but they are **not printed**. T
 
 ## Pages
 
-All pages are wordless. "Song line" is what the parent says; it is not shown in the book.
+Each page below is one verse: a text page on the left and the illustration on the right. "Illustration" describes the right page. The text page continues the scene of its illustration, but calmer: no objects or characters. "Text page" says what it shows (approved 2026-12-22).
 
 ### Page 1
 
-**Text:** (no text)
+**Text (left page):**
 
-**Song line:** Ik zag twee beren broodjes smeren
+> Ik zag twee beren broodjes smeren
+> O het was een wonder
+> Het was een wonder, boven wonder
+> Dat die beren smeren konden
+> Hi hi hi
+> Ha ha ha
+> Ik stond erbij en ik keek ernaar!
+
+**Text page:** The turquoise wall with its light shape and the floor continue. The table does not.
 
 **Illustration:** Two bears spread sandwiches (e.g. with jam or chocolate spread). The sandwiches and spreading are clearly visible. The bears are the ones we meet again on page 4.
 
 ### Page 2
 
-**Text:** (no text)
+**Text (left page):**
 
-**Song line:** Ik zag twee koeien heggen snoeien
+> Ik zag twee koeien heggen snoeien
+> O het was een wonder
+> Het was een wonder, boven wonder
+> Dat die koeien snoeien konden
+> Hi hi hi
+> Ha ha ha
+> Ik stond erbij en ik keek ernaar!
+
+**Text page:** The hedge continues as one calm green surface, equally high on both pages, with the yellow sky above it and the ground below, with some tufts of grass and fallen leaves like on the right. The text stands on the hedge.
 
 **Illustration:** Two cows trim a hedge with garden shears.
 
 ### Page 3
 
-**Text:** (no text)
+**Text (left page):**
 
-**Song line:** Ik zag twee haaien broekjes naaien
+> Ik zag twee haaien broekjes naaien
+> O het was een wonder
+> Het was een wonder, boven wonder
+> Dat die haaien naaien konden
+> Hi hi hi
+> Ha ha ha
+> Ik stond erbij en ik keek ernaar!
+
+**Text page:** The pink wall with the wavy light band at the top and the dark pink floor continue.
 
 **Illustration:** Two sharks sew small trousers (with needle and thread, maybe at a sewing machine). The sharks do not wear trousers on this page. The two pairs they sew are two different colours, and large on the table. The sharks are the ones we meet again on page 6, where each wears the pair it sewed here.
 
 ### Page 4
 
-**Text:** (no text)
+**Text (left page):**
 
-**Song line:** Ik zag twee dassen beren wassen
+> Ik zag twee dassen beren wassen
+> O het was een wonder
+> Het was een wonder, boven wonder
+> Dat die dassen wassen konden
+> Hi hi hi
+> Ha ha ha
+> Ik stond erbij en ik keek ernaar!
+
+**Text page:** The lilac wall and floor continue. No bubbles: those are only above the bath, on the right page.
 
 **Illustration:** Two badgers wash the same two bears from page 1 (in a tub, with soap, sponge or brush). The bears are visibly sticky/messy from the sandwiches.
 
 ### Page 5
 
-**Text:** (no text)
+**Text (left page):**
 
-**Song line:** Ik zag twee wolven midgetgolfen
+> Ik zag twee wolven midgetgolfen
+> O het was een wonder
+> Het was een wonder, boven wonder
+> Dat die wolven golfen konden
+> Hi hi hi
+> Ha ha ha
+> Ik stond erbij en ik keek ernaar!
+
+**Text page:** The orange sky and ground continue. The minigolf course stops at the fold, so the left page stays empty.
 
 **Illustration:** Two wolves play minigolf on a course (club, ball, hole with flag).
 
 ### Page 6
 
-**Text:** (no text)
+**Text (left page):**
 
-**Song line:** Ik zag twee slangen haaien vangen
+> Ik zag twee slangen haaien vangen
+> O het was een wonder
+> Het was een wonder, boven wonder
+> Dat die slangen vangen konden
+> Hi hi hi
+> Ha ha ha
+> Ik stond erbij en ik keek ernaar!
+
+**Text page:** Water: the sea, which meets the green land of the right page at the fold.
 
 **Illustration:** Two snakes catch the same two sharks from page 3 with fishing nets (visnetjes). Each shark wears one of the two differently coloured pairs of trousers it sewed on page 3.
 
@@ -104,3 +152,5 @@ Draft, decided so far (2026-12-19):
 - Status 2026-12-22: cover and all six pages are drawn, built and approved. Open in page 2: cows face each other, lawn golden; page 3: aqua table, tangerine stools.
 - 2026-12-19 (human feedback round 1): cover without sharks, only the bears' heads plus abstract shapes; page 2 hands/arms like real shears use, leaves rain down (like the rain in grandpa-garden); page 3 sharks have no trousers yet, two pairs in two different colours, bigger table and trousers; page 6 sharks wear those two coloured pairs.
 - 2026-12-19: Production approach: batches, as the human directs (pages 5 and 6 wait until page 4 is approved). Page 4 redesigned from scratch on the human's request: the bears are bigger than the badgers (badgers clearly smaller), same verse as before.
+- 2026-12-22: No longer wordless. First readers found it hard to turn the pictures into the intended words, so the human added the full verse to every page (text approved by the human). Two verses side by side distracted children, hence text left, illustration right, and a preferred orientation of landscape. The human wants each text page to be a calmer continuation of its illustration, without objects or characters. Details per page approved by the human the same day, with two changes: no bubbles on the left (only above the bath), and water/sea on the left of the snakes. Text pages have no animation and less confetti than the right page.
+- 2026-12-22 (human feedback on the text pages): the floor line under the text on pages 1 and 3 is unbroken; on page 2 the hedge of the illustration was raised to the height of the hedge on the text page, and the text page has grass and fallen leaves too.

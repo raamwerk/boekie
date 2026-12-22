@@ -11,7 +11,8 @@
  *   pnpm art proof <slug>             Screenshot the book in the real reader, in spread and single layout
  *   pnpm art bake [slug...]           Bake covers and pages into the WebP layers the app shows (see scripts/bake.ts)
  *
- * Art lives in src/app/books/<slug>/art/ (cover.svg, page-NN.svg, characters/*.svg).
+ * Art lives in src/app/books/<slug>/art/ (cover.svg, page-NN.svg, characters/*.svg,
+ * and text-NN.svg: the background of a text page that faces page-NN).
  * Output goes to .art-proofs/<slug>/ (gitignored).
  */
 import { spawnSync } from 'node:child_process';
@@ -35,7 +36,7 @@ const MAX_CROP_RENDER = 3000;
 const REQUIRED_LAYERS = ['background', 'subject'];
 const HIDDEN_IN_SILHOUETTE = ['background', 'midground', 'foreground', 'texture'];
 
-/** An art file of a book: `cover`, `page-NN` or `characters/<name>`, and its path. */
+/** An art file of a book: `cover`, `page-NN`, `text-NN` or `characters/<name>`, and its path. */
 interface ArtFile {
   name: string;
   path: string;
@@ -265,7 +266,8 @@ async function checkArtFile(file: ArtFile): Promise<string[]> {
  * needs a component that shows it. Components show art baked by `pnpm art bake`:
  * they import it from `art/baked` (`page-03.svg` → `page03`) and pass it to
  * `<app-art [art]="art">`. Pages give it a label for screen readers; the cover
- * gives none, because its title is real text. Components without an art file and
+ * and the backgrounds of text pages (`text-NN`)
+ * have none, because their content is real text. Components without an art file and
  * without a reference still draw inline (not yet redrawn), so a book can switch
  * over page by page.
  */
@@ -275,7 +277,7 @@ async function checkWiring(slug: string, files: ArtFile[]): Promise<string[]> {
   const components: [string, string][] = [
     ['cover', path.join(BOOKS, slug, 'cover.ts')],
     ...(await readdirSafe(path.join(BOOKS, slug, 'pages')))
-      .filter((f) => /^page-\d+\.ts$/.test(f))
+      .filter((f) => /^(page|text)-\d+\.ts$/.test(f))
       .map((f): [string, string] => [f.replace(/\.ts$/, ''), path.join(BOOKS, slug, 'pages', f)]),
   ];
 
@@ -296,9 +298,10 @@ async function checkWiring(slug: string, files: ArtFile[]): Promise<string[]> {
       continue;
     }
     const label = art.match(/\blabel="([^"]*)"/)?.[1]?.trim();
-    // The cover's title is real text, so its art is decorative.
-    if (name === 'cover' && art.includes('label=')) problems.push('cover.ts: the cover art takes no label');
-    if (name !== 'cover' && !label) problems.push(`${path.basename(file)}: <app-art> needs a label`);
+    // The content of the cover and of text pages is real text, so their art is decorative.
+    const decorative = !name.startsWith('page-');
+    if (decorative && art.includes('label=')) problems.push(`${path.basename(file)}: this art takes no label`);
+    if (!decorative && !label) problems.push(`${path.basename(file)}: <app-art> needs a label`);
   }
   return problems;
 }
@@ -534,12 +537,12 @@ function hasLayer(svg: string, layer: string): boolean {
   return new RegExp(`<g\\b[^>]*\\bid="${layer}"`).test(svg);
 }
 
-/** cover, page-NN and characters/<name> files of a book, in reading order. */
+/** cover, text-NN, page-NN and characters/<name> files of a book, in reading order. */
 async function artFiles(slug: string): Promise<ArtFile[]> {
   const dir = path.join(BOOKS, slug, 'art');
   const top = (await readdirSafe(dir))
-    .filter((f) => /^(cover|page-\d+)\.svg$/.test(f))
-    .sort((a, b) => (a === 'cover.svg' ? -1 : b === 'cover.svg' ? 1 : a.localeCompare(b)));
+    .filter((f) => /^(cover|(page|text)-\d+)\.svg$/.test(f))
+    .sort((a, b) => readingOrder(a) - readingOrder(b));
   const characters = (await readdirSafe(path.join(dir, 'characters')))
     .filter((f) => f.endsWith('.svg'))
     .sort()
@@ -570,4 +573,10 @@ async function readdirSafe(dir: string): Promise<string[]> {
 function fail(message: string): never {
   console.error(message);
   process.exit(1);
+}
+
+/** Sort key of an art file: the cover, then per number the text page and the page it faces. */
+function readingOrder(file: string): number {
+  const number = Number(file.match(/\d+/)?.[0] ?? -1);
+  return number * 2 + (file.startsWith('page-') ? 1 : 0);
 }

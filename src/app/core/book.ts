@@ -1,10 +1,11 @@
 import { Type } from '@angular/core';
+import { PageLayout } from './leaves';
 
 /**
  * A book in the collection. The metadata and cover are bundled with the shelf;
  * the pages are loaded lazily so every book ends up in its own chunk.
  */
-export interface Book {
+export interface Book extends PageLayout {
   /** URL-safe English identifier, used in routes: `/book/<slug>`. */
   readonly slug: string;
   /** Title as shown to readers, in the book's language. */
