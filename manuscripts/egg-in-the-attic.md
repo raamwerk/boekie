@@ -158,6 +158,21 @@ Het verhaal speelt op één dag. Elk dagdeel heeft een eigen palet, en het wisse
 - Fel rood is spaarzaam, zodat het puntje cape op pagina 6 te vinden is.
 - Pagina 16 is avond met warm lamplicht: gezellig, niet donker.
 
+### Lettertypes
+
+- Titel en geluiden (*BONK!*, *ROAAAR!*): Boogaloo.
+- Tekst: Mali, gewicht 500 omdat 400 dun is. De meeroepzin vet (700).
+
+### Beweging
+
+Subtiel: knipperende ogen, een zwiepende staart, stofjes in het licht. Hooguit een of twee dingen per pagina.
+
+### Kleuren rond het boek
+
+- Achtergrond: `radial-gradient(ellipse at 50% 35%, #a9cfc4, #4f9a94 85%)`
+- Binnenkant omslag: `#e3b04b`
+- Achterkant: `#d9402f`
+
 ## Notes
 
 Het idee van de schrijver, staat vast:
@@ -191,4 +206,6 @@ Keuzes:
 
 - 2026-12-22: stijl B, inkt en waterverf. Niet gekozen: zachte verf (A), zeefdruk (C).
 
-Volgende stap: lettertypes, boekkleuren en beweging; dan de stijlgids en de personages.
+- 2026-12-23: Boogaloo + Mali, boekkleuren "Avontuur", subtiele beweging.
+
+Volgende stap: stijlgids en proefplaat goedkeuren, plaats van de tekst kiezen, dan de personages.
