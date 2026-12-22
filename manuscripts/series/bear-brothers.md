@@ -9,7 +9,7 @@ De seriebijbel: wat voor alle boeken geldt. Het verhaal van één boek staat in 
 
 ## Boeken
 
-1. [Het ei](egg-in-the-attic.md): de beertjes vinden een ei en Jimmy komt uit. In de maak.
+1. [Het ei op zolder](egg-in-the-attic.md): de beertjes vinden een ei en Jimmy komt uit. Oom Willem ontdekt hem, en Jimmy blijft. Verhaal goedgekeurd, tekeningen nog te maken.
 
 ## Personages
 

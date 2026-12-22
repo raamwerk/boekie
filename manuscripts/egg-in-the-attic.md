@@ -1,8 +1,8 @@
-# Title: Het ei op zolder (werktitel)
+# Title: Het ei op zolder
 
 - **Slug:** egg-in-the-attic
 - **Series:** [bear-brothers](series/bear-brothers.md)
-- **Status:** draft
+- **Status:** approved (2026-12-22)
 - **Way of working:** samen schrijven
 - **Language:** nl
 - **Intended age:** 4–6, voorgelezen
@@ -14,7 +14,7 @@ Tim, Benny, Pom, Jimmy en oom Willem: zie de [seriebijbel](series/bear-brothers.
 
 ## Pages
 
-Paginaplan (akkoord op 2026-12-22). Tekst en beeldbeschrijvingen volgen.
+Paginaplan:
 
 1. De drie broertjes wandelen door het bos. We leren ze kennen.
 2. Een steen die geen steen is: Pom ziet dat het een groot ei is.
@@ -35,99 +35,99 @@ Paginaplan (akkoord op 2026-12-22). Tekst en beeldbeschrijvingen volgen.
 
 ### Page 1
 
-**Text (concept):** Drie broertjes wandelden door het bos. Tim wist de weg. Benny was al vooruit gerend. En Pom liep achteraan, want er was zoveel te zien.
+**Text:** Drie broertjes wandelden door het bos. Tim wist de weg. Benny was al vooruit gerend. En Pom liep achteraan, want er was zoveel te zien.
 
-**Illustration (concept):** Een bospad. Tim loopt in het midden en wijst de weg. Benny rent ver vooruit. Pom loopt achteraan en kijkt naar een lieveheersbeestje op een blad. Tussen de struiken, half verstopt, ligt al iets groots en ronds.
+**Illustration:** Een bospad. Tim loopt in het midden en wijst de weg. Benny rent ver vooruit. Pom loopt achteraan en kijkt naar een lieveheersbeestje op een blad. Tussen de struiken, half verstopt, ligt al iets groots en ronds.
 
 ### Page 2
 
-**Text (concept):** "Kijk, een steen!" riep Benny. Een grote, ronde, gladde steen. "Dat is geen steen," zei Pom. "Dat is een ei."
+**Text:** "Kijk, een steen!" riep Benny. Een grote, ronde, gladde steen. "Dat is geen steen," zei Pom. "Dat is een ei."
 
-**Illustration (concept):** Het ei ligt tussen de varens, bijna zo groot als Pom. Benny staat erbovenop alsof het een rots is. Pom legt een oor tegen het ei. Tim kijkt verbaasd toe.
+**Illustration:** Het ei ligt tussen de varens, bijna zo groot als Pom. Benny staat erbovenop alsof het een rots is. Pom legt een oor tegen het ei. Tim kijkt verbaasd toe.
 
 ### Page 3
 
-**Text (concept):** "Het is koud," zei Tim. "Het moet mee naar huis. Ik heb een plan. Eerst zoeken we een kar. En dan…" Maar Benny duwde al. Het ei wiebelde. Het ei kantelde. En weg was het ei. "Dat is ook een plan," zei Pom.
+**Text:** "Het is koud," zei Tim. "Het moet mee naar huis. Ik heb een plan. Eerst zoeken we een kar. En dan…" Maar Benny duwde al. Het ei wiebelde. Het ei kantelde. En weg was het ei. "Dat is ook een plan," zei Pom.
 
-**Illustration (concept):** Boven aan een heuvel. Tim staat met zijn rug naar het ei en telt zijn plan af op zijn vingers. Achter hem duwt Benny het ei weg. Pom ziet het gebeuren.
+**Illustration:** Boven aan een heuvel. Tim staat met zijn rug naar het ei en telt zijn plan af op zijn vingers. Achter hem duwt Benny het ei weg. Pom ziet het gebeuren.
 
 ### Page 4
 
-**Text (concept):** Het ei rolde het pad af. De heuvel af. Steeds sneller! "Stop!" riep Tim. "Harder!" riep Benny. *BONK!* "We zijn thuis," zei Pom.
+**Text:** Het ei rolde het pad af. De heuvel af. Steeds sneller! "Stop!" riep Tim. "Harder!" riep Benny. *BONK!* "We zijn thuis," zei Pom.
 
-**Illustration (concept):** Een lange heuvel met onderaan het huis, aan de rand van het bos. Het ei stuitert naar beneden. Tim rent erachteraan met zijn armen in de lucht, Benny juicht, Pom komt als laatste. In de verte ligt de boerderij van boer Hans.
+**Illustration:** Een lange heuvel met onderaan het huis, aan de rand van het bos. Het ei stuitert naar beneden. Tim rent erachteraan met zijn armen in de lucht, Benny juicht, Pom komt als laatste. In de verte ligt de boerderij van boer Hans.
 
 ### Page 5
 
-**Text (concept):** "Sst," fluisterde Tim. "Oom Willem mag het niet weten. Hij is dol op gebakken ei." Ze duwden en ze hijgden, tree voor tree, helemaal naar de zolder.
+**Text:** "Sst," fluisterde Tim. "Oom Willem mag het niet weten. Hij is dol op gebakken ei." Ze duwden en ze hijgden, tree voor tree, helemaal naar de zolder.
 
-**Illustration (concept):** Binnen in huis. Op de voorgrond zit oom Willem in zijn stoel achter een grote krant; hij ziet niets. Achter hem duwen de drie beertjes het ei de trap op: Benny duwt, Tim trekt, Pom houdt een vinger voor zijn mond.
+**Illustration:** Binnen in huis. Op de voorgrond zit oom Willem in zijn stoel achter een grote krant; hij ziet niets. Achter hem duwen de drie beertjes het ei de trap op: Benny duwt, Tim trekt, Pom houdt een vinger voor zijn mond.
 
 ### Page 6
 
-**Text (concept):** Op zolder kreeg het ei een warme deken. *Tik. Tik. Tik.* "Wat hoor ik daar?" riep oom Willem van beneden. "Niks, oom Willem!" riepen de beertjes. "Dat is Benny maar," riep Tim. "Hij klappertandt!"
+**Text:** Op zolder kreeg het ei een warme deken. *Tik. Tik. Tik.* "Wat hoor ik daar?" riep oom Willem van beneden. "Niks, oom Willem!" riepen de beertjes. "Dat is Benny maar," riep Tim. "Hij klappertandt!"
 
-**Illustration (concept):** De zolder, met oude spullen en een dakraam. Het ei ligt in een nest van kussens onder een deken. De beertjes zitten er dicht omheen. Tim roept door de open zolderdeur naar beneden, Benny kijkt verontwaardigd omdat hij de schuld krijgt. Op de achtergrond, onopvallend: een oude kist waar een puntje rode cape uit steekt (niet noemen in het label).
+**Illustration:** De zolder, met oude spullen en een dakraam. Het ei ligt in een nest van kussens onder een deken. De beertjes zitten er dicht omheen. Tim roept door de open zolderdeur naar beneden, Benny kijkt verontwaardigd omdat hij de schuld krijgt. Op de achtergrond, onopvallend: een oude kist waar een puntje rode cape uit steekt (niet noemen in het label).
 
 ### Page 7
 
-**Text (concept):** *Krak.* Er kwam een barst in het ei. "Het ei is stuk," fluisterde Benny. "Nee," fluisterde Pom. "Het ei gaat uitkomen."
+**Text:** *Krak.* Er kwam een barst in het ei. "Het ei is stuk," fluisterde Benny. "Nee," fluisterde Pom. "Het ei gaat uitkomen."
 
-**Illustration (concept):** Dichtbij: het ei met een grote barst, en licht dat erdoorheen schijnt. De drie gezichten eromheen: Benny geschrokken, Tim met grote ogen, Pom blij.
+**Illustration:** Dichtbij: het ei met een grote barst, en licht dat erdoorheen schijnt. De drie gezichten eromheen: Benny geschrokken, Tim met grote ogen, Pom blij.
 
 ### Page 8
 
-**Text (concept):** Eerst kwam er een staart. Toen een poot. Toen een heleboel tandjes. "Een kip!" riep Benny. "Een dino!" riep Pom. "Een T-rex," zei Tim.
+**Text:** Eerst kwam er een staart. Toen een poot. Toen een heleboel tandjes. "Een kip!" riep Benny. "Een dino!" riep Pom. "Een T-rex," zei Tim.
 
-**Illustration (concept):** De grote verrassing. Het ei is opengebroken en Jimmy staat tussen de schalen, met een stuk eierschaal op zijn hoofd en zijn bek wijd open. De beertjes zijn van verbazing achterovergevallen.
+**Illustration:** De grote verrassing. Het ei is opengebroken en Jimmy staat tussen de schalen, met een stuk eierschaal op zijn hoofd en zijn bek wijd open. De beertjes zijn van verbazing achterovergevallen.
 
 ### Page 9
 
-**Text (concept):** "Hij moet een naam," zei Tim. "Professor Theodorus." De dino gaapte. "Beukerbas!" riep Benny. De dino nieste. "Jimmy," zei Pom zacht. De dino keek op. Hij sprong zo bij Pom op schoot. "Jimmy!" riepen de broertjes. En vanaf toen heette hij Jimmy.
+**Text:** "Hij moet een naam," zei Tim. "Professor Theodorus." De dino gaapte. "Beukerbas!" riep Benny. De dino nieste. "Jimmy," zei Pom zacht. De dino keek op. Hij sprong zo bij Pom op schoot. "Jimmy!" riepen de broertjes. En vanaf toen heette hij Jimmy.
 
-**Illustration (concept):** Jimmy zit bij Pom op schoot en kijkt tevreden naar hem op. Tim en Benny zitten ernaast en juichen. Er liggen nog stukjes eierschaal om hen heen.
+**Illustration:** Jimmy zit bij Pom op schoot en kijkt tevreden naar hem op. Tim en Benny zitten ernaast en juichen. Er liggen nog stukjes eierschaal om hen heen.
 
 ### Page 10
 
-**Text (concept):** "Zou oom Willem ook dol zijn op gebakken dino?" vroeg Benny. Dat wisten ze niet. Dus bleef Jimmy geheim. *ROAAAR!* "Wat hoor ik daar?" riep oom Willem. "Niks, oom Willem!" riepen de beertjes. "Dat is Pom maar," riep Tim. "Zijn buik knort!"
+**Text:** "Zou oom Willem ook dol zijn op gebakken dino?" vroeg Benny. Dat wisten ze niet. Dus bleef Jimmy geheim. *ROAAAR!* "Wat hoor ik daar?" riep oom Willem. "Niks, oom Willem!" riepen de beertjes. "Dat is Pom maar," riep Tim. "Zijn buik knort!"
 
-**Illustration (concept):** Jimmy staat op een kist en brult zo hard als hij kan. De beertjes houden hun oren vast. Tim roept door de zolderdeur, Pom houdt geschrokken zijn buik vast.
+**Illustration:** Jimmy staat op een kist en brult zo hard als hij kan. De beertjes houden hun oren vast. Tim roept door de zolderdeur, Pom houdt geschrokken zijn buik vast.
 
 ### Page 11
 
-**Text (concept):** Toen ontdekte Jimmy zijn staart. *BOEM! KLETTER! RINKELDEKINKEL!* "Wat hoor ik daar?" riep oom Willem. "Niks, oom Willem!" riepen de beertjes. "Dat is Benny maar," riep Tim. "Hij speelt dat hij een olifant is!"
+**Text:** Toen ontdekte Jimmy zijn staart. *BOEM! KLETTER! RINKELDEKINKEL!* "Wat hoor ik daar?" riep oom Willem. "Niks, oom Willem!" riepen de beertjes. "Dat is Benny maar," riep Tim. "Hij speelt dat hij een olifant is!"
 
-**Illustration (concept):** Chaos op zolder. Jimmy draait rondjes achter zijn eigen staart aan. Een stapel dozen valt om, potten en pannen vliegen door de lucht. Benny vangt een pan, Pom duikt onder de deken, Tim roept door de zolderdeur.
+**Illustration:** Chaos op zolder. Jimmy draait rondjes achter zijn eigen staart aan. Een stapel dozen valt om, potten en pannen vliegen door de lucht. Benny vangt een pan, Pom duikt onder de deken, Tim roept door de zolderdeur.
 
 ### Page 12
 
-**Text (concept):** Jimmy had honger. Hij at een sok. En nog een sok. "We gaan bessen plukken," zei Tim. "Stil zijn, Jimmy," zei Pom. En Benny? Benny was al weg.
+**Text:** Jimmy had honger. Hij at een sok. En nog een sok. "We gaan bessen plukken," zei Tim. "Stil zijn, Jimmy," zei Pom. En Benny? Benny was al weg.
 
-**Illustration (concept):** Jimmy zit in een open la met een sok in zijn bek; een tweede sok bungelt over de rand. Pom aait hem gedag en legt een vinger op zijn mond. Tim heeft een mandje vast. Van Benny zie je alleen nog een been, dat door de zolderdeur verdwijnt.
+**Illustration:** Jimmy zit in een open la met een sok in zijn bek; een tweede sok bungelt over de rand. Pom aait hem gedag en legt een vinger op zijn mond. Tim heeft een mandje vast. Van Benny zie je alleen nog een been, dat door de zolderdeur verdwijnt.
 
 ### Page 13
 
-**Text (concept):** Het was stil in huis. Heel stil. *BOEM!* "Wat hoor ik daar?" riep oom Willem. Niemand riep iets terug. "Tim? Benny? Pom?" Oom Willem ging de trap op, tree voor tree.
+**Text:** Het was stil in huis. Heel stil. *BOEM!* "Wat hoor ik daar?" riep oom Willem. Niemand riep iets terug. "Tim? Benny? Pom?" Oom Willem ging de trap op, tree voor tree.
 
-**Illustration (concept):** Het trappenhuis, stil en schemerig. Oom Willem gaat de trap op en kijkt omhoog. Bovenaan staat de zolderdeur op een kier. In de kier zie je het puntje van een staart. Door het raam zie je de beertjes in de verte bessen plukken.
+**Illustration:** Het trappenhuis, stil en schemerig. Oom Willem gaat de trap op en kijkt omhoog. Bovenaan staat de zolderdeur op een kier. In de kier zie je het puntje van een staart. Door het raam zie je de beertjes in de verte bessen plukken.
 
 ### Page 14
 
-**Text (concept):** "AAAAAH!" gilde oom Willem. "AAAAAH!" gilde Jimmy. Toen was het stil. En toen kreeg oom Willem een lik.
+**Text:** "AAAAAH!" gilde oom Willem. "AAAAAH!" gilde Jimmy. Toen was het stil. En toen kreeg oom Willem een lik.
 
-**Illustration (concept):** Oom Willem en Jimmy staan neus aan neus, allebei gillend met wijd open mond en hun armen in de lucht, in precies dezelfde houding.
+**Illustration:** Oom Willem en Jimmy staan neus aan neus, allebei gillend met wijd open mond en hun armen in de lucht, in precies dezelfde houding.
 
 ### Page 15
 
-**Text (concept):** De beertjes kwamen thuis met een mand vol bessen. Maar de zolder was leeg. Geen Jimmy! *Smak. Smak. Smak.* "Wat horen we daar?" riepen de beertjes.
+**Text:** De beertjes kwamen thuis met een mand vol bessen. Maar de zolder was leeg. Geen Jimmy! *Smak. Smak. Smak.* "Wat horen we daar?" riepen de beertjes.
 
-**Illustration (concept):** De zolder is leeg: een open la, stukjes eierschaal en de deken op de vloer. De beertjes staan in de deuropening. Tim en Benny schrikken, het mandje valt om en de bessen rollen weg. Pom luistert al naar het geluid van beneden.
+**Illustration:** De zolder is leeg: een open la, stukjes eierschaal en de deken op de vloer. De beertjes staan in de deuropening. Tim en Benny schrikken, het mandje valt om en de bessen rollen weg. Pom luistert al naar het geluid van beneden.
 
 ### Page 16
 
-**Text (concept):** "Niks, beertjes!" riep oom Willem. Er stond een bordje voor Tim. Een bordje voor Benny. Een bordje voor Pom. En een extra bordje, voor Jimmy. "We eten pannenkoeken met bessen," zei oom Willem. "En géén gebakken ei."
+**Text:** "Niks, beertjes!" riep oom Willem. Er stond een bordje voor Tim. Een bordje voor Benny. Een bordje voor Pom. En een extra bordje, voor Jimmy. "We eten pannenkoeken met bessen," zei oom Willem. "En géén gebakken ei."
 
-**Illustration (concept):** De warme keuken. Jimmy zit op een stapel boeken aan tafel, met een servet om en zijn wangen vol pannenkoek. Oom Willem staat met de koekenpan bij de tafel en knipoogt naar de beertjes, die in de deuropening staan. Er staan bordjes voor iedereen.
+**Illustration:** De warme keuken. Jimmy zit op een stapel boeken aan tafel, met een servet om en zijn wangen vol pannenkoek. Oom Willem staat met de koekenpan bij de tafel en knipoogt naar de beertjes, die in de deuropening staan. Er staan bordjes voor iedereen.
 
 ## Art brief
 
@@ -158,4 +158,6 @@ Keuzes:
 
 - 2026-12-22: beeldbeschrijvingen akkoord, met een verstopte hint: het puntje rode cape op pagina 6.
 
-Open: de titel en de goedkeuring van het hele manuscript.
+- 2026-12-22: titel "Het ei op zolder". Niet gekozen: "Niks, oom Willem!", "Wat hoor ik daar?", "Tim, Benny en Pom en het grote ei".
+
+Volgende stap: de tekenstijl (voor de hele serie), daarna de personages.
