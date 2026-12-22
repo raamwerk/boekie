@@ -135,14 +135,14 @@ In opbouw; nog niet af.
 
 ### Stijl: inkt en waterverf
 
-Gekozen uit drie schetsen (`sketch-style-b`); geldt voor de hele serie. Losse, levendige inktlijnen met wisselende dikte, en doorschijnende kleur die niet precies binnen de lijnen blijft. Sterk in gekke gezichten en beweging.
+De schets `sketch-style-b` is de maatstaf; dit geldt voor de hele serie. De schrijver vindt de schets in zijn geheel veel beter dan de eerste, meer uitgewerkte proefplaat.
 
-Verbeteren ten opzichte van de schets:
-
-- Figuren lopen in elkaar over: meer ruimte ertussen, en rustiger lijnen op de achtergrond.
-- Het lijkt nu meer op een strip dan op waterverf: meer papier, verloop en donkere waterranden zichtbaar.
-- Rustige pagina's (7, 9, 13, 16) krijgen minder en dunnere lijnen.
-- Inktlijnen kosten veel bestandsgrootte: zuinige lijnhulpfuncties maken voordat de pagina's beginnen.
+- Stevige, donkere, vloeiende inktlijnen met wisselende dikte.
+- Heldere, gladde, doorschijnende kleurvlakken in lagen. Geen papierkorrel, wolkige vlekken of vervaagde kleuren.
+- Mollige, compacte figuren met grote koppen, dicht op elkaar en groot in beeld; ze mogen elkaar overlappen.
+- Een echte ruimte met balken, planken en een lichtbundel.
+- Veel vaart en gekke gezichten.
+- Stille pagina's (7, 9, 13, 16) houden dezelfde stijl, met minder bewegingslijntjes.
 
 ### Kleur en licht: één dag
 
@@ -213,5 +213,7 @@ Keuzes:
 - 2026-12-23: Boogaloo + Mali, boekkleuren "Avontuur", subtiele beweging.
 
 - 2026-12-23: tekst links, plaat rechts, omdat de langste teksten niet op de plaat passen. Niet gekozen: tekst inkorten, of gemengd.
+
+- 2026-12-23: eerste proefplaat (meer waterverf en papier, figuren los van elkaar) afgewezen; de schets is de maatstaf.
 
 Volgende stap: stijlgids en proefplaat goedkeuren, dan de personages.
