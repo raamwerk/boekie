@@ -69,6 +69,13 @@ export const C = {
   badgerStripe: '#51428a', badgerStripeShade: '#3d2f78',
   foam: '#fff8ea', foamShade: '#e2d2f6',
 
+  // page 5 (tangerine): wolf A steel blue, wolf B pale silver-lilac, both with a cream mask, bib and tail tip; the
+  // felt uses the hedge greens, the kerb and the putter grips pink, the flag jam red, the little windmill lemon
+  p5Confetti: '#7debdf', p5Confetti2: '#fff0a0',
+  wolfA: '#5a80b4', wolfAShade: '#47599c', wolfALight: '#8fb4e0', wolfAMark: '#456296',
+  wolfB: '#d3cdf0', wolfBShade: '#a99ddb', wolfBLight: '#f4f0ff', wolfBMark: '#b3a8de',
+  wolfMask: '#fff3df', wolfMaskShade: '#e6d2e6', wolfEar: '#ffa3b8',
+
   // the two pairs of trousers the sharks sew (page 3) and then wear (page 6), one pair per shark: the periwinkle
   // shark's are tomato red with cream dots (sewn with sunny yellow thread), the lilac shark's are sunny yellow with
   // cobalt stripes (sewn with jam red thread). Both stand out on bubblegum (p3) and lime (p6), on aqua and on the sharks.
