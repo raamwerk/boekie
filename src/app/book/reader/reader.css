@@ -54,9 +54,11 @@
   backface-visibility: hidden;
   container-type: inline-size;
   background: #fffaf0;
+  border-radius: var(--book-corners-right);
 }
 
 .back {
+  border-radius: var(--book-corners-left);
   transform: rotateY(180deg);
 }
 
@@ -70,7 +72,7 @@
   backface-visibility: hidden;
 }
 
-/* The cover art has rounded corners of its own. */
+/* The cover art rounds its own corners; paper behind it would show as a fringe. */
 .front:not(.inner) {
   background: transparent;
 }
@@ -88,6 +90,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  border-radius: var(--book-corners-right);
   box-shadow: 0 0 calc(var(--page-w) * 0.04) rgb(0 0 0 / 0.25);
   opacity: min(calc(var(--lift) * 3), 1);
 }
@@ -136,6 +139,7 @@
 }
 
 .back-cover {
+  border-radius: inherit;
   display: grid;
   place-items: end center;
   padding-bottom: 8cqw;

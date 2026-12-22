@@ -27,6 +27,15 @@
   --color-wood-dark: #8a5129;
 }
 
+/* The shape of a book, shared by covers and pages: slightly rounded outer
+   corners, square at the spine. Percentages scale with the book (3% of the
+   width; the 3:4 canvas makes that 2.25% of the height), so the corners look the
+   same on the shelf and in the reader. */
+:root {
+  --book-corners-right: 0 3% 3% 0 / 0 2.25% 2.25% 0;
+  --book-corners-left: 3% 0 0 3% / 2.25% 0 0 2.25%;
+}
+
 html,
 body {
   height: 100%;

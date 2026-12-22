@@ -248,6 +248,12 @@ export class Reader {
     return this.isBackVisible(leaf) || this.isActive(leaf) || this.isActive(leaf + 1);
   }
 
+  /** The base would show as a fringe around the pages on top of it. */
+  protected isBaseShown(): boolean {
+    const count = this.leaves().length;
+    return this.turned() === count || this.isActive(count - 1);
+  }
+
   /** Whether a leaf is being turned or dragged. */
   private isActive(leaf: number): boolean {
     return this.moving().includes(leaf) || this.drag()?.leaf === leaf;

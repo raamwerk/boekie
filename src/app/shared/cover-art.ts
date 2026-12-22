@@ -18,7 +18,7 @@ import { Book } from '../core/book';
       aspect-ratio: 3 / 4;
       overflow: hidden;
       container-type: inline-size;
-      border-radius: 1.2cqw 3cqw 3cqw 1.2cqw;
+      border-radius: var(--book-corners-right);
     }
 
     /* Spine crease and a soft sheen across the cover. */

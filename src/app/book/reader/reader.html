@@ -6,7 +6,11 @@
   [style.translate]="shift() + ' 0'"
 >
   @if (base(); as face) {
-    <div class="face base" [attr.aria-hidden]="turned() !== leaves().length">
+    <div
+      class="face base"
+      [class.concealed]="!isBaseShown()"
+      [attr.aria-hidden]="turned() !== leaves().length"
+    >
       <ng-container *ngTemplateOutlet="faceContent; context: { $implicit: face }" />
     </div>
   }
