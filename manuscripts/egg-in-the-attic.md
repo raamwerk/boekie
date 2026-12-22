@@ -133,6 +133,17 @@ Paginaplan:
 
 In opbouw; nog niet af.
 
+### Stijl: inkt en waterverf
+
+Gekozen uit drie schetsen (`sketch-style-b`); geldt voor de hele serie. Losse, levendige inktlijnen met wisselende dikte, en doorschijnende kleur die niet precies binnen de lijnen blijft. Sterk in gekke gezichten en beweging.
+
+Verbeteren ten opzichte van de schets:
+
+- Figuren lopen in elkaar over: meer ruimte ertussen, en rustiger lijnen op de achtergrond.
+- Het lijkt nu meer op een strip dan op waterverf: meer papier, verloop en donkere waterranden zichtbaar.
+- Rustige pagina's (7, 9, 13, 16) krijgen minder en dunnere lijnen.
+- Inktlijnen kosten veel bestandsgrootte: zuinige lijnhulpfuncties maken voordat de pagina's beginnen.
+
 ### Kleur en licht: één dag
 
 Het verhaal speelt op één dag. Elk dagdeel heeft een eigen palet, en het wisselt bij het omslaan van een bladzijde.
@@ -178,4 +189,6 @@ Keuzes:
 
 - 2026-12-22: alle drie de paletten, als dagdelen van één dag (idee van de schrijver).
 
-Volgende stap: drie stijlschetsen (de stijl geldt voor de hele serie), daarna de personages.
+- 2026-12-22: stijl B, inkt en waterverf. Niet gekozen: zachte verf (A), zeefdruk (C).
+
+Volgende stap: lettertypes, boekkleuren en beweging; dan de stijlgids en de personages.

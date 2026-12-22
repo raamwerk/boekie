@@ -71,3 +71,4 @@ Nooit laten merken in tekst of beeld, tenzij een beschrijving er bewust om vraag
 - 2026-12-22: gekozen voor een seriemap met gedeelde personages, vaste plekken en één tekenstijl (`src/app/series/bear-brothers/`).
 - 2026-12-22: verdeling denker (Tim), doener (Benny), dromer (Pom). Van oud naar jong: Tim, Benny, Pom.
 - 2026-12-22: alleen boek 1 wordt nu uitgewerkt.
+- 2026-12-22: tekenstijl van de serie: inkt en waterverf.
