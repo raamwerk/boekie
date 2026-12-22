@@ -36,11 +36,12 @@ Books are made together: the story (text, page breaks and illustration descripti
 
 ## CI/CD
 
-One workflow, `.github/workflows/azure-static-web-apps.yml`, handles both pull requests and production:
+Two workflows in `.github/workflows/` handle pull requests and production. `build-and-deploy.yml` builds and deploys, `close-staging.yml` cleans up:
 
 - A push to `main` builds and deploys to production.
 - A pull request against `main` (opened, updated or reopened) builds and deploys a temporary preview. Azure posts the preview URL as a comment on the PR.
 - When a pull request is closed (merged or abandoned), the preview environment is deleted.
+- Changes that only touch docs (`**/*.md`, `.claude/**` and `manuscripts/**`) run neither workflow. For a pull request this looks at all its changes, not just the last push.
 
 The build job runs these steps in order, and a failure stops the job so nothing is deployed:
 
@@ -55,7 +56,7 @@ The build job runs these steps in order, and a failure stops the job so nothing 
 Things to know:
 
 - Tests and checks run as part of the deploy job. There is no separate CI job.
-- Nothing forces the checks to pass before merging. For that, enable branch protection on GitHub and require the `build_and_deploy` check.
+- Nothing forces the checks to pass before merging. For that, enable branch protection on GitHub and require the `build_and_deploy` check. Pull requests that only touch docs don't run that check, so they would then wait for it forever: first replace the `paths-ignore` filters with a condition on the deploy step.
 - Pull requests from forks don't get the deployment secret, so their deploy step fails.
 
 ## Deployment
