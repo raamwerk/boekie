@@ -52,11 +52,11 @@
 // Run: node src/app/books/it-was-a-wonder/art/generators/page-04.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Krabbel, blob, smooth, tube, roundedPoly, LINE, compact, r1 } from './krabbel.mjs';
+import { Scribble, blob, smooth, tube, roundedPoly, LINE, compact, r1 } from './scribble.mjs';
 import { bearPose } from './bears.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-04.svg', import.meta.url);
-const k = new Krabbel('p4', { seed: 41 });
+const k = new Scribble('p4', { seed: 41 });
 const FLOOR_Y = 662;
 const BEAR_S = 0.75;
 const BEAR_G = 668; // the bears' ground (tub bottom) in the page
@@ -67,7 +67,7 @@ const BADGER_Y = 748; // the badgers' ground
 const S = 0.52; // badger scale: head 0.6 of the bears' head
 const deg = (a) => (a * Math.PI) / 180;
 
-// A form with a drifting line, for small things: the line wobbles less than Krabbel.part's fixed wobble.
+// A form with a drifting line, for small things: the line wobbles less than Scribble.part's fixed wobble.
 function part(kk, id, pts, fill, { sw = 5.5, off = 4, wob = 2, gap = 'over', ...rest } = {}) {
   const g = kk.part(id, pts, fill, { ...rest, sw, off, gap, line: false });
   const a = kk.rnd() * Math.PI * 2;
@@ -157,9 +157,9 @@ function elbowFor(a, b, l1, l2, pick) {
 
 function badger(o) {
   const { name, bx, by, f, seed, expression } = o;
-  const kb = new Krabbel(name, { seed });
-  const kf = new Krabbel(`${name}f`, { seed: seed + 500 });
-  const kj = new Krabbel(`${name}j`, { seed: seed + 900 });
+  const kb = new Scribble(name, { seed });
+  const kf = new Scribble(`${name}f`, { seed: seed + 500 });
+  const kj = new Scribble(`${name}j`, { seed: seed + 900 });
   const G = (lx, ly) => [bx + f * lx * S, by + ly * S];
   const Gp = (pts) => pts.map(([a, b]) => G(a, b));
   const B = (kk, cx, cy, rx, ry, opt) => Gp(blob(kk.rnd, cx, cy, rx, ry, opt));
@@ -428,7 +428,7 @@ subj.push(`<g id="foam">${ink(fm)}</g>`);
 
 // ---- badger A (left): sponge on the brown bear's belly
 const bA = badger({ name: 'ba', bx: 70, by: BADGER_Y, f: 1, seed: 601, expression: 'happy' });
-const kt = new Krabbel('p4t', { seed: 77 }); // tools
+const kt = new Scribble('p4t', { seed: 77 }); // tools
 let beltA = '';
 {
   // LEFT arm (far), derived from the skeleton (see the numbers in the comment at the top; the asserts below stop the

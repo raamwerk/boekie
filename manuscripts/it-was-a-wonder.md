@@ -89,7 +89,7 @@ Draft, decided so far (2026-12-19):
 - **Feel:** bold and loud, big simple shapes, readable in one glance by a 2-4 year old; silly. Deliberately unlike the shelf (flat cut-paper, wax crayon, watercolour).
 - **Colour:** candy colours; every page its own bright background colour (separate scenes). Bears and sharks keep the same colours on every page.
 - **Movement:** lively: the action of each page (spreading, trimming, sewing, washing, minigolf, netting) moves back and forth.
-- **Style chosen: C "Krabbel"** (sketch-style-c): big flat candy-colour blocks under a fat, wobbly dark-aubergine marker line that drifts off the colour blocks. Human wants more detail than the sketch in the final art.
+- **Style chosen: C "Scribble"** (shown to the human as "Krabbel"; sketch-style-c): big flat candy-colour blocks under a fat, wobbly dark-aubergine marker line that drifts off the colour blocks. Human wants more detail than the sketch in the final art.
 - **Human feedback on the sketch:** bears need hind legs (the whole animal visible, not floating bodies); eyes and mouth more worked out (more expressive); the bread slices must lie flat on the table (a 3-year-old read them as the bears spreading on their own bellies).
 - **Light:** bright, even, cheerful daylight with no deep shadows (agent's choice, to be confirmed).
 - **Approved 2026-12-19:** style guide and sample (art/style-guide.md); title font Chewy; app colours aubergine backdrop, endpaper #ff4f9a, back cover #25d3c4. Bears: brown bear and honey bear, same size.

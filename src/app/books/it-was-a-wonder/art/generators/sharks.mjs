@@ -12,7 +12,7 @@
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { C } from './palette.mjs';
-import { Krabbel, blob, tube, roundedPoly, r1, LINE, compact, unwrap } from './krabbel.mjs';
+import { Scribble, blob, tube, roundedPoly, r1, LINE, compact, unwrap } from './scribble.mjs';
 
 const OUT = process.argv[2] ?? new URL('../characters/sharks.svg', import.meta.url);
 
@@ -68,15 +68,15 @@ const rot = (pts, [cx, cy], deg) => {
 };
 
 /**
- * A drawing context: Krabbels for the body, the face and the open flipper lines, with their own seeds (so the body
+ * A drawing context: Scribbles for the body, the face and the open flipper lines, with their own seeds (so the body
  * does not change when the expression changes), and a point mapping (origin, scale, facing) applied before shading.
  */
 function context(prefix, shark, seed, { x = 0, y = 0, s = 1, facing = 'right' } = {}) {
   const col = SHARKS[shark];
   // the same seeds for both sharks: the same construction, the same shading defs (shared when both are on a page)
-  const k = new Krabbel(prefix, { seed: 3000 + seed });
-  const kf = new Krabbel(`${prefix}f`, { seed: 3500 + seed });
-  const kj = new Krabbel(`${prefix}j`, { seed: 3900 + seed });
+  const k = new Scribble(prefix, { seed: 3000 + seed });
+  const kf = new Scribble(`${prefix}f`, { seed: 3500 + seed });
+  const kj = new Scribble(`${prefix}j`, { seed: 3900 + seed });
   const f = facing === 'left' ? -1 : 1;
   const G = (lx, ly) => [x + f * lx * s, y + ly * s];
   const Gp = (pts) => pts.map(([a, b]) => G(a, b));
@@ -487,7 +487,7 @@ const POSES = {
  *   shark: 'peri' | 'lilac'; expression: one of SHARK_EXPRESSIONS (default: the pose's own);
  *   facing: 'right' (default) | 'left', mirrored before shading;
  *   shadow: contact-shadow colour (the page's contact colour), or none;
- *   k: the page's Krabbel: the defs go into k.defs (otherwise the group carries its own <defs>);
+ *   k: the page's Scribble: the defs go into k.defs (otherwise the group carries its own <defs>);
  *   sit only: trousers: false for a bare shark (default true: lemon trousers on);
  *   sit only: sew { work, thread, armClass } for the sewing table, and layers: true to get { defs, body, hold, sew }
  *   strings to put the table and the work between them.
@@ -545,7 +545,7 @@ export function sharkHead(expression, opts = {}) {
 function buildSheet() {
   const W = 2040;
   const H = 2100;
-  const k = new Krabbel('sheet', { seed: 9 });
+  const k = new Scribble('sheet', { seed: 9 });
   const bg = [`<rect width="${W}" height="${H}" fill="${C.cream}"/>`];
   const subj = [];
   const shadow = C.p3Contact;

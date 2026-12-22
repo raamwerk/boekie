@@ -4,11 +4,11 @@
 // Run: node src/app/books/it-was-a-wonder/art/generators/page-01.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Krabbel, blob, smooth, tube, roundedPoly } from './krabbel.mjs';
+import { Scribble, blob, smooth, tube, roundedPoly } from './scribble.mjs';
 import { bearPose } from './bears.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-01.svg', import.meta.url);
-const k = new Krabbel('ss', { seed: 11 });
+const k = new Scribble('ss', { seed: 11 });
 const FLOOR_Y = 660;
 
 // ---------------------------------------------------------------- background

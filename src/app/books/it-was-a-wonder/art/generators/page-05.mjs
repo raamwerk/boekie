@@ -31,10 +31,10 @@
 // Run: node src/app/books/it-was-a-wonder/art/generators/page-05.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Krabbel, blob, smooth, tube, roundedPoly, LINE, compact, r1 } from './krabbel.mjs';
+import { Scribble, blob, smooth, tube, roundedPoly, LINE, compact, r1 } from './scribble.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-05.svg', import.meta.url);
-const k = new Krabbel('p5', { seed: 57 });
+const k = new Scribble('p5', { seed: 57 });
 const FLOOR_Y = 652;
 const GROUND = 706; // the wolves' feet
 const LINE_Y = 744; // the centres of the balls
@@ -59,7 +59,7 @@ function rod(a, b, w0, w1 = w0) {
   const ts = [0, 6 / l, 20 / l, 0.5, 1 - 20 / l, 1 - 6 / l, 1];
   return tube(ts.map((t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]), ts.map((t) => w0 + (w1 - w0) * t));
 }
-/** A form with a drifting line that wobbles less than Krabbel.part's fixed wobble (small parts and fur points). */
+/** A form with a drifting line that wobbles less than Scribble.part's fixed wobble (small parts and fur points). */
 function part(kk, id, pts, fill, { sw = 6, off = 4, wob = 1.6, gap = 'over', ...rest } = {}) {
   const g = kk.part(id, pts, fill, { ...rest, sw, off, gap, line: false });
   const a = kk.rnd() * Math.PI * 2;
@@ -187,9 +187,9 @@ const HEAD = furry([
 
 function wolf(o) {
   const { name, bx, by, f, seed, coat, mood, ballX, t0 } = o;
-  const kb = new Krabbel(name, { seed });
-  const kf = new Krabbel(`${name}f`, { seed: seed + 500 });
-  const kj = new Krabbel(`${name}j`, { seed: seed + 900 });
+  const kb = new Scribble(name, { seed });
+  const kf = new Scribble(`${name}f`, { seed: seed + 500 });
+  const kj = new Scribble(`${name}j`, { seed: seed + 900 });
   const G = ([x, y]) => [bx + f * x, by + y];
   const Gp = (pts) => pts.map(G);
   const clipped = (svg, inner) => svg.replace('</g>', `</g><g clip-path="url(#${kb.prefix}-s${kb.n}-c)">${inner}</g>`);
@@ -314,7 +314,7 @@ function wolf(o) {
   const E1 = H([18, -340]);
   const E2 = H([58, -342]);
   const brow = (pts) => kf.stroke(Hp(pts), { sw: 5.5, wob: 0.3 });
-  // a half-dropped lid that stays inside the eye (Krabbel.eye's own lid is a block that would stick out of the narrow head)
+  // a half-dropped lid that stays inside the eye (Scribble.eye's own lid is a block that would stick out of the narrow head)
   const lid = ([x, y], rx, ry) => {
     const arc = [214, 232, 252, 270, 288, 308, 326].map((a) => [x + Math.cos(deg(a)) * rx * 0.96, y + Math.sin(deg(a)) * ry * 0.96]);
     return kf.flat([...arc, [x, y - ry * 0.48]], coat.base) + kf.stroke([arc[0], [x, y - ry * 0.46], arc.at(-1)], { sw: 3.5, wob: 0.2 });

@@ -1,15 +1,15 @@
 // Builds cover.svg: "Het was een wonder!" Only the heads of the two bears, side by side, giggling and clean (no jam
 // or chocolate stains), on the turquoise of page 1 and the back cover, among abstract candy shapes in the
-// Krabbel style (blobs, zigzags, waves, dots, confetti). The title is HTML (Chewy) in the top third, so that zone
+// Scribble style (blobs, zigzags, waves, dots, confetti). The title is HTML (Chewy) in the top third, so that zone
 // holds only the page colour and one big light shape.
 // Run: node src/app/books/it-was-a-wonder/art/generators/cover.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Krabbel, blob, smooth, r1 } from './krabbel.mjs';
+import { Scribble, blob, smooth, r1 } from './scribble.mjs';
 import { bearHead } from './bears.mjs';
 
 const OUT = process.argv[2] ?? new URL('../cover.svg', import.meta.url);
-const k = new Krabbel('cv', { seed: 23 });
+const k = new Scribble('cv', { seed: 23 });
 
 // ---------------------------------------------------------------- helpers for the abstract shapes
 /** A sharp zigzag stroke from (x, y) along angle a: n teeth of amplitude amp over length len. */

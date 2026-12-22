@@ -2,7 +2,7 @@
 
 **Status:** approved by the human (style, sample, title font Chewy, app colours).
 
-Style sample: `characters/style-sample.svg` (generator `generators/style-sample.mjs`), page 1: two bears side by side behind a table, facing the reader, spreading sandwiches. Shared drawing helpers: `generators/krabbel.mjs`. Palette: `generators/palette.mjs`. Generators use the palette's names, never loose hex values.
+Style sample: `characters/style-sample.svg` (generator `generators/style-sample.mjs`), page 1: two bears side by side behind a table, facing the reader, spreading sandwiches. Shared drawing helpers: `generators/scribble.mjs`. Palette: `generators/palette.mjs`. Generators use the palette's names, never loose hex values.
 
 ## Intent
 A loud, silly sing-along book for 2–4-year-olds with no printed words: every page has to explain its song line in one glance. Each page is a separate scene on its own bright candy colour, with big flat shapes and a fat, wobbly marker line that drifts off the colour, as if a child scribbled the line over neatly cut paper. Underneath the scribble the drawing is careful: whole animals with legs, clear faces, tools and objects shown from the angle that explains what is going on.
@@ -58,7 +58,7 @@ Page 1 also uses confetti in `#ff8ac0` and lemon. Each later page gets one or tw
 - **Exceptions:** none. Wet scenes (the tub on page 4) keep the same light.
 
 ## Shading model
-**Flat with one cel shadow**, made by `Krabbel.part(id, points, fill, { shade })`:
+**Flat with one cel shadow**, made by `Scribble.part(id, points, fill, { shade })`:
 1. **Block:** the form's base colour, flat, slightly shrunk (0.95) and shifted away from the outline.
 2. **Cel shadow:** one crescent on the lower right inside the block: the block is filled with the shade, and a copy of the block in the base colour is laid over it shifted up and left (`depth`: about 13 % of the form's smaller size, 4–22 units), clipped to the block. So the crescent always follows the form.
 3. **Highlight flicks:** big forms (heads, bodies, jars) get one or two short curved strokes in the light colour on the upper left (`light` option). Small parts get none.

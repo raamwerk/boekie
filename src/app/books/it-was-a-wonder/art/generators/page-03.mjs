@@ -7,11 +7,11 @@
 // Run: node src/app/books/it-was-a-wonder/art/generators/page-03.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Krabbel, blob, smooth, tube, roundedPoly, scalePts, r1 } from './krabbel.mjs';
+import { Scribble, blob, smooth, tube, roundedPoly, scalePts, r1 } from './scribble.mjs';
 import { sharkPose } from './sharks.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-03.svg', import.meta.url);
-const k = new Krabbel('p3', { seed: 33 });
+const k = new Scribble('p3', { seed: 33 });
 const FLOOR_Y = 660;
 const S = 0.7; // both sharks at the same scale (manifest: 0.7..1.2)
 const SEAT_Y = 525; // seat tops

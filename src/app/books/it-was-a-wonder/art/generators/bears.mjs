@@ -10,7 +10,7 @@
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { C } from './palette.mjs';
-import { Krabbel, blob, tube, roundedPoly, LINE, compact, unwrap } from './krabbel.mjs';
+import { Scribble, blob, tube, roundedPoly, LINE, compact, unwrap } from './scribble.mjs';
 
 export { compact };
 
@@ -33,16 +33,16 @@ const BODY = [[-55, -235], [0, -246], [55, -235], [84, -178], [104, -95], [99, -
 const HEAD = [[0, -386], [48, -380], [84, -352], [98, -306], [95, -276], [106, -262], [90, -254], [98, -238], [70, -220], [30, -210], [-30, -210], [-70, -220], [-98, -238], [-90, -254], [-106, -262], [-95, -276], [-98, -306], [-84, -352], [-48, -380]];
 
 /**
- * A drawing context: three Krabbels (body, face, spread) with their own seeds, so the body does not change when
+ * A drawing context: three Scribbles (body, face, spread) with their own seeds, so the body does not change when
  * the expression or the stickiness changes, and a point mapping (origin, scale, facing) applied before shading.
  */
 function context(prefix, bear, seed, { x = 0, y = 0, s = 1, facing = 'right' } = {}) {
   const col = BEARS[bear];
   // the same seeds for both bears: the same construction, the same shading defs (shared when both are on a page)
-  const k = new Krabbel(prefix, { seed: 1000 + seed });
-  const kf = new Krabbel(`${prefix}f`, { seed: 1500 + seed });
-  const kx = new Krabbel(`${prefix}x`, { seed: 1900 + seed });
-  const kj = new Krabbel(`${prefix}j`, { seed: 2300 + seed }); // the open arm lines
+  const k = new Scribble(prefix, { seed: 1000 + seed });
+  const kf = new Scribble(`${prefix}f`, { seed: 1500 + seed });
+  const kx = new Scribble(`${prefix}x`, { seed: 1900 + seed });
+  const kj = new Scribble(`${prefix}j`, { seed: 2300 + seed }); // the open arm lines
   const f = facing === 'left' ? -1 : 1;
   const G = (lx, ly) => [x + f * lx * s, y + ly * s];
   const Gp = (pts) => pts.map(([a, b]) => G(a, b));
@@ -393,7 +393,7 @@ const POSES = {
  *   facing: 'right' (default) | 'left', mirrored before shading; turn: -1..1, face turned a little (front poses);
  *   sticky: jam and chocolate blobs on muzzle, belly, paws and fur (page 4);
  *   shadow: contact-shadow colour (the page's contact colour), or none;
- *   k: the page's Krabbel: the defs go into k.defs (otherwise the group carries its own <defs>);
+ *   k: the page's Scribble: the defs go into k.defs (otherwise the group carries its own <defs>);
  *   sit only: spread { side, tip, angle, hold, colour } (local points, as in the style sample) and
  *   layers: true to get { legs, body, hold, knifeArm } strings to put the table between them;
  *   kickSide / kickClass: wrap one dangling leg in a class for the kick animation.
@@ -446,7 +446,7 @@ export function bearHead(expression, opts = {}) {
 function buildSheet() {
   const W = 1400;
   const H = 1960;
-  const k = new Krabbel('sh', { seed: 5 });
+  const k = new Scribble('sh', { seed: 5 });
   const bg = [`<rect width="${W}" height="${H}" fill="${C.cream}"/>`];
   const subj = [];
   const shadow = C.muzzleShade;

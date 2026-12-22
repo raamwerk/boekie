@@ -1,14 +1,14 @@
 // Builds characters/style-sample.svg: page 1 ("Ik zag twee beren broodjes smeren"). The reader sits across a pink
 // table from two bears of the same size, side by side on two stools, each spreading a slice of bread that lies
-// flat on the table (brown bear: jam, honey bear: chocolate). Proves the Krabbel style: candy blocks, flat cel
+// flat on the table (brown bear: jam, honey bear: chocolate). Proves the Scribble style: candy blocks, flat cel
 // shadows, marker highlights, the drifting ink line, the faces, and the back-and-forth spreading animation.
 // Run: node src/app/books/it-was-a-wonder/art/generators/style-sample.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Krabbel, blob, smooth, tube, roundedPoly } from './krabbel.mjs';
+import { Scribble, blob, smooth, tube, roundedPoly } from './scribble.mjs';
 
 const OUT = process.argv[2] ?? new URL('../characters/style-sample.svg', import.meta.url);
-const k = new Krabbel('ss', { seed: 11 });
+const k = new Scribble('ss', { seed: 11 });
 const FLOOR_Y = 660;
 
 // ---------------------------------------------------------------- background

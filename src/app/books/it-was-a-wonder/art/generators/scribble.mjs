@@ -1,9 +1,9 @@
-// "Krabbel" drawing helpers for "Het was een wonder!" (see ../style-guide.md): flat candy-colour blocks, one flat
+// "Scribble" drawing helpers for "Het was een wonder!" (see ../style-guide.md): flat candy-colour blocks, one flat
 // cel shadow per form on the lower right (light from the upper left), marker highlight flicks, and a fat wobbly
 // ink line that drifts off the block and does not quite close.
 //
-//   import { Krabbel, blob, smooth } from './krabbel.mjs';
-//   const k = new Krabbel('p1', { seed: 7 });
+//   import { Scribble, blob, smooth } from './scribble.mjs';
+//   const k = new Scribble('p1', { seed: 7 });
 //   k.part('bear-head', blob(k.rnd, 300, 300, 90, 80), C.bearA, { shade: C.bearAShade });
 //   ... `<defs>${k.defs.join('\n')}</defs>`   (one def per line)
 import { C } from './palette.mjs';
@@ -93,7 +93,7 @@ export function roundedPoly(corners, r = 8) {
 /** Scale points around a centre. */
 export const scalePts = (pts, cx, cy, s) => pts.map(([x, y]) => [cx + (x - cx) * s, cy + (y - cy) * s]);
 
-export class Krabbel {
+export class Scribble {
   constructor(prefix, { seed = 7, ink = C.ink } = {}) {
     this.prefix = prefix;
     this.ink = ink;

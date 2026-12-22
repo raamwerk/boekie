@@ -4,10 +4,10 @@
 // Run: node src/app/books/it-was-a-wonder/art/generators/page-02.mjs [out.svg]
 import { writeFileSync } from 'node:fs';
 import { C } from './palette.mjs';
-import { Krabbel, blob, smooth, tube, roundedPoly, LINE, compact } from './krabbel.mjs';
+import { Scribble, blob, smooth, tube, roundedPoly, LINE, compact } from './scribble.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-02.svg', import.meta.url);
-const k = new Krabbel('p2', { seed: 23 });
+const k = new Scribble('p2', { seed: 23 });
 const FLOOR_Y = 662;
 const deg = (a) => (a * Math.PI) / 180;
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -107,9 +107,9 @@ const HEAD = [[16, -490], [62, -482], [98, -454], [116, -424], [120, -386], [108
  */
 function cow(o) {
   const { name, x0, y0, s, f, coat, expression, late } = o;
-  const kb = new Krabbel(name, { seed: o.seed });
-  const kf = new Krabbel(`${name}f`, { seed: o.seed + 500 });
-  const kj = new Krabbel(`${name}j`, { seed: o.seed + 900 });
+  const kb = new Scribble(name, { seed: o.seed });
+  const kf = new Scribble(`${name}f`, { seed: o.seed + 500 });
+  const kj = new Scribble(`${name}j`, { seed: o.seed + 900 });
   const G = (lx, ly) => [x0 + f * lx * s, y0 + ly * s];
   const Gp = (pts) => pts.map(([a, b]) => G(a, b));
   const B = (kk, cx, cy, rx, ry, opt) => Gp(blob(kk.rnd, cx, cy, rx, ry, opt));
