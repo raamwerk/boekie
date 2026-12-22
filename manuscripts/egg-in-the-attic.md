@@ -131,6 +131,22 @@ Paginaplan:
 
 ## Art brief
 
+In opbouw; nog niet af.
+
+### Kleur en licht: één dag
+
+Het verhaal speelt op één dag. Elk dagdeel heeft een eigen palet, en het wisselt bij het omslaan van een bladzijde.
+
+| Dagdeel | Pagina's | Palet | Kleuren |
+| --- | --- | --- | --- |
+| Ochtend | 1–5: bos, heuvel, de trap op | Perzik en mint | `#ffe3d1` `#bfe6d3` `#74c3a2` `#3a8f83` `#a9d67c` `#e8505b` `#4a3350` |
+| Middag | 6–11: zolder, Jimmy komt uit | Rode cape | `#fbeccb` `#a9cfc4` `#4f9a94` `#1f5f68` `#e3b04b` `#d9402f` `#26323f` |
+| Avond | 12–16: bessen, trappenhuis, keuken | Avondgoud | `#f9b36a` `#8f6f9f` `#54568c` `#2b3364` `#6b6a9c` `#ef4a3a` `#1d1c3c` |
+
+- Personages houden hun eigen kleuren; alleen het licht erop verandert mee.
+- Fel rood is spaarzaam, zodat het puntje cape op pagina 6 te vinden is.
+- Pagina 16 is avond met warm lamplicht: gezellig, niet donker.
+
 ## Notes
 
 Het idee van de schrijver, staat vast:
@@ -160,4 +176,6 @@ Keuzes:
 
 - 2026-12-22: titel "Het ei op zolder". Niet gekozen: "Niks, oom Willem!", "Wat hoor ik daar?", "Tim, Benny en Pom en het grote ei".
 
-Volgende stap: de tekenstijl (voor de hele serie), daarna de personages.
+- 2026-12-22: alle drie de paletten, als dagdelen van één dag (idee van de schrijver).
+
+Volgende stap: drie stijlschetsen (de stijl geldt voor de hele serie), daarna de personages.
