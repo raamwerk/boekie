@@ -13,6 +13,8 @@
  *
  * Art lives in src/app/books/<slug>/art/ (cover.svg, page-NN.svg, characters/*.svg,
  * and text-NN.svg: the background of a text page that faces page-NN).
+ * Characters shared by a series of books live in src/app/series/<slug>/art/ (characters/*.svg);
+ * `render` and `check` take a series slug too.
  * Output goes to .art-proofs/<slug>/ (gitignored).
  */
 import { spawnSync } from 'node:child_process';
@@ -28,6 +30,7 @@ import { bake as bakeBooks } from './bake.ts';
 
 const ROOT = process.cwd();
 const BOOKS = path.join(ROOT, 'src', 'app', 'books');
+const SERIES = path.join(ROOT, 'src', 'app', 'series');
 const PROOFS = path.join(ROOT, '.art-proofs');
 const CANVAS_VIEWBOX = '0 0 600 800';
 const MAX_BYTES = 150 * 1024;
@@ -36,7 +39,7 @@ const MAX_CROP_RENDER = 3000;
 const REQUIRED_LAYERS = ['background', 'subject'];
 const HIDDEN_IN_SILHOUETTE = ['background', 'midground', 'foreground', 'texture'];
 
-/** An art file of a book: `cover`, `page-NN`, `text-NN` or `characters/<name>`, and its path. */
+/** An art file of a book or series: `cover`, `page-NN`, `text-NN` or `characters/<name>`, and its path. */
 interface ArtFile {
   name: string;
   path: string;
@@ -77,7 +80,7 @@ async function render([slug, ...rest]: string[]): Promise<void> {
   if (crop && !/^-?[\d.]+(,-?[\d.]+){3}$/.test(crop)) {
     fail('--crop expects x,y,width,height in canvas units.');
   }
-  const files = await artFiles(requireSlug(slug));
+  const files = await artFiles(requireArtSlug(slug));
   const selected = names.length ? files.filter((f) => names.includes(f.name)) : files;
   if (!selected.length) fail(`No art matching ${names.join(', ') || '*'} in ${slug}.`);
 
@@ -191,11 +194,12 @@ async function sheet([slug]: string[]): Promise<void> {
 // ─── check ───────────────────────────────────────────────────────────────────
 
 async function check(slugs: string[]): Promise<void> {
-  const books = slugs.length ? slugs.map(requireSlug) : await bookSlugs();
+  const selected = slugs.length ? slugs.map(requireArtSlug) : [...(await bookSlugs()), ...(await seriesSlugs())];
   const problems: string[] = [];
   let checked = 0;
 
-  for (const slug of books) {
+  for (const slug of selected) {
+    if (isBook(slug) && isSeries(slug)) problems.push(`${slug}: a book and a series share this slug`);
     const files = await artFiles(slug);
     for (const file of files) {
       checked++;
@@ -203,7 +207,14 @@ async function check(slugs: string[]): Promise<void> {
       for (const problem of await checkArtFile(file)) problems.push(`${where}: ${problem}`);
     }
 
-    for (const problem of await checkWiring(slug, files)) problems.push(`${slug}: ${problem}`);
+    if (isBook(slug)) {
+      for (const problem of await checkWiring(slug, files)) problems.push(`${slug}: ${problem}`);
+    } else {
+      // A series has no pages: its cover and page art belongs to its books.
+      for (const file of files) {
+        if (!file.name.includes('/')) problems.push(`${slug}/art/${file.name}.svg: belongs in a book, not in a series`);
+      }
+    }
   }
 
   if (problems.length) {
@@ -537,9 +548,9 @@ function hasLayer(svg: string, layer: string): boolean {
   return new RegExp(`<g\\b[^>]*\\bid="${layer}"`).test(svg);
 }
 
-/** cover, text-NN, page-NN and characters/<name> files of a book, in reading order. */
+/** cover, text-NN, page-NN and characters/<name> files of a book or series, in reading order. */
 async function artFiles(slug: string): Promise<ArtFile[]> {
-  const dir = path.join(BOOKS, slug, 'art');
+  const dir = path.join(isBook(slug) ? BOOKS : SERIES, slug, 'art');
   const top = (await readdirSafe(dir))
     .filter((f) => /^(cover|(page|text)-\d+)\.svg$/.test(f))
     .sort((a, b) => readingOrder(a) - readingOrder(b));
@@ -553,8 +564,25 @@ async function artFiles(slug: string): Promise<ArtFile[]> {
   }));
 }
 
-async function bookSlugs(): Promise<string[]> {
-  const entries = await readdir(BOOKS, { withFileTypes: true });
+function bookSlugs(): Promise<string[]> {
+  return folders(BOOKS);
+}
+
+function seriesSlugs(): Promise<string[]> {
+  return folders(SERIES);
+}
+
+function isBook(slug: string): boolean {
+  return existsSync(path.join(BOOKS, slug));
+}
+
+function isSeries(slug: string): boolean {
+  return existsSync(path.join(SERIES, slug));
+}
+
+async function folders(dir: string): Promise<string[]> {
+  if (!existsSync(dir)) return [];
+  const entries = await readdir(dir, { withFileTypes: true });
   return entries
     .filter((e) => e.isDirectory())
     .map((e) => e.name)
@@ -562,7 +590,13 @@ async function bookSlugs(): Promise<string[]> {
 }
 
 function requireSlug(slug: string | undefined): string {
-  if (!slug || !existsSync(path.join(BOOKS, slug))) fail(`Unknown book "${slug ?? ''}".`);
+  if (!slug || !isBook(slug)) fail(`Unknown book "${slug ?? ''}".`);
+  return slug;
+}
+
+/** For commands that also work on the shared art of a series. */
+function requireArtSlug(slug: string | undefined): string {
+  if (!slug || !(isBook(slug) || isSeries(slug))) fail(`Unknown book or series "${slug ?? ''}".`);
   return slug;
 }
 

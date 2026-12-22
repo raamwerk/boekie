@@ -18,6 +18,13 @@ The most common failure is drawing blind: writing coordinates in one pass, never
 
 - **Build bodies, don't assemble them.** Characters are rigs (joints, a near and a far side, hands in a wrist frame, one facing flip per pose; main and side characters alike, one-page characters too), and every page starts with a written pose spec: facing, feet and, per visible hand, which hand, shape, view, thumb side on the page, what it holds and the elbow direction. Shape, view and side are three independent choices; one hand function takes all three. This prevents swapped or upside-down hands and bodies whose parts face different ways. See [references/anatomy-and-facing.md](references/anatomy-and-facing.md).
 
+## Books in a series
+
+If the manuscript names a **series**, its style guide, returning characters, manifest, `sheet-pose.mjs` and shared generators live in `src/app/series/<series>/art/`, laid out like a book's `art/`. Read "the style guide" and "the manifest" in this skill as the series' ones, plus the book's own if it has them.
+- Book generators import from the series (`../../../../series/<series>/art/generators/tim.mjs`); never copy a shared character or helper into a book.
+- Style sketches, the style sample and sheets of returning characters are drawn in the series folder; `pnpm art render` and `check` accept the series slug. Covers, pages and one-book characters stay in the book.
+- Shared art may grow (a new pose, expression, view or outfit), but what is approved keeps its look. After changing a shared generator, regenerate the art of every book in the series and check with `git diff` that nothing changed unintentionally.
+
 ## Tooling
 
 | Command | What it gives you |

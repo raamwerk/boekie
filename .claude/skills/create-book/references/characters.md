@@ -8,6 +8,8 @@ As everywhere, the human decides and you guide with questions and options (see *
 
 Every character gets a card under *Characters* in the manuscript (format in the template). It fills up in two stages: the story side while writing (step 3 of *Write together* in [writing.md](writing.md)), the look during art direction. The card is the source of truth: the illustrator's sketches and model sheet follow it, and a change to a character after approval goes through the card first.
 
+In a series, the cards of returning characters live in the series bible, and their sheets with the series; see [series.md](series.md).
+
 ## 1. Who they are (while writing)
 
 **Keep the cast small.** Ask who the story is about: one main character, a duo, or a small group, whichever the story needs (a pair of friends or a family can carry a book together). Beyond that, only the others the story needs. Every character on a page costs the child attention. Ask which characters really need to be there and what each one is for: a helper, an obstacle, a friend to talk to, someone who shows the contrast.
