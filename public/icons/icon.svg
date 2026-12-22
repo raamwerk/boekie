@@ -1,16 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#ffd166" />
-  <circle cx="400" cy="120" r="46" fill="#fff4d6" opacity="0.7" />
-  <g transform="translate(256 290)">
-    <path d="M-176 -96 C-120 -126 -48 -122 0 -84 C48 -122 120 -126 176 -96 V112 C120 84 48 84 0 118 C-48 84 -120 84 -176 112Z" fill="#3d2c1e" opacity="0.18" transform="translate(0 14)" />
-    <path d="M0 -84 C-48 -122 -120 -126 -176 -96 V112 C-120 84 -48 84 0 118Z" fill="#ffffff" />
-    <path d="M0 -84 C48 -122 120 -126 176 -96 V112 C120 84 48 84 0 118Z" fill="#fff8ec" />
-    <path d="M-140 -60 C-100 -76 -60 -74 -32 -56 M-140 -20 C-100 -36 -60 -34 -32 -16 M-140 20 C-100 4 -60 6 -32 24" stroke="#118ab2" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.55" />
-    <circle cx="90" cy="-10" r="44" fill="#f78c40" />
-    <circle cx="74" cy="-20" r="7" fill="#3d2c1e" />
-    <circle cx="106" cy="-20" r="7" fill="#3d2c1e" />
-    <path d="M72 4 q18 16 36 0" stroke="#3d2c1e" stroke-width="7" stroke-linecap="round" fill="none" />
-    <path d="M0 -84 V118" stroke="#e8d6b8" stroke-width="6" />
-    <path d="M110 -120 V-40 L128 -56 L146 -40 V-118" fill="#ef476f" />
+  <rect id="background" width="512" height="512" rx="112" fill="#ffd166" />
+  <g id="book" transform="rotate(-7 256 256)">
+    <rect id="shadow" x="116" y="92" width="304" height="360" rx="32" fill="#3d2c1e" opacity="0.17" />
+    <rect id="back-cover" x="104" y="72" width="304" height="364" rx="32" fill="#b92b50" />
+    <clipPath id="page-block"><path d="M142 350H396V422H142A33 33 0 0 1 142 356Z" /></clipPath>
+    <g id="pages" clip-path="url(#page-block)">
+      <rect x="104" y="350" width="292" height="24" fill="#f78c40" />
+      <rect x="104" y="373" width="292" height="13" fill="#ffc233" />
+      <rect x="104" y="385" width="292" height="13" fill="#06d6a0" />
+      <rect x="104" y="397" width="292" height="13" fill="#118ab2" />
+      <rect x="104" y="409" width="292" height="13" fill="#9b5de5" />
+    </g>
+    <path id="front-cover" d="M136 72H376Q408 72 408 104V330Q408 360 378 360H136Q104 360 104 392V104Q104 72 136 72Z" fill="#ef476f" />
+    <path id="spine" d="M136 72H152V360H136Q104 360 104 392V104Q104 72 136 72Z" fill="#b92b50" />
+    <path id="bookmark" d="M328 66H374V162L351 142L328 162Z" fill="#ffc233" />
+    <g id="face">
+      <circle cx="222" cy="220" r="20" fill="#3d2c1e" />
+      <circle cx="334" cy="220" r="20" fill="#3d2c1e" />
+      <circle cx="228" cy="213" r="7" fill="#ffffff" />
+      <circle cx="340" cy="213" r="7" fill="#ffffff" />
+      <path d="M242 254Q278 296 314 254" stroke="#3d2c1e" stroke-width="17" stroke-linecap="round" fill="none" />
+      <circle cx="194" cy="264" r="19" fill="#ffffff" opacity="0.3" />
+      <circle cx="362" cy="264" r="19" fill="#ffffff" opacity="0.3" />
+    </g>
   </g>
 </svg>
