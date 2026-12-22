@@ -488,12 +488,10 @@ function croppedPng(svg: string, region: string, width: number): Buffer {
   const cropHeight = Math.min(Math.round(h * scale), image.height - top);
   if (cropWidth <= 0 || cropHeight <= 0) fail('--crop lies outside the drawing.');
 
-  // Read once: every read of `pixels` copies the whole image, so reading it per row takes over 20 GB.
-  const { pixels } = image;
   const rows = Buffer.alloc((cropWidth * 4 + 1) * cropHeight);
   for (let row = 0; row < cropHeight; row++) {
     const from = ((top + row) * image.width + left) * 4;
-    pixels.copy(rows, row * (cropWidth * 4 + 1) + 1, from, from + cropWidth * 4);
+    image.pixels.copy(rows, row * (cropWidth * 4 + 1) + 1, from, from + cropWidth * 4);
   }
   return encodePng(cropWidth, cropHeight, rows);
 }
