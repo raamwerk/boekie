@@ -163,6 +163,10 @@ Het verhaal speelt op één dag. Elk dagdeel heeft een eigen palet, en het wisse
 - Titel en geluiden (*BONK!*, *ROAAAR!*): Boogaloo.
 - Tekst: Mali, gewicht 500 omdat 400 dun is. De meeroepzin vet (700).
 
+### Plaats van de tekst
+
+Elke pagina uit dit manuscript wordt een spread: links een tekstpagina, rechts de paginavullende plaat (`firstPage: 'left'`, `preferredOrientation: 'landscape'`, zoals `it-was-a-wonder`). De plaat hoeft geen ruimte voor tekst vrij te houden. De tekstpagina krijgt een rustige achtergrond in het palet van het dagdeel.
+
 ### Beweging
 
 Subtiel: knipperende ogen, een zwiepende staart, stofjes in het licht. Hooguit een of twee dingen per pagina.
@@ -208,4 +212,6 @@ Keuzes:
 
 - 2026-12-23: Boogaloo + Mali, boekkleuren "Avontuur", subtiele beweging.
 
-Volgende stap: stijlgids en proefplaat goedkeuren, plaats van de tekst kiezen, dan de personages.
+- 2026-12-23: tekst links, plaat rechts, omdat de langste teksten niet op de plaat passen. Niet gekozen: tekst inkorten, of gemengd.
+
+Volgende stap: stijlgids en proefplaat goedkeuren, dan de personages.
