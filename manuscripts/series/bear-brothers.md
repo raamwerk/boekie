@@ -64,6 +64,7 @@ De seriebijbel: wat voor alle boeken geldt. Het verhaal van één boek staat in 
 Nooit laten merken in tekst of beeld, tenzij een beschrijving er bewust om vraagt.
 
 - **Oom Willem is Superbeer.** De beertjes ontdekken dit in een later boek. Tot dan zijn het voor de lezer twee personages. Ze worden getekend als één lichaam met twee outfits.
+  - Hint in boek 1, pagina 6: op zolder steekt een puntje rode cape uit een oude kist. De cape van Superbeer is dus rood.
 
 ## Notes
 

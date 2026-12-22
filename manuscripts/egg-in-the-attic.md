@@ -67,7 +67,7 @@ Paginaplan (akkoord op 2026-12-22). Tekst en beeldbeschrijvingen volgen.
 
 **Text (concept):** Op zolder kreeg het ei een warme deken. *Tik. Tik. Tik.* "Wat hoor ik daar?" riep oom Willem van beneden. "Niks, oom Willem!" riepen de beertjes. "Dat is Benny maar," riep Tim. "Hij klappertandt!"
 
-**Illustration (concept):** De zolder, met oude spullen en een dakraam. Het ei ligt in een nest van kussens onder een deken. De beertjes zitten er dicht omheen. Tim roept naar het trapgat, Benny kijkt verontwaardigd omdat hij de schuld krijgt.
+**Illustration (concept):** De zolder, met oude spullen en een dakraam. Het ei ligt in een nest van kussens onder een deken. De beertjes zitten er dicht omheen. Tim roept door de open zolderdeur naar beneden, Benny kijkt verontwaardigd omdat hij de schuld krijgt. Op de achtergrond, onopvallend: een oude kist waar een puntje rode cape uit steekt (niet noemen in het label).
 
 ### Page 7
 
@@ -91,19 +91,19 @@ Paginaplan (akkoord op 2026-12-22). Tekst en beeldbeschrijvingen volgen.
 
 **Text (concept):** "Zou oom Willem ook dol zijn op gebakken dino?" vroeg Benny. Dat wisten ze niet. Dus bleef Jimmy geheim. *ROAAAR!* "Wat hoor ik daar?" riep oom Willem. "Niks, oom Willem!" riepen de beertjes. "Dat is Pom maar," riep Tim. "Zijn buik knort!"
 
-**Illustration (concept):** Jimmy staat op een kist en brult zo hard als hij kan. De beertjes houden hun oren vast. Tim roept naar het trapgat, Pom houdt geschrokken zijn buik vast.
+**Illustration (concept):** Jimmy staat op een kist en brult zo hard als hij kan. De beertjes houden hun oren vast. Tim roept door de zolderdeur, Pom houdt geschrokken zijn buik vast.
 
 ### Page 11
 
 **Text (concept):** Toen ontdekte Jimmy zijn staart. *BOEM! KLETTER! RINKELDEKINKEL!* "Wat hoor ik daar?" riep oom Willem. "Niks, oom Willem!" riepen de beertjes. "Dat is Benny maar," riep Tim. "Hij speelt dat hij een olifant is!"
 
-**Illustration (concept):** Chaos op zolder. Jimmy draait rondjes achter zijn eigen staart aan. Een stapel dozen valt om, potten en pannen vliegen door de lucht. Benny vangt een pan, Pom duikt onder de deken, Tim roept naar het trapgat.
+**Illustration (concept):** Chaos op zolder. Jimmy draait rondjes achter zijn eigen staart aan. Een stapel dozen valt om, potten en pannen vliegen door de lucht. Benny vangt een pan, Pom duikt onder de deken, Tim roept door de zolderdeur.
 
 ### Page 12
 
 **Text (concept):** Jimmy had honger. Hij at een sok. En nog een sok. "We gaan bessen plukken," zei Tim. "Stil zijn, Jimmy," zei Pom. En Benny? Benny was al weg.
 
-**Illustration (concept):** Jimmy zit in een open la met een sok in zijn bek; een tweede sok bungelt over de rand. Pom aait hem gedag en legt een vinger op zijn mond. Tim heeft een mandje vast. Van Benny zie je alleen nog een been, dat door het trapgat verdwijnt.
+**Illustration (concept):** Jimmy zit in een open la met een sok in zijn bek; een tweede sok bungelt over de rand. Pom aait hem gedag en legt een vinger op zijn mond. Tim heeft een mandje vast. Van Benny zie je alleen nog een been, dat door de zolderdeur verdwijnt.
 
 ### Page 13
 
@@ -156,4 +156,6 @@ Keuzes:
 
 - 2026-12-22: de tekst van alle 16 pagina's is als concept akkoord.
 
-Open: akkoord op de beeldbeschrijvingen, de titel, een verstopte hint naar Superbeer op zolder (ja of nee).
+- 2026-12-22: beeldbeschrijvingen akkoord, met een verstopte hint: het puntje rode cape op pagina 6.
+
+Open: de titel en de goedkeuring van het hele manuscript.
