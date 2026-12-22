@@ -373,17 +373,21 @@ async function proof([slug]: string[]): Promise<void> {
  * An installed Edge or Chrome runs in full headless mode, which renders frames
  * like a real browser. Playwright's bundled headless shell only renders on
  * demand and can hang on screenshots, so it is the last resort.
+ *
+ * The GPU stays off: baking detailed art at three times its size hung the
+ * graphics driver, and with it the whole computer.
  */
 async function launchBrowser(): Promise<Browser> {
   const { chromium } = await import('playwright');
+  const args = ['--disable-gpu'];
   for (const channel of ['msedge', 'chrome']) {
     try {
-      return await chromium.launch({ channel });
+      return await chromium.launch({ channel, args });
     } catch {
       // Not installed; try the next one.
     }
   }
-  return chromium.launch();
+  return chromium.launch({ args });
 }
 
 /** Waits until the new page is rendered: fonts and all art loaded, images decoded. */
