@@ -5,13 +5,16 @@
 //   figure.svg({ attrs })   // <g id="pom-walk">, origin on the floor between her feet
 //   apple(d, x, y)          // her green apple, with a bite out of it
 //
-// Run directly it writes characters/pom.svg (turnaround, sitting, paws, apple) and characters/pom-poses.svg (poses and
-// faces).
+// `pom('cuddle')` also returns `arm`, her arm around Jimmy, to draw over him.
+//
+// Run directly it writes characters/pom.svg (turnaround, sitting, tumbled), characters/pom-poses.svg (poses, faces,
+// paws, apple) and characters/pom-cuddle.svg (with Jimmy on her lap).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { bearBody, contact, mapped } from './bear.mjs';
 import { bearHead } from './bear-head.mjs';
 import { drawing, place } from './ink.mjs';
+import { jimmy } from './jimmy.mjs';
 import { DAY } from './palette.mjs';
 
 const FUR = { base: '#d8a05c', dark: '#8a5228' };
@@ -89,6 +92,14 @@ const FACES = {
     f.open([[-11, 36], [0, 32], [11, 36], [10, 42], [0, 46], [-10, 42]], undefined, { line: 3.4 });
   },
 
+  /** Someone dear on her lap: big soft eyes on him, brows up, a warm smile. */
+  loving(f) {
+    f.eyes({ y: -15, r: 15.5, pupil: 9.8, look: [5, -4], shine: true });
+    f.brow(-1, [[-35, -38], [-24, -46], [-12, -45]], 3).brow(1, [[12, -46], [24, -47], [35, -40]], 3);
+    f.cheeks().nose();
+    f.line([[-19, 29], [-12, 36], [0, 39], [11, 36], [18, 29]], 3.8);
+  },
+
   /** Eating: eyes shut with pleasure, both cheeks full. */
   munching(f) {
     f.shut();
@@ -110,6 +121,8 @@ const HANG_RIGHT = { ...HANG, paw: [60, -64] };
 /**
  * As in tim.mjs. `head` is where her head is, its tilt, and its own view when it is not that of the body; `holds` draws
  * what is in her paws, under the forearms in front; `after` what lies on them; `seed` the hand's variation that keeps the armpits open.
+ * `over` is the side of an arm that also comes as a drawing of its own, `arm`, to lay over what she holds. Sitting,
+ * `hem` is where her bloomers end along the legs and `ground` where she touches the floor, [x, y, half the width].
  */
 export const POSES = {
   front: { left: HANG, right: HANG_RIGHT, head: { at: [0, -200], tilt: 0 }, face: 'calm' },
@@ -162,7 +175,22 @@ export const POSES = {
     legs: { left: { foot: [-58, -52], turn: -26 }, right: { foot: [61, -40], turn: 28 } },
     head: { at: [2, -196], tilt: 10 }, face: 'startled',
   },
+
+  // Page 9 of egg-in-the-attic. Sitting on the floor with Jimmy on her lap, who faces her. Body from the front, leaning
+  // to the page left, away from him; the head 3/4, turned to him. Her right arm (page left) goes around the front of
+  // him: elbow low, the back of the paw to us, fingers to the page right, thumb up. It is a drawing of its own, `arm`,
+  // that goes over him. Her left arm is behind him, out of sight.
+  cuddle: {
+    seated: true, tip: -16, drop: 34, hem: 0.62, over: -1,
+    left: { paw: [31, -109], elbow: [-7, -105.5], front: true, hand: 'relax', thumb: -1 },
+    right: { paw: [84, -84], bend: 1 },
+    legs: { left: { foot: [-75, -7], turn: -16 }, right: { foot: [85, -5], turn: 18 } }, ground: [[0, 0, 40], [-75, 9, 20], [85, 11, 20]],
+    head: { at: [-26, -201], tilt: 0, view: 'quarter' }, face: 'loving', seed: 6430,
+  },
 };
+
+/** Where Jimmy's `lap`, facing right, sits on her `cuddle`, facing left: from her origin to his, at scale 1. */
+export const CUDDLE = [-58, -17];
 
 // --- her things ------------------------------------------------------------------------------------------------------
 
@@ -226,9 +254,9 @@ function pocket(d, b) {
 }
 
 /** The band around the end of a bloomer leg, between l and r, and the gathers above it. */
-function band(d, l, r, [dx, dy] = [0, 1], round = 0) {
+function band(d, l, r, [dx, dy] = [0, 1], round = 0, miss = 0.8) {
   const at = (t, down) => [l[0] + (r[0] - l[0]) * t + dx * down, l[1] + (r[1] - l[1]) * t + dy * down];
-  d.part([at(0.02, -2), at(0.5, round), at(0.98, -2), at(0.93, 7), at(0.5, 9 + round), at(0.07, 7)], INSIDE, { shade: 4, bloom: false, miss: 0.8 }, 3.4);
+  d.part([at(0.02, -2), at(0.5, round), at(0.98, -2), at(0.93, 7), at(0.5, 9 + round), at(0.07, 7)], INSIDE, { shade: 4, bloom: false, miss }, 3.4);
   for (const [t, u] of [[0.2, 0.12], [0.5, 0.52], [0.78, 0.88]]) d.line([at(t, -3), at((t + u) / 2, -7), at(u, -11)], 2.3);
 }
 
@@ -286,13 +314,13 @@ function clothes(b, spec) {
   }
   if (b.seated) {
     const legs = b.trousers(CLOTH, {
-      top: BIB, to: 0.4, bare: true,
+      top: BIB, to: spec.hem ?? 0.4, bare: true,
       over() {
         d.line(BIB, 4.2);
         pocket(d, b);
       },
     });
-    for (const leg of [legs.left, legs.right]) band(b.page, leg.left[2], leg.right[2], leg.down, 4);
+    for (const leg of [legs.left, legs.right]) band(b.page, leg.left[2], leg.right[2], leg.down, 4, spec.over ? 0 : undefined);
     return;
   }
   b.legs();
@@ -322,6 +350,21 @@ function straps(b) {
   }
 }
 
+/**
+ * A whole arm in front, from the shoulder to the paw, as a drawing that goes over what she holds. It covers the same
+ * upper arm of the figure, so nothing shows where the two meet. `b` is her body on that drawing.
+ */
+function armOver(b, side) {
+  const a = b.sleeve(side, { to: 0.5 });
+  const [one, two] = a.foreLines;
+  const n = a.sleeve.length;
+  const cut = a.sleeve.findIndex((p, i) => i && Math.hypot(p[0] - a.cut[0], p[1] - a.cut[1]) < a.half + 1);
+  const edges = [[...a.sleeve.slice(0, cut + 1), ...one.slice(2)], [...a.sleeve.slice(cut + 1, n).reverse(), ...two.slice(2)]];
+  b.d.wash([...edges[0], ...edges[1].slice(0, -1).reverse()], FUR, { shade: 6, miss: 0, edge: 0 });
+  for (const e of edges) b.d.line(e, 4.4);
+  b.claws(side);
+}
+
 // --- the figure ------------------------------------------------------------------------------------------------------
 
 /**
@@ -347,7 +390,13 @@ export function pom(pose, { face, facing = 'right', day = DAY.afternoon, id = `p
   spec.holds?.(b.d);
   b.frontArms();
   spec.after?.(b.d, spec);
-  return { figure, shadow: contact(drawing(`${id}-shadow`, { day, seed: seed + 7 }), b.ground()) };
+  const ground = spec.ground?.map(([x, y, r]) => [b.own * x, y, r]) ?? b.ground();
+  const parts = { figure, shadow: contact(drawing(`${id}-shadow`, { day, seed: seed + 7 }), ground) };
+  if (spec.over) {
+    parts.arm = drawing(`${id}-arm`, { day, seed: 6451 });
+    armOver(bearBody(parts.arm, FUR, POM, { ...spec, facing }, { weight: 4.4 }), spec.over);
+  }
+  return parts;
 }
 
 // --- the sheets ------------------------------------------------------------------------------------------------------
@@ -414,6 +463,18 @@ function main() {
   subjects2.push(apple(drawing('apple', { day: DAY.afternoon, seed: 6700 }), 0, 0).svg(at(1295, 395, 1.8)));
   subjects2.push(apple(drawing('apple-whole', { day: DAY.afternoon, seed: 6701 }), 0, 0, { bitten: false }).svg(at(1460, 395, 1.8)));
   sheet('pom-poses.svg', [1590, 800], shadows2, subjects2);
+
+  // On her own, and with Jimmy on her lap as on the page: she, he, her arm.
+  const [alone, pair] = [[310, 640, 2.2], [1050, 640, 2.2]];
+  const her = (id) => pom('cuddle', { facing: 'left', id });
+  const [one, two] = [her('pose-cuddle'), her('with-jimmy')];
+  const him = jimmy('lap', { id: 'jimmy-lap' });
+  const [x, y, s] = pair;
+  const lap = at(x + CUDDLE[0] * s, y + CUDDLE[1] * s, s);
+  sheet('pom-cuddle.svg', [1430, 720], [one.shadow.svg(at(...alone)), him.shadow.svg(at(x + CUDDLE[0] * s, y, s)), two.shadow.svg(at(...pair))], [
+    one.figure.svg(at(...alone)), one.arm.svg(at(...alone)),
+    two.figure.svg(at(...pair)), him.figure.svg(lap), two.arm.svg(at(...pair)),
+  ]);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

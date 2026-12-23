@@ -42,7 +42,7 @@ De seriebijbel: wat voor alle boeken geldt. Het verhaal van één boek staat in 
 
 - **Identifier:** `willem`
 - **Who:** de oom van de beertjes; zij wonen bij hem
-- **Looks:** de stevige klusser: breed en vierkant op korte benen, kastanjebruin (donkerder dan Benny), geen baard. Vierkante bril, groen geruit overhemd met opgerolde mouwen, zandkleurige werkbroek met bretels. Zijn modelblad komt nog.
+- **Looks:** de stevige klusser: breed en vierkant op korte benen, kastanjebruin (donkerder dan Benny), geen baard. Vierkante bril, groen geruit overhemd met opgerolde mouwen, zandkleurige werkbroek met bretels. Modelbladen: `characters/willem.svg`, `willem-poses.svg` en `willem-faces.svg`.
 
 ### Jimmy
 
@@ -94,3 +94,4 @@ Nooit laten merken in tekst of beeld, tenzij een beschrijving er bewust om vraag
 - 2026-12-23: Superbeer goedgekeurd als basis voor zijn modelblad, met een dieprode binnenkant (niet roze) en een cape die niet over de schouders hangt, want dat ziet er in veel houdingen vreemd uit.
 - 2026-12-23: Willems eerste modelblad had fouten: de bretels op de rug in zijaanzicht (daar weglaten), schouders die van opzij achter zijn hoofd vallen, en de hand om de koekenpan.
 - 2026-12-23: de modelbladen van oom Willem en Superbeer zijn goedgekeurd. De vliegende Superbeer blijft precies zoals hij is, met een klein stukje nek; niet opnieuw tekenen.
+- 2026-12-23: de modelbladen van Jimmy zijn goedgekeurd. Van opzij heeft zijn open bek geen binnenwang: je kijkt tussen zijn kaken door. Ook Poms houding met Jimmy op schoot is goedgekeurd.

@@ -81,7 +81,7 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 
 ## Pom
 
-- **Sheets:** `pom.svg` (front, 3/4, side, back, sitting, tumbled) and `pom-poses.svg` (four poses, four faces, her paws, the apple). Both come from `../generators/pom.mjs`.
+- **Sheets:** `pom.svg` (front, 3/4, side, back, sitting, tumbled), `pom-poses.svg` (four poses, four faces, her paws, the apple) and `pom-cuddle.svg` (the pose `cuddle`, alone and with Jimmy). All come from `../generators/pom.mjs`.
 - **Use:** `pom(pose, { face, facing, day, id, seed })` from `../generators/pom.mjs`, exactly as `tim()`: it returns `{ figure, shadow }`. Mark it `<!-- from characters/pom-poses.svg#pose-walk + expression-delighted -->`. Always pass the page's `day`. The default `id` is `pom-<pose>`. Leave `seed` out, unless the same pose must look a little different; then check the armpits.
 - **Facing:** everything faces right; `facing: 'left'` turns her around. Never use a negative `scale()`.
 - **Size:** 268 units from floor to ears, next to 300 for Tim; the smallest of the three. Use one scale for all bears on the same ground.
@@ -99,8 +99,9 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | `walk` | body from the side, head 3/4, looking down at the floor ahead | curious | -56..80, -270..2 |
 | `sit` | front, on the floor, legs forward, lap free | delighted | -79..78, -219..4 |
 | `tumble` | front, fallen on her bottom, arms flung out, feet in the air | startled | -125..135, -211..5 |
+| `cuddle` | page 9: front, on the floor, leaning away from Jimmy on her lap, head 3/4 to him, one arm around him | loving | -127..106, -221..13 |
 
-**Faces:** her own `calm`, `curious`, `delighted`, `startled`, `whispering` and `munching` are in `pom.mjs`; `dreaming` comes from the shared head. She always has big eyes and a blush. The other shared faces work too, but `thinking`, `glad` and `calling` have smaller eyes and no blush: add her own version to `FACES` in `pom.mjs` before using one.
+**Faces:** her own `calm`, `curious`, `delighted`, `startled`, `whispering`, `munching` and `loving` are in `pom.mjs`; `dreaming` comes from the shared head. She always has big eyes and a blush. The other shared faces work too, but `thinking`, `glad` and `calling` have smaller eyes and no blush: add her own version to `FACES` in `pom.mjs` before using one.
 
 **Fixed details:** short lilac dungarees with round, puffed legs, gathered into a pale band just above the knee; bare shins; two cream buttons; a big pale pocket in the middle of the bib with a three-leaf clover sticking out; straps that cross on her back, no back pockets. No lashes, bows or other girl clichés.
 
@@ -114,7 +115,16 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | `hush` | her left, page right | closed, the forefinger straight up (`ssh()` in `pom.mjs`, not the shared `point`) | back | hidden behind the curled fingers |
 | `dream` | both, her left over her right | `rest` | back | not shown |
 | `tumble` | both | `open` | palm | up, towards her head |
+| `cuddle` | her right, page left | `relax`, on Jimmy's belly | back | up |
 | others | both | `rest`, hanging or on the floor | back | not shown |
+
+**With Jimmy on her lap (`cuddle`):** `pom('cuddle')` returns `{ figure, arm, shadow }`. Everything faces right, so she looks to the right; on page 9 Jimmy looks to the right, so she gets `facing: 'left'`. Use his pose `lap` as it is, at the same scale. `CUDDLE` from `pom.mjs` is his place, `[-58, -17]` from her origin at scale 1. With her origin at x, y and scale s, from back to front:
+1. on the floor: `jimmy.shadow` at `x - 58 * s, y` (on the floor, not at his seat) and `pom.shadow` at `x, y`;
+2. behind him: `pom.figure` at `x, y`, with her head, trunk, legs and feet. He covers her chest, the tops of her legs and her other arm, which is behind his back;
+3. `jimmy.figure` at `x - 58 * s, y - 17 * s`;
+4. in front of him: `pom.arm` at `x, y`, from her shoulder to the paw on his belly.
+
+Always draw `arm`, also without Jimmy: `figure` alone has only the stump of that arm. Keep the three drawings next to each other, with nothing in between, and move them together. The other way round it works too: she faces right, he `facing: 'left'` at `x + 58 * s`. Her feet come towards us and stand up to 15 lower than her seat. Do not use this pose without someone on her lap: her other arm then reaches into nothing.
 
 **Evening:** her lilac is close to `mauve`. Put a light or gold plane, `dusk` or `haze` behind her legs. On `gold` her fur needs the ink to stand out.
 
@@ -221,6 +231,49 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | `lift` | both, bent back at the wrist, a little cupped | `carry` | heel of the palm, the pad above it | towards his head, curled up | three, apart, outwards and up |
 | `fly` | his right, near, stretched ahead from the shoulder, below his chin | `fist` | back | on top | curled, knuckles ahead |
 | `fly` | his left, far, along the other side of his body | not shown | | | |
+
+## Jimmy
+
+- **Sheets:** `jimmy.svg` (front, 3/4, side and back), `jimmy-poses.svg` (seven poses) and `jimmy-faces.svg` (seven faces, the end of his tail, the sock). All come from `../generators/jimmy.mjs`; his head is in `../generators/jimmy-head.mjs`. The pose `hatch` is Jimmy of the style sample.
+- **Use:** `jimmy(pose, { face, facing, day, id, seed, shell })` from `../generators/jimmy.mjs`, exactly as `tim()`: it returns `{ figure, shadow }`. Mark it `<!-- from characters/jimmy-poses.svg#pose-roar + expression-roaring -->`. Always pass the page's `day`. The default `id` is `jimmy-<pose>`.
+- **Facing:** everything faces right; `facing: 'left'` turns him around. Never use a negative `scale()`. From the front his tail comes out on the right of the page, with `facing: 'left'` on the left.
+- **Size:** 257 units from floor to eyes, on the scale of the others: Pom 268, Tim 300, uncle Willem 450. His head is 180 wide, wider than that of any young bear; with his tail he is about 240 wide. Use one scale for all of them on the same ground.
+- **Weight in the file:** 13–24 KB per figure.
+
+| Pose | Page | View | Own face | Bounds (x, y) |
+| --- | --- | --- | --- | --- |
+| `front` | | front | hatching | -92..150, -257..9 |
+| `quarter` | | 3/4 | hatching | -146..113, -257..9 |
+| `side` | | side | hatching | -150..119, -264..8 |
+| `back` | | back | none | -145..91, -257..4 |
+| `hatch` | 8 | front, standing, arms flung out and up | hatching | -93..150, -260..9; with the shell from y -308 |
+| `lap` | 9 | 3/4, on his bottom, leaning back, legs ahead, looking up | content | -144..140, -236..4 |
+| `roar` | 10 | 3/4, standing, head back, arms flung out, tail stiff | roaring | -166..128, -275..9 |
+| `chase` | 11 | body from the front, whirling to the right, head 3/4 diving at the tip of his tail | chasing | -119..163, -253..9 |
+| `sock` | 12 | front, sitting, soles to us, a sock between his teeth | nibbling | -96..150, -234..2 |
+| `scream` | 14 | side, upright, both arms up, mouth wide open | screaming | -143..118, -266..8 |
+| `eat` | 16 | front, sitting, a napkin around his neck, cheeks full | munching | -105..150, -235..2 |
+
+Page 13 shows only the end of his tail: `tailTip`, below. He is not on page 15.
+
+**Faces:** `hatching`, `content` (looking up), `roaring` (eyes screwed up), `chasing` (looking down at his tail), `nibbling` (looking aside), `screaming` (tiny pupils) and `munching` (full cheeks, eyes shut), in front, 3/4 and side view. They are his own; those of `bear-head.mjs` do not work for him. A face alone does not add the sock or the napkin: those belong to the poses. The yawn, the sneeze and the lick are only in the text, not in a description, so they are not drawn.
+
+**Fixed details:** blue-green with a cream belly with three folds; eyes in two bumps on top of a broad head; a blush on each cheek; three dark spots by his eyes and four strokes on his jaw; a thick tail that curls up. Two claws on each tiny hand and no thumb, three toes on each foot. Standing he shows the top of his feet; the soles, with cream pads, only when he sits with his legs towards us.
+
+**Teeth:** white triangles, 10 above and 8 below, from the front and in 3/4. From the side we see his near half: 5 above and 4 below. With his mouth closed the upper ones stick out over his lip. Full cheeks and the sock cover some.
+
+**The shell:** `shell: true` puts the cap of eggshell on his head. Only on page 8; it is off by default. The other pieces of the egg are not part of him; the style sample has them.
+
+**Things of his:** `d` is a `drawing()`.
+- `sock(d, x, y, { turn, scale, flipped })`: ochre with two cream stripes, x, y the middle of its open end, bounds -19..46, -14..79. The pose `sock` draws one already; use this for the second one on page 12.
+- `tailTip(d, x, y, { turn, scale, flipped })`: the last part of his tail, bounds -27..71, -87..25. It curls up to the right. The root, on the left, has no outline: let it go behind the door.
+
+**Placing the poses** (at scale 1):
+- `lap`: his seat is at y 0, about x -40 to 30. For page 9 he sits on Pom's lap in her pose `cuddle`; her entry says how to place the two.
+- `chase`: he stands on his left foot, at x 46. The tip of his tail is at x 137, y -114, just under his snout.
+- `sock`, `eat`: he sits at y 0, about 150 wide between his feet. The rim of a drawer can come up to y -50, a table to about y -60, without hiding the sock or the napkin.
+- `scream`: the tip of his nose is at about x 112, y -196. Uncle Willem's in `scream-side` is at x 98, y -397, so for nose to nose Jimmy has to stand about 200 higher, or Willem lower. His far arm goes in front of Willem's. On page 14 he stands on the chest.
+- From the side his open mouth has no inside: what is behind him shows between his jaws (`side`, `scream`). Keep that; do not fill it.
 
 ## The shared rig
 

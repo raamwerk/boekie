@@ -85,7 +85,7 @@ Paginaplan:
 
 **Text:** "Hij moet een naam," zei Tim. "Professor Theodorus." De dino gaapte. "Beukerbas!" riep Benny. De dino nieste. "Jimmy," zei Pom zacht. De dino keek op. Hij sprong zo bij Pom op schoot. "Jimmy!" riepen de beertjes. En vanaf toen heette hij Jimmy.
 
-**Illustration:** Jimmy zit bij Pom op schoot en kijkt tevreden naar haar op. Tim en Benny zitten ernaast en juichen. Er liggen nog stukjes eierschaal om hen heen.
+**Illustration:** Jimmy zit bij Pom op schoot en kijkt tevreden naar haar op. Pom leunt een beetje opzij en heeft een arm om hem heen, zodat je hun gezichten allebei goed ziet. Tim en Benny zitten ernaast en juichen. Er liggen nog stukjes eierschaal om hen heen.
 
 ### Page 10
 
@@ -115,7 +115,7 @@ Paginaplan:
 
 **Text:** "AAAAAH!" gilde oom Willem. "AAAAAH!" gilde Jimmy. Toen was het stil. En toen kreeg oom Willem een lik.
 
-**Illustration:** Oom Willem en Jimmy staan neus aan neus, allebei gillend met wijd open mond en hun armen in de lucht, in precies dezelfde houding.
+**Illustration:** Jimmy staat op de kist van pagina 10, zodat hij even hoog is als oom Willem. Ze staan neus aan neus, allebei gillend met wijd open mond en hun armen in de lucht, in precies dezelfde houding.
 
 ### Page 15
 
@@ -222,4 +222,6 @@ Keuzes:
 
 - 2026-12-23: Pom eet haar appel (vast element van de serie) op pagina 3, alleen in beeld. De appel is groen, omdat fel rood spaarzaam is.
 
-Volgende stap: het modelblad van Jimmy.
+- 2026-12-23: op pagina 9 leunt Pom opzij met een arm om Jimmy, anders verdwijnt haar gezicht achter zijn kop. Op pagina 14 staat Jimmy op de kist, anders kan hij niet neus aan neus met oom Willem.
+
+Volgende stap: de omslag, daarna de pagina's in groepjes.
