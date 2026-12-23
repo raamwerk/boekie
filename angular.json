@@ -44,6 +44,16 @@
                 "output": "fonts/chewy"
               },
               {
+                "glob": "dynapuff-latin-700-normal.woff2",
+                "input": "node_modules/@fontsource/dynapuff/files",
+                "output": "fonts/dynapuff"
+              },
+              {
+                "glob": "mali-latin-{500,700}-normal.woff2",
+                "input": "node_modules/@fontsource/mali/files",
+                "output": "fonts/mali"
+              },
+              {
                 "glob": "lilita-one-latin-400-normal.woff2",
                 "input": "node_modules/@fontsource/lilita-one/files",
                 "output": "fonts/lilita-one"

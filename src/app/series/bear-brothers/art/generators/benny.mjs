@@ -4,8 +4,8 @@
 //   shadow.svg({ attrs })   // on the floor, in the midground
 //   figure.svg({ attrs })   // <g id="benny-push">, origin on the floor between his feet
 //
-// Run directly it writes characters/benny.svg (turnaround and sitting) and characters/benny-poses.svg (poses and
-// faces).
+// Run directly it writes characters/benny.svg (turnaround and sitting), characters/benny-poses.svg (poses and faces) and
+// characters/benny-lean.svg (the pose `lean`).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { bearBody, contact, footShape, mapped, sole } from './bear.mjs';
@@ -112,6 +112,21 @@ export const POSES = {
     limbs: { seam: true, left: { hip: [-27, -27], foot: [-108, -66], turn: -40 }, right: { hip: [27, -27], foot: [113, -47], turn: 46 } },
     ground: [[0, 0, 52]],
     head: { ...HEAD, at: [2, -206], tilt: 11 }, face: 'startled',
+  },
+};
+
+/**
+ * Leaning on something large and round to the right: `push` with other arms, and nothing else. The near arm hangs from a
+ * shoulder that shows behind his jaw, over the elbow to a paw flat on what he leans on; the far paw lies higher.
+ * `arms` are drawn as they are on the page, without the lean of the trunk, which would slant the paws; `shoulder` is
+ * the near one. Both paws have their backs to us: the thumb of the near one is up, that of the far one down.
+ */
+POSES.lean = {
+  ...POSES.push,
+  arms: {
+    shoulder: { joint: [16, -118], top: [14, -137] },
+    near: { elbow: [51, -101], paw: [92, -117], hand: 'relax', thumb: -1 },
+    far: { elbow: [60, -138], paw: [106, -157], hand: 'relax', thumb: -1 },
   },
 };
 
@@ -375,7 +390,15 @@ export function benny(pose, { face, facing = 'right', day = DAY.afternoon, id = 
   const make = (d) => bearBody(d, FUR, BENNY, { ...spec, facing });
   const b = make(figure);
   b.limbs = spec.limbs;
-  if (b.turned) b.back();
+  // Arms of their own on the trunk of another pose. The hand's variation goes on as after the arms they replace.
+  const { shoulder: aside, ...reach } = spec.arms ?? {};
+  const arms = spec.arms ? bearBody(figure, FUR, { ...BENNY, aside }, { view: spec.view, facing, ...reach }) : b;
+  if (b.turned) {
+    const twin = drawing('probe', { day, seed });
+    if (spec.arms) make(twin).back();
+    arms.back();
+    if (spec.arms) figure.seed(twin.state());
+  }
   b.torso();
   if (b.view === 'back') straps(b);
   // `probe` tells where the trouser legs will be, without drawing them.
@@ -384,7 +407,7 @@ export function benny(pose, { face, facing = 'right', day = DAY.afternoon, id = 
   const over = b.view === 'side';
   if (b.turned && !over) b.near();
   if (b.view !== 'back') straps(b);
-  if (over) b.near();
+  if (over) arms.near();
   figure.seed(seed + 20);
   const look = face ?? spec.face;
   bearHead(b, COLORS, { ...spec.head, face: OWN_FACES[look] ?? look, day });
@@ -442,6 +465,8 @@ function main() {
   const faces = [['grinning', 'quarter', 0], ['laughing', 'front', -3], ['startled', 'quarter', 0], ['indignant', 'front', 2]];
   faces.forEach(([name, view, tilt], i) => subjects2.push(face(name, view, 270 + i * 425, 690, 1.35, tilt)));
   sheet('benny-poses.svg', [1820, 800], shadows2, subjects2);
+
+  sheet('benny-lean.svg', [620, 600], ...poses([['lean', 250]], 530, 1.65));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

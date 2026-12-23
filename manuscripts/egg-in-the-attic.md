@@ -12,6 +12,10 @@
 
 Tim, Benny, Pom, Jimmy en oom Willem: zie de [seriebijbel](series/bear-brothers.md).
 
+## Cover
+
+**Illustration:** De zolder in de middag. Midden op een deken staat het ei. Door een donkere, gekartelde barst kijken twee grote ogen naar buiten; meer zie je niet van Jimmy. Tim staat er peinzend achter, Pom slaat haar armen om het ei en Benny leunt er grijnzend tegenaan. Door het dakraam valt een bundel licht op het ei.
+
 ## Pages
 
 Paginaplan:
@@ -160,7 +164,8 @@ Het verhaal speelt op één dag. Elk dagdeel heeft een eigen palet, en het wisse
 
 ### Lettertypes
 
-- Titel en geluiden (*BONK!*, *ROAAAR!*): Boogaloo.
+- Titel op de omslag: DynaPuff, met dansende letters, geel met een donkere rand. Alle randen liggen achter de letters.
+- Geluiden (*BONK!*, *ROAAAR!*): Boogaloo.
 - Tekst: Mali, gewicht 500 omdat 400 dun is. De meeroepzin vet (700).
 
 ### Plaats van de tekst
@@ -224,4 +229,6 @@ Keuzes:
 
 - 2026-12-23: op pagina 9 leunt Pom opzij met een arm om Jimmy, anders verdwijnt haar gezicht achter zijn kop. Op pagina 14 staat Jimmy op de kist, anders kan hij niet neus aan neus met oom Willem.
 
-Volgende stap: de omslag, daarna de pagina's in groepjes.
+- 2026-12-23: omslag: schets A, "Wie zit daar?". Benny's armen en de plaats van het dakraam worden verbeterd. Niet gekozen: het slecht verstopte ei (B), het verlichte zolderraam (C). De titel krijgt een dikker, speelser lettertype dan Boogaloo: DynaPuff. Niet gekozen: Titan One, Bagel Fat One, Luckiest Guy, Cherry Bomb One, Grandstander, Londrina Solid.
+
+Volgende stap: de pagina's, in groepjes van twee tot vier.

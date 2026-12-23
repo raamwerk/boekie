@@ -42,7 +42,7 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 
 ## Benny
 
-- **Sheets:** `benny.svg` (front, 3/4, side, back and sitting) and `benny-poses.svg` (four poses, four faces). Both come from `../generators/benny.mjs`. His paw shapes and his feet are those of Tim's sheet.
+- **Sheets:** `benny.svg` (front, 3/4, side, back and sitting), `benny-poses.svg` (four poses, four faces) and `benny-lean.svg` (the pose `lean`). All come from `../generators/benny.mjs`. His paw shapes and his feet are those of Tim's sheet.
 - **Use:** `benny(pose, { face, facing, day, id, seed })` from `../generators/benny.mjs`, exactly as `tim()`: it returns `{ figure, shadow }`. Mark it `<!-- from characters/benny-poses.svg#pose-push + expression-grinning -->`. Always pass the page's `day`. The default `id` is `benny-<pose>`.
 - **Facing:** everything faces right. `facing: 'left'` turns him around and keeps the light, the shadows, the loose strap (his own right) and the patch (his own left) where they belong. Never use a negative `scale()`.
 - **Size:** 283 units from floor to ears; a little shorter than Tim (300) and clearly broader. Use one scale for all bears on the same ground.
@@ -58,6 +58,7 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | `sit` | front, on the floor, legs wide, lap free | laughing | -132..133, -242..11 |
 | `hips` | front, paws on his hips, elbows out | grinning | -124..124, -282..5 |
 | `push` | body from the side, head 3/4, leaning in, both arms stretched ahead | grinning | -87..149, -264..5 |
+| `lean` | `push` with other arms: the near shoulder and a bent elbow show, both paws flat on what he leans on | grinning | -87..130, -264..5 |
 | `cheer` | 3/4, running, both arms up | laughing | -115..162, -299..4 |
 | `tumble` | front, fallen on his bottom, arms flung out, feet in the air | startled | -133..162, -229..5 |
 
@@ -73,11 +74,15 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | --- | --- | --- | --- | --- |
 | `hips` | both | `rest`, closed on his hips | back | not shown |
 | `push` | both; his left, far, a little higher | `rest`, closed, straight ahead | back | not shown |
+| `lean` | his right, near | `relax`, ahead and a little up | back | up |
+| `lean` | his left, far, higher | `relax`, ahead and up | back | down |
 | `cheer` | both | `open` | palm | towards his head |
 | `tumble` | both | `open` | palm | up, towards his head |
 | others | both | `rest`, hanging or on the floor | back | not shown |
 
 **Placing `push`:** what he pushes goes to the right. The near paw ends at about x 131, y -115, the far one at about x 146, y -141. Let it cover the tips of the paws a little.
+
+**Placing `lean`:** for something large and round that he leans on, such as the egg. Draw it behind him, with its edge at about x 70 to 80 at the height of the paws, so that both paws lie on it. The near paw ends at about x 118, y -120, the far one at about x 130, y -160.
 
 ## Pom
 

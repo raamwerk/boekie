@@ -1,0 +1,29 @@
+/* "Het ei op zolder": every spread has a text page (left) and an art page
+   (right); see the style guide in src/app/series/bear-brothers/art/. */
+:host {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  background: #fbeccb;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.text {
+  position: absolute;
+  inset: 0 9cqw;
+  margin: 0;
+  display: grid;
+  align-content: center;
+  font-family: 'Mali', sans-serif;
+  font-weight: 500;
+  font-size: 7cqw;
+  line-height: 1.5;
+  color: #26323f;
+}

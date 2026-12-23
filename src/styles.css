@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 /* Book fonts, declared once for the whole app (see a book's fonts.css). */
+@import './app/books/egg-in-the-attic/fonts.css';
 @import './app/books/fox-friend/fonts.css';
 @import './app/books/grandpa-garden/fonts.css';
 @import './app/books/it-was-a-wonder/fonts.css';

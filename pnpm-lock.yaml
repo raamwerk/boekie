@@ -215,9 +215,15 @@ importers:
       '@fontsource/chewy':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/dynapuff':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/lilita-one':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/mali':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/patrick-hand':
         specifier: ^5.3.0
         version: 5.3.0
@@ -698,8 +704,14 @@ packages:
   '@fontsource/chewy@5.3.1':
     resolution: {integrity: sha512-F12FV6oefp5jfTgac9rYHjG6e1SvKdUMPNuKoKtCVswYQr1j75Bt56QQ3r3XFzOhuN3YaCRvLq0vLxSzVtQwUQ==}
 
+  '@fontsource/dynapuff@5.3.1':
+    resolution: {integrity: sha512-22LZCcOwC55pZIwh7oUocp/xrhvo3LI3x2Xt/d6qSX3OCETxMEOfo3rFJcLVvDNYlVsJIwF+Q2UtkOqX31Cd1Q==}
+
   '@fontsource/lilita-one@5.3.0':
     resolution: {integrity: sha512-bNW3tD+m5pOsAQpW/NvtRbFthFe+B73hDJK2DLLCFCtF+1p+UMBgo7ibxdcb9Sftr06LKAVbt080wiMdSqGbOg==}
+
+  '@fontsource/mali@5.3.1':
+    resolution: {integrity: sha512-WxkritdxPkCmgHPYMCuePWmJShIprgB3ni7zYnfwkInDP4B7B48/1/xszRlciQd2762UECq++4MLgNmpwJAZoA==}
 
   '@fontsource/patrick-hand@5.3.0':
     resolution: {integrity: sha512-V8C38IlIFfdWg0Xtri3F7sLCVpm069rUwn6w4n+oyn38gt7H4arOJmuReg3tAw1Q6jHqZp89wTnAAJagq4Atxw==}
@@ -3075,7 +3087,11 @@ snapshots:
 
   '@fontsource/chewy@5.3.1': {}
 
+  '@fontsource/dynapuff@5.3.1': {}
+
   '@fontsource/lilita-one@5.3.0': {}
+
+  '@fontsource/mali@5.3.1': {}
 
   '@fontsource/patrick-hand@5.3.0': {}
 
