@@ -231,4 +231,8 @@ Keuzes:
 
 - 2026-12-23: omslag: schets A, "Wie zit daar?". Benny's armen en de plaats van het dakraam worden verbeterd. Niet gekozen: het slecht verstopte ei (B), het verlichte zolderraam (C). De titel krijgt een dikker, speelser lettertype dan Boogaloo: DynaPuff. Niet gekozen: Titan One, Bagel Fat One, Luckiest Guy, Cherry Bomb One, Grandstander, Londrina Solid.
 
-Volgende stap: de pagina's, in groepjes van twee tot vier.
+- 2026-12-23: aanpak van de pagina's: één voor één. Elke pagina wordt getekend, getoond en goedgekeurd voordat de volgende begint. Niet gekozen: groepjes van 3, of alles in één keer.
+
+- 2026-12-23: pagina 1 goedgekeurd, met verbeterde bretels, broeken en armen op de modelbladen.
+
+Volgende stap: evaluatie van de controles, daarna pagina 2.

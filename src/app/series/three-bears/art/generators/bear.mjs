@@ -8,7 +8,7 @@
 //   b.legs();        // furry legs and feet, for the parts that stay bare, and the feet that come out of the trousers
 //   ...trousers and bib, `b.trousers(cloth)` and `b.wrap(points)`...
 //   b.near();        // turned views: the arm on our side, over the trousers
-//   b.strap(-1, cloth, [-24, -134]);       // from the bib button over the shoulder; before `near` if `b.reaches`
+//   b.strap(-1, cloth, [-24, -134]);       // from the bib button over the shoulder; before `near` from the side
 //   ...head...
 //   b.arm(1);                              // the forearm of a `front` arm, over whatever it crosses
 //
@@ -722,9 +722,10 @@ export function bearBody(d0, fur, frame, pose, { weight = 4.6 } = {}) {
      *   w     half the width of a leg at the hip, halfway and at the hem; more halfway makes it puff
      *   bare  true draws the whole furry legs, for trousers that end above the ankle
      *   over  draws what lies on the bib and the seat but under the legs of a bear that sits, such as a pocket
+     *   legDone  walking, from the side: draws on the far leg, such as stitches, before the near leg covers it
      * Returns both legs, { near, far, left, right }, each with its edges from the hip down and its `hem`.
      */
-    trousers(cloth, { top = [], waist = -92, to = 0.96, w = frame.cloth, bare = false, ease = 3.5, over = () => {} } = {}) {
+    trousers(cloth, { top = [], waist = -92, to = 0.96, w = frame.cloth, bare = false, ease = 3.5, over = () => {}, legDone = () => {} } = {}) {
       const until = (side) => (typeof to === 'number' ? to : side < 0 ? (to.near ?? to.left) : (to.far ?? to.right));
       const named = (one, other) => ({ near: one, left: one, far: other, right: other });
       if (seated) {
@@ -755,6 +756,30 @@ export function bearBody(d0, fur, frame, pose, { weight = 4.6 } = {}) {
       const order = legs[1].foot[0] > legs[-1].foot[0] ? [-1, 1] : [1, -1];
       const [l, r] = order.map(make);
       let [p, q] = [l.right[2], r.left[2]];
+      if (view === 'side' && q[0] - p[0] > -8) {
+        // Walking, from the side. We look at the outside of the near leg: it is one form with the seat, and the far
+        // leg, darker, comes out from behind it. The back of the near thigh is a line that ends under the hip, towards
+        // the far leg. No split or seam in the middle: that is a front view.
+        const k = order[0] < 0 ? -1 : 1;
+        const [near, far] = k < 0 ? [l, r] : [r, l];
+        const [toFar, away] = k < 0 ? ['right', 'left'] : ['left', 'right'];
+        const hip = rim(-k, waist + 24, ease);
+        const inner = near[toFar][2];
+        const under = [[lerp(hip, inner, 0.5)[0], hip[1] + 4], [lerp(hip, inner, 0.66)[0], hip[1] + 16], [lerp(hip, inner, 0.88)[0], lerp(hip, inner, 0.72)[1]], inner];
+        body.leg(1, { bare });
+        body.leg(-1, { bare });
+        const [back, front] = [outside(-k, far[toFar]), outside(k, near[away])];
+        const split = [inner[0] + k * 2, inner[1] - 7];
+        const around = [...front, near.hem, inner, split, far.hem, ...[...back].reverse()];
+        d.wash([...top, ...(k > 0 ? around : around.reverse())], cloth, { shade: 12, miss: 0.3 });
+        // The shade of the far leg fades out under the seat.
+        d.patch([under[0], ...back.slice(2), far.hem, split, ...under.slice(1).reverse()], cloth.dark, { opacity: 0.2, sharp: true });
+        d.line(back, weight).line([far[toFar][2], far.hem, split], weight * 0.9);
+        legDone(far);
+        d.line(front, weight).line(under, weight * 0.9);
+        d.line([near[away][2], near.hem, inner], weight * 0.9);
+        return order[0] < 0 ? named(l, r) : named(r, l);
+      }
       body.leg(1, { bare });
       body.leg(-1, { bare });
       const crotchY = Math.min(frame.hip[1] + 11, l.hem[1] - 13, r.hem[1] - 13);
@@ -810,18 +835,14 @@ export function bearBody(d0, fur, frame, pose, { weight = 4.6 } = {}) {
     /**
      * A strap from `to` (the bib button) up to the top of the shoulder, where it goes over the edge and out of
      * sight. `via` are points on the way, from the shoulder down, for a strap that hangs loose. Seen from the side
-     * the near strap goes on over the shoulder and down the back, to `behind`.
+     * the near strap stops there too: the part on the back is never shown, it is out of sight behind the arm.
      */
-    strap(side, cloth, to, { via, w = 5.5, line = 3.6, behind } = {}) {
+    strap(side, cloth, to, { via, w = 5.5, line = 3.6 } = {}) {
       const a = shapes[side];
       const neck = turned ? frames[side].neck : frame.neck;
       if (view === 'side') {
         const [tx, ty] = one(side, a.top);
-        const path = [to, lerp(to, [tx + 13, ty + 4], 0.55), [tx + 11, ty + 3], [tx, ty - 1.5], [tx - 11, ty + 4], ...(behind ? [behind] : [])];
-        body.ribbon(path, cloth, { w, line });
-        // It ends inside the waistband.
-        if (behind) d.line([add(behind, [-w - 4, 4]), add(behind, [w + 4, 4.5])], line);
-        return body;
+        return body.ribbon([to, lerp(to, [tx + 13, ty + 4], 0.55), [tx + 11, ty + 3], [tx, ty - 1.5], [tx - 11, ty + 4]], cloth, { w, line });
       }
       const across = unit(a.top, neck);
       const [out, into] = [a.top, add(a.top, across, -2 * w)];

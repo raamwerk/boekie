@@ -60,7 +60,7 @@ export const POSES = {
   walk: {
     view: 'side', lean: 9,
     near: { paw: [-62, -84], bend: 1 },
-    far: { paw: [90, -166], bend: 1, hand: 'point', thumb: 1 },
+    far: { paw: [90, -166], elbow: [42, -160], hand: 'point', thumb: 1 },
     legs: { near: { foot: [30, 0], pitch: -14, knee: 5 }, far: { foot: [-37, -3], pitch: 30, knee: 6 } },
     head: { at: [8, -227], tilt: 2, view: 'quarter' }, face: 'glad',
   },
@@ -112,11 +112,14 @@ function clothes(b, day) {
   if (b.turned) {
     const bib = b.wrap(BIB, 1);
     const waist = b.rim(-1, -92, 1.4);
-    const { near } = b.trousers(CLOTH, { top: [[(waist[0] + bib[0][0]) / 2, -93], ...bib] });
+    const hem = ({ left, right, down }, short = 3) => {
+      const up = (p) => [p[0] - down[0] * 8, p[1] - down[1] * 8];
+      stitches(d, up([left[2][0] + 3, left[2][1]]), up([right[2][0] - short, right[2][1]]));
+    };
+    const { near } = b.trousers(CLOTH, { top: [[(waist[0] + bib[0][0]) / 2, -93], ...bib], legDone: (far) => hem(far, 13) });
     d.line([...bib.slice(2), b.rim(1, -92, 1.4), b.rim(1, -86, 2)], 4.4);
     d.line([bib[3], bib[2], bib[1], bib[0], [(waist[0] + bib[0][0]) / 2, -93], waist], 4);
-    const up = (p) => [p[0] - near.down[0] * 8, p[1] - near.down[1] * 8];
-    stitches(d, up([near.left[2][0] + 3, near.left[2][1]]), up([near.right[2][0] - 3, near.right[2][1]]));
+    hem(near);
     d.line(b.wrap([[-43, -91], [-20, -87], [0, -86], [20, -87], [43, -91]], 2), 2.6);
     d.seed(4211);
     pocket(d, b, day.ink);
@@ -161,7 +164,7 @@ function straps(b) {
   }
   for (const s of b.view === 'side' ? [-1] : [1, -1]) {
     const [at] = b.wrap([[b.own * s * 23.5, -135]], 1);
-    b.strap(s, CLOTH, at, { behind: [b.rim(-1, -96)[0] + 13, -97] });
+    b.strap(s, CLOTH, at);
     button(d, ...at);
   }
 }
@@ -181,9 +184,11 @@ export function tim(pose, { face, facing = 'right', day = DAY.afternoon, id = `t
   if (b.turned) b.back();
   b.torso();
   clothes(b, day);
-  if (b.turned && !b.reaches) b.near();
+  // From the side the arm is closer to us than the strap.
+  const over = b.view === 'side';
+  if (b.turned && !over) b.near();
   if (b.view !== 'back') straps(b);
-  if (b.reaches) b.near();
+  if (over) b.near();
   figure.seed(seed + 20);
   bearHead(b, COLORS, { ...spec.head, face: face ?? spec.face, day });
   b.frontArms();

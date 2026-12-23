@@ -296,7 +296,7 @@ One object per bear with the shoulders, arms, legs and feet in front view, and a
 1. `b.back()`: the far arm (turned views).
 2. `b.torso()`.
 3. Feet and trousers. Turned or sitting: `b.trousers(cloth, { top, to, w })` draws the feet too. Standing in front and back view: `b.legs({ bare: false })`, then the trousers as a form of the character itself.
-4. `b.near()`: the near arm (turned views), then `b.strap()`. When `b.reaches` is true (side view, near arm forward) the strap comes first.
+4. `b.near()`: the near arm (turned views), then `b.strap()`. From the side the strap comes first: the arm is closer to us and lies over it. The strap stops on top of the shoulder; the part on the back is never shown from the side.
 5. In the back view the straps go before the trousers, so that they end behind them.
 6. `bearHead(...)`, then `b.frontArms()` for forearms that cross the body or the head.
 

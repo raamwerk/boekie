@@ -159,11 +159,11 @@ export const POSES = {
   },
 
   // Walking to the right and looking down at something small on the floor ahead: body from the side, head 3/4 and bent
-  // forward. Her right side is near: right leg in front, right arm swinging back. Her left arm, far, swings forward.
+  // forward. Her right side is near: right leg in front, right arm swinging back. Her left arm, far, swings forward, its elbow back.
   walk: {
     view: 'side', lean: 10,
     near: { paw: [-42, -76], bend: 1 },
-    far: { paw: [50, -88], bend: 1 },
+    far: { paw: [58, -84], bend: -1 },
     legs: { near: { foot: [27, 0], pitch: -12, knee: 4, hip: [16, 0] }, far: { foot: [-33, -3], pitch: 28, knee: 4, hip: [-16, 0] } },
     head: { at: [8, -197], tilt: 13, view: 'quarter' }, face: 'curious',
   },
@@ -273,7 +273,21 @@ function puffs(b, { near, far }, bib) {
   };
   const [l, r] = near.hem[0] < far.hem[0] ? [near, far] : [far, near];
   const [p, q] = [l.right[2], r.left[2]];
-  if (q[0] - p[0] > 2) {
+  if (b.view === 'side' && q[0] - p[0] > 2) {
+    // Walking, from the side, as `trousers` of the rig: the near leg is one round form with the seat, and the far leg
+    // comes out from behind it.
+    const k = near.hem[0] < far.hem[0] ? -1 : 1;
+    const [toFar, away] = k < 0 ? ['right', 'left'] : ['left', 'right'];
+    const back = full(-k, far);
+    const inner = near[toFar][2];
+    const under = [[(back[2][0] + inner[0]) / 2, -72], [(back[2][0] + inner[0] * 2) / 3 - k, -63], [inner[0] - k * 4, -54], inner];
+    const front = full(k, near);
+    const split = [far[away][2][0] + k * 2, far[away][2][1] - 4];
+    const around = [...front, near.hem, inner, split, far.hem, ...[...back].reverse()];
+    d.wash([...bib, ...(k > 0 ? around : around.reverse())], CLOTH, { shade: 11, miss: 1 });
+    d.patch([under[0], ...back.slice(2), far.hem, split, ...under.slice(1).reverse()], CLOTH.dark, { opacity: 0.18, sharp: true });
+    d.line(back, ink).line(front, ink).line(under, ink * 0.9);
+  } else if (q[0] - p[0] > 2) {
     // The legs apart: a split between them, from the hems up.
     const crotch = [(p[0] + q[0]) / 2, -62];
     const split = [q, [crotch[0] + 4.5, -53], crotch, [crotch[0] - 4.5, -53], p];
@@ -346,7 +360,7 @@ function straps(b) {
   }
   for (const s of b.view === 'side' ? [-1] : [1, -1]) {
     const [at] = b.wrap([[b.own * s * 21, -116]], 1);
-    b.strap(s, CLOTH, at, { w: 5, line: 3.2, behind: [b.rim(-1, -87)[0] + 11, -87.5] });
+    b.strap(s, CLOTH, at, { w: 5, line: 3.2 });
     button(d, ...at);
   }
 }
@@ -384,9 +398,11 @@ export function pom(pose, { face, facing = 'right', day = DAY.afternoon, id = `p
   if (b.turned) b.back();
   b.torso();
   clothes(b, { ...spec, facing });
-  if (b.turned && !b.reaches) b.near();
+  // From the side the arm is closer to us than the strap.
+  const over = b.view === 'side';
+  if (b.turned && !over) b.near();
   if (b.view !== 'back') straps(b);
-  if (b.reaches) b.near();
+  if (over) b.near();
   figure.seed(seed + 30);
   const name = face ?? spec.face;
   bearHead(b, COLORS, { scale: HEAD, ...spec.head, face: FACES[name] ?? name, day });

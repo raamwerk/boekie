@@ -25,5 +25,9 @@
   font-weight: 500;
   font-size: 7cqw;
   line-height: 1.5;
-  color: #26323f;
+}
+
+/* The text takes the ink colour of the part of the day, as in palette.mjs. */
+.morning {
+  color: #4a3350;
 }

@@ -362,16 +362,15 @@ function straps(b) {
     return;
   }
   const right = ownRight(b);
-  const behind = [b.rim(-1, -96)[0] + 13, -97];
   if (b.view !== 'side' || right > 0) {
     const [at] = b.wrap([[25, -123]], 1);
-    b.strap(-right, CLOTH, at, { behind });
+    b.strap(-right, CLOTH, at);
     button(d, ...at);
   }
   if (b.view === 'side' && right > 0) return;
   // Sitting, the end lies on his tummy, clear of the leg.
   const [one, two, end] = b.wrap(b.seated ? [[-36, -134], [-31, -123], [-20, -111]] : [[-39, -130], [-38, -113], [-33, -96]], 2);
-  b.strap(right, CLOTH, end, { via: [one, two], behind });
+  b.strap(right, CLOTH, end, { via: [one, two] });
   d.patch(place(...end, 14 * right)([[-7, -5], [7, -5], [7, 7], [-7, 7]]), OCHRE, { sharp: true, line: 2.4 });
   d.line([[end[0] - 3, end[1] + 1], [end[0] + 3, end[1] + 1.5]], 2.2);
 }
