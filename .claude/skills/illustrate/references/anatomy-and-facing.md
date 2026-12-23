@@ -76,8 +76,24 @@ Use one of these views for the whole body: **front, 3/4 left, 3/4 right, side le
 - **The torso and the hips are never turned in opposite directions.** Facing right at the shoulders and facing left at the hips is the mistake to avoid.
 - **Feet point where the hips face** or where the character is moving. A character walking right has toes pointing right.
 - **Arms hang from the shoulders** that the torso shows: in side view both arms attach at the same side of the chest, the near one in front, the far one hidden or just peeking out behind.
+- **Feet stand on the ground.** A character that stands or walks shows the top of its feet, flat on the floor. A sole shows only when it really faces the viewer: sitting with the legs forward, lying, falling, or the lifted back foot of a run seen from behind.
 - Construct on a **centre line**: a vertical line from head to feet that curves towards the facing direction, with the shoulder line and hip line crossing it (perpendicular in a front view, narrowing as the body turns away). Quadrupeds work the same: head, spine, hips and tail follow one line, and all four feet point the way the animal faces.
 - The face direction, the gaze and the body direction should support the story and the page turn (the checklist's composition gate): decide them together.
+
+**Joints: every part grows out of the next**
+
+A skeleton with the right joints can still look like loose parts. The drawn form has to run on over each joint:
+- **Shoulder:** the torso has real shoulders. The arm starts at the top of the shoulder and its outer line continues the shoulder line; no closed outline and no gap between arm and body.
+- **Neck:** there is always some neck, or fur, or collar, that joins head and trunk, however short. Background never shows between them, also when the body tips forward or the head turns. From the side the shoulder sits under the head, not behind it.
+- **Hip:** the thigh grows out of the hips, and both legs match in thickness and length as far as the view allows, also when they are lifted.
+- **Elbow and knee:** the inside of a bend is one short crease. Outlines never cross themselves or fill in to a dark wedge.
+
+**Clothes follow the body, per view**
+
+Clothes are worn by the rig, not pasted on the front view. For each part (straps, collar, pocket, patch, buckle, hems) decide on which side of the body it sits, and draw it only in the views and poses where that side is visible:
+- Straps lie on the shoulders, between neck and arm; never floating above them.
+- A pair stays a pair: sleeves and trouser legs have the same length in every pose, unless the design says otherwise.
+- Nothing that hangs loose covers a joint or a limb by accident.
 
 ## 4. Use approved views
 
@@ -85,7 +101,9 @@ Turnaround views share horizontal guide lines (top of head, eyes, shoulders, hip
 
 ## 5. Check
 
-After rendering, check these on the review image's **silhouette and colour views**, with the pose spec in hand:
+After rendering, check these with the pose spec in hand, first on the review image's **silhouette and colour views**, then **for each pose by itself on enlarged `--crop` renders**. An overview of a whole sheet hides errors. Start with the poses furthest from standing (falling, climbing, flying, reaching, sitting): the turnaround is usually right, and the errors sit there.
+- Do neck, shoulders, elbows, hips and knees run on over the joint, without a gap, a closed outline or a dark wedge?
+- Does every piece of clothing sit where this view of the body shows it?
 - Does each hand sit at the end of its arm, with the thumb where the pose spec says (and section 2 agrees)? Write the per-hand table from the checklist.
 - Do head, torso, hips and feet agree with the pose spec's facing?
 - Is the near side the same body side for arm and leg, and drawn in front?
