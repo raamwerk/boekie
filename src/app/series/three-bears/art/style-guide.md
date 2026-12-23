@@ -1,4 +1,4 @@
-# Style guide: the bear-brothers series
+# Style guide: the three-bears series
 
 **Status:** approved by the author on 2026-12-23
 

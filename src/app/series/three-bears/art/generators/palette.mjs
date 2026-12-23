@@ -1,4 +1,4 @@
-// Colours of the bear-brothers series: three day parts and the lamplit kitchen.
+// Colours of the three-bears series: three day parts and the lamplit kitchen.
 // Generators use these names, never loose hex values, except a character's local colours. See ../style-guide.md.
 
 /** Eyes, teeth and glints. */

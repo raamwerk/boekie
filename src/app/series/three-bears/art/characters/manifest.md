@@ -1,4 +1,4 @@
-# Characters: the bear-brothers series
+# Characters: the three-bears series
 
 What a page generator needs to place the characters, so it does not have to read the sheets. Drawing rules and colours are in `../style-guide.md`; the sheets in this folder are the source of truth for shapes.
 

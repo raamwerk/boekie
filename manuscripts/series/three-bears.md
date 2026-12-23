@@ -1,6 +1,6 @@
 # Serie: de drie beertjes (werktitel)
 
-- **Slug:** bear-brothers
+- **Slug:** three-bears
 - **Status:** draft
 - **Language:** nl
 - **Intended age:** 4–6, voorgelezen
@@ -75,12 +75,12 @@ Nooit laten merken in tekst of beeld, tenzij een beschrijving er bewust om vraag
 
 ## Notes
 
-- 2026-12-22: gekozen voor een seriemap met gedeelde personages, vaste plekken en één tekenstijl (`src/app/series/bear-brothers/`).
+- 2026-12-22: gekozen voor een seriemap met gedeelde personages, vaste plekken en één tekenstijl (`src/app/series/three-bears/`).
 - 2026-12-22: verdeling denker (Tim), doener (Benny), dromer (Pom). Van oud naar jong: Tim, Benny, Pom.
 - 2026-12-22: alleen boek 1 wordt nu uitgewerkt.
 - 2026-12-22: tekenstijl van de serie: inkt en waterverf.
 - 2026-12-23: Jimmy van de proefplaat is de basis. De beertjes krijgen kleertjes; hun uiterlijk is nog open.
-- 2026-12-23: Pom is een meisje, Tim en Benny zijn jongens. Samen heten ze "de beertjes", niet "de broertjes". De slug `bear-brothers` blijft; die ziet geen lezer.
+- 2026-12-23: Pom is een meisje, Tim en Benny zijn jongens. Samen heten ze "de beertjes", niet "de broertjes". De serie heet daarom `three-bears`, niet meer `bear-brothers`.
 - 2026-12-23: in elk boek eet Pom een keer een appel.
 - 2026-12-23: kleding: ieder een eigen variant tuinbroek (schets A). Niet gekozen: ieder een eigen stijl (B), klaar voor buiten (C).
 - 2026-12-23: Pom krijgt de lila pofbroek met klavertje. Niet gekozen: de veel te grote paarse broek, de tuinjurk, de okergele tuinbroek met streepjesshirt.

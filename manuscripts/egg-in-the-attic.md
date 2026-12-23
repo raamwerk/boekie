@@ -1,7 +1,7 @@
 # Title: Het ei op zolder
 
 - **Slug:** egg-in-the-attic
-- **Series:** [bear-brothers](series/bear-brothers.md)
+- **Series:** [three-bears](series/three-bears.md)
 - **Status:** approved (2026-12-22)
 - **Way of working:** samen schrijven
 - **Language:** nl
@@ -10,7 +10,7 @@
 
 ## Characters
 
-Tim, Benny, Pom, Jimmy en oom Willem: zie de [seriebijbel](series/bear-brothers.md).
+Tim, Benny, Pom, Jimmy en oom Willem: zie de [seriebijbel](series/three-bears.md).
 
 ## Cover
 

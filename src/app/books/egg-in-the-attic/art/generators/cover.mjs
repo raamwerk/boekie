@@ -1,11 +1,11 @@
 // The cover of egg-in-the-attic, "Wie zit daar?": the egg on its blanket, two eyes in the crack, the three young bears
 // close around it. The top quarter stays calm for the title. The eyes blink now and then, dust drifts in the light.
 import { writeFileSync } from 'node:fs';
-import { benny } from '../../../../series/bear-brothers/art/generators/benny.mjs';
-import { drawing, place } from '../../../../series/bear-brothers/art/generators/ink.mjs';
-import { DAY, WHITE } from '../../../../series/bear-brothers/art/generators/palette.mjs';
-import { pom } from '../../../../series/bear-brothers/art/generators/pom.mjs';
-import { tim } from '../../../../series/bear-brothers/art/generators/tim.mjs';
+import { benny } from '../../../../series/three-bears/art/generators/benny.mjs';
+import { drawing, place } from '../../../../series/three-bears/art/generators/ink.mjs';
+import { DAY, WHITE } from '../../../../series/three-bears/art/generators/palette.mjs';
+import { pom } from '../../../../series/three-bears/art/generators/pom.mjs';
+import { tim } from '../../../../series/three-bears/art/generators/tim.mjs';
 
 const OUT = process.argv[2] ?? new URL('../cover.svg', import.meta.url);
 const day = DAY.afternoon;

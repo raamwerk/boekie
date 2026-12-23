@@ -1,4 +1,4 @@
-// Ink and watercolour for the bear-brothers series, as in the chosen sketch: bold flowing ink over smooth,
+// Ink and watercolour for the three-bears series, as in the chosen sketch: bold flowing ink over smooth,
 // transparent facets of colour.
 //
 //   const d = drawing('tim', { day: DAY.afternoon, seed: 4 });

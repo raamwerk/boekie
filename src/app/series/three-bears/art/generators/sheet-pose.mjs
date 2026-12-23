@@ -1,6 +1,6 @@
 // Copies an approved pose group out of a character sheet, unchanged, for a page that must keep exactly those lines.
 //
-//   import { sheetPose } from '.../series/bear-brothers/art/generators/sheet-pose.mjs';
+//   import { sheetPose } from '.../series/three-bears/art/generators/sheet-pose.mjs';
 //   sheetPose('tim-poses', 'walk', 'translate(300 700) scale(1.4)', { id: 'tim' });
 //
 // `sheet` is the file in ../characters without .svg. Only for characters without a pose function of their own: Tim, Benny,
