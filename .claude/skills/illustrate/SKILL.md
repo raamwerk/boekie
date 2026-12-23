@@ -84,11 +84,13 @@ Only the changed spot goes through the checklist again. A revision that asks for
 
 ### 4. Whole book
 When pages are done:
-- `pnpm art sheet <slug>`: check palette, lighting, character consistency and pacing (varied camera distances, a clear rhythm) across the book.
+- `pnpm art sheet <slug>`: look at palette, lighting and pacing (varied camera distances, a clear rhythm) across the book. Pages the human approved stay as they are; report what stands out instead of changing it.
 - `pnpm art proof <slug>`: check text contrast and overlap in both layouts. Facing pages in spreads are 2|3, 4|5, …; they should sit well together.
 - `pnpm art check <slug>` must pass.
 
 ## Reporting
+
+Your own checklist comes first, but it is not the last look: a model sheet, cover or page is reviewed by the `art-reviewer` agent before the human sees it (see the `create-book` skill). Fix the errors it finds and leave the rest as it is.
 
 Whoever asked for the work gets back:
 - the files created or changed;
