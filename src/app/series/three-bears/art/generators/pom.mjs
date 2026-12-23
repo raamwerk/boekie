@@ -8,7 +8,7 @@
 // `pom('cuddle')` also returns `arm`, her arm around Jimmy, to draw over him.
 //
 // Run directly it writes characters/pom.svg (turnaround, sitting, tumbled), characters/pom-poses.svg (poses, faces,
-// paws, apple) and characters/pom-cuddle.svg (with Jimmy on her lap).
+// paws, apple), characters/pom-cuddle.svg (with Jimmy on her lap) and characters/pom-listen.svg (against something round).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { bearBody, contact, mapped } from './bear.mjs';
@@ -100,6 +100,14 @@ const FACES = {
     f.line([[-19, 29], [-12, 36], [0, 39], [11, 36], [18, 29]], 3.8);
   },
 
+  /** Listening hard: quite still, eyes on what she listens to, brows up, the mouth small and shut. */
+  listening(f) {
+    f.eyes({ y: -15, r: 15.5, pupil: 9, look: [5, -4], shine: true });
+    f.brow(-1, [[-35, -41], [-24, -48], [-12, -45]], 3).brow(1, [[8, -42], [18, -44.5], [28, -40]], 3);
+    f.cheeks().nose();
+    f.line([[-9, 33.5], [-1, 36], [8, 34]], 3.6);
+  },
+
   /** Eating: eyes shut with pleasure, both cheeks full. */
   munching(f) {
     f.shut();
@@ -188,6 +196,23 @@ export const POSES = {
     legs: { left: { foot: [-75, -7], turn: -16 }, right: { foot: [85, -5], turn: 18 } }, ground: [[0, 0, 40], [-75, 9, 20], [85, 11, 20]],
     head: { at: [-26, -201], tilt: 0, view: 'quarter' }, face: 'loving', seed: 6430,
   },
+};
+
+/**
+ * Page 2 of egg-in-the-attic. Listening to something large and round to the right, taller than her shoulders. Body 3/4,
+ * leaning to it; the head from the front and tilted until her left ear and that side of her head lie against it. Her
+ * left arm, far (page right), elbow down, has the paw flat on it: the back of the paw to us, fingers up and to the page
+ * right, thumb on the page right, below. Her right arm, near, hangs. Both feet stand on the floor and point ahead.
+ *
+ * `press` is the edge of what she listens to, a circle [x, y, radius] on the page: the ear is flattened against it.
+ * `next` is the hand's variation after the far arm, so that a change to that arm leaves the rest of her as it is.
+ */
+POSES.listen = {
+  view: 'quarter', lean: 14,
+  near: { paw: [-40, -62], bend: 1 }, far: { paw: [76, -124], elbow: [54, -101], lift: [2, -9], hand: 'open', thumb: -1 },
+  legs: { near: { foot: [-24, 3] }, far: { foot: [25, -3] } },
+  head: { at: [-3, -195], tilt: 24, view: 'front' }, face: 'listening',
+  press: [222, -133, 168], next: 7312833,
 };
 
 /** Where Jimmy's `lap`, facing right, sits on her `cuddle`, facing left: from her origin to his, at scale 1. */
@@ -382,6 +407,12 @@ function armOver(b, side, fold) {
   b.claws(side);
 }
 
+/** Moves points that would be inside a circle to its edge, for an ear that lies against something. */
+const pressed = ([cx, cy, r]) => ([x, y]) => {
+  const far = Math.hypot(x - cx, y - cy);
+  return far < r ? [cx + ((x - cx) * r) / far, cy + ((y - cy) * r) / far] : [x, y];
+};
+
 // --- the figure ------------------------------------------------------------------------------------------------------
 
 /**
@@ -396,6 +427,7 @@ export function pom(pose, { face, facing = 'right', day = DAY.afternoon, id = `p
   const figure = drawing(id, { day, seed });
   const b = bearBody(figure, FUR, POM, { ...spec, facing }, { weight: 4.4 });
   if (b.turned) b.back();
+  if (spec.next) figure.seed(spec.next);
   b.torso();
   clothes(b, { ...spec, facing });
   // From the side the arm is closer to us than the strap.
@@ -405,7 +437,7 @@ export function pom(pose, { face, facing = 'right', day = DAY.afternoon, id = `p
   if (over) b.near();
   figure.seed(seed + 30);
   const name = face ?? spec.face;
-  bearHead(b, COLORS, { scale: HEAD, ...spec.head, face: FACES[name] ?? name, day });
+  bearHead(spec.press ? { ...b, page: mapped(b.page, pressed(spec.press)) } : b, COLORS, { scale: HEAD, ...spec.head, face: FACES[name] ?? name, day });
   spec.holds?.(b.d);
   b.frontArms();
   spec.after?.(b.d, spec);
@@ -494,6 +526,15 @@ function main() {
     one.figure.svg(at(...alone)), one.arm.svg(at(...alone)),
     two.figure.svg(at(...pair)), him.figure.svg(lap), two.arm.svg(at(...pair)),
   ]);
+
+  // Against something round, with its edge where the pose wants it.
+  const [shadows4, subjects4] = poses([['listen', 230]], 690, 2.2);
+  const [cx, cy, r] = POSES.listen.press;
+  const round = drawing('round', { day: DAY.afternoon, seed: 6800 });
+  round.part(Array.from({ length: 12 }, (_, i) => [cx + Math.cos((i * Math.PI) / 6) * r, cy + Math.sin((i * Math.PI) / 6) * r]), { base: '#e7bd72', dark: '#7a4a22' }, { shade: 20 });
+  subjects4.unshift(round.svg(at(230, 690, 2.2)));
+  subjects4.push(face('listening', 'front', 1280, 340, 1.8));
+  sheet('pom-listen.svg', [1440, 790], shadows4, subjects4);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

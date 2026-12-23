@@ -156,6 +156,8 @@ function features(d, T, H, day, lip) {
   const near = (side, pts) => T(pts.map(([x, y]) => [eyes[side][0] + (x - side * 22) * (H === HEADS.front ? 1 : eyes[side][1]), y]));
   const M = (pts) => T(pts.map(mouth));
   const f = {
+    /** The view of the head, for an expression that has to differ per view. */
+    view: Object.keys(HEADS).find((name) => HEADS[name] === H),
     eyes({ y = -15, r = 14, pupil = 6, look = [0, 0], shine = false }) {
       for (const side of sides) {
         const [x, sx, sy] = eyes[side];

@@ -4,7 +4,8 @@
 //   shadow.svg({ attrs })   // on the floor, in the midground
 //   figure.svg({ attrs })   // <g id="tim-walk">, origin on the floor between his feet
 //
-// Run directly it writes characters/tim.svg (turnaround, sitting, paws and feet) and characters/tim-poses.svg (poses and faces).
+// Run directly it writes characters/tim.svg (turnaround, sitting, paws and feet), characters/tim-poses.svg (poses and faces)
+// and characters/tim-surprised.svg (his own face `surprised`).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { bearBody, contact, mapped, sole } from './bear.mjs';
@@ -24,6 +25,33 @@ const TIM = {
   arm: [42, 46], r: [18, 15.5, 14.5, 16.5],
   profile: [[-173, 21, 15, 19], [-166, 41, 24, 28], [-150, 46, 32, 34], [-118, 47, 40, 35], [-96, 44, 42, 34], [-70, 45, 40, 37], [-48, 42, 32, 32]],
   hip: [23, -60], leg: [18, 15, 13], cloth: [24, 21.5, 19], foot: 20, stance: 28, pad: MUZZLE.base,
+};
+
+// --- faces -----------------------------------------------------------------------------------------------------------
+
+/**
+ * The raised brows of `surprised`, left and right. Above such large eyes there is little forehead: each view has its own,
+ * so that they stay inside the outline of the head and clear of the ears.
+ */
+const RAISED = {
+  front: [[[-34, -38.5], [-24, -43.5], [-12, -42.5]], [[12, -43], [24, -44.5], [34, -39]]],
+  quarter: [[[-37, -43], [-26, -52], [-13, -50]], [[2, -41], [10.5, -44], [19, -40]]],
+  side: [[[-47, -40.5], [-37, -43.5], [-27, -41]], []],
+};
+
+/** Expressions only Tim has, written like those of bear-head.mjs. */
+const OWN_FACES = {
+  /** Now what is that? Eyes wide on something lower down in front of him, brows up high, the mouth fallen open. */
+  surprised: Object.assign(
+    (f) => {
+      f.eyes({ y: -16, r: 16.5, pupil: 6, look: [6, 6] });
+      const [left, right] = RAISED[f.view];
+      f.brow(-1, left, 4).brow(1, right, f.view === 'quarter' ? 3 : 4);
+      f.nose();
+      f.open([[-10, 34], [0, 31.5], [10, 34], [12, 43], [0, 51], [-12, 43]], [[-7, 47], [0, 43], [7, 47], [0, 50]]);
+    },
+    { jaw: 4 },
+  ),
 };
 
 // --- poses -----------------------------------------------------------------------------------------------------------
@@ -173,7 +201,7 @@ function straps(b) {
 
 /**
  * @param pose    a name from POSES, or a pose of its own (see bear.mjs), to try something out
- * @param face    any expression of bear-head.mjs; default the one of the pose
+ * @param face    any expression of bear-head.mjs or `surprised`; default the one of the pose
  * @param facing  'right' or 'left', for the turned views and to mirror a front pose
  */
 export function tim(pose, { face, facing = 'right', day = DAY.afternoon, id = `tim-${pose}`, seed = 4201 } = {}) {
@@ -190,7 +218,8 @@ export function tim(pose, { face, facing = 'right', day = DAY.afternoon, id = `t
   if (b.view !== 'back') straps(b);
   if (over) b.near();
   figure.seed(seed + 20);
-  bearHead(b, COLORS, { ...spec.head, face: face ?? spec.face, day });
+  const look = face ?? spec.face;
+  bearHead(b, COLORS, { ...spec.head, face: OWN_FACES[look] ?? look, day });
   b.frontArms();
   return { figure, shadow: contact(drawing(`${id}-shadow`, { day, seed: seed + 7 }), b.ground()) };
 }
@@ -229,9 +258,9 @@ function poses(list, floor, s) {
 
 /** A head on its own. */
 function face(name, view, x, y, s, tilt = 0) {
-  const d = drawing(`expression-${name}`, { day: DAY.afternoon, seed: 4300 });
+  const d = drawing(name in OWN_FACES ? `expression-${name}-${view}` : `expression-${name}`, { day: DAY.afternoon, seed: 4300 });
   const b = { d, page: mapped(d, (p) => p), view, sway: () => 0, bend: (p) => p };
-  bearHead(b, COLORS, { at: [0, 0], tilt, face: name, day: DAY.afternoon });
+  bearHead(b, COLORS, { at: [0, 0], tilt, face: OWN_FACES[name] ?? name, day: DAY.afternoon });
   return d.svg(at(x, y, s));
 }
 
@@ -262,6 +291,10 @@ function main() {
   const faces = [['thinking', 'front', 3], ['startled', 'front', 0], ['glad', 'quarter', 0], ['calling', 'side', -4], ['whispering', 'quarter', 4]];
   faces.forEach(([name, view, tilt], i) => subjects2.push(face(name, view, 175 + i * 310, 690, 1.35, tilt)));
   sheet('tim-poses.svg', [1590, 800], shadows2, subjects2);
+
+  const { figure, shadow } = tim('quarter', { face: 'surprised', id: 'pose-quarter' });
+  const faces3 = ['front', 'quarter', 'side'].map((view, i) => face('surprised', view, 520 + i * 270, 280, 1.6));
+  sheet('tim-surprised.svg', [1220, 560], [shadow.svg(at(190, 530, 1.65))], [figure.svg(at(190, 530, 1.65)), ...faces3]);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

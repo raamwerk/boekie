@@ -4,8 +4,8 @@
 //   shadow.svg({ attrs })   // on the floor, in the midground
 //   figure.svg({ attrs })   // <g id="benny-push">, origin on the floor between his feet
 //
-// Run directly it writes characters/benny.svg (turnaround and sitting), characters/benny-poses.svg (poses and faces) and
-// characters/benny-lean.svg (the pose `lean`).
+// Run directly it writes characters/benny.svg (turnaround and sitting), characters/benny-poses.svg (poses and faces),
+// characters/benny-lean.svg (the pose `lean`) and characters/benny-rock.svg (the pose `rock`).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { bearBody, contact, footShape, mapped, sole } from './bear.mjs';
@@ -129,6 +129,12 @@ POSES.lean = {
     far: { elbow: [60, -138], paw: [106, -157], hand: 'relax', thumb: -1 },
   },
 };
+
+/**
+ * Page 2 of egg-in-the-attic: `hips` on top of something large and round, such as the egg. Only his feet differ: they
+ * stand closer together, so that both soles are on it.
+ */
+POSES.rock = { ...POSES.hips, legs: { left: { foot: [-32, 0], hip: [3, 0] }, right: { foot: [32, 0], hip: [-3, 0] } } };
 
 // --- clothes ---------------------------------------------------------------------------------------------------------
 
@@ -466,6 +472,7 @@ function main() {
   sheet('benny-poses.svg', [1820, 800], shadows2, subjects2);
 
   sheet('benny-lean.svg', [620, 600], ...poses([['lean', 250]], 530, 1.65));
+  sheet('benny-rock.svg', [620, 600], ...poses([['rock', 310]], 530, 1.65));
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

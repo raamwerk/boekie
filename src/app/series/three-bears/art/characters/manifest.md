@@ -6,7 +6,7 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 
 ## Tim
 
-- **Sheets:** `tim.svg` (front, 3/4, side, back and sitting, paws, feet) and `tim-poses.svg` (four poses, five faces). Both come from `../generators/tim.mjs`; one file with everything would be over the 150 KB limit.
+- **Sheets:** `tim.svg` (front, 3/4, side, back and sitting, paws, feet), `tim-poses.svg` (four poses, five faces) and `tim-surprised.svg` (his face `surprised`). All come from `../generators/tim.mjs`; one file with everything would be over the 150 KB limit.
 - **Use:** `tim(pose, { face, facing, day, id, seed })` from `../generators/tim.mjs`. It returns two drawings:
   - `figure.svg({ attrs: 'transform="translate(x y) scale(s)"' })`, for the `subject` layer;
   - `shadow.svg({ attrs })`, with the same transform, for the layer of the floor.
@@ -28,6 +28,8 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | `sit` | front, on the floor, legs forward, lap free | glad | -99..98, -252..5 |
 | `tumble` | front, fallen on his bottom, arms flung out, feet in the air | startled | -168..147, -236..5 |
 
+**Faces:** all of `bear-head.mjs`, and `surprised`, which only Tim has (in `tim.mjs`): eyes wide on something lower down in front of him, brows up, mouth fallen open. Page 2 of `egg-in-the-attic` uses it with the pose `quarter`.
+
 **Fixed details:** straight blue trousers with one row of stitches above the hem, two cream buttons, a breast pocket with a yellow pencil on his own right side, straps that cross on his back, two back pockets.
 
 **Paws in the poses**, as seen on the page when he faces right:
@@ -42,7 +44,7 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 
 ## Benny
 
-- **Sheets:** `benny.svg` (front, 3/4, side, back and sitting), `benny-poses.svg` (four poses, four faces) and `benny-lean.svg` (the pose `lean`). All come from `../generators/benny.mjs`. His paw shapes and his feet are those of Tim's sheet.
+- **Sheets:** `benny.svg` (front, 3/4, side, back and sitting), `benny-poses.svg` (four poses, four faces), `benny-lean.svg` (the pose `lean`) and `benny-rock.svg` (the pose `rock`). All come from `../generators/benny.mjs`. His paw shapes and his feet are those of Tim's sheet.
 - **Use:** `benny(pose, { face, facing, day, id, seed })` from `../generators/benny.mjs`, exactly as `tim()`: it returns `{ figure, shadow }`. Mark it `<!-- from characters/benny-poses.svg#pose-push + expression-grinning -->`. Always pass the page's `day`. The default `id` is `benny-<pose>`.
 - **Facing:** everything faces right. `facing: 'left'` turns him around and keeps the light, the shadows, the loose strap (his own right) and the patch (his own left) where they belong. Never use a negative `scale()`.
 - **Size:** 283 units from floor to ears; a little shorter than Tim (300) and clearly broader. Use one scale for all bears on the same ground.
@@ -57,6 +59,7 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | `back` | back | none | -111..111, -283..6 |
 | `sit` | front, on the floor, legs wide, lap free | laughing | -132..133, -242..11 |
 | `hips` | front, paws on his hips, elbows out | grinning | -124..124, -282..5 |
+| `rock` | `hips` with his feet closer together, to stand on something round | grinning | -124..124, -282..5 |
 | `push` | body from the side, head 3/4, leaning in, both arms stretched ahead | grinning | -87..149, -264..5 |
 | `lean` | `push` with other arms: the near shoulder and a bent elbow show, both paws flat on what he leans on | grinning | -87..130, -264..5 |
 | `cheer` | 3/4, running, both arms up | laughing | -115..162, -299..4 |
@@ -72,7 +75,7 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 
 | Pose | Paw | Shape | Seen from | Thumb |
 | --- | --- | --- | --- | --- |
-| `hips` | both | `rest`, closed on his hips | back | not shown |
+| `hips`, `rock` | both | `rest`, closed on his hips | back | not shown |
 | `push` | both; his left, far, a little higher | `rest`, closed, straight ahead | back | not shown |
 | `lean` | his right, near | `relax`, ahead and a little up | back | up |
 | `lean` | his left, far, higher | `relax`, ahead and up | back | down |
@@ -80,13 +83,15 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | `tumble` | both | `open` | palm | up, towards his head |
 | others | both | `rest`, hanging or on the floor | back | not shown |
 
+**Placing `rock`:** his soles are together 112 wide. On the egg of `egg-in-the-attic`, at the same scale, his origin lies about 23 below its highest point, so that both soles are on the shell. Draw their shadows on the shell yourself; the `shadow` of the pose is for a flat floor.
+
 **Placing `push`:** what he pushes goes to the right. The near paw ends at about x 131, y -115, the far one at about x 146, y -141. Let it cover the tips of the paws a little.
 
 **Placing `lean`:** for something large and round that he leans on, such as the egg. Draw it behind him, with its edge at about x 70 to 80 at the height of the paws, so that both paws lie on it. The near paw ends at about x 118, y -120, the far one at about x 130, y -160.
 
 ## Pom
 
-- **Sheets:** `pom.svg` (front, 3/4, side, back, sitting, tumbled), `pom-poses.svg` (four poses, four faces, her paws, the apple) and `pom-cuddle.svg` (the pose `cuddle`, alone and with Jimmy). All come from `../generators/pom.mjs`.
+- **Sheets:** `pom.svg` (front, 3/4, side, back, sitting, tumbled), `pom-poses.svg` (four poses, four faces, her paws, the apple), `pom-cuddle.svg` (the pose `cuddle`, alone and with Jimmy) and `pom-listen.svg` (the pose `listen`, against something round). All come from `../generators/pom.mjs`.
 - **Use:** `pom(pose, { face, facing, day, id, seed })` from `../generators/pom.mjs`, exactly as `tim()`: it returns `{ figure, shadow }`. Mark it `<!-- from characters/pom-poses.svg#pose-walk + expression-delighted -->`. Always pass the page's `day`. The default `id` is `pom-<pose>`. Leave `seed` out, unless the same pose must look a little different; then check the armpits.
 - **Facing:** everything faces right; `facing: 'left'` turns her around. Never use a negative `scale()`.
 - **Size:** 268 units from floor to ears, next to 300 for Tim; the smallest of the three. Use one scale for all bears on the same ground.
@@ -104,9 +109,10 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | `walk` | body from the side, head 3/4, looking down at the floor ahead | curious | -56..80, -270..2 |
 | `sit` | front, on the floor, legs forward, lap free | delighted | -79..78, -219..4 |
 | `tumble` | front, fallen on her bottom, arms flung out, feet in the air | startled | -125..135, -211..5 |
+| `listen` | body 3/4, head from the front and tilted, her ear and a paw against something large and round | listening | -65..116, -274..6 |
 | `cuddle` | page 9: front, on the floor, leaning away from Jimmy on her lap, head 3/4 to him, one arm around him | loving | -127..106, -221..13 |
 
-**Faces:** her own `calm`, `curious`, `delighted`, `startled`, `whispering`, `munching` and `loving` are in `pom.mjs`; `dreaming` comes from the shared head. She always has big eyes and a blush. The other shared faces work too, but `thinking`, `glad` and `calling` have smaller eyes and no blush: add her own version to `FACES` in `pom.mjs` before using one.
+**Faces:** her own `calm`, `curious`, `delighted`, `startled`, `whispering`, `munching`, `loving` and `listening` are in `pom.mjs`; `dreaming` comes from the shared head. She always has big eyes and a blush. The other shared faces work too, but `thinking`, `glad` and `calling` have smaller eyes and no blush: add her own version to `FACES` in `pom.mjs` before using one.
 
 **Fixed details:** short lilac dungarees with round, puffed legs, gathered into a pale band just above the knee; bare shins; two cream buttons; a big pale pocket in the middle of the bib with a three-leaf clover sticking out; straps that cross on her back, no back pockets. No lashes, bows or other girl clichés.
 
@@ -120,8 +126,11 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | `hush` | her left, page right | closed, the forefinger straight up (`ssh()` in `pom.mjs`, not the shared `point`) | back | hidden behind the curled fingers |
 | `dream` | both, her left over her right | `rest` | back | not shown |
 | `tumble` | both | `open` | palm | up, towards her head |
+| `listen` | her left, far, page right | `open`, flat on what she listens to, fingers up and to the page right | back | page right, below |
 | `cuddle` | her right, page left | `relax`, on Jimmy's belly | back | up |
 | others | both | `rest`, hanging or on the floor | back | not shown |
+
+**Placing `listen`:** draw what she listens to first, and her over it. Its edge must run along the circle `POSES.listen.press`, `[222, -133, 168]` (middle and radius) from her origin at scale 1, between about y -220 and -130; her ear is flattened against that line. It reaches further left than her paw, which ends at x 116, y -150. For another shape, change `press` in a copy of the pose. `facing: 'left'` mirrors all of it.
 
 **With Jimmy on her lap (`cuddle`):** `pom('cuddle')` returns `{ figure, arm, shadow }`. Everything faces right, so she looks to the right; on page 9 Jimmy looks to the right, so she gets `facing: 'left'`. Use his pose `lap` as it is, at the same scale. `CUDDLE` from `pom.mjs` is his place, `[-58, -17]` from her origin at scale 1. With her origin at x, y and scale s, from back to front:
 1. on the floor: `jimmy.shadow` at `x - 58 * s, y` (on the floor, not at his seat) and `pom.shadow` at `x, y`;
@@ -336,7 +345,7 @@ With `aside: { joint, top }` in the frame the near shoulder sits there in side v
 `b.sleeve(side, { to })` gives the points of an arm in a sleeve: the sleeve, the bare forearm with the paw, and where the sleeve ends. The rig draws bare arms only; a bear with sleeves draws its own torso and arms with these points, as `willem.mjs` does.
 
 ### Faces
-`calm`, `thinking`, `glad`, `startled`, `calling`, `whispering`, `grinning`, `laughing`, `dreaming`. Each works for every bear in front, 3/4 and side view; from behind there is no face. An expression is written once, in front view.
+`calm`, `thinking`, `glad`, `startled`, `calling`, `whispering`, `grinning`, `laughing`, `dreaming`. Each works for every bear in front, 3/4 and side view; from behind there is no face. An expression is written once, in front view; where that does not fit a view, `f.view` tells which one is drawn (see `surprised` in `tim.mjs`).
 
 ### Adding a bear
 1. Copy the structure of `tim.mjs`: colours, frame, `POSES`, clothes, the function that puts them together, the sheets.

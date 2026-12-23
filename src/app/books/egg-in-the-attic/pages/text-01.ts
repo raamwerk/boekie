@@ -8,8 +8,8 @@ import { text01 } from '../art/baked';
   template: `
     <app-art class="art" [art]="art" />
     <p class="text morning">
-      Drie beertjes wandelden door het bos. Tim wist de weg. Benny was al vooruit gerend. En Pom liep achteraan, want er
-      was zoveel te zien.
+      Drie beertjes wandelden door het bos. Tim wist de weg. Benny was al vooruit gerend. En Pom
+      liep achteraan, want er was zoveel te zien.
     </p>
   `,
   styleUrl: '../book.css',

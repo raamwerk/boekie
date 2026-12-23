@@ -21,7 +21,7 @@ Tim, Benny, Pom, Jimmy en oom Willem: zie de [seriebijbel](series/three-bears.md
 Paginaplan:
 
 1. De drie beertjes wandelen door het bos. We leren ze kennen.
-2. Een steen die geen steen is: Pom ziet dat het een groot ei is.
+2. Een steen die geen steen is: Pom ontdekt iets, Benny denkt dat het een steen is, Tim ziet dat het een groot ei is.
 3. Het is koud. Tim bedenkt een plan: mee naar huis. Maar Benny duwt al.
 4. Het ei rolt de heuvel af, de beertjes erachteraan. *Bonk*, tegen het huis.
 5. Sluipen: het ei de trap op, langs oom Willem.
@@ -45,7 +45,7 @@ Paginaplan:
 
 ### Page 2
 
-**Text:** "Kijk, een steen!" riep Benny. Een grote, ronde, gladde steen. "Dat is geen steen," zei Pom. "Dat is een ei."
+**Text:** "Kijk!" riep Pom. "Wat is dat?" Benny kwam teruggerend en klom er meteen bovenop. "Wauw!" riep hij. "Wat een grote steen!" Tim keek eens goed. "Nee," zei hij. "Dat is een ei!"
 
 **Illustration:** Het ei ligt tussen de varens, bijna zo groot als Pom. Benny staat erbovenop alsof het een rots is. Pom legt een oor tegen het ei. Tim kijkt verbaasd toe.
 
@@ -237,4 +237,6 @@ Keuzes:
 
 - 2026-12-23: goedgekeurd werk is goed: niet opnieuw nakijken of aanpassen zonder toestemming. Wel kijkt vóór elke voorlegging iemand die de tekening niet maakte haar vergroot na.
 
-Volgende stap: pagina 2.
+- 2026-12-23: tekst van pagina 2 veranderd (idee van de schrijver): Pom ziet het ei het eerst, want op pagina 1 zijn Benny en Tim er al voorbij. Benny denkt dat het een steen is, Tim zegt dat het een ei is. De plaat van pagina 2 is goedgekeurd en blijft gelijk.
+
+Volgende stap: pagina 3.
