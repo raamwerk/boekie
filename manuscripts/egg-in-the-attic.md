@@ -235,4 +235,6 @@ Keuzes:
 
 - 2026-12-23: pagina 1 goedgekeurd, met verbeterde bretels, broeken en armen op de modelbladen.
 
-Volgende stap: evaluatie van de controles, daarna pagina 2.
+- 2026-12-23: goedgekeurd werk is goed: niet opnieuw nakijken of aanpassen zonder toestemming. Wel kijkt vóór elke voorlegging iemand die de tekening niet maakte haar vergroot na.
+
+Volgende stap: pagina 2.

@@ -203,6 +203,15 @@ const HANDS = {
   },
 };
 
+/**
+ * Stops only for what no arm can do: from the side, the forearm folded far backwards while the elbow is below the shoulder.
+ * A raised arm can turn in the shoulder, so its elbow may point anywhere; that is for the eye to judge.
+ */
+function checkElbow({ S, E, turn }, side) {
+  const raised = E[1] <= S[1];
+  if (!raised && turn * side > 45) throw new Error('From the side a lowered arm cannot fold backwards at the elbow; try the other `bend`.');
+}
+
 /** The elbow of an arm of its full length that reaches for `paw`. */
 function elbowFor(joint, paw, [upper, fore], bend) {
   const far = Math.hypot(paw[0] - joint[0], paw[1] - joint[1]);
@@ -400,6 +409,7 @@ export function bearBody(d0, fur, frame, pose, { weight = 4.6 } = {}) {
     if (!arms[side]) continue;
     const { paw, elbow, ...rest } = arms[side];
     shapes[side] = armShape(frames[side], { ...rest, paw: one(side, paw), elbow: elbow && one(side, elbow) });
+    if (view === 'side') checkElbow(shapes[side], side);
   }
 
   /** The two edges of a whole arm, from the body to the tip of the paw. */
