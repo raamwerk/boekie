@@ -103,6 +103,8 @@ None. No paper grain, blooms, cloudy patches, rough edges or filters. Two or thr
 - **Arms grow out of shoulders.** The torso has real, rounded shoulders just below the head. An arm starts at the top of the shoulder and its outer line runs on from the shoulder line; no closed outline or gap where arm and body meet. Never a separate sausage laid against the body.
 - **Dungaree straps lie on the shoulders:** from the bib over the top of the shoulder, between neck and arm, never higher than the shoulder line and never floating.
 - **Bent arms stay clean.** The inside of an elbow is one short crease; outlines never cross themselves or fill in to a black shape.
+- **From the side the shoulder sits under the head,** below the ear or cheek, halfway the depth of the chest. It never falls behind the back of the head; the neck connects the two.
+- **A paw that holds something grips it:** follow section 2 of the illustrate skill's anatomy-and-facing reference. The handle runs across the palm, the fingers curl round it and the thumb closes from the other side and can be seen. Never a mitten with an object stuck to its end.
 - **Feet stand on the ground.** A bear that stands or walks shows the top of its feet: rounded furry feet, flat on the floor, with short toe lines at the front and no pads. The sole with its pads shows only when it really faces us: sitting with the legs forward, lying, falling over, or the lifted back foot of a run seen from behind.
 - Faces do the acting: eyes, brows and mouth change together. Eyes are big and white with ink pupils and a glint, mouths open wide. Exaggerate.
 - Bodies act too: upside down, legs in the air, arms flung up.

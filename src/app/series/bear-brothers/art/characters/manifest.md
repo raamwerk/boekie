@@ -118,6 +118,110 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 
 **Evening:** her lilac is close to `mauve`. Put a light or gold plane, `dusk` or `haze` behind her legs. On `gold` her fur needs the ink to stand out.
 
+## Willem
+
+- **Sheets:** `willem.svg` (front, 3/4, side and back, with Tim beside him for scale), `willem-poses.svg` (reading, climbing, screaming in 3/4 and from the side) and `willem-faces.svg` (five faces, the newspaper, the pan and the pose with it). All come from `../generators/willem.mjs`; his head is in `../generators/willem-head.mjs`.
+- **Use:** `willem(pose, { face, facing, day, id, seed })` from `../generators/willem.mjs`, exactly as `tim()`: it returns `{ figure, shadow }`. Mark it `<!-- from characters/willem-poses.svg#pose-step + expression-surprised -->`. Always pass the page's `day`. The default `id` is `willem-<pose>`.
+- **Facing:** everything faces right; `facing: 'left'` turns him around. Never use a negative `scale()`.
+- **Size:** 450 units from floor to ears at scale 1, one and a half times Tim (300); a little more in side view, where his neck shows. Use one scale for him and the young bears on the same ground.
+- **Weight in the file:** 24–41 KB per figure; the checks of his shirt take the most. Keep room for it on pages with all the bears.
+
+| Pose | View | Own face | Bounds (x, y) |
+| --- | --- | --- | --- |
+| `front` | front | friendly | -192..190, -453..7 |
+| `quarter` | 3/4 | friendly | -164..174, -455..11 |
+| `side` | side | friendly | -78..101, -462..5 |
+| `back` | back | none | -192..190, -455..6 |
+| `read` | front, on a chair that is not drawn, behind an open newspaper | reading | -217..214, -431..22 |
+| `step` | 3/4, leaning in and looking up, climbing, one foot on the next step | surprised | -171..240, -485..6 |
+| `scream` | 3/4, both arms up, mouth wide open | screaming | -200..212, -483..11 |
+| `scream-side` | side, the same from the side, to stand nose to nose | screaming | -167..179, -478..5 |
+| `pan` | 3/4, a frying pan held level beside him at the height of a table, the other paw on his hip | winking | -195..373, -454..11 |
+
+**Faces:** `friendly`, `reading`, `surprised` (looking up), `screaming` and `winking`, in front, 3/4 and side view. They are his own; those of `bear-head.mjs` do not work for him. He winks with the near eye; in front view with the one on the left of the page.
+
+**Fixed details:** chestnut fur, darker and redder than Benny; heavy jaw with two tufts on each cheek; soft bushy brows; dark, square glasses, askew when he screams. Green shirt with dark and ochre checks, a pale green collar and pale sleeves rolled up to just past the elbow; two cream shirt buttons. Sand work trousers with two slanted front pockets, a fly and a row of stitches above the hem; two back pockets. Brown braces with a button at the front, crossed on his back, without buttons there. **From the side only the front brace shows,** from the button up to the top of the near shoulder, where it ends; never one down his back. From behind no glasses show.
+
+**Placing the poses** (at scale 1):
+- `read`: his seat is at about y -62 and 225 wide; his feet stand at y 17. The paper runs from x -126 to 126 and from y -294 to -111. Draw the chair behind the figure, with the arms outside x -210 and 210 or below y -150.
+- `step`: the back foot stands at y 0, x -55; the front one 29 higher, at x 97. Make a step of the stairs 29 times the scale high, with its edge at about x 45. His far paw, at about x 210, y -297, reaches for a banister: let that end just below it, or draw it behind the paw.
+- `scream`: the tip of the nose is at about x 78, y -375, the front of the muzzle at x 92. For nose to nose, put the other one's nose just to the right of it. Better for that is `scream-side`.
+- `scream-side`: the tip of the nose is at about x 98, y -397. His left arm, far, goes up in front of him, from x 75 to 179: what he is nose to nose with goes in front of it.
+- `pan`: his fist is at x 171, y -151; the pan is empty and level, with its middle at x 308, y -164. A table goes below it, from about y -110 down.
+
+**Things he holds:** `newspaper(d, x, y, { turn, scale })`, x, y the middle of the fold, 188 × 132, lines only and never letters; `fryingPan(d, x, y, { turn, scale, flipped })`, x, y where a paw closes around the handle, the middle of the pan 94 to the right. `d` is a `drawing()`. At `scale: SIZE` (1.47, exported) they are as large as in his poses. The poses `read` and `pan` draw them already.
+
+**Paws in the poses**, as seen on the page when he faces right. He has a paw of his own at rest, `relax`, with a thumb. In `POSES` every arm says from which side we see the paw (`view`) and where its thumb is on the page (`thumbTo`); the generator works out the thumb from left or right, view and forearm, and stops when they do not agree.
+
+| Pose | Paw | Shape | Seen from | Thumb | Fingers |
+| --- | --- | --- | --- | --- | --- |
+| `front` | both, hanging | `relax` | back | inside, towards his body | down |
+| `quarter` | his right, near | `relax` | back | page right, ahead | down |
+| `quarter` | his left, far | `relax` | palm | page right, ahead | down |
+| `side` | his right, near | `relax` | back | page right, ahead | down |
+| `back` | both, hanging | `relax` | palm side | inside, towards his body | down |
+| `read` | both, holding the side edges of the paper | `relax`, three fingers drawn over the paper | back | up, just outside the edge, its tip behind the paper | inwards, in front of the paper |
+| `step` | his right, near, hanging and swinging back a little | `relax` | back | page right, ahead | down |
+| `step` | his left, far, elbow down, reaching ahead and up | `relax` | palm, with its pad | up | page right, ahead |
+| `scream` | his right, near | `open` | palm | page right, towards his head | up |
+| `scream` | his left, far | `open` | palm | page left, towards his head | up |
+| `scream-side` | his right, near | `open` | palm | page right, towards his head | up and back |
+| `scream-side` | his left, far | `open` | back | page right, ahead | up |
+| `pan` | his left, far, forearm down | `hold`: the handle level (5 degrees up to the right), across the palm, square to the forearm | palm | page right, over the handle, on the side of the pan | around the handle from below, in front of it |
+| `pan` | his right, near, on his hip | `relax` | back | up | page right and down |
+
+**Body and clothes are separate.** Frame, poses, arms, lower body and head know nothing of what he wears; `OUTFITS.work` in `willem.mjs` holds his clothes and his glasses. The comment above `OUTFITS` explains every part.
+
+## Superbear
+
+> **Secret: he is uncle Willem.** Until the book with the reveal, nothing on a page may link the two, unless its approved description asks for it: not in one picture as a hint, no glasses, checked shirt or braces near Superbear, no cape, mask, gloves or paw-print clasp near Willem, and nothing in a `label`. In book 1 only the tip of the cape on page 6 shows (`capeCorner`, below), without the clasp.
+
+- **Sheets:** `superbear.svg` (front, 3/4, side and back), `superbear-poses.svg` (thumb up, proud, lifting, flying) and `superbear-details.svg` (three faces, the clasp, the corner of the cape). All come from `../generators/superbear.mjs`, which puts another outfit on the body of `willem.mjs`.
+- **Use:** `superbear(pose, { face, facing, day, id, seed })` from `../generators/superbear.mjs`, exactly as `tim()`: it returns `{ figure, shadow }`. Mark it `<!-- from characters/superbear-poses.svg#pose-fly + expression-determined -->`. Always pass the page's `day`. The default `id` is `superbear-<pose>`.
+- **Facing:** everything faces right; `facing: 'left'` turns him around. Never use a negative `scale()`.
+- **Size:** 450 units from floor to ears at scale 1, one and a half times Tim, on the same scale.
+- **Weight in the file:** 22–39 KB per figure.
+
+| Pose | View | Own face | Bounds (x, y) |
+| --- | --- | --- | --- |
+| `front` | front | proud | -211..209, -454..8 |
+| `quarter` | 3/4 | proud | -179..183, -455..10 |
+| `side` | side | proud | -146..102, -463..4 |
+| `back` | back, the whole cape | none | -208..209, -455..6 |
+| `thumb` | front, thumb up, the other paw on his hip | proud | -200..264, -455..8 |
+| `proud` | 3/4, both paws on his hips, wind in the cape | proud | -214..167, -458..10 |
+| `lift` | front, both paws carrying something heavy that is not drawn | determined | -233..232, -508..8 |
+| `fly` | body from the side, tipped forward, head 3/4, one arm stretched ahead, cape streaming behind | determined | -279..384, -346..56 |
+
+**Faces:** `proud`, `determined` and `startled`, in front, 3/4 and side view. They are in `superbear.mjs`; the names of Willem's faces do not work.
+
+**Fixed details:** teal shirt with long sleeves and three cream buttons; teal long johns with knitted ends; ochre shorts with two short, straight legs and a cream drawstring in a bow; long yellow washing-up gloves with a wide end; bare feet; a dark blue mask around the eyes, up to the sides of the head. No glasses, no hood. From behind only the cape, the sleeves, the gloves and his legs show: no mask, buttons, bow or clasp.
+
+**The cape:** an old curtain. Outside bright red (`#d9402f`), inside deep red (`#94202c`). Straight, down to his shins, with a hem 22 wide and big cream stitches in it; along the sides a strip of the bright cloth is turned over to the inside. It closes with a round golden clasp with a paw print. From the clasp one narrow edge runs straight to the middle of the top of each shoulder and goes over it; from there the cape hangs behind him. It never lies on the caps of his shoulders, his sleeves or his chest. From the front we see the inside behind him, from the side and the back the outside. In a pose, `cape` is how far the wind takes the hem, in units, or `'stream'` for flight.
+
+**The loose tip of the cape:** `capeCorner(d, x, y, { turn, scale, flipped })`, with `d` a `drawing()`. It uses the same cloth, hem, stitches and line weights as the worn cape, and is as large as the worn cape at the same scale.
+- x, y is the middle of the slit it comes out of, about 135 wide and level; the tip hangs down to 132 below it, a little left of the middle. Bounds -73..67, -12..136. The upper edge is loose: draw the lid, or whatever it sticks out of, over the first 10 units.
+- On the right is the hem with its stitches, on the left the side of the cape, folded over so that the deep red inside shows. `flipped: true` mirrors it and keeps the light. `turn` turns it around x, y.
+- Scale the group (`svg({ attrs })`), not `scale`, to keep the lines in proportion. For book 1, page 6, use the scale of the bears on that page and an id that says nothing, such as `red-cloth`. It weighs 4 KB.
+
+**Placing the poses** (at scale 1):
+- `lift`: the hollows of the palms are at y -485, x -165 and 165; the fingertips curl up to y -508 on the outside. Let what he lifts sink into the palms, about to y -487, and draw it over the fingertips or let them show at its ends.
+- `fly`: the origin is on the page, not a floor; lift the figure by a transform of its own and leave the shadow on the floor below, or out. The fist ends at about x 384, the hem of the cape is at x -279 to -253. Only a small piece of neck shows, between his jaw and his shoulder. The author approved this pose as it is: do not redraw it.
+
+**Paws in the poses**, as seen on the page when he faces right. As for Willem the generator works out each thumb and stops when it does not agree with the pose.
+
+| Pose | Paw | Shape | Seen from | Thumb | Fingers |
+| --- | --- | --- | --- | --- | --- |
+| `front` | both, hanging a little away from him | `relax` | back | inside, towards his body | down |
+| `quarter` | his right, near / his left, far | `relax` | back / palm | page right, ahead | down |
+| `side` | his right, near | `relax` | back | page right, ahead | down |
+| `back` | both, hanging | `relax` | palm side | inside, towards his body | down |
+| `thumb` | his left, page right | `thumb`, forearm out and up | palm, the curled fingers to us | straight up | curled |
+| `thumb`, `proud` | on his hips | `relax` | back | up | inwards and down |
+| `lift` | both, bent back at the wrist, a little cupped | `carry` | heel of the palm, the pad above it | towards his head, curled up | three, apart, outwards and up |
+| `fly` | his right, near, stretched ahead from the shoulder, below his chin | `fist` | back | on top | curled, knuckles ahead |
+| `fly` | his left, far, along the other side of his body | not shown | | | |
+
 ## The shared rig
 
 `../generators/bear.mjs` draws the body of every bear and `../generators/bear-head.mjs` the head. The comment at the top of each explains all options. A character module (such as `tim.mjs`) holds a frame, clothes and poses, and nothing else.
@@ -163,7 +267,15 @@ Clothes: test `b.seated` and call `b.trousers(cloth, { top, over })` with the bi
 - `contact(drawing, b.ground())` draws the shadow right under the feet.
 
 ### Paws
-Three fingers and a thumb. `hand`: `rest`, `point`, `open`, `cup` or `grip`; `thumb`: 1 for the upper (outer) edge of the arm, -1 for the lower; `palm: true` shows the pad (`open`, `cup`). `rest` is a closed mitten without a visible thumb, as in the approved sketch.
+Three fingers and a thumb. `hand`: `rest`, `relax`, `point`, `open`, `cup`, `grip`, `hold`, `fist`, `thumb` (thumb up) or `carry` (palm up under a load); `thumb`: 1 for the upper (outer) edge of the arm, -1 for the lower; `palm: true` shows the pad (`open`, `cup`). `rest` is a closed mitten without a visible thumb, as in the approved sketch.
+
+`relax` is a resting paw with a thumb. `hold` is only the palm behind something with a handle; the thing goes over it, and then the fingers and the thumb (`closeAround()` in `willem.mjs`).
+
+### Shoulders from the side
+With `aside: { joint, top }` in the frame the near shoulder sits there in side view, on the page, instead of following from the front view. Willem uses it: under his ear, halfway the depth of his chest, below his collar.
+
+### Sleeves
+`b.sleeve(side, { to })` gives the points of an arm in a sleeve: the sleeve, the bare forearm with the paw, and where the sleeve ends. The rig draws bare arms only; a bear with sleeves draws its own torso and arms with these points, as `willem.mjs` does.
 
 ### Faces
 `calm`, `thinking`, `glad`, `startled`, `calling`, `whispering`, `grinning`, `laughing`, `dreaming`. Each works for every bear in front, 3/4 and side view; from behind there is no face. An expression is written once, in front view.

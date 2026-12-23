@@ -222,4 +222,4 @@ Keuzes:
 
 - 2026-12-23: Pom eet haar appel (vast element van de serie) op pagina 3, alleen in beeld. De appel is groen, omdat fel rood spaarzaam is.
 
-Volgende stap: oom Willem (drie schetsen, daarna zijn modelblad) en het modelblad van Jimmy.
+Volgende stap: het modelblad van Jimmy.

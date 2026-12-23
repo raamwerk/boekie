@@ -3,9 +3,9 @@
 //   import { sheetPose } from '.../series/bear-brothers/art/generators/sheet-pose.mjs';
 //   sheetPose('tim-poses', 'walk', 'translate(300 700) scale(1.4)', { id: 'tim' });
 //
-// `sheet` is the file in ../characters without .svg. Only for characters without a pose function of their own: Tim, Benny
-// and Pom have `tim()`, `benny()` and `pom()`, which also change the face, the facing and the day part. The drawings of ink.mjs carry
-// their own clip paths, so a group is complete by itself; its ids start with the id of the group, and so do those of
+// `sheet` is the file in ../characters without .svg. Only for characters without a pose function of their own: Tim, Benny,
+// Pom and uncle Willem have `tim()`, `benny()`, `pom()` and `willem()`, which also change the face, the facing and the
+// day part. The drawings of ink.mjs carry their own clip paths, so a group is complete by itself; its ids start with the id of the group, and so do those of
 // the copy.
 import { readFileSync } from 'node:fs';
 

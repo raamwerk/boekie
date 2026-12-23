@@ -34,6 +34,8 @@
 //   cloth   half the width of a trouser leg at the hip, halfway and at the hem
 //   foot    half the width of a foot
 //   stance  how far each foot stands from the middle
+//   aside   optional, for the side view: { joint, top } of the near arm on the page, when the shoulder does not follow
+//           from `joint` and `top`; the far one sits a little further ahead
 //
 // An arm in a pose (`left`/`right`, or `near`/`far` in a turned view):
 //   paw    where the paw is
@@ -41,7 +43,7 @@
 //          hip), -1 on its upper edge (cheering, paw at the cheek)
 //   elbow  instead of `bend`: where the elbow is, for an arm that comes towards us and looks shorter
 //   lift   how far the shoulder moves with the arm, [x, y]; x is outwards
-//   hand   the shape of the paw: 'rest' (default), 'point', 'open', 'cup' or 'grip'
+//   hand   the shape of the paw: 'rest' (default), 'relax', 'point', 'open', 'cup', 'grip', 'hold', 'fist', 'thumb' or 'carry'
 //   thumb  1 when the thumb is on the upper (outer) edge of the arm, -1 on the lower edge
 //   palm   true when we look into the paw
 //   claws  false leaves out the claws, for a paw that lies under another
@@ -107,6 +109,7 @@ export function mapped(d, map) {
     jit: d.jit,
     oval: d.oval,
     seed: (n) => (d.seed(n), p),
+    state: d.state,
     fur: (centre, pts, ...rest) => (d.fur(map(centre), all(pts), ...rest), p),
     hatch: (x, y, ...rest) => (d.hatch(...map([x, y]), ...rest), p),
   };
@@ -154,6 +157,42 @@ const HANDS = {
     tip: 10,
     lines: [[[2.08, 0.32], [1.7, 0.26], [1.3, 0.2]], [[2.08, -0.38], [1.7, -0.38], [1.34, -0.34]]],
     pad: [[0, 0.4], [0.5, 0.6], [0.8, 0.1], [0.5, -0.5], [0, -0.5]],
+  },
+  // hanging or closed at ease, with a thumb
+  relax: {
+    edge: [[-0.6, 0.84], [-0.25, 1.16], [0.2, 1.46], [0.62, 1.42], [0.7, 1.06], [0.4, 0.74], [0.86, 0.68], [1.14, 0.28], [1.1, -0.3], [0.8, -0.74], [0.2, -0.98], [-0.4, -0.92]],
+    tip: 7,
+    lines: [[[0.4, 0.74], [0.2, 0.68], [0.02, 0.7]], [[1.13, 0.14], [0.78, 0.12]], [[1.06, -0.32], [0.72, -0.28]]],
+    pad: [[-0.1, 0.3], [0.3, 0.42], [0.5, 0.05], [0.35, -0.4], [-0.05, -0.35]],
+  },
+  // the palm behind something it holds; the fingers and the thumb are drawn over it
+  hold: {
+    edge: [[-0.5, 0.9], [0, 0.98], [0.45, 0.88], [0.7, 0.56], [0.78, 0], [0.7, -0.56], [0.45, -0.88], [0, -0.98], [-0.5, -0.92]],
+    tip: 4,
+    lines: [],
+    pad: [],
+  },
+  // a fist, the back of the hand to us, the thumb lying along the top of it
+  fist: {
+    edge: [[-0.35, 0.95], [0, 1.16], [0.45, 1.44], [0.92, 1.42], [1.14, 1.1], [1.34, 0.78], [1.28, 0.38], [1.42, 0.1], [1.28, -0.24], [1.32, -0.56], [1.04, -1.02], [0.35, -1.12], [-0.35, -0.95]],
+    tip: 5,
+    lines: [[[1.13, 1.08], [0.72, 0.92], [0.26, 0.9]], [[1.27, 0.38], [0.92, 0.34]], [[1.27, -0.24], [0.94, -0.22]]],
+    pad: [],
+  },
+  // a fist with the thumb straight up, the three curled fingers to us
+  thumb: {
+    edge: [[-0.5, 0.9], [-0.3, 1.2], [-0.1, 1.7], [0.1, 2.25], [0.42, 2.46], [0.74, 2.26], [0.72, 1.7], [0.62, 1.2], [0.98, 1.1], [1.3, 0.84], [1.34, 0.5], [1.22, 0.34], [1.38, 0.08], [1.34, -0.24], [1.18, -0.36], [1.26, -0.66], [1.04, -1.02], [0.4, -1.1], [-0.4, -0.94]],
+    tip: 9,
+    lines: [[[0.62, 1.2], [0.4, 0.96], [0.2, 0.62], [0.24, 0.32], [0.14, 0], [0.26, -0.34], [0.24, -0.66], [0.44, -0.86]], [[1.2, 0.35], [0.7, 0.38], [0.24, 0.32]], [[1.16, -0.35], [0.7, -0.32], [0.26, -0.34]]],
+    pad: [],
+  },
+  // carrying something from below: bent back at the wrist, the heel of the palm to us and the palm up, a little cupped;
+  // the fingers point outwards, the thumb the other way
+  carry: {
+    edge: [[-0.5, 0.88], [0, 1.02], [0.35, 1.38], [0.74, 1.9], [1.18, 2.02], [1.32, 1.7], [1.04, 1.3], [0.92, 0.85], [0.9, 0.35], [0.98, -0.12], [1.34, -0.34], [1.78, -0.66], [1.98, -1.04], [1.7, -1.3], [1.3, -1.08], [1.08, -1.04], [1.36, -1.46], [1.66, -1.96], [1.5, -2.32], [1.14, -2.18], [0.9, -1.7], [0.76, -1.42], [0.8, -1.94], [0.84, -2.42], [0.54, -2.6], [0.26, -2.26], [0.16, -1.6], [-0.08, -1.08], [-0.5, -0.92]],
+    tip: 12,
+    lines: [[[0.5, 1.1], [0.3, 0.66], [0.26, 0.1], [0.32, -0.5], [0.46, -0.96]]],
+    pad: [[0.8, 0.7], [0.54, 0.72], [0.42, 0.1], [0.5, -0.6], [0.72, -0.92], [0.9, -0.6], [0.78, 0]],
   },
   // closed around something thin that runs across the paw
   grip: {
@@ -243,7 +282,7 @@ function armShape(frame, { paw, elbow, bend = 1, lift = [0, 0], hand = 'rest', t
     return side === thumb ? edge.slice(0, shape.tip + 1) : edge.slice(shape.tip).reverse();
   };
 
-  return { raised: a0 < 35, top, S, E, u0, u1, a0, a1, turn, inner, outer: -inner, crease, folded, upperEdge, elbowRound, foreEdge, straight, round, shape, inHand, rs, re, rh, paw };
+  return { raised: a0 < 35, top, S, E, u0, u1, a0, a1, turn, inner, outer: -inner, crease, folded, upperEdge, elbowRound, foreEdge, straight, round, shape, inHand, rs, re, rh, paw, fore, wide, start };
 }
 
 // --- feet ------------------------------------------------------------------------------------------------------------
@@ -341,11 +380,13 @@ export function bearBody(d0, fur, frame, pose, { weight = 4.6 } = {}) {
     const [jx, jy] = frame.joint;
     const at = (x, y) => [side * (side * x * cos + row(y).z * sin), y];
     const joint = at(jx, jy);
+    const aside = view === 'side' && frame.aside;
+    const placed = ([x, y]) => [side * (x + (near ? 0 : 5)), y];
     return {
       ...frame,
       // Frames are for the right side of the page: outwards is x positive, also for the near arm.
-      joint: view === 'side' ? add(joint, near ? [-4, -3] : [0, 0]) : joint,
-      top: add(at(frame.top[0], frame.top[1]), view === 'side' ? [near ? -6 : 0, 0] : [0, 0]),
+      joint: aside ? placed(aside.joint) : view === 'side' ? add(joint, near ? [-4, -3] : [0, 0]) : joint,
+      top: aside ? placed(aside.top) : add(at(frame.top[0], frame.top[1]), view === 'side' ? [near ? -6 : 0, 0] : [0, 0]),
       neck: at(frame.neck[0], frame.neck[1]),
       side: frame.side.map(([, y]) => [side * rim(side, y)[0], y]),
       over: near,
@@ -602,6 +643,48 @@ export function bearBody(d0, fur, frame, pose, { weight = 4.6 } = {}) {
       claws(side);
       return body;
     },
+
+    /**
+     * For clothes with sleeves, on a bear that draws its own torso and arms: one arm as points on the page. `to` is
+     * how far down the forearm the sleeve ends, 0 the elbow and 1 the paw; further when the elbow is bent a lot.
+     *   sleeve   the sleeve from the top of the shoulder around to the armpit, for the wash
+     *   lines    its edges as pen strokes: the outer edge first, the inside of a bend breaks at the crease
+     *   fore     the forearm with the paw, from just inside the sleeve; `foreLines` its two edges
+     *   top, pit, shoulder, elbow, paw, cut    points: `cut` is the middle of the end of the sleeve
+     *   along, half    which way the forearm points there, and half its width
+     *   inside   from the armpit back to the top through the body, for the near arm of a turned view
+     */
+    sleeve(side, { to = 0.2 } = {}) {
+      const a = shapes[side];
+      const F = flip(side);
+      const cut = Math.max(to, a.start + 0.12);
+      const from = cut - 0.1;
+      const bow = (k) => (k === a.outer && a.elbowRound.length ? a.elbowRound : a.straight(k));
+      const sleeveEdge = (k) => [...a.upperEdge(k), ...bow(k), a.fore(k, cut)];
+      const paw = (k) => [a.fore(k, from), ...(cut < 0.5 ? [a.fore(k, 0.65)] : []), ...a.round(k)];
+      const pit = a.upperEdge(-1)[0];
+      const inner = a.crease
+        ? [a.upperEdge(a.inner), [add(a.crease, a.u1, -5), a.crease, a.fore(a.inner, cut)]]
+        : [sleeveEdge(a.inner)];
+      return {
+        sleeve: F([...sleeveEdge(1), ...sleeveEdge(-1).reverse()]),
+        lines: [sleeveEdge(a.outer), ...inner].map(F),
+        fore: F([...paw(1), ...paw(-1).reverse().slice(1)]),
+        foreLines: [paw(1), paw(-1)].map(F),
+        top: one(side, a.top),
+        pit: one(side, pit),
+        shoulder: one(side, a.S),
+        elbow: one(side, a.E),
+        paw: one(side, a.paw),
+        cut: one(side, lerp(a.E, a.paw, cut)),
+        along: one(side, a.u1),
+        half: a.wide(cut),
+        inside: F(a.raised ? [add(pit, [-9, -3]), add(a.S, [-13, 2]), add(a.top, [-7, 6])] : [add(a.S, clock(a.a0), -a.rs * 0.8)]),
+      };
+    },
+    /** The lines inside a paw, and the sliver of colour over a seam, for the same. */
+    claws,
+    heal,
 
     /** The arms that cross the body or the head. */
     frontArms() {

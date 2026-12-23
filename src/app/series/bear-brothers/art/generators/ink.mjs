@@ -192,6 +192,9 @@ export function drawing(id, { day, seed = 11 }) {
       return d;
     },
 
+    /** Where the hand's variation is now. Pass it to `seed` after an addition, and what follows stays as it was. */
+    state: () => state,
+
     /** A slightly irregular oval, as points. */
     oval: (cx, cy, rx, ry, n = 8, rough = 0.04) =>
       Array.from({ length: n }, (_, i) => {

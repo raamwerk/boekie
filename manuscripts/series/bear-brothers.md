@@ -42,7 +42,7 @@ De seriebijbel: wat voor alle boeken geldt. Het verhaal van één boek staat in 
 
 - **Identifier:** `willem`
 - **Who:** de oom van de beertjes; zij wonen bij hem
-- **Looks:**
+- **Looks:** de stevige klusser: breed en vierkant op korte benen, kastanjebruin (donkerder dan Benny), geen baard. Vierkante bril, groen geruit overhemd met opgerolde mouwen, zandkleurige werkbroek met bretels. Zijn modelblad komt nog.
 
 ### Jimmy
 
@@ -53,7 +53,7 @@ De seriebijbel: wat voor alle boeken geldt. Het verhaal van één boek staat in 
 ### Later uit te werken
 
 - **Boer Hans** (`hans`): heeft de boerderij vlak bij het huis.
-- **Superbeer** (`superbear`): een superheld.
+- **Superbeer** (`superbear`): een superheld met een rode cape. Zelfgemaakte held: een blauwgroen hemd en lange onderbroek, een okergele korte broek eroverheen, gele afwashandschoenen, een donker oogmasker, blote voeten. De cape lijkt een oud gordijn: effen rood, recht, met een brede zoom met grote steken en een dieprode binnenkant; van de gesp loopt hij in een rechte lijn naar het midden van elke schouder en hangt niet over de schouders en bovenarmen; hij sluit met een ronde gouden gesp met een pootafdruk. Geen capuchon, geen bril. Zijn uiterlijk wordt nu al ontworpen, omdat zijn cape in boek 1 te zien is.
 
 ## Wereld
 
@@ -70,7 +70,8 @@ De seriebijbel: wat voor alle boeken geldt. Het verhaal van één boek staat in 
 Nooit laten merken in tekst of beeld, tenzij een beschrijving er bewust om vraagt.
 
 - **Oom Willem is Superbeer.** De beertjes ontdekken dit in een later boek. Tot dan zijn het voor de lezer twee personages. Ze worden getekend als één lichaam met twee outfits.
-  - Hint in boek 1, pagina 6: op zolder steekt een puntje rode cape uit een oude kist. De cape van Superbeer is dus rood.
+  - Hint in boek 1, pagina 6: op zolder steekt een puntje rode cape uit een oude kist. De cape van Superbeer is dus rood, en het puntje op die pagina moet precies kloppen met zijn uiteindelijke cape.
+  - Oom Willem draagt een bril; als Superbeer zet hij die af. Verder mag niets aan zijn kop hem meteen verraden, dus geen baard of ander opvallend kenmerk.
 
 ## Notes
 
@@ -86,3 +87,10 @@ Nooit laten merken in tekst of beeld, tenzij een beschrijving er bewust om vraag
 - 2026-12-23: de schrijver stoort zich aan de schouders in de schetsen: armen sluiten niet aan, bandjes zitten hoger dan de schouders, en bij Tim loopt een onverklaarbare zwarte vorm over zijn arm. Dat wordt opgelost voordat de modelbladen worden gemaakt.
 - 2026-12-23: de drie beertjes met echte schouders zijn goedgekeurd als basis voor de modelbladen. Eén correctie: staande beertjes laten de bovenkant van hun voeten zien, niet de zolen.
 - 2026-12-23: de modelbladen van Tim en Pom zijn goedgekeurd. Bij Benny worden de broekspijpen even lang: ongelijke pijpen lieten zijn benen in de bijzondere houdingen er niet goed uitzien. De lap zit op de voorkant van zijn broek en is dus niet te zien als hij achterovervalt met zijn benen in de lucht. De losse gesp hangt nooit voor zijn been. Met die correcties is ook zijn modelblad goedgekeurd.
+- 2026-12-23: oom Willem wordt de stevige klusser (schets B), zonder baard en met bril. Een baard zou hem te herkenbaar maken als Superbeer. Niet gekozen: de gezellige huismus (A), de lange onhandige (C).
+- 2026-12-23: Superbeer wordt nu al ontworpen, zodat de cape in boek 1 klopt.
+- 2026-12-23: oom Willem zonder baard en met vierkante bril is goedgekeurd als basis voor zijn modelblad.
+- 2026-12-23: Superbeer is een mix: het zelfgemaakte pak (B), met het blauw van de klassieke held (A) in plaats van groen, en de pootafdrukgesp en het donkere masker van de geheimzinnige held (C), zonder capuchon.
+- 2026-12-23: Superbeer goedgekeurd als basis voor zijn modelblad, met een dieprode binnenkant (niet roze) en een cape die niet over de schouders hangt, want dat ziet er in veel houdingen vreemd uit.
+- 2026-12-23: Willems eerste modelblad had fouten: de bretels op de rug in zijaanzicht (daar weglaten), schouders die van opzij achter zijn hoofd vallen, en de hand om de koekenpan.
+- 2026-12-23: de modelbladen van oom Willem en Superbeer zijn goedgekeurd. De vliegende Superbeer blijft precies zoals hij is, met een klein stukje nek; niet opnieuw tekenen.
