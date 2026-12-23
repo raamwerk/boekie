@@ -67,10 +67,18 @@ Changes after approval are fine, but they go through the manuscript first (with 
 ### 3. Art direction
 Choosing the look of the book works the same way as writing: you guide, the human decides. Follow [references/art-direction.md](references/art-direction.md): a few questions with options, three style sketches to choose from, then palette, light, fonts and the app colours, written into an art brief that the human confirms. Characters follow [references/characters.md](references/characters.md): questions about their look, three sketches for each recurring character, then the model sheet.
 
-All drawing follows the `illustrate` skill and is done by the **`illustrator` agent**, one deliverable per run. You coordinate: brief the agent, show the human the renders it returns, and pass their feedback back. Keep your own review light; the illustrator has already worked through the checklist. Look at the review image it returns (`.review.png`), not at every render again. The exception is a model sheet: look at the enlarged crops of every pose, the unusual ones first, before you show it, and send back what is wrong with joints, hands, feet or clothes. The human should judge the design, not find the errors. Brief it with the deliverable, the approved art brief, the page's text placement and the human's feedback; don't paste in files it reads itself.
+All drawing follows the `illustrate` skill and is done by the **`illustrator` agent**, one deliverable per run. You coordinate: brief the agent, have the result reviewed, show it to the human, and pass their feedback back. Brief it with the deliverable, the approved art brief, the page's text placement and the human's feedback; don't paste in files it reads itself.
 
 1. Ask the illustrator for three **style sketches** (parallel runs), and let the human choose (always with the option to see three others). Sketches are quick (one or two passes, no full checklist), so three of them cost about as much as one finished drawing. Then ask for the **style guide and style sample**, based on the art brief and the chosen sketch. Show the human the style sample render and summarise the guide: style, palette, light, shading, the app colours (backdrop, endpaper, back cover), and where text sits. Ask what to keep and what to change, with options where it helps (e.g. "warmer / as is / more muted"). Repeat until they approve.
-2. For each recurring character: three **character sketches** (parallel runs) to choose from, then the **model sheet** from the chosen one. Show each sheet and get approval, again asking concretely what to change. Once approved, the sheets are the reference for every page.
+2. For each recurring character: three **character sketches** (parallel runs) to choose from, then the **model sheet** from the chosen one. Show each reviewed sheet and get approval, again asking concretely what to change. Once approved, the sheets are the reference for every page.
+
+**Review before the human sees it.** The human should judge the design, not find the errors. So every model sheet, cover and page goes to the **`art-reviewer` agent** before you offer it; sketches and text pages without figures don't.
+- Start a new reviewer per drawing. Give it the slug, the art name, the approved description and what is new. Leave out the illustrator's report and your own opinion: the one who drew it sees what was meant, and a verdict passed along gets repeated.
+- Send real errors back to the illustrator, with the instruction to change only those. Look at a doubt yourself, on the crop the reviewer names, and decide. Then let the same reviewer check the fixed spots.
+- At most two correction rounds. If something is still wrong after that, show the drawing and say what is wrong. Never present it as faultless.
+- A correction the human asked for is reviewed only where it changed. For a tiny one, comparing old and new yourself is enough.
+
+**Accepted is good.** What the human approved is the starting point for the rest, not something to check again. A new rule or a correction applies to new work; it is not a reason to go back over accepted work. If there are concrete signs that the same error sits elsewhere, say where and offer to check it. Check only when the human agrees, and never change accepted work without their explicit approval.
 
 **Corrections.** What the human does not mention, they like. So a correction is as small as their words:
 - Brief it with their own words, the exact spot, and the sentence that everything else stays identical (*Revisions* in the `illustrate` skill). Don't add causes, solutions or improvements of your own, and don't bundle it with other work.
@@ -96,8 +104,8 @@ Once the manuscript, the art style and the characters are approved, and **before
 Record the choice in the manuscript's *Notes* and follow it in step 5. The human can change it at any moment ("go faster now", "show me each one").
 
 ### 5. Build
-1. **Cover:** the illustrator draws `art/cover.svg`; you build `cover.ts` with the title as HTML. Show it on the shelf and as the opened cover.
-2. **Pages**, in the approach chosen in step 4: the illustrator draws `art/page-NN.svg`. Independent pages can run as parallel illustrator runs. You build each `pages/page-NN.ts` (art image plus verbatim text from the approved manuscript) following the technical contract below. Show each page or batch to the human, as the approach asks, before starting the next: the review images, plus one `pnpm art proof <slug>` per batch for the facing pages with text, not per page. With *everything at once*, show the review images and proofs when all pages are done.
+1. **Cover:** the illustrator draws `art/cover.svg`; once it is reviewed (step 3), you build `cover.ts` with the title as HTML. Show it on the shelf and as the opened cover.
+2. **Pages**, in the approach chosen in step 4: the illustrator draws `art/page-NN.svg`. Independent pages can run as parallel illustrator runs. You build each `pages/page-NN.ts` (art image plus verbatim text from the approved manuscript) following the technical contract below. Have each page reviewed (step 3), then show each page or batch to the human, as the approach asks, before starting the next: the review images, plus one `pnpm art proof <slug>` per batch for the facing pages with text, not per page. With *everything at once*, show the review images and proofs when all pages are done.
 
 ### 6. Review together
 Run `pnpm art sheet <slug>` and `pnpm art proof <slug>`, and show the human the contact sheet and proofs of both layouts: landscape (two-page spread) and portrait (single page). Also try the book in the dev server for the page turns. Collect feedback; art changes go back to the illustrator, layout and text placement you fix yourself. Seeing the pages often prompts text changes: make them in the manuscript first, with consent, then in the page.
@@ -172,7 +180,7 @@ The service worker prefetches `/fonts/**`, so the font works offline.
 ## Checklist
 - [ ] The manuscript's status is `approved`, and every page's text matches it exactly (compare them side by side).
 - [ ] Every page's art and `alt` text follow its illustration description, and nothing appears that the description doesn't contain.
-- [ ] The style guide and character sheets were approved by the human, and the illustrate checklist passes for every illustration.
+- [ ] The style guide, character sheets, cover and pages were approved by the human.
 - [ ] `pnpm art check <slug>` passes.
 - [ ] The contact sheet and the proofs look right in landscape (spread) and portrait (single page), and text is legible on a tablet.
 - [ ] The book is registered in `src/app/books/registry.ts`.

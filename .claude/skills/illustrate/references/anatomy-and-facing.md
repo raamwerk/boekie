@@ -13,7 +13,8 @@ Every character with arms or legs, main or side, recurring or not, is a small sk
 - **One hand function takes `side`, `view` and `shape`** (for example `hand({ side, view, shape })`), with one set of geometry per shape and view. A hand without a side cannot be drawn. Never reuse one path for all hands with a hard-coded thumb side (`if (n[1] < 0) flip` is the tell).
 - **A fixed set of hand shapes per character**, drawn and approved on the model sheet: relaxed, open, pointing, holding, whatever the pages need. Pages pick from the set. A page that needs a new hand shape adds it to the sheet first.
 - **Digit count and style are fixed per character** (three fingers and a thumb, a mitten with a thumb notch, a paw with pads) and recorded in the character's manifest entry. Hands on every page use the same count.
-- **Pose parameters, not coordinates.** Poses are described by angles or targets (shoulder-to-wrist target plus which way the elbow bends). The elbow bends so the forearm folds forwards, the knee bends forwards, and the generator keeps that by taking only a bend direction of +1 or -1.
+- **Pose parameters, not coordinates.** Poses are described by angles or targets (shoulder-to-wrist target plus which way the elbow bends). The elbow bends so the forearm folds forwards, the knee bends forwards; the generator takes a bend direction of +1 or -1, so check that it is the right one.
+- **Code blocks only what is always wrong.** A generator may throw on something no body can do, such as an elbow that folds backwards in a pure side view. Don't add checks on style, pose or composition, or on anything that has exceptions: they cost good drawings. When in doubt, leave it to the eye.
 
 ## 2. Thumb and hand rules
 

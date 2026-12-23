@@ -29,10 +29,11 @@ Every gate is yes or no. Check them on the renders, not on the source. An illust
 - [ ] Characters face or move in a direction that supports the story and the page turn.
 
 ## Characters (colour render next to the model sheet)
+A pose taken unchanged from an approved sheet is good: check only its placement, overlaps and contact, not its hands, joints and clothes again.
 - [ ] Proportions, colours and identifying details match the model sheet.
 - [ ] The expression and gesture fit the moment in the text.
 - [ ] Hands: each is attached at the wrist of its own arm, left and right are mirrors, the thumb is on the side the table in `anatomy-and-facing.md` gives, and the digit count matches the sheet.
-- [ ] **Hand table (every page and every model sheet pose that shows hands):** a written table with one row per visible hand, made from zoomed `--crop` renders: hand (left/right of the character), near/far (arm attached to the matching shoulder), view (palm/back), thumb where the pose spec says (page terms), finger direction, attached at the wrist; for a grip, the object's axis is parallel to the curl axis and the object passes through the closed hand, fingers wrapping in front of it, none through it. Every cell is a yes. "Looks fine" is not a pass.
+- [ ] **Hand table (every new pose that shows hands):** a written table with one row per visible hand, made from zoomed `--crop` renders: hand (left/right of the character), near/far (arm attached to the matching shoulder), view (palm/back), thumb where the pose spec says (page terms), finger direction, attached at the wrist; for a grip, the object's axis is parallel to the curl axis and the object passes through the closed hand, fingers wrapping in front of it, none through it. Every cell is a yes. "Looks fine" is not a pass.
 - [ ] Facing: head, torso, hips and feet agree with the pose spec; the near arm and near leg are the same body side and drawn in front.
 - [ ] **Joints, per pose, on enlarged crops** (of head and shoulders, arms, hips and feet; the most unusual poses first): neck, shoulders, elbows, hips and knees run on without a gap, a closed outline or a dark wedge, and standing feet show their tops, not their soles. See *Joints* in `anatomy-and-facing.md`.
 - [ ] **Clothes, per pose, on the same crops:** every part sits on the side of the body where the design has it, shows only where that side is visible, lies on the body, and pairs are equal.
