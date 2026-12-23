@@ -39,97 +39,97 @@ Paginaplan:
 
 ### Page 1
 
-**Text:** Drie beertjes wandelden door het bos. Tim wist de weg. Benny was al vooruit gerend. En Pom liep achteraan, want er was zoveel te zien.
+**Text:** Drie beertjes wandelen door het bos. Tim weet de weg. Benny is al vooruit gerend. En Pom loopt achteraan, want er is zoveel te zien.
 
 **Illustration:** Een bospad. Tim loopt in het midden en wijst de weg. Benny rent ver vooruit. Pom loopt achteraan en kijkt naar een lieveheersbeestje op een blad. Tussen de struiken, half verstopt, ligt al iets groots en ronds.
 
 ### Page 2
 
-**Text:** "Kijk!" riep Pom. "Wat is dat?" Benny kwam teruggerend en klom er meteen bovenop. "Wauw!" riep hij. "Wat een grote steen!" Tim keek eens goed. "Nee," zei hij. "Dat is een ei!"
+**Text:** "Kijk!" roept Pom. "Wat is dat?" Benny komt teruggerend en klimt er meteen bovenop. "Wauw!" roept hij. "Wat een grote steen!" Tim kijkt eens goed. "Nee," zegt hij. "Dat is een ei!"
 
 **Illustration:** Het ei ligt tussen de varens, bijna zo groot als Pom. Benny staat erbovenop alsof het een rots is. Pom legt een oor tegen het ei. Tim kijkt verbaasd toe.
 
 ### Page 3
 
-**Text:** "Het is koud," zei Tim. "Het moet mee naar huis. Ik heb een plan. Eerst zoeken we een kar. En dan…" Maar Benny duwde al. Het ei wiebelde. Het ei kantelde. En weg was het ei. "Dat is ook een plan," zei Pom.
+**Text:** "Het is koud," zegt Tim. "Het moet mee naar huis. Ik heb een plan. Eerst zoeken we een kar. En dan…" Maar Benny duwt al. Het ei wiebelt. Het ei kantelt. En daar gaat het ei! "Dat is ook een plan," zegt Pom.
 
 **Illustration:** Boven aan een heuvel. Tim staat met zijn rug naar het ei en telt zijn plan af op zijn vingers. Achter hem duwt Benny het ei weg. Pom ziet het gebeuren en neemt rustig een hap van haar groene appel.
 
 ### Page 4
 
-**Text:** Het ei rolde het pad af. De heuvel af. Steeds sneller! "Stop!" riep Tim. "Harder!" riep Benny. *BONK!* "We zijn thuis," zei Pom.
+**Text:** Het ei rolt het pad af. De heuvel af. Steeds sneller! "Stop!" roept Tim. "Harder!" roept Benny. *BONK!* "We zijn thuis," zegt Pom.
 
 **Illustration:** Een lange heuvel met onderaan het huis, aan de rand van het bos. Het ei stuitert naar beneden. Tim rent erachteraan met zijn armen in de lucht, Benny juicht, Pom komt als laatste. In de verte ligt de boerderij van boer Hans.
 
 ### Page 5
 
-**Text:** "Sst," fluisterde Tim. "Oom Willem mag het niet weten. Hij is dol op gebakken ei." Ze duwden en ze hijgden, tree voor tree, helemaal naar de zolder.
+**Text:** "Sst," fluistert Tim. "Oom Willem mag het niet weten. Hij is dol op gebakken ei." Ze duwen en ze hijgen, tree voor tree, helemaal naar de zolder.
 
 **Illustration:** Binnen in huis. Op de voorgrond zit oom Willem in zijn stoel achter een grote krant; hij ziet niets. Achter hem duwen de drie beertjes het ei de trap op: Benny duwt, Tim trekt, Pom houdt een vinger voor haar mond.
 
 ### Page 6
 
-**Text:** Op zolder kreeg het ei een warme deken. *Tik. Tik. Tik.* "Wat hoor ik daar?" riep oom Willem van beneden. "Niks, oom Willem!" riepen de beertjes. "Dat is Benny maar," riep Tim. "Hij klappertandt!"
+**Text:** Op zolder krijgt het ei een warme deken. *Tik. Tik. Tik.* "Wat hoor ik daar?" roept oom Willem van beneden. "Niks, oom Willem!" roepen de beertjes. "Dat is Benny maar," roept Tim. "Hij klappertandt!"
 
 **Illustration:** De zolder, met oude spullen en een dakraam. Het ei ligt in een nest van kussens onder een deken. De beertjes zitten er dicht omheen. Tim roept door de open zolderdeur naar beneden, Benny kijkt verontwaardigd omdat hij de schuld krijgt. Op de achtergrond, onopvallend: een oude kist waar een puntje rode cape uit steekt (niet noemen in het label).
 
 ### Page 7
 
-**Text:** *Krak.* Er kwam een barst in het ei. "Het ei is stuk," fluisterde Benny. "Nee," fluisterde Pom. "Het ei gaat uitkomen."
+**Text:** *Krak.* Er komt een barst in het ei. "Het ei is stuk," fluistert Benny. "Nee," fluistert Pom. "Het ei gaat uitkomen."
 
 **Illustration:** Dichtbij: het ei met een grote barst, en licht dat erdoorheen schijnt. De drie gezichten eromheen: Benny geschrokken, Tim met grote ogen, Pom blij.
 
 ### Page 8
 
-**Text:** Eerst kwam er een staart. Toen een poot. Toen een heleboel tandjes. "Een kip!" riep Benny. "Een dino!" riep Pom. "Een T-rex," zei Tim.
+**Text:** Eerst komt er een staart. Dan een poot. Dan een heleboel tandjes. "Een kip!" roept Benny. "Een dino!" roept Pom. "Een T-rex," zegt Tim.
 
 **Illustration:** De grote verrassing. Het ei is opengebroken en Jimmy staat tussen de schalen, met een stuk eierschaal op zijn hoofd en zijn bek wijd open. De beertjes zijn van verbazing achterovergevallen.
 
 ### Page 9
 
-**Text:** "Hij moet een naam," zei Tim. "Professor Theodorus." De dino gaapte. "Beukerbas!" riep Benny. De dino nieste. "Jimmy," zei Pom zacht. De dino keek op. Hij sprong zo bij Pom op schoot. "Jimmy!" riepen de beertjes. En vanaf toen heette hij Jimmy.
+**Text:** "Hij moet een naam," zegt Tim. "Professor Theodorus." De dino gaapt. "Beukerbas!" roept Benny. De dino niest. "Jimmy," zegt Pom zacht. De dino kijkt op. Hij springt zo bij Pom op schoot. "Jimmy!" roepen de beertjes. En vanaf nu heet hij Jimmy.
 
 **Illustration:** Jimmy zit bij Pom op schoot en kijkt tevreden naar haar op. Pom leunt een beetje opzij en heeft een arm om hem heen, zodat je hun gezichten allebei goed ziet. Tim en Benny zitten ernaast en juichen. Er liggen nog stukjes eierschaal om hen heen.
 
 ### Page 10
 
-**Text:** "Zou oom Willem ook dol zijn op gebakken dino?" vroeg Benny. Dat wisten ze niet. Dus bleef Jimmy geheim. *ROAAAR!* "Wat hoor ik daar?" riep oom Willem. "Niks, oom Willem!" riepen de beertjes. "Dat is Pom maar," riep Tim. "Haar buik knort!"
+**Text:** "Zou oom Willem ook dol zijn op gebakken dino?" vraagt Benny. Dat weten ze niet. Dus blijft Jimmy geheim. *ROAAAR!* "Wat hoor ik daar?" roept oom Willem. "Niks, oom Willem!" roepen de beertjes. "Dat is Pom maar," roept Tim. "Haar buik knort!"
 
 **Illustration:** Jimmy staat op een kist en brult zo hard als hij kan. De beertjes houden hun oren vast. Tim roept door de zolderdeur, Pom houdt geschrokken haar buik vast.
 
 ### Page 11
 
-**Text:** Toen ontdekte Jimmy zijn staart. *BOEM! KLETTER! RINKELDEKINKEL!* "Wat hoor ik daar?" riep oom Willem. "Niks, oom Willem!" riepen de beertjes. "Dat is Benny maar," riep Tim. "Hij speelt dat hij een olifant is!"
+**Text:** Dan ontdekt Jimmy zijn staart. *BOEM! KLETTER! RINKELDEKINKEL!* "Wat hoor ik daar?" roept oom Willem. "Niks, oom Willem!" roepen de beertjes. "Dat is Benny maar," roept Tim. "Hij speelt dat hij een olifant is!"
 
 **Illustration:** Chaos op zolder. Jimmy draait rondjes achter zijn eigen staart aan. Een stapel dozen valt om, potten en pannen vliegen door de lucht. Benny vangt een pan, Pom duikt onder de deken, Tim roept door de zolderdeur.
 
 ### Page 12
 
-**Text:** Jimmy had honger. Hij at een sok. En nog een sok. "We gaan bessen plukken," zei Tim. "Stil zijn, Jimmy," zei Pom. En Benny? Benny was al weg.
+**Text:** Jimmy heeft honger. Hij eet een sok. En nog een sok. "We gaan bessen plukken," zegt Tim. "Stil zijn, Jimmy," zegt Pom. En Benny? Benny is al weg.
 
 **Illustration:** Jimmy zit in een open la met een sok in zijn bek; een tweede sok bungelt over de rand. Pom aait hem gedag en legt een vinger op haar eigen mond. Tim heeft een mandje vast. Van Benny zie je alleen nog een been, dat door de zolderdeur verdwijnt.
 
 ### Page 13
 
-**Text:** Het was stil in huis. Heel stil. *BOEM!* "Wat hoor ik daar?" riep oom Willem. Niemand riep iets terug. "Tim? Benny? Pom?" Oom Willem ging de trap op, tree voor tree.
+**Text:** Het is stil in huis. Heel stil. *BOEM!* "Wat hoor ik daar?" roept oom Willem. Niemand roept iets terug. "Tim? Benny? Pom?" Oom Willem gaat de trap op, tree voor tree.
 
 **Illustration:** Het trappenhuis, stil en schemerig. Oom Willem gaat de trap op en kijkt omhoog. Bovenaan staat de zolderdeur op een kier. In de kier zie je het puntje van een staart. Door het raam zie je de beertjes in de verte bessen plukken.
 
 ### Page 14
 
-**Text:** "AAAAAH!" gilde oom Willem. "AAAAAH!" gilde Jimmy. Toen was het stil. En toen kreeg oom Willem een lik.
+**Text:** "AAAAAH!" gilt oom Willem. "AAAAAH!" gilt Jimmy. Dan is het stil. En dan krijgt oom Willem een lik.
 
 **Illustration:** Jimmy staat op de kist van pagina 10, zodat hij even hoog is als oom Willem. Ze staan neus aan neus, allebei gillend met wijd open mond en hun armen in de lucht, in precies dezelfde houding.
 
 ### Page 15
 
-**Text:** De beertjes kwamen thuis met een mand vol bessen. Maar de zolder was leeg. Geen Jimmy! *Smak. Smak. Smak.* "Wat horen we daar?" riepen de beertjes.
+**Text:** De beertjes komen thuis met een mand vol bessen. Maar de zolder is leeg. Geen Jimmy! *Smak. Smak. Smak.* "Wat horen we daar?" roepen de beertjes.
 
 **Illustration:** De zolder is leeg: een open la, stukjes eierschaal en de deken op de vloer. De beertjes staan in de deuropening. Tim en Benny schrikken, het mandje valt om en de bessen rollen weg. Pom luistert al naar het geluid van beneden.
 
 ### Page 16
 
-**Text:** "Niks, beertjes!" riep oom Willem. Er stond een bordje voor Tim. Een bordje voor Benny. Een bordje voor Pom. En een extra bordje, voor Jimmy. "We eten pannenkoeken met bessen," zei oom Willem. "En géén gebakken ei."
+**Text:** "Niks, beertjes!" roept oom Willem. Er staat een bordje voor Tim. Een bordje voor Benny. Een bordje voor Pom. En een extra bordje, voor Jimmy. "We eten pannenkoeken met bessen," zegt oom Willem. "En géén gebakken ei."
 
 **Illustration:** De warme keuken. Jimmy zit op een stapel boeken aan tafel, met een servet om en zijn wangen vol pannenkoek. Oom Willem staat met de koekenpan bij de tafel en knipoogt naar de beertjes, die in de deuropening staan. Er staan bordjes voor iedereen.
 
@@ -238,5 +238,7 @@ Keuzes:
 - 2026-12-23: goedgekeurd werk is goed: niet opnieuw nakijken of aanpassen zonder toestemming. Wel kijkt vóór elke voorlegging iemand die de tekening niet maakte haar vergroot na.
 
 - 2026-12-23: tekst van pagina 2 veranderd (idee van de schrijver): Pom ziet het ei het eerst, want op pagina 1 zijn Benny en Tim er al voorbij. Benny denkt dat het een steen is, Tim zegt dat het een ei is. De plaat van pagina 2 is goedgekeurd en blijft gelijk.
+
+- 2026-12-23: alle teksten in de tegenwoordige tijd, goedgekeurd: vlotter bij het voorlezen, en het kind beleeft de geluiden en de spanning mee. Op pagina 3 werd "En weg was het ei" "En daar gaat het ei!".
 
 Volgende stap: pagina 3.

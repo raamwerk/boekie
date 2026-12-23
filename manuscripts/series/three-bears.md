@@ -96,3 +96,4 @@ Nooit laten merken in tekst of beeld, tenzij een beschrijving er bewust om vraag
 - 2026-12-23: de modelbladen van oom Willem en Superbeer zijn goedgekeurd. De vliegende Superbeer blijft precies zoals hij is, met een klein stukje nek; niet opnieuw tekenen.
 - 2026-12-23: de modelbladen van Jimmy zijn goedgekeurd. Van opzij heeft zijn open bek geen binnenwang: je kijkt tussen zijn kaken door. Ook Poms houding met Jimmy op schoot is goedgekeurd.
 - 2026-12-23: in zijaanzicht toont geen enkele beer een bretel op de rug: de bretel stopt boven op de schouder, en de voorste arm ligt ervoor. De broek draait mee met het lijf: het voorste been vooraan, het achterste erachter.
+- 2026-12-23: alle boeken van de serie worden verteld in de tegenwoordige tijd.
