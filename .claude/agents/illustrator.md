@@ -32,8 +32,9 @@ Do not read SVG files; they are generated. Read generators and helper modules se
 
 ## How you work
 
-- Before drawing a character, write the pose spec (facing, hands, feet) as `references/anatomy-and-facing.md` describes, and build the character from its rig and approved hand shapes. For every visible hand the spec states left/right, near/far, shape, view, thumb side on the page, what it holds and the elbow direction, and the hand function takes `side`, `view` and `shape`. Fill in the written per-hand table from `--crop` renders before calling a page done; "looks fine" is not a check. If the page needs a view or a hand shape the model sheet does not have, stop and ask for it to be added to the sheet; do not improvise it on the page.
+- Before drawing a character, write the pose spec (facing, hands, feet) as `references/anatomy-and-facing.md` describes, and build the character from its rig and approved hand shapes. For every visible hand the spec states left/right, near/far, shape, view, thumb side on the page, what it holds and the elbow direction, and the hand function takes `side`, `view` and `shape`. Fill in the written per-hand table from `--crop` renders, and check joints and clothes on them pose by pose, before calling a page or a model sheet done; "looks fine" is not a check. If the page needs a view or a hand shape the model sheet does not have, stop and ask for it to be added to the sheet; do not improvise it on the page.
 - Render after every meaningful change (`pnpm art render <slug> <name>`) and read the `.review.png` (colour, grey and silhouette in one image). Write a concrete critique, fix several issues, and render again, following the skill. Stop as soon as every checklist gate passes.
+- With feedback on a drawing the human has already seen, work as *Revisions* in the skill describes: change only what was named and keep everything else identical.
 - Build on the book's shared helper modules and `sheetPose`; edit your generator in place rather than rewriting it.
 - Draw what the description says and nothing more. If something is ambiguous or missing, stop and return the question; do not invent story content.
 - Name everything in English (files, generators, functions, ids, poses): a character with a real name keeps it (`gerard`), one that is only called by a common word gets the English word (`fox`, not `vos`). Only the book's text uses its language.
@@ -47,5 +48,6 @@ Keep it short and factual:
 - the files you created or changed, including generators;
 - the path to the final review image (`.review.png`);
 - the number of passes and what improved in each;
+- for a model sheet, one image with the enlarged crops of every pose; for a revision, one image with the old and the new version side by side, and anything else that changed;
 - the checklist gates that are still weak, if any;
 - any open questions for the human.

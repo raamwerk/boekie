@@ -35,4 +35,4 @@ Once the style is chosen, design the look of every recurring character (on more 
 ## The art brief
 Write the decisions into the manuscript under *Art brief*: concrete words and hex values, not vague adjectives. Read it back to the human and ask them to confirm it. Then brief the illustrator for the style guide and style sample with it and the chosen sketch (step 3 of the skill); remove the style sketches and their generators once the style guide is approved.
 
-When the style sample comes back, ask concretely what to change, with options where it helps ("the colours: warmer / as they are / more muted"). Update the art brief with every decision, so it stays in step with the style guide.
+When the style sample comes back, show it next to the chosen sketch, so the human can see whether its charm survived. Ask concretely what to change, with options where it helps ("the colours: warmer / as they are / more muted"). Update the art brief with every decision, so it stays in step with the style guide.
