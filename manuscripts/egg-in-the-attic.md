@@ -16,7 +16,7 @@ Tim, Benny, Pom, Jimmy en oom Willem: zie de [seriebijbel](series/bear-brothers.
 
 Paginaplan:
 
-1. De drie broertjes wandelen door het bos. We leren ze kennen.
+1. De drie beertjes wandelen door het bos. We leren ze kennen.
 2. Een steen die geen steen is: Pom ziet dat het een groot ei is.
 3. Het is koud. Tim bedenkt een plan: mee naar huis. Maar Benny duwt al.
 4. Het ei rolt de heuvel af, de beertjes erachteraan. *Bonk*, tegen het huis.
@@ -35,7 +35,7 @@ Paginaplan:
 
 ### Page 1
 
-**Text:** Drie broertjes wandelden door het bos. Tim wist de weg. Benny was al vooruit gerend. En Pom liep achteraan, want er was zoveel te zien.
+**Text:** Drie beertjes wandelden door het bos. Tim wist de weg. Benny was al vooruit gerend. En Pom liep achteraan, want er was zoveel te zien.
 
 **Illustration:** Een bospad. Tim loopt in het midden en wijst de weg. Benny rent ver vooruit. Pom loopt achteraan en kijkt naar een lieveheersbeestje op een blad. Tussen de struiken, half verstopt, ligt al iets groots en ronds.
 
@@ -49,7 +49,7 @@ Paginaplan:
 
 **Text:** "Het is koud," zei Tim. "Het moet mee naar huis. Ik heb een plan. Eerst zoeken we een kar. En dan…" Maar Benny duwde al. Het ei wiebelde. Het ei kantelde. En weg was het ei. "Dat is ook een plan," zei Pom.
 
-**Illustration:** Boven aan een heuvel. Tim staat met zijn rug naar het ei en telt zijn plan af op zijn vingers. Achter hem duwt Benny het ei weg. Pom ziet het gebeuren.
+**Illustration:** Boven aan een heuvel. Tim staat met zijn rug naar het ei en telt zijn plan af op zijn vingers. Achter hem duwt Benny het ei weg. Pom ziet het gebeuren en neemt rustig een hap van haar groene appel.
 
 ### Page 4
 
@@ -61,7 +61,7 @@ Paginaplan:
 
 **Text:** "Sst," fluisterde Tim. "Oom Willem mag het niet weten. Hij is dol op gebakken ei." Ze duwden en ze hijgden, tree voor tree, helemaal naar de zolder.
 
-**Illustration:** Binnen in huis. Op de voorgrond zit oom Willem in zijn stoel achter een grote krant; hij ziet niets. Achter hem duwen de drie beertjes het ei de trap op: Benny duwt, Tim trekt, Pom houdt een vinger voor zijn mond.
+**Illustration:** Binnen in huis. Op de voorgrond zit oom Willem in zijn stoel achter een grote krant; hij ziet niets. Achter hem duwen de drie beertjes het ei de trap op: Benny duwt, Tim trekt, Pom houdt een vinger voor haar mond.
 
 ### Page 6
 
@@ -83,15 +83,15 @@ Paginaplan:
 
 ### Page 9
 
-**Text:** "Hij moet een naam," zei Tim. "Professor Theodorus." De dino gaapte. "Beukerbas!" riep Benny. De dino nieste. "Jimmy," zei Pom zacht. De dino keek op. Hij sprong zo bij Pom op schoot. "Jimmy!" riepen de broertjes. En vanaf toen heette hij Jimmy.
+**Text:** "Hij moet een naam," zei Tim. "Professor Theodorus." De dino gaapte. "Beukerbas!" riep Benny. De dino nieste. "Jimmy," zei Pom zacht. De dino keek op. Hij sprong zo bij Pom op schoot. "Jimmy!" riepen de beertjes. En vanaf toen heette hij Jimmy.
 
-**Illustration:** Jimmy zit bij Pom op schoot en kijkt tevreden naar hem op. Tim en Benny zitten ernaast en juichen. Er liggen nog stukjes eierschaal om hen heen.
+**Illustration:** Jimmy zit bij Pom op schoot en kijkt tevreden naar haar op. Tim en Benny zitten ernaast en juichen. Er liggen nog stukjes eierschaal om hen heen.
 
 ### Page 10
 
-**Text:** "Zou oom Willem ook dol zijn op gebakken dino?" vroeg Benny. Dat wisten ze niet. Dus bleef Jimmy geheim. *ROAAAR!* "Wat hoor ik daar?" riep oom Willem. "Niks, oom Willem!" riepen de beertjes. "Dat is Pom maar," riep Tim. "Zijn buik knort!"
+**Text:** "Zou oom Willem ook dol zijn op gebakken dino?" vroeg Benny. Dat wisten ze niet. Dus bleef Jimmy geheim. *ROAAAR!* "Wat hoor ik daar?" riep oom Willem. "Niks, oom Willem!" riepen de beertjes. "Dat is Pom maar," riep Tim. "Haar buik knort!"
 
-**Illustration:** Jimmy staat op een kist en brult zo hard als hij kan. De beertjes houden hun oren vast. Tim roept door de zolderdeur, Pom houdt geschrokken zijn buik vast.
+**Illustration:** Jimmy staat op een kist en brult zo hard als hij kan. De beertjes houden hun oren vast. Tim roept door de zolderdeur, Pom houdt geschrokken haar buik vast.
 
 ### Page 11
 
@@ -103,7 +103,7 @@ Paginaplan:
 
 **Text:** Jimmy had honger. Hij at een sok. En nog een sok. "We gaan bessen plukken," zei Tim. "Stil zijn, Jimmy," zei Pom. En Benny? Benny was al weg.
 
-**Illustration:** Jimmy zit in een open la met een sok in zijn bek; een tweede sok bungelt over de rand. Pom aait hem gedag en legt een vinger op zijn mond. Tim heeft een mandje vast. Van Benny zie je alleen nog een been, dat door de zolderdeur verdwijnt.
+**Illustration:** Jimmy zit in een open la met een sok in zijn bek; een tweede sok bungelt over de rand. Pom aait hem gedag en legt een vinger op haar eigen mond. Tim heeft een mandje vast. Van Benny zie je alleen nog een been, dat door de zolderdeur verdwijnt.
 
 ### Page 13
 
@@ -218,4 +218,8 @@ Keuzes:
 
 - 2026-12-23: stijlgids en tweede proefplaat goedgekeurd.
 
-Volgende stap: het uiterlijk van de beertjes (met kleren), dan oom Willem en de modelbladen.
+- 2026-12-23: Pom is een meisje. Daarom in de tekst: "broertjes" werd "beertjes" (pagina 1 en 9) en "Zijn buik knort!" werd "Haar buik knort!" (pagina 10). De beeldbeschrijvingen van pagina 5, 9, 10 en 12 zijn mee aangepast.
+
+- 2026-12-23: Pom eet haar appel (vast element van de serie) op pagina 3, alleen in beeld. De appel is groen, omdat fel rood spaarzaam is.
+
+Volgende stap: oom Willem (drie schetsen, daarna zijn modelblad) en het modelblad van Jimmy.

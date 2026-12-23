@@ -144,7 +144,7 @@ function benny() {
 
 const POM_HEAD = [106, 668, -12, 0.8];
 
-// Pom: plumped down on his bottom, leaning back, beaming.
+// Pom: plumped down on her bottom, leaning back, beaming.
 function pom() {
   const d = drawing('pom', { day, seed: 1785434291 });
   const c = BEARS.pom;
@@ -161,7 +161,7 @@ function pom() {
   return d;
 }
 
-/** Pom's eyelids, shown for a moment when he blinks. */
+/** Pom's eyelids, shown for a moment when she blinks. */
 function lids() {
   const d = drawing('pom-lids', { day, seed: 40 });
   const T = place(...POM_HEAD);

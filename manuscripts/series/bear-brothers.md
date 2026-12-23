@@ -16,26 +16,27 @@ De seriebijbel: wat voor alle boeken geldt. Het verhaal van één boek staat in 
 ### Tim
 
 - **Identifier:** `tim`
-- **Who:** beertje, de oudste van drie broertjes die dicht bij elkaar in leeftijd liggen
+- **Who:** beertje, een jongen (hij); de oudste van de drie. Ze liggen dicht bij elkaar in leeftijd
 - **Trait that drives the story:** de denker: bedenkt de plannen
 - **Voice:**
-- **Looks:**
+- **Looks:** de grootste, donkerbruin. Blauwe tuinbroek, netjes dichtgeknoopt, met een geel potlood in de borstzak (schets A).
 
 ### Benny
 
 - **Identifier:** `benny`
-- **Who:** beertje, de middelste
+- **Who:** beertje, een jongen (hij); de middelste
 - **Trait that drives the story:** de doener: is al begonnen voordat het plan af is
 - **Voice:**
-- **Looks:**
+- **Looks:** roodbruin, breed. Groene tuinbroek met één los bandje, een omgeklapt hoekje, even lange opgerolde pijpen en een okergele lap op de voorkant van de knie.
 
 ### Pom
 
 - **Identifier:** `pom`
-- **Who:** beertje, de jongste en kleinste
+- **Who:** beertje, een meisje (zij); de jongste en kleinste, het zusje van Tim en Benny
 - **Trait that drives the story:** de dromer: ziet en hoort wat de anderen missen
+- **Always:** in elk boek zien we haar een keer een appel eten
 - **Voice:**
-- **Looks:**
+- **Looks:** honinggeel, grote glanzende ogen. Korte lila tuinbroek met pofpijpen tot boven de knie, blote schenen, en een grote borstzak waar een klavertje uit steekt (schets Pom A).
 
 ### Oom Willem
 
@@ -59,6 +60,11 @@ De seriebijbel: wat voor alle boeken geldt. Het verhaal van één boek staat in 
 - Het huis van oom Willem en de beertjes staat aan de rand van het bos. Het heeft een zolder.
 - De boerderij van boer Hans is vlakbij.
 
+## Vaste elementen
+
+- **De appel van Pom:** in elk boek is er een moment waarop we Pom een appel zien eten. Leg per boek in het manuscript vast op welke pagina.
+- **De tuinbroeken:** Tim, Benny en Pom dragen elk een eigen variant van een tuinbroek.
+
 ## Geheimen
 
 Nooit laten merken in tekst of beeld, tenzij een beschrijving er bewust om vraagt.
@@ -73,3 +79,10 @@ Nooit laten merken in tekst of beeld, tenzij een beschrijving er bewust om vraag
 - 2026-12-22: alleen boek 1 wordt nu uitgewerkt.
 - 2026-12-22: tekenstijl van de serie: inkt en waterverf.
 - 2026-12-23: Jimmy van de proefplaat is de basis. De beertjes krijgen kleertjes; hun uiterlijk is nog open.
+- 2026-12-23: Pom is een meisje, Tim en Benny zijn jongens. Samen heten ze "de beertjes", niet "de broertjes". De slug `bear-brothers` blijft; die ziet geen lezer.
+- 2026-12-23: in elk boek eet Pom een keer een appel.
+- 2026-12-23: kleding: ieder een eigen variant tuinbroek (schets A). Niet gekozen: ieder een eigen stijl (B), klaar voor buiten (C).
+- 2026-12-23: Pom krijgt de lila pofbroek met klavertje. Niet gekozen: de veel te grote paarse broek, de tuinjurk, de okergele tuinbroek met streepjesshirt.
+- 2026-12-23: de schrijver stoort zich aan de schouders in de schetsen: armen sluiten niet aan, bandjes zitten hoger dan de schouders, en bij Tim loopt een onverklaarbare zwarte vorm over zijn arm. Dat wordt opgelost voordat de modelbladen worden gemaakt.
+- 2026-12-23: de drie beertjes met echte schouders zijn goedgekeurd als basis voor de modelbladen. Eén correctie: staande beertjes laten de bovenkant van hun voeten zien, niet de zolen.
+- 2026-12-23: de modelbladen van Tim en Pom zijn goedgekeurd. Bij Benny worden de broekspijpen even lang: ongelijke pijpen lieten zijn benen in de bijzondere houdingen er niet goed uitzien. De lap zit op de voorkant van zijn broek en is dus niet te zien als hij achterovervalt met zijn benen in de lucht. De losse gesp hangt nooit voor zijn been. Met die correcties is ook zijn modelblad goedgekeurd.

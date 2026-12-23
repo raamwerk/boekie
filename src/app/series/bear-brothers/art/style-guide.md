@@ -100,6 +100,10 @@ None. No paper grain, blooms, cloudy patches, rough edges or filters. Two or thr
 ## Figures
 - **Large and close together.** On a page with all of them the group fills the width and the lower two thirds. Figures overlap each other and the things around them, and may nearly touch the edge of the page.
 - **Overlaps are clear.** Each hand and foot can be followed back to its body. Let a limb end over a different colour or well inside another form, not exactly on its outline.
+- **Arms grow out of shoulders.** The torso has real, rounded shoulders just below the head. An arm starts at the top of the shoulder and its outer line runs on from the shoulder line; no closed outline or gap where arm and body meet. Never a separate sausage laid against the body.
+- **Dungaree straps lie on the shoulders:** from the bib over the top of the shoulder, between neck and arm, never higher than the shoulder line and never floating.
+- **Bent arms stay clean.** The inside of an elbow is one short crease; outlines never cross themselves or fill in to a black shape.
+- **Feet stand on the ground.** A bear that stands or walks shows the top of its feet: rounded furry feet, flat on the floor, with short toe lines at the front and no pads. The sole with its pads shows only when it really faces us: sitting with the legs forward, lying, falling over, or the lifted back foot of a run seen from behind.
 - Faces do the acting: eyes, brows and mouth change together. Eyes are big and white with ink pupils and a glint, mouths open wide. Exaggerate.
 - Bodies act too: upside down, legs in the air, arms flung up.
 - No white edge around figures; the ink separates them.
@@ -107,7 +111,7 @@ None. No paper grain, blooms, cloudy patches, rough edges or filters. Two or thr
 
 ## Characters
 
-To be designed next; each gets a sheet and an entry in `characters/manifest.md`. Fixed so far, by the story: Tim is the oldest, Benny the middle one, Pom the youngest and smallest. Oom Willem and Superbear are one body with two outfits; nothing on a page may give that away unless its description asks for it.
+To be designed next; each gets a sheet and an entry in `characters/manifest.md`. Fixed so far, by the story: Tim is the oldest, Benny the middle one, Pom the youngest and smallest. Tim and Benny are boys, Pom is a girl (she). Each wears their own variant of dungarees. Oom Willem and Superbear are one body with two outfits; nothing on a page may give that away unless its description asks for it.
 
 | Character | Sheet |
 | --- | --- |
