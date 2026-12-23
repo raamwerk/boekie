@@ -135,7 +135,7 @@ In opbouw; nog niet af.
 
 ### Stijl: inkt en waterverf
 
-De schets `sketch-style-b` is de maatstaf; dit geldt voor de hele serie. De schrijver vindt de schets in zijn geheel veel beter dan de eerste, meer uitgewerkte proefplaat.
+De proefplaat `characters/style-sample.svg` in de seriemap, gemaakt naar de gekozen schets, is de maatstaf; dit geldt voor de hele serie. De schrijver vindt de schets in zijn geheel veel beter dan de eerste, meer uitgewerkte proefplaat.
 
 - Stevige, donkere, vloeiende inktlijnen met wisselende dikte.
 - Heldere, gladde, doorschijnende kleurvlakken in lagen. Geen papierkorrel, wolkige vlekken of vervaagde kleuren.
@@ -216,4 +216,6 @@ Keuzes:
 
 - 2026-12-23: eerste proefplaat (meer waterverf en papier, figuren los van elkaar) afgewezen; de schets is de maatstaf.
 
-Volgende stap: stijlgids en proefplaat goedkeuren, dan de personages.
+- 2026-12-23: stijlgids en tweede proefplaat goedgekeurd.
+
+Volgende stap: het uiterlijk van de beertjes (met kleren), dan oom Willem en de modelbladen.

@@ -47,7 +47,7 @@ De seriebijbel: wat voor alle boeken geldt. Het verhaal van één boek staat in 
 
 - **Identifier:** `jimmy`
 - **Who:** baby-T-rex, komt in boek 1 uit het ei en blijft daarna terugkomen
-- **Looks:**
+- **Looks:** zoals op de proefplaat (`characters/style-sample.svg`), goedgekeurd als basis: blauwgroen, lichte buik, grote kop met brede bek vol driehoekige tandjes, grote ogen hoog op de kop, kleine armpjes, blosjes. De eierschaal op zijn hoofd hoort alleen bij pagina 8.
 
 ### Later uit te werken
 
@@ -72,3 +72,4 @@ Nooit laten merken in tekst of beeld, tenzij een beschrijving er bewust om vraag
 - 2026-12-22: verdeling denker (Tim), doener (Benny), dromer (Pom). Van oud naar jong: Tim, Benny, Pom.
 - 2026-12-22: alleen boek 1 wordt nu uitgewerkt.
 - 2026-12-22: tekenstijl van de serie: inkt en waterverf.
+- 2026-12-23: Jimmy van de proefplaat is de basis. De beertjes krijgen kleertjes; hun uiterlijk is nog open.
