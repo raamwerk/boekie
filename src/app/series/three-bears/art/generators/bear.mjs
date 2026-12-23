@@ -43,7 +43,8 @@
 //          hip), -1 on its upper edge (cheering, paw at the cheek)
 //   elbow  instead of `bend`: where the elbow is, for an arm that comes towards us and looks shorter
 //   lift   how far the shoulder moves with the arm, [x, y]; x is outwards
-//   hand   the shape of the paw: 'rest' (default), 'relax', 'point', 'open', 'cup', 'grip', 'hold', 'fist', 'thumb' or 'carry'
+//   hand   the shape of the paw: 'rest' (default), 'relax', 'point', 'open', 'cup', 'grip', 'hold', 'fist', 'thumb', 'carry',
+//          'indicate' or 'two'
 //   thumb  1 when the thumb is on the upper (outer) edge of the arm, -1 on the lower edge
 //   palm   true when we look into the paw
 //   claws  false leaves out the claws, for a paw that lies under another
@@ -193,6 +194,21 @@ const HANDS = {
     tip: 12,
     lines: [[[0.5, 1.1], [0.3, 0.66], [0.26, 0.1], [0.32, -0.5], [0.46, -0.96]]],
     pad: [[0.8, 0.7], [0.54, 0.72], [0.42, 0.1], [0.5, -0.6], [0.72, -0.92], [0.9, -0.6], [0.78, 0]],
+  },
+  // pointing at something close by, the back of the paw to us: the forefinger on top, the thumb laid against its root, the
+  // knuckles of the curled fingers below
+  indicate: {
+    edge: [[-0.4, 0.92], [0, 1.18], [0.45, 1.34], [0.86, 1.22], [1.02, 0.94], [1.6, 0.86], [2.5, 0.74], [2.84, 0.42], [2.58, 0.1], [1.7, 0.04], [1.42, -0.04], [1.5, -0.3], [1.38, -0.55], [1.3, -0.86], [0.95, -1.12], [0.3, -1.12], [-0.3, -0.95]],
+    tip: 7,
+    lines: [[[1.02, 0.94], [0.72, 0.82], [0.34, 0.84]], [[1.44, 0], [1.02, 0.06]], [[1.38, -0.54], [1.0, -0.48]]],
+    pad: [],
+  },
+  // two: the forefinger and the middle finger up, the little finger curled and the thumb folded over the palm, which is to us
+  two: {
+    edge: [[-0.35, 0.95], [0.1, 1.12], [0.6, 1.16], [1.0, 1.02], [1.5, 1.08], [2.3, 1.32], [2.68, 1.08], [2.48, 0.68], [1.65, 0.42], [1.32, 0.24], [1.7, 0.06], [2.55, -0.1], [2.88, -0.44], [2.56, -0.76], [1.7, -0.58], [1.3, -0.52], [1.4, -0.82], [1.2, -1.12], [0.8, -1.22], [0.2, -1.12], [-0.3, -0.95]],
+    tip: 12,
+    lines: [[[0.1, 0.72], [0.5, 0.74], [0.9, 0.42], [1.02, 0.02], [0.8, -0.2], [0.55, 0.02], [0.3, 0.26]], [[1.3, -0.52], [0.92, -0.42], [0.62, -0.62], [0.7, -0.98]]],
+    pad: [],
   },
   // closed around something thin that runs across the paw
   grip: {

@@ -5,7 +5,7 @@
 //   figure.svg({ attrs })   // <g id="tim-walk">, origin on the floor between his feet
 //
 // Run directly it writes characters/tim.svg (turnaround, sitting, paws and feet), characters/tim-poses.svg (poses and faces)
-// and characters/tim-surprised.svg (his own face `surprised`).
+// characters/tim-surprised.svg (his own face `surprised`) and characters/tim-count.svg (the pose `count`, face `counting`).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { bearBody, contact, mapped, sole } from './bear.mjs';
@@ -52,6 +52,15 @@ const OWN_FACES = {
     },
     { jaw: 4 },
   ),
+
+  /** Explaining his plan: eyes on his own fingers, a little lower in front of him, one brow up, the mouth talking. */
+  counting(f) {
+    f.eyes({ y: -15, r: 14, pupil: 6.4, look: [6, 5] });
+    const far = f.view === 'quarter' ? [[4, -37], [12, -41], [21, -38]] : [[11, -38], [22, -44], [34, -39]];
+    f.brow(-1, [[-36, -34], [-24, -39], [-11, -36]], 4).brow(1, far, f.view === 'quarter' ? 3.2 : 4);
+    f.nose();
+    f.open([[-12, 34], [0, 35], [13, 31], [11, 40], [3, 44], [-7, 41]], undefined, { line: 3.4 });
+  },
 };
 
 // --- poses -----------------------------------------------------------------------------------------------------------
@@ -102,6 +111,20 @@ export const POSES = {
     legs: { near: { foot: [-24, 3] }, far: { foot: [30, -3] } },
     head: { at: [8, -227], tilt: 6 }, face: 'calling',
   },
+};
+
+/**
+ * Page 3 of egg-in-the-attic. Counting his plan off on his fingers: body from the front, head 3/4 towards the paw he counts
+ * on. Sides as he faces right:
+ * his left arm, page right: elbow down and out, forearm up beside him; `two`, the palm to us, so the thumb is on the inside,
+ *   folded over the palm; forefinger and middle finger up, the little finger curled.
+ * his right arm, page left: elbow down, the forearm up across his bib; `indicate`, the back of the paw to us, thumb on
+ *   top; the forefinger points at the other paw, a little apart.
+ */
+POSES.count = {
+  left: { paw: [-6, -128], elbow: [-50, -106], front: true, hand: 'indicate', thumb: -1 },
+  right: { paw: [94, -152], elbow: [72, -108], hand: 'two', thumb: 1 },
+  head: { at: [-6, -229], tilt: 0, view: 'quarter' }, face: 'counting', seam: [[-36, -128], [-63, -109.3]],
 };
 
 // --- clothes ---------------------------------------------------------------------------------------------------------
@@ -221,6 +244,8 @@ export function tim(pose, { face, facing = 'right', day = DAY.afternoon, id = `t
   const look = face ?? spec.face;
   bearHead(b, COLORS, { ...spec.head, face: OWN_FACES[look] ?? look, day });
   b.frontArms();
+  // Over the hairline that is left across the elbow of an arm in front.
+  if (spec.seam) b.heal(spec.seam, FUR, { r: 0.35 });
   return { figure, shadow: contact(drawing(`${id}-shadow`, { day, seed: seed + 7 }), b.ground()) };
 }
 
@@ -295,6 +320,10 @@ function main() {
   const { figure, shadow } = tim('quarter', { face: 'surprised', id: 'pose-quarter' });
   const faces3 = ['front', 'quarter', 'side'].map((view, i) => face('surprised', view, 520 + i * 270, 280, 1.6));
   sheet('tim-surprised.svg', [1220, 560], [shadow.svg(at(190, 530, 1.65))], [figure.svg(at(190, 530, 1.65)), ...faces3]);
+
+  const [shadows4, subjects4] = poses([['count', 210]], 640, 2);
+  subjects4.push(paw('two', 500, 190, 2), paw('indicate', 610, 180, 2, { paw: [27, -21], elbow: [0, 0] }), face('counting', 'quarter', 560, 480, 1.7, 4));
+  sheet('tim-count.svg', [760, 690], shadows4, subjects4);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

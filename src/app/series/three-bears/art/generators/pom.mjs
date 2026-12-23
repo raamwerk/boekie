@@ -8,7 +8,8 @@
 // `pom('cuddle')` also returns `arm`, her arm around Jimmy, to draw over him.
 //
 // Run directly it writes characters/pom.svg (turnaround, sitting, tumbled), characters/pom-poses.svg (poses, faces,
-// paws, apple), characters/pom-cuddle.svg (with Jimmy on her lap) and characters/pom-listen.svg (against something round).
+// paws, apple), characters/pom-cuddle.svg (with Jimmy on her lap), characters/pom-listen.svg
+// (against something round) and characters/pom-watching.svg (eating, with her face `watching`).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { bearBody, contact, mapped } from './bear.mjs';
@@ -111,15 +112,27 @@ const FACES = {
   /** Eating: eyes shut with pleasure, both cheeks full. */
   munching(f) {
     f.shut();
-    for (const s of [-1, 1]) {
-      f.patch([[23, 5], [37, 4], [51, 7], [60, 22], [51, 37], [36, 42], [22, 37], [16, 23]].map(([x, y]) => [s * x, y]), '#f0c688');
-      f.patch([[28, 14], [38, 9], [50, 12], [55, 20], [48, 29], [36, 30], [26, 24]].map(([x, y]) => [s * x, y]), '#e6965c');
-      f.line([[s * 53, 5], [s * 63, 22], [s * 50, 38], [s * 31, 42]], 3.6);
-    }
-    f.nose();
-    f.line([[-13, 33], [-6, 38], [0, 33], [7, 38], [14, 32]], 3.6);
+    chew(f);
+  },
+
+  /** Eating while something happens beside her: the same full cheeks, eyes open and aside on it, quite calm. */
+  watching(f) {
+    f.eyes({ y: -17, r: 14.5, pupil: 8.6, look: [6.5, 0], shine: true });
+    f.brow(-1, [[-35, -39], [-24, -44], [-12, -41]], 3).brow(1, [[12, -42], [24, -45], [35, -40]], 3);
+    chew(f);
   },
 };
+
+/** Both cheeks full, the nose, and a mouth that chews. */
+function chew(f) {
+  for (const s of [-1, 1]) {
+    f.patch([[23, 5], [37, 4], [51, 7], [60, 22], [51, 37], [36, 42], [22, 37], [16, 23]].map(([x, y]) => [s * x, y]), '#f0c688');
+    f.patch([[28, 14], [38, 9], [50, 12], [55, 20], [48, 29], [36, 30], [26, 24]].map(([x, y]) => [s * x, y]), '#e6965c');
+    f.line([[s * 53, 5], [s * 63, 22], [s * 50, 38], [s * 31, 42]], 3.6);
+  }
+  f.nose();
+  f.line([[-13, 33], [-6, 38], [0, 33], [7, 38], [14, 32]], 3.6);
+}
 
 // --- poses -----------------------------------------------------------------------------------------------------------
 
@@ -535,6 +548,10 @@ function main() {
   subjects4.unshift(round.svg(at(230, 690, 2.2)));
   subjects4.push(face('listening', 'front', 1280, 340, 1.8));
   sheet('pom-listen.svg', [1440, 790], shadows4, subjects4);
+
+  const eats = pom('eat', { face: 'watching', id: 'pose-eat' });
+  const where = at(180, 560, 1.95);
+  sheet('pom-watching.svg', [640, 610], [eats.shadow.svg(where)], [eats.figure.svg(where), face('watching', 'front', 490, 300, 1.6)]);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

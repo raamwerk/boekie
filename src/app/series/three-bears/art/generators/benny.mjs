@@ -5,7 +5,8 @@
 //   figure.svg({ attrs })   // <g id="benny-push">, origin on the floor between his feet
 //
 // Run directly it writes characters/benny.svg (turnaround and sitting), characters/benny-poses.svg (poses and faces),
-// characters/benny-lean.svg (the pose `lean`) and characters/benny-rock.svg (the pose `rock`).
+// characters/benny-lean.svg (the pose `lean`), characters/benny-rock.svg (the pose `rock`) and
+// characters/benny-pushing.svg (`lean` with his face `pushing`).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { bearBody, contact, footShape, mapped, sole } from './bear.mjs';
@@ -41,6 +42,17 @@ const OWN_FACES = {
     f.nose();
     f.open([[-19, 45], [-12, 35], [0, 31], [12, 34], [20, 43], [10, 45], [0, 44], [-9, 46]], undefined, { teeth: [[-9, 34.5], [0, 32.5], [9, 34], [9, 37.5], [0, 37], [-9, 38.5]] });
     f.line([[-8, 52], [0, 50], [9, 52]], 2.4);
+  },
+
+  /** `grinning` with his eyes on what he pushes. In 3/4 the far brow stays above its own eye, clear of the ear. */
+  pushing(f) {
+    const quarter = f.view === 'quarter';
+    f.eyes({ y: -14, r: 14, pupil: 7.4, look: [6, 1] });
+    f.brow(-1, [[-37, -37], [-24, -37], [-11, -31]], 4.6).brow(1, quarter ? [[5, -31], [14, -36.5], [23, -37]] : [[11, -32], [23, -39], [37, -39]], quarter ? 3.8 : 4.6);
+    f.cheeks();
+    f.nose();
+    f.open([[-27, 29], [-9, 33], [9, 33], [27, 28], [19, 44], [0, 50], [-19, 44]], undefined, { teeth: [[-22, 31], [-8, 33.5], [8, 33.5], [22, 30], [17, 38], [0, 40], [-17, 38]] });
+    f.line([[0, 34], [0, 39]], 2);
   },
 };
 export const BENNY_FACES = ['grinning', 'laughing', 'startled', ...Object.keys(OWN_FACES)];
@@ -473,6 +485,10 @@ function main() {
 
   sheet('benny-lean.svg', [620, 600], ...poses([['lean', 250]], 530, 1.65));
   sheet('benny-rock.svg', [620, 600], ...poses([['rock', 310]], 530, 1.65));
+
+  const pushes = benny('lean', { face: 'pushing', id: 'pose-lean' });
+  const where = at(210, 530, 1.65);
+  sheet('benny-pushing.svg', [800, 600], [pushes.shadow.svg(where)], [pushes.figure.svg(where), face('pushing', 'quarter', 640, 250, 1.6)]);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

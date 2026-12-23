@@ -241,4 +241,6 @@ Keuzes:
 
 - 2026-12-23: alle teksten in de tegenwoordige tijd, goedgekeurd: vlotter bij het voorlezen, en het kind beleeft de geluiden en de spanning mee. Op pagina 3 werd "En weg was het ei" "En daar gaat het ei!".
 
-Volgende stap: pagina 3.
+- 2026-12-23: pagina 3 goedgekeurd. De heuvel is een licht heuveltje, net genoeg om het ei aan het rollen te krijgen. Niet gekozen: een steile helling.
+
+Volgende stap: pagina 4.
