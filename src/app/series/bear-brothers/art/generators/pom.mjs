@@ -121,7 +121,8 @@ const HANG_RIGHT = { ...HANG, paw: [60, -64] };
 /**
  * As in tim.mjs. `head` is where her head is, its tilt, and its own view when it is not that of the body; `holds` draws
  * what is in her paws, under the forearms in front; `after` what lies on them; `seed` the hand's variation that keeps the armpits open.
- * `over` is the side of an arm that also comes as a drawing of its own, `arm`, to lay over what she holds. Sitting,
+ * `over` is the side of an arm that also comes as a drawing of its own, `arm`, to lay over what she holds, and `fold`
+ * the inside of that arm down to the elbow. Sitting,
  * `hem` is where her bloomers end along the legs and `ground` where she touches the floor, [x, y, half the width].
  */
 export const POSES = {
@@ -181,7 +182,7 @@ export const POSES = {
   // him: elbow low, the back of the paw to us, fingers to the page right, thumb up. It is a drawing of its own, `arm`,
   // that goes over him. Her left arm is behind him, out of sight.
   cuddle: {
-    seated: true, tip: -16, drop: 34, hem: 0.62, over: -1,
+    seated: true, tip: -16, drop: 34, hem: 0.62, over: -1, fold: [[-32, -135], [-25, -126], [-15, -120.5]],
     left: { paw: [31, -109], elbow: [-7, -105.5], front: true, hand: 'relax', thumb: -1 },
     right: { paw: [84, -84], bend: 1 },
     legs: { left: { foot: [-75, -7], turn: -16 }, right: { foot: [85, -5], turn: 18 } }, ground: [[0, 0, 40], [-75, 9, 20], [85, 11, 20]],
@@ -352,16 +353,18 @@ function straps(b) {
 
 /**
  * A whole arm in front, from the shoulder to the paw, as a drawing that goes over what she holds. It covers the same
- * upper arm of the figure, so nothing shows where the two meet. `b` is her body on that drawing.
+ * upper arm of the figure, so nothing shows where the two meet. `b` is her body on that drawing. `fold` is the inside
+ * of the arm from the shoulder to the bend of the elbow: the arm lies over her clothes, so it is not the armpit.
  */
-function armOver(b, side) {
+function armOver(b, side, fold) {
   const a = b.sleeve(side, { to: 0.5 });
   const [one, two] = a.foreLines;
   const n = a.sleeve.length;
   const cut = a.sleeve.findIndex((p, i) => i && Math.hypot(p[0] - a.cut[0], p[1] - a.cut[1]) < a.half + 1);
-  const edges = [[...a.sleeve.slice(0, cut + 1), ...one.slice(2)], [...a.sleeve.slice(cut + 1, n).reverse(), ...two.slice(2)]];
+  const edges = [[...a.sleeve.slice(0, cut + 1), ...one.slice(2)], [...fold, ...a.sleeve.slice(cut + 1, n - 1).reverse(), ...two.slice(2)]];
   b.d.wash([...edges[0], ...edges[1].slice(0, -1).reverse()], FUR, { shade: 6, miss: 0, edge: 0 });
-  for (const e of edges) b.d.line(e, 4.4);
+  // The inside in two strokes, that meet in the bend.
+  b.d.line(edges[0], 4.4).line(fold, 3).line(edges[1].slice(fold.length - 1), 4.4);
   b.claws(side);
 }
 
@@ -394,7 +397,7 @@ export function pom(pose, { face, facing = 'right', day = DAY.afternoon, id = `p
   const parts = { figure, shadow: contact(drawing(`${id}-shadow`, { day, seed: seed + 7 }), ground) };
   if (spec.over) {
     parts.arm = drawing(`${id}-arm`, { day, seed: 6451 });
-    armOver(bearBody(parts.arm, FUR, POM, { ...spec, facing }, { weight: 4.4 }), spec.over);
+    armOver(bearBody(parts.arm, FUR, POM, { ...spec, facing }, { weight: 4.4 }), spec.over, spec.fold);
   }
   return parts;
 }
