@@ -8,8 +8,10 @@ import { text02 } from '../art/baked';
   template: `
     <app-art class="art" [art]="art" />
     <p class="text morning">
-      "Kijk!" roept Pom. "Wat is dat?" Benny komt teruggerend en klimt er meteen bovenop. "Wauw!"
-      roept hij. "Wat een grote steen!" Tim kijkt eens goed. "Nee," zegt hij. "Dat is een ei!"
+      <q class="pom">Kijk!</q> roept Pom. <q class="pom">Wat is dat?</q> Benny komt teruggerend en
+      klimt er meteen bovenop. <q class="benny">Wauw!</q> roept hij.
+      <q class="benny">Wat een grote steen!</q> Tim kijkt eens goed. <q class="tim">Nee,</q> zegt
+      hij. <q class="tim">Dat is een ei!</q>
     </p>
   `,
   styleUrl: '../book.css',

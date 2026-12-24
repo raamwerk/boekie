@@ -8,8 +8,9 @@ import { text04 } from '../art/baked';
   template: `
     <app-art class="art" [art]="art" />
     <p class="text morning">
-      Het ei rolt het pad af. De heuvel af. Steeds sneller! "Stop!" roept Tim. "Harder!" roept
-      Benny. <em class="sound">BONK!</em> "We zijn thuis," zegt Pom.
+      Het ei rolt het pad af. De heuvel af. Steeds sneller! <q class="tim">Stop!</q> roept Tim.
+      <q class="benny">Harder!</q> roept Benny. <em class="sound">BONK!</em>
+      <q class="pom">We zijn thuis,</q> zegt Pom.
     </p>
   `,
   styleUrl: '../book.css',

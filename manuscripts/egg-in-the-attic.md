@@ -165,8 +165,18 @@ Het verhaal speelt op één dag. Elk dagdeel heeft een eigen palet, en het wisse
 ### Lettertypes
 
 - Titel op de omslag: DynaPuff, met dansende letters, geel met een donkere rand. Alle randen liggen achter de letters.
-- Geluiden (*BONK!*, *ROAAAR!*): DynaPuff, de letters van de titel.
-- Tekst: Mali, gewicht 500 omdat 400 dun is. De meeroepzin vet (700).
+- Geluiden van dingen (*BONK!*): DynaPuff, de letters van de titel. *ROAAAR!* is van Jimmy en krijgt zijn letters en kleur.
+- Tekst: Mali, gewicht 500 omdat 400 dun is.
+- Gesproken tekst: per personage een eigen kleur en eigen letters. In het boek staan er geen aanhalingstekens; in dit manuscript wel, omdat hier geen kleuren zijn.
+
+| Wie | Kleur | Letters |
+| --- | --- | --- |
+| Tim | blauw `#28529c` | Josefin Slab 700 |
+| Benny | groen `#486414` | Mochiy Pop One |
+| Pom | paars `#7340a8` | Delius Swash Caps |
+| Oom Willem | roodbruin `#963418` | Londrina Solid |
+| Jimmy | zeegroen `#0f6a70` | Sniglet 800 |
+| De beertjes samen | de letters om de beurt blauw, groen en paars | Playpen Sans 800 |
 
 ### Plaats van de tekst
 
@@ -247,4 +257,6 @@ Keuzes:
 
 - 2026-12-24: pagina 4 geaccepteerd om verder te kunnen. Pom rent mee in plaats van te wandelen. De schrijver blijft ontevreden over de benen van de rennende beertjes, ook op eerdere pagina's: stilstaand zijn ze goed, rennend bijna nooit. Later nog eens overal proberen, maar pas als duidelijk is hoe het wel goed komt. Tot dan niet aanpassen.
 
-Volgende stap: beslissen of gesproken tekst per personage een eigen uiterlijk krijgt, daarna pagina 5.
+- 2026-12-24: gesproken tekst krijgt per personage een eigen kleur en eigen letters, zonder aanhalingstekens (zie *Lettertypes* in de art brief). Alle letters hebben dezelfde eenvoudige *a* als de gewone tekst. Niet gekozen: alleen een eigen kleur; bij samen roepen een kleur per woord; voor Tim Andika, Gabriela, Kurale of Rokkitt; voor Pom Sour Gummy, Fuzzy Bubbles, Hachi Maru Pop of Sniglet; voor de anderen letters met een andere *a* (Chewy, Lilita One, Cherry Bomb One, Grandstander).
+
+Volgende stap: pagina 5.

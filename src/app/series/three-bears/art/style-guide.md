@@ -142,8 +142,18 @@ Every setting has construction (beams, planks, tree trunks) that gives depth and
 - **Camera plan for `egg-in-the-attic`:** wide 1, 4, 13; medium-wide 5, 11, 15, 16; medium 2, 3, 6, 8, 10, 12; close 7, 9, 14.
 
 ## Fonts
-- Title and sound words (*BONK!*, *ROAAAR!*): DynaPuff, weight 700.
-- Text: Mali, weight 500. The refrain in bold (700).
+- Title and the sounds of things (*BONK!*): DynaPuff, weight 700.
+- Text: Mali, weight 500.
+- Spoken text: every character has a voice, a colour and a font of its own, without visible quotation marks. The colours are the clothes (Jimmy: his skin), darkened to at least 4.5:1 on the text page. Every font has the plain single-storey *a* of Mali; check that at a large size before choosing another one.
+
+| Voice | Colour | Font | Size (em) |
+| --- | --- | --- | --- |
+| Tim | `#28529c` | Josefin Slab 700 | 1.1 |
+| Benny | `#486414` | Mochiy Pop One | 0.9 |
+| Pom | `#7340a8` | Delius Swash Caps, thickened with a stroke of 0.025em | 1.05 |
+| Uncle Willem | `#963418` | Londrina Solid, letter spacing 0.02em | 1.14 |
+| Jimmy, also *ROAAAR!* | `#0f6a70` | Sniglet 800 | 1.1, *ROAAAR!* 1.45 |
+| The bears together | their letters in turn Tim's, Benny's and Pom's colour | Playpen Sans 800 | 0.94 |
 
 Text is HTML, never part of the art.
 

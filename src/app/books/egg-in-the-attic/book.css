@@ -18,9 +18,8 @@
 .text {
   position: absolute;
   inset: 0 9cqw;
-  margin: 0;
-  display: grid;
-  align-content: center;
+  height: fit-content;
+  margin: auto 0;
   font-family: 'Mali', sans-serif;
   font-weight: 500;
   font-size: 7cqw;
@@ -32,8 +31,47 @@
   color: #4a3350;
 }
 
+/* Who speaks shows in the colour and the letters, so the quotation marks are
+   only there for screen readers. The voices are in the series' style guide. */
+.text q {
+  line-height: 1;
+}
+
+.text q::before,
+.text q::after {
+  content: '"';
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.text .tim {
+  color: #28529c;
+  font-family: 'Josefin Slab', serif;
+  font-weight: 700;
+  font-size: 1.1em;
+}
+
+.text .benny {
+  color: #486414;
+  font-family: 'Mochiy Pop One', sans-serif;
+  font-weight: 400;
+  font-size: 0.9em;
+}
+
+.text .pom {
+  color: #7340a8;
+  font-family: 'Delius Swash Caps', sans-serif;
+  font-weight: 400;
+  font-size: 1.05em;
+  -webkit-text-stroke: 0.025em;
+}
+
 /* A sound word, such as BONK!, in the letters of the title. */
 .sound {
+  display: block;
   font-family: 'DynaPuff', sans-serif;
   font-weight: 700;
   font-size: 1.35em;

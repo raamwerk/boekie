@@ -49,9 +49,24 @@
                 "output": "fonts/dynapuff"
               },
               {
-                "glob": "mali-latin-{500,700}-normal.woff2",
+                "glob": "mali-latin-500-normal.woff2",
                 "input": "node_modules/@fontsource/mali/files",
                 "output": "fonts/mali"
+              },
+              {
+                "glob": "josefin-slab-latin-700-normal.woff2",
+                "input": "node_modules/@fontsource/josefin-slab/files",
+                "output": "fonts/josefin-slab"
+              },
+              {
+                "glob": "mochiy-pop-one-latin-400-normal.woff2",
+                "input": "node_modules/@fontsource/mochiy-pop-one/files",
+                "output": "fonts/mochiy-pop-one"
+              },
+              {
+                "glob": "delius-swash-caps-latin-400-normal.woff2",
+                "input": "node_modules/@fontsource/delius-swash-caps/files",
+                "output": "fonts/delius-swash-caps"
               },
               {
                 "glob": "lilita-one-latin-400-normal.woff2",

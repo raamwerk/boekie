@@ -15,9 +15,24 @@
   font-display: block;
 }
 
+/* The voices: see .text q in book.css. */
 @font-face {
-  font-family: 'Mali';
-  src: url('/fonts/mali/mali-latin-700-normal.woff2') format('woff2');
+  font-family: 'Josefin Slab';
+  src: url('/fonts/josefin-slab/josefin-slab-latin-700-normal.woff2') format('woff2');
   font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Mochiy Pop One';
+  src: url('/fonts/mochiy-pop-one/mochiy-pop-one-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Delius Swash Caps';
+  src: url('/fonts/delius-swash-caps/delius-swash-caps-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
   font-display: block;
 }
