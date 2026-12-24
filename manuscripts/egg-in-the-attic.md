@@ -243,4 +243,6 @@ Keuzes:
 
 - 2026-12-23: pagina 3 goedgekeurd. De heuvel is een licht heuveltje, net genoeg om het ei aan het rollen te krijgen. Niet gekozen: een steile helling.
 
+- 2026-12-24: pagina 4: de beertjes dichtbij, het huis klein in de verte onderaan de heuvel. In de eerste schetsen waren het ei en de beertjes veel te groot naast het huis.
+
 Volgende stap: pagina 4.
