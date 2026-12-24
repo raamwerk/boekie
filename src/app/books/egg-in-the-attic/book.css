@@ -31,3 +31,12 @@
 .morning {
   color: #4a3350;
 }
+
+/* A sound word, such as BONK!, in the letters of the title. */
+.sound {
+  font-family: 'DynaPuff', sans-serif;
+  font-weight: 700;
+  font-size: 1.35em;
+  font-style: normal;
+  line-height: 1;
+}

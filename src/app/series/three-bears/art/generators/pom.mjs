@@ -12,7 +12,7 @@
 // (against something round) and characters/pom-watching.svg (eating, with her face `watching`).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { bearBody, contact, mapped } from './bear.mjs';
+import { add, bearBody, contact, footShape, lerp, mapped } from './bear.mjs';
 import { bearHead } from './bear-head.mjs';
 import { drawing, place } from './ink.mjs';
 import { jimmy } from './jimmy.mjs';
@@ -228,6 +228,24 @@ POSES.listen = {
   press: [222, -133, 168], next: 7312833,
 };
 
+/**
+ * Page 4 of egg-in-the-attic. Running after the others to the right, happy: body 3/4, leaning forward, off the ground,
+ * head 3/4. Her right leg, near, reaches ahead, about to land on its heel; her left, far, is kicked back, the sole behind
+ * her. The arms swing against the legs, bent: right, near, elbow back; left, far, paw ahead. No thumbs in sight.
+ * `limbs`: see `shortLeg`; `crotch` is where the legs part and `fold` the upper end of the line over the near thigh;
+ * `wide` is how far the bloomers puff out behind and in front.
+ */
+POSES.run = {
+  view: 'quarter', lean: 13, drop: -9,
+  near: { paw: [-30, -107], elbow: [-56, -96], front: true }, far: { paw: [70, -122], elbow: [51, -98] },
+  limbs: {
+    near: { hip: [15, -69], turn: 30, shin: 17, sole: -20 }, far: { hip: [-12, -69], turn: -38, shin: -67, sole: 78 },
+    crotch: [2, -52.5], fold: [-13, -77], wide: [-45, 48],
+  },
+  ground: [[-46, 1, 14], [47, 3, 21]],
+  head: { at: [2, -197], tilt: 4, view: 'quarter' }, face: 'delighted',
+};
+
 /** Where Jimmy's `lap`, facing right, sits on her `cuddle`, facing left: from her origin to his, at scale 1. */
 export const CUDDLE = [-58, -17];
 
@@ -350,8 +368,70 @@ function puffs(b, { near, far }, bib) {
   d.line([a, [a[0] + (c[0] - a[0]) * 0.3, -84], [a[0] + (c[0] - a[0]) * 0.7, -83.5], c], 3);
 }
 
+// Running, each leg is short and sturdy, as in `walk`: a round puff that hides thigh and knee, the band square to it, and
+// out of the band a stub of bare leg with the foot. Measured along the leg from the hip: the puff, the band, the ankle.
+const RUN = { puff: 28, band: 9, ankle: 51, cuff: 12.5, bare: [11, 10.5] };
+
+/** One leg on the page: `turn` is where the puff points and `shin` the bare leg, in degrees from straight down, ahead positive; `sole` turns the foot, toes down positive. */
+function shortLeg(b, { hip, turn, shin = turn, sole = 0 }) {
+  const down = (deg) => [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)];
+  const [u, v] = [down(turn), down(shin)];
+  const from = b.bend(hip);
+  /** `s` along the leg and `out` of its axis, to the front. */
+  const on = (s, out = 0) => add(add(from, u, s), [u[1], -u[0]], out);
+  const hem = on(RUN.puff + 3);
+  const low = (s, out) => add(add(hem, v, s - RUN.puff - 3), [v[1], -v[0]], out);
+  const edge = (k) => [on(12, k * 20), on(21, k * 19), on(RUN.puff, k * RUN.cuff)];
+  const shape = footShape(86);
+  const F = (pts) => place(...low(RUN.ankle), sole)(pts.map(([x, y]) => [x * POM.foot, (y + 1.3) * POM.foot]));
+  const bare = (k) => [low(RUN.puff + 6, k * RUN.bare[0]), low(RUN.ankle - 4, k * RUN.bare[1])];
+  return { u, on, front: edge(1), back: edge(-1), end: on(RUN.puff + 4), shin: [bare(-1), bare(1)], foot: F(shape.edge.slice(1, -1)), toes: shape.toes.map(F) };
+}
+
+/** Her bloomers and bare legs when she runs, in one form with the bib; the near leg, ahead, lies over the far one. */
+function running(b, spec, bib) {
+  const g = b.page;
+  const w = 4.4;
+  const [near, far] = [spec.limbs.near, spec.limbs.far].map((limb) => shortLeg(b, limb));
+  for (const [leg, dark] of [[far, 0.12], [near, 0]]) {
+    const [back, front] = leg.shin;
+    const area = [...back, ...leg.foot, ...[...front].reverse()];
+    g.wash(area, FUR, { shade: 7, miss: 1 });
+    if (dark) g.patch(area, FUR.dark, { opacity: dark });
+    g.line([...back, ...leg.foot.slice(0, 4)], w).line([...leg.foot.slice(2), ...[...front].reverse()], w);
+    for (const toe of leg.toes) g.line(toe, 2.8);
+  }
+  const at = (side, y, ease) => b.bend(b.rim(side, y, ease));
+  /** The outside of a puff on side k of the page, from the waist to the band: as round as in `walk`. */
+  const full = (k, out, [x, y]) => {
+    const [side, top] = at(k, -85, 1);
+    return [[side, top], [out - k * 4, top + 6], [out, top + 16], [out - k * 1.5, y - 5], [x, y]];
+  };
+  const seat = full(-1, spec.limbs.wide[0], far.back.at(-1));
+  const belly = full(1, spec.limbs.wide[1], near.front.at(-1));
+  const crotch = b.bend(spec.limbs.crotch);
+  const inner = [crotch, ...near.back.slice(1)];
+  const outer = [crotch, ...far.front.slice(1)];
+  g.wash([...bib.map(b.bend), ...belly, near.end, ...[...inner].reverse(), ...outer.slice(1), far.end, ...[...seat].reverse()], CLOTH, { shade: 11, miss: 1 });
+  // The near thigh ends in a fold under the hip; what is behind it is the far leg.
+  const fold = [b.bend(spec.limbs.fold), lerp(b.bend(spec.limbs.fold), crotch, 0.55), ...inner];
+  g.patch([...seat.slice(1), far.end, ...[...outer].reverse(), fold[1], fold[0]], CLOTH.dark, { opacity: 0.24, sharp: true });
+  g.line(seat, w).line(belly, w).line(outer, w * 0.9).line(fold, w * 0.9);
+  for (const leg of [far, near]) band(g, leg.back.at(-1), leg.front.at(-1), leg.u, 0, 0);
+}
+
 function clothes(b, spec) {
   const { d } = b;
+  if (spec.limbs) {
+    const bib = b.wrap(BIB, 1);
+    running(b, spec, bib);
+    d.line(bib, 4.2);
+    const [a, c] = [b.rim(-1, -86.5, 2), b.rim(1, -86.5, 2)];
+    d.line([a, lerp(a, c, 0.3), lerp(a, c, 0.7), lerp(a, c, 0.95)].map(([x, y], i) => [x, y + (i % 3 ? 3 : 0)]), 3);
+    d.seed(4211);
+    pocket(d, b);
+    return;
+  }
   if (b.turned) {
     const bib = b.wrap(BIB, 1);
     // The rig knows where the hems are: its own trousers go to a drawing that is thrown away.
@@ -453,6 +533,8 @@ export function pom(pose, { face, facing = 'right', day = DAY.afternoon, id = `p
   bearHead(spec.press ? { ...b, page: mapped(b.page, pressed(spec.press)) } : b, COLORS, { scale: HEAD, ...spec.head, face: FACES[name] ?? name, day });
   spec.holds?.(b.d);
   b.frontArms();
+  // Over the hairline that is left across the elbow of an arm in front.
+  if (spec.seam) b.heal(spec.seam, FUR, { r: 0.35 });
   spec.after?.(b.d, spec);
   const ground = spec.ground?.map(([x, y, r]) => [b.own * x, y, r]) ?? b.ground();
   const parts = { figure, shadow: contact(drawing(`${id}-shadow`, { day, seed: seed + 7 }), ground) };
@@ -548,6 +630,9 @@ function main() {
   subjects4.unshift(round.svg(at(230, 690, 2.2)));
   subjects4.push(face('listening', 'front', 1280, 340, 1.8));
   sheet('pom-listen.svg', [1440, 790], shadows4, subjects4);
+
+  const [shadows5, subjects5] = poses([['run', 210]], 620, 2.1);
+  sheet('pom-run.svg', [470, 670], shadows5, subjects5);
 
   const eats = pom('eat', { face: 'watching', id: 'pose-eat' });
   const where = at(180, 560, 1.95);

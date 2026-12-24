@@ -5,12 +5,13 @@
 //   figure.svg({ attrs })   // <g id="tim-walk">, origin on the floor between his feet
 //
 // Run directly it writes characters/tim.svg (turnaround, sitting, paws and feet), characters/tim-poses.svg (poses and faces)
-// characters/tim-surprised.svg (his own face `surprised`) and characters/tim-count.svg (the pose `count`, face `counting`).
+// characters/tim-surprised.svg (his own face `surprised`), characters/tim-count.svg (the pose `count`, face `counting`)
+// and characters/tim-chase.svg (the pose `chase`, face `alarmed`).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { bearBody, contact, mapped, sole } from './bear.mjs';
+import { add, bearBody, contact, footShape, lerp, mapped, sole } from './bear.mjs';
 import { bearHead } from './bear-head.mjs';
-import { drawing } from './ink.mjs';
+import { drawing, place } from './ink.mjs';
 import { DAY } from './palette.mjs';
 
 const FUR = { base: '#8a5030', dark: '#3d1f17' };
@@ -61,6 +62,18 @@ const OWN_FACES = {
     f.nose();
     f.open([[-12, 34], [0, 35], [13, 31], [11, 40], [3, 44], [-7, 41]], undefined, { line: 3.4 });
   },
+
+  /** "Stop!": eyes wide on what gets away ahead of him, the brows up in the middle with worry, the mouth as wide as it goes. */
+  alarmed: Object.assign(
+    (f) => {
+      const quarter = f.view === 'quarter';
+      f.eyes({ y: -17.5, r: 15.5, pupil: 6, look: [6.7, -1.2] });
+      f.brow(-1, [[-37, -37], [-26, -44], [-13, -48]], 4.4).brow(1, quarter ? [[2, -45.5], [9, -43.5], [15.5, -38.5]] : [[13, -48], [26, -44], [36, -37]], quarter ? 3.6 : 4.4);
+      f.nose();
+      f.open([[-23, 32], [-8, 30], [8, 30], [23, 31], [21, 48], [0, 61], [-21, 48]], [[-13, 52], [0, 46], [13, 52], [0, 60]], { teeth: [[-14, 31], [0, 30], [14, 31], [11, 36.5], [-11, 36.5]] });
+    },
+    { jaw: 11 },
+  ),
 };
 
 // --- poses -----------------------------------------------------------------------------------------------------------
@@ -127,6 +140,22 @@ POSES.count = {
   head: { at: [-6, -229], tilt: 0, view: 'quarter' }, face: 'counting', seam: [[-36, -128], [-63, -109.3]],
 };
 
+/**
+ * Page 4 of egg-in-the-attic. Running after something to the right, both arms in the air: body 3/4, leaning forward, a
+ * little off the ground, head 3/4. His right leg, near, reaches ahead with a bent knee; his left, far, is kicked back, the
+ * sole behind him.
+ * Both hands `open`, elbows out and down, forearms up, the palms to us, so the thumbs are on the inside, towards his head.
+ * `limbs`: see `runningLeg`; `crotch` is where the legs part and `fold` the upper end of the line over the near thigh.
+ */
+const WAVE = { bend: -1, lift: [2, -6], hand: 'open', thumb: 1, palm: true };
+POSES.chase = {
+  view: 'quarter', lean: 15, drop: -9,
+  near: { ...WAVE, paw: [-96.7, -210] }, far: { ...WAVE, paw: [98.4, -201] },
+  limbs: { near: { hip: [22, -62], thigh: 66, shin: 9, sole: -17 }, far: { hip: [-15, -61], thigh: -22, shin: -64, sole: 74 }, crotch: [3, -45], fold: [-11, -73] },
+  ground: [[-46, 1, 18], [52, 3, 25]],
+  head: { at: [6, -227], tilt: 4, view: 'quarter' }, face: 'alarmed',
+};
+
 // --- clothes ---------------------------------------------------------------------------------------------------------
 
 /** A row of stitches between two points. */
@@ -158,8 +187,86 @@ function pocket(d, b, ink) {
   d.wash(p, CLOTH, { miss: 1, shade: 5, bloom: false, opacity: 1 }).outline(p, 3);
 }
 
+// Running, his legs are those of `walk` and of the standing trousers: as wide, as short, with as little fur below the hem.
+// Along the leg from the hip: the knee, the hem, the ankle; and half its width at the hip, the knee and the hem.
+const LEG = { knee: 18, hem: 37, ankle: 39, wide: [23, 22, 20], fur: [14.5, 13.5] };
+
+/**
+ * One leg on the page. `thigh` and `shin` are where its halves point, in degrees from straight down, ahead positive; the
+ * shin is never further ahead than the thigh. `sole` turns the foot, toes down positive.
+ */
+function runningLeg(b, { hip, thigh, shin, sole: turn = 0 }) {
+  const down = (deg) => [Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)];
+  const front = ([x, y]) => [y, -x];
+  const [u, v, m] = [down(thigh), down(shin), front(down((thigh + shin) / 2))];
+  const from = b.bend(hip);
+  const knee = add(from, u, LEG.knee);
+  /** A point below the knee, `out` of the middle of the leg to the front. */
+  const low = (s, out = 0) => add(add(knee, v, s - LEG.knee), front(v), out);
+  const [, r, end] = LEG.wide;
+  const bend = Math.cos((((thigh - shin) / 2) * Math.PI) / 180);
+  const shape = footShape(82);
+  const F = (pts) => place(...low(LEG.ankle), turn)(pts.map(([x, y]) => [x * TIM.foot, (y + 1.3) * TIM.foot]));
+  return {
+    low,
+    thigh: (k) => add(add(from, u, LEG.knee * 0.4), front(u), k * LEG.wide[0]),
+    // Round over the knee, a shallow bend behind it, and straight on to the hem.
+    front: [add(knee, m, r / bend), low(LEG.hem - 7, end + 0.8), low(LEG.hem, end)],
+    back: [add(knee, m, -r * bend), low(LEG.hem, -end)],
+    hem: low(LEG.hem + 2.5),
+    fur: [-1, 1].map((k) => [low(LEG.hem - 3, k * LEG.fur[0]), low(LEG.ankle - 1, k * LEG.fur[1])]),
+    foot: F(shape.edge.slice(1, -1)),
+    toes: shape.toes.map(F),
+  };
+}
+
+/** Trousers that run, in one form with the bib, and the feet that come out of them. The near leg lies over the far one. */
+function running(b, { near: one, far: two, crotch: split, fold: top }, bib) {
+  const g = b.page;
+  const w = 4.6;
+  const [near, far] = [one, two].map((spec) => runningLeg(b, spec));
+  for (const leg of [far, near]) {
+    const [back, front] = leg.fur;
+    const area = [...back, ...leg.foot, ...[...front].reverse()];
+    g.wash(area, FUR, { shade: 7, miss: 1 });
+    if (leg === far) g.patch(area, FUR.dark, { opacity: 0.2 });
+    g.line([...back, ...leg.foot.slice(0, 4)], w).line([...leg.foot.slice(2), ...[...front].reverse()], w);
+    for (const toe of leg.toes) g.line(toe, 2.8);
+  }
+  // `k` is the side of the page to which the near leg goes: 1 ahead, -1 back.
+  const k = one.thigh > two.thigh ? 1 : -1;
+  const [ahead, behind] = k > 0 ? [near, far] : [far, near];
+  const at = (side, y, ease) => b.bend(b.rim(side, y, ease));
+  const belly = [at(1, -92, 1.4), at(1, -84, 1.4), ...ahead.front];
+  const seat = [at(-1, -92, 1.4), at(-1, -79, 4), ...behind.back];
+  const crotch = b.bend(split);
+  const [inAhead, inBehind] = [[crotch, ...ahead.back.slice(1)], [crotch, ...behind.front]];
+  g.wash([...bib.map(b.bend), ...belly, ahead.hem, ...[...inAhead].reverse(), ...inBehind.slice(1), behind.hem, ...[...seat].reverse()], CLOTH, { shade: 12, miss: 0.6 });
+  // The near thigh ends in a fold under the hip; what is behind it is the far leg.
+  const start = b.bend(top);
+  const [inNear, inFar, outFar] = k > 0 ? [inAhead, inBehind, seat] : [inBehind, inAhead, belly];
+  const fold = [start, add(lerp(start, crotch, 0.55), [-k * 1.5, 0]), ...inNear];
+  g.patch([...outFar.slice(1), far.hem, ...[...inFar].reverse(), fold[1], start], CLOTH.dark, { opacity: 0.36, sharp: true });
+  g.line(seat, w).line(belly, w).line(inFar, w * 0.9).line(fold, w * 0.9);
+  for (const leg of [far, near]) {
+    g.line([leg.back.at(-1), leg.hem, leg.front.at(-1)], w * 0.9);
+    stitches(g, leg.low(LEG.hem - 8, -LEG.wide[2] + 3), leg.low(LEG.hem - 8, LEG.wide[2] - 3));
+  }
+}
+
 function clothes(b, day) {
   const { d } = b;
+  if (b.limbs) {
+    const bib = b.wrap(BIB, 1);
+    const waist = b.rim(-1, -92, 1.4);
+    running(b, b.limbs, bib);
+    d.line([...bib.slice(2), b.rim(1, -92, 1.4)], 4.4);
+    d.line([bib[3], bib[2], bib[1], bib[0], waist], 4);
+    d.line(b.wrap([[-43, -91], [-20, -87], [0, -86], [20, -87], [43, -91]], 2), 2.6);
+    d.seed(4211);
+    pocket(d, b, day.ink);
+    return;
+  }
   if (b.turned) {
     const bib = b.wrap(BIB, 1);
     const waist = b.rim(-1, -92, 1.4);
@@ -232,6 +339,7 @@ export function tim(pose, { face, facing = 'right', day = DAY.afternoon, id = `t
   if (!spec) throw new Error(`Tim has no pose "${pose}".`);
   const figure = drawing(id, { day, seed });
   const b = bearBody(figure, FUR, TIM, { ...spec, facing });
+  b.limbs = spec.limbs;
   if (b.turned) b.back();
   b.torso();
   clothes(b, day);
@@ -246,7 +354,8 @@ export function tim(pose, { face, facing = 'right', day = DAY.afternoon, id = `t
   b.frontArms();
   // Over the hairline that is left across the elbow of an arm in front.
   if (spec.seam) b.heal(spec.seam, FUR, { r: 0.35 });
-  return { figure, shadow: contact(drawing(`${id}-shadow`, { day, seed: seed + 7 }), b.ground()) };
+  const ground = spec.ground?.map(([x, y, rx]) => [x * b.own, y, rx]) ?? b.ground();
+  return { figure, shadow: contact(drawing(`${id}-shadow`, { day, seed: seed + 7 }), ground) };
 }
 
 // --- the sheets ------------------------------------------------------------------------------------------------------
@@ -324,6 +433,10 @@ function main() {
   const [shadows4, subjects4] = poses([['count', 210]], 640, 2);
   subjects4.push(paw('two', 500, 190, 2), paw('indicate', 610, 180, 2, { paw: [27, -21], elbow: [0, 0] }), face('counting', 'quarter', 560, 480, 1.7, 4));
   sheet('tim-count.svg', [760, 690], shadows4, subjects4);
+
+  const [shadows5, subjects5] = poses([['chase', 232]], 640, 2);
+  subjects5.push(face('alarmed', 'quarter', 670, 200, 1.7, 4), face('alarmed', 'front', 670, 480, 1.7));
+  sheet('tim-chase.svg', [830, 690], shadows5, subjects5);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

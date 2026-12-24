@@ -142,7 +142,7 @@ Every setting has construction (beams, planks, tree trunks) that gives depth and
 - **Camera plan for `egg-in-the-attic`:** wide 1, 4, 13; medium-wide 5, 11, 15, 16; medium 2, 3, 6, 8, 10, 12; close 7, 9, 14.
 
 ## Fonts
-- Title and sound words (*BONK!*, *ROAAAR!*): Boogaloo.
+- Title and sound words (*BONK!*, *ROAAAR!*): DynaPuff, weight 700.
 - Text: Mali, weight 500. The refrain in bold (700).
 
 Text is HTML, never part of the art.

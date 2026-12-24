@@ -59,7 +59,7 @@ Paginaplan:
 
 **Text:** Het ei rolt het pad af. De heuvel af. Steeds sneller! "Stop!" roept Tim. "Harder!" roept Benny. *BONK!* "We zijn thuis," zegt Pom.
 
-**Illustration:** Een lange heuvel met onderaan het huis, aan de rand van het bos. Het ei stuitert naar beneden. Tim rent erachteraan met zijn armen in de lucht, Benny juicht, Pom komt als laatste. In de verte ligt de boerderij van boer Hans.
+**Illustration:** Een lange heuvel met onderaan het huis, aan de rand van het bos. Het ei stuitert naar beneden. Tim rent erachteraan met zijn armen in de lucht, Benny juicht, Pom rent als laatste mee. In de verte ligt de boerderij van boer Hans.
 
 ### Page 5
 
@@ -165,7 +165,7 @@ Het verhaal speelt op één dag. Elk dagdeel heeft een eigen palet, en het wisse
 ### Lettertypes
 
 - Titel op de omslag: DynaPuff, met dansende letters, geel met een donkere rand. Alle randen liggen achter de letters.
-- Geluiden (*BONK!*, *ROAAAR!*): Boogaloo.
+- Geluiden (*BONK!*, *ROAAAR!*): DynaPuff, de letters van de titel.
 - Tekst: Mali, gewicht 500 omdat 400 dun is. De meeroepzin vet (700).
 
 ### Plaats van de tekst
@@ -245,4 +245,6 @@ Keuzes:
 
 - 2026-12-24: pagina 4: de beertjes dichtbij, het huis klein in de verte onderaan de heuvel. In de eerste schetsen waren het ei en de beertjes veel te groot naast het huis.
 
-Volgende stap: pagina 4.
+- 2026-12-24: pagina 4 geaccepteerd om verder te kunnen. Pom rent mee in plaats van te wandelen. De schrijver blijft ontevreden over de benen van de rennende beertjes, ook op eerdere pagina's: stilstaand zijn ze goed, rennend bijna nooit. Later nog eens overal proberen, maar pas als duidelijk is hoe het wel goed komt. Tot dan niet aanpassen.
+
+Volgende stap: beslissen of gesproken tekst per personage een eigen uiterlijk krijgt, daarna pagina 5.

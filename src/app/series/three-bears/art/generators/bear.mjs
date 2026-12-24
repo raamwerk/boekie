@@ -69,8 +69,8 @@ import { place } from './ink.mjs';
 /** How far a view is turned from the front, in degrees. */
 export const VIEWS = { front: 0, quarter: 40, side: 82, back: 180 };
 
-const add = (p, q, t = 1) => [p[0] + q[0] * t, p[1] + q[1] * t];
-const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+export const add = (p, q, t = 1) => [p[0] + q[0] * t, p[1] + q[1] * t];
+export const lerp = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
 const unit = (p, q = [0, 0]) => {
   const [x, y] = [p[0] - q[0], p[1] - q[1]];
   const l = Math.hypot(x, y) || 1;
