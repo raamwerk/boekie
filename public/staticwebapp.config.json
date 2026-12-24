@@ -1,7 +1,7 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/fonts/*", "/icons/*", "*.{js,css,json,webmanifest,ico,png,svg,woff2,txt}"]
+    "exclude": ["/media/*", "/icons/*", "*.{js,css,json,webmanifest,ico,png,svg,woff2,txt}"]
   },
   "globalHeaders": {
     "X-Robots-Tag": "noindex, nofollow"

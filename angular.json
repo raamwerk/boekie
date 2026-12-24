@@ -27,36 +27,6 @@
                 "glob": "*/art/baked/*.webp",
                 "input": "src/app/books",
                 "output": "books"
-              },
-              {
-                "glob": "fredoka-latin-wght-normal.woff2",
-                "input": "node_modules/@fontsource-variable/fredoka/files",
-                "output": "fonts/fredoka"
-              },
-              {
-                "glob": "fraunces-latin-wght-{normal,italic}.woff2",
-                "input": "node_modules/@fontsource-variable/fraunces/files",
-                "output": "fonts/fraunces"
-              },
-              {
-                "glob": "chewy-latin-400-normal.woff2",
-                "input": "node_modules/@fontsource/chewy/files",
-                "output": "fonts/chewy"
-              },
-              {
-                "glob": "lilita-one-latin-400-normal.woff2",
-                "input": "node_modules/@fontsource/lilita-one/files",
-                "output": "fonts/lilita-one"
-              },
-              {
-                "glob": "nunito-latin-wght-normal.woff2",
-                "input": "node_modules/@fontsource-variable/nunito/files",
-                "output": "fonts/nunito"
-              },
-              {
-                "glob": "patrick-hand-latin-400-normal.woff2",
-                "input": "node_modules/@fontsource/patrick-hand/files",
-                "output": "fonts/patrick-hand"
               }
             ],
             "styles": ["src/styles.css"]

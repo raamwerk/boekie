@@ -3,14 +3,14 @@
    the browser hides text while it takes a re-added font into use. */
 @font-face {
   font-family: 'Fraunces';
-  src: url('/fonts/fraunces/fraunces-latin-wght-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2');
   font-weight: 100 900;
   font-display: block;
 }
 
 @font-face {
   font-family: 'Fraunces';
-  src: url('/fonts/fraunces/fraunces-latin-wght-italic.woff2') format('woff2');
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2') format('woff2');
   font-weight: 100 900;
   font-style: italic;
   font-display: block;
