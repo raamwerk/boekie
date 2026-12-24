@@ -265,4 +265,4 @@ Keuzes:
 
 - 2026-12-24: pagina 9 tot en met 12 goedgekeurd, nadat handen van Tim, Pom en Benny verbeterd zijn. Tims roepende hand (houding `call`) had de duim aan de verkeerde kant; die is ook op het modelblad en op pagina 6 verbeterd. Het nieuwe sst-gebaar van Pom op pagina 12 (steile onderarm, vinger in het verlengde) staat nog niet op haar modelblad en op pagina 5.
 
-Volgende stap: pagina 13 tot en met 16, samen tonen.
+Volgende stap: pagina 13 tot en met 16 zijn getekend en getoond, maar nog niet goedgekeurd. Eerst de opmerkingen van de schrijver verwerken.
