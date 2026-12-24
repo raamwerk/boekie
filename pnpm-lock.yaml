@@ -227,6 +227,9 @@ importers:
       '@fontsource/lilita-one':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/londrina-solid':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/mali':
         specifier: ^5.3.1
         version: 5.3.1
@@ -236,6 +239,9 @@ importers:
       '@fontsource/patrick-hand':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/playpen-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -725,6 +731,9 @@ packages:
   '@fontsource/lilita-one@5.3.0':
     resolution: {integrity: sha512-bNW3tD+m5pOsAQpW/NvtRbFthFe+B73hDJK2DLLCFCtF+1p+UMBgo7ibxdcb9Sftr06LKAVbt080wiMdSqGbOg==}
 
+  '@fontsource/londrina-solid@5.3.1':
+    resolution: {integrity: sha512-3xfqjmF9qRgIRhcgISy+jLp95y4d8w/j/N0yNuxJaFEWwUScy7TeH6LA6guJRuc29MWtrryostJa4UiH6i5djw==}
+
   '@fontsource/mali@5.3.1':
     resolution: {integrity: sha512-WxkritdxPkCmgHPYMCuePWmJShIprgB3ni7zYnfwkInDP4B7B48/1/xszRlciQd2762UECq++4MLgNmpwJAZoA==}
 
@@ -733,6 +742,9 @@ packages:
 
   '@fontsource/patrick-hand@5.3.0':
     resolution: {integrity: sha512-V8C38IlIFfdWg0Xtri3F7sLCVpm069rUwn6w4n+oyn38gt7H4arOJmuReg3tAw1Q6jHqZp89wTnAAJagq4Atxw==}
+
+  '@fontsource/playpen-sans@5.3.1':
+    resolution: {integrity: sha512-RilWcOW44ldYgxhWd3yR5hk7x63FbTfLVhSnwlIuCT10m3Q028PvbrKjuVjC/R7XKmgFHj+NMGCCEcIin/Dv+Q==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -3113,11 +3125,15 @@ snapshots:
 
   '@fontsource/lilita-one@5.3.0': {}
 
+  '@fontsource/londrina-solid@5.3.1': {}
+
   '@fontsource/mali@5.3.1': {}
 
   '@fontsource/mochiy-pop-one@5.3.1': {}
 
   '@fontsource/patrick-hand@5.3.0': {}
+
+  '@fontsource/playpen-sans@5.3.1': {}
 
   '@harperfast/extended-iterable@1.0.5':
     optional: true

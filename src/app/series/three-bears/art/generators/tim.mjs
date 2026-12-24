@@ -4,9 +4,11 @@
 //   shadow.svg({ attrs })   // on the floor, in the midground
 //   figure.svg({ attrs })   // <g id="tim-walk">, origin on the floor between his feet
 //
+// The pose `pull` also returns `arm`, his far arm around what he pulls: draw `arm`, then that thing, then `figure`.
+//
 // Run directly it writes characters/tim.svg (turnaround, sitting, paws and feet), characters/tim-poses.svg (poses and faces)
 // characters/tim-surprised.svg (his own face `surprised`), characters/tim-count.svg (the pose `count`, face `counting`)
-// and characters/tim-chase.svg (the pose `chase`, face `alarmed`).
+// characters/tim-chase.svg (the pose `chase`, face `alarmed`) and characters/tim-pull.svg (the pose `pull`, face `straining`).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { add, bearBody, contact, footShape, lerp, mapped, sole } from './bear.mjs';
@@ -74,6 +76,16 @@ const OWN_FACES = {
     },
     { jaw: 11 },
   ),
+
+  /** Heaving at something heavy without a sound: teeth clenched, brows low, eyes on what he pulls. */
+  straining(f) {
+    const quarter = f.view === 'quarter';
+    f.eyes({ y: -14, r: 12.5, pupil: 6.2, look: [6, 3] });
+    f.brow(-1, [[-37, -36], [-24, -34], [-10, -25]], 5).brow(1, quarter ? [[9, -26], [20, -33], [31, -35]] : [[10, -25], [24, -34], [37, -36]], quarter ? 4 : 5);
+    f.nose();
+    f.open([[-22, 32], [-8, 30], [8, 30], [22, 31], [23, 41], [8, 46], [-8, 46], [-23, 42]], undefined, { teeth: [[-19, 33], [-8, 32], [8, 32], [19, 33], [20, 40], [8, 43], [-8, 43], [-20, 40]] });
+    f.line([[-20, 38], [0, 37.5], [20, 37.5]], 2.2).line([[-8, 32], [-8, 43]], 2).line([[7, 32], [7, 43]], 2);
+  },
 };
 
 // --- poses -----------------------------------------------------------------------------------------------------------
@@ -154,6 +166,28 @@ POSES.chase = {
   limbs: { near: { hip: [22, -62], thigh: 66, shin: 9, sole: -17 }, far: { hip: [-15, -61], thigh: -22, shin: -64, sole: 74 }, crotch: [3, -45], fold: [-11, -73] },
   ground: [[-46, 1, 18], [52, 3, 25]],
   head: { at: [6, -227], tilt: 4, view: 'quarter' }, face: 'alarmed',
+};
+
+/**
+ * Page 5 of egg-in-the-attic. Hanging back from something large and round that he pulls towards him: body and head 3/4, the
+ * trunk tipped back over the hips, both feet on the floor, a little ahead of him, heels braced. Arms, legs and trousers have the
+ * measures of the other poses.
+ * His right hand, near, reaches round the front of it: `open`, the back to us, so the thumb is up; elbow down. His left arm, far,
+ * goes round behind it: `tim()` returns it apart, as `arm`, to be drawn first; its paw is not seen.
+ * `HEAVE`: from a place on the page to that point in the trunk before it tips.
+ */
+const HEAVE = { tip: -30, drop: -5 };
+const heave = ([x, y]) => {
+  const [[px, py]] = place(0, 0, -HEAVE.tip)([[x, y - HEAVE.drop - TIM.hip[1]]]);
+  return [px, py + TIM.hip[1]];
+};
+POSES.pull = {
+  view: 'quarter', ...HEAVE, around: true,
+  near: { paw: heave([10, -110]), bend: 1, hand: 'open', thumb: -1 },
+  far: { paw: heave([56, -154]), bend: 1 },
+  legs: { near: { foot: heave([-7, 0]), pitch: 20 }, far: { foot: heave([22, -3]), pitch: 18 } },
+  ground: [[-1, 1, 25], [30, -1, 24]],
+  head: { at: heave([-78, -208]), tilt: -18, view: 'quarter' }, face: 'straining',
 };
 
 // --- clothes ---------------------------------------------------------------------------------------------------------
@@ -340,11 +374,14 @@ export function tim(pose, { face, facing = 'right', day = DAY.afternoon, id = `t
   const figure = drawing(id, { day, seed });
   const b = bearBody(figure, FUR, TIM, { ...spec, facing });
   b.limbs = spec.limbs;
-  if (b.turned) b.back();
+  // An arm around what he holds: a drawing of its own, to go behind it.
+  const around = spec.around && drawing(`${id}-arm`, { day, seed: seed + 40 });
+  if (around) bearBody(around, FUR, TIM, { ...spec, facing }).back();
+  else if (b.turned) b.back();
   b.torso();
   clothes(b, day);
   // From the side the arm is closer to us than the strap.
-  const over = b.view === 'side';
+  const over = b.view === 'side' || spec.around;
   if (b.turned && !over) b.near();
   if (b.view !== 'back') straps(b);
   if (over) b.near();
@@ -355,7 +392,7 @@ export function tim(pose, { face, facing = 'right', day = DAY.afternoon, id = `t
   // Over the hairline that is left across the elbow of an arm in front.
   if (spec.seam) b.heal(spec.seam, FUR, { r: 0.35 });
   const ground = spec.ground?.map(([x, y, rx]) => [x * b.own, y, rx]) ?? b.ground();
-  return { figure, shadow: contact(drawing(`${id}-shadow`, { day, seed: seed + 7 }), ground) };
+  return { figure, shadow: contact(drawing(`${id}-shadow`, { day, seed: seed + 7 }), ground), ...(around && { arm: around }) };
 }
 
 // --- the sheets ------------------------------------------------------------------------------------------------------
@@ -383,8 +420,9 @@ ${subjects.join('\n')}
 function poses(list, floor, s) {
   const [shadows, subjects] = [[], []];
   for (const [pose, x] of list) {
-    const { figure, shadow } = tim(pose, { id: `pose-${pose}` });
+    const { figure, shadow, arm } = tim(pose, { id: `pose-${pose}` });
     shadows.push(shadow.svg(at(x, floor, s)));
+    if (arm) subjects.push(arm.svg(at(x, floor, s)));
     subjects.push(figure.svg(at(x, floor, s)));
   }
   return [shadows, subjects];
@@ -437,6 +475,10 @@ function main() {
   const [shadows5, subjects5] = poses([['chase', 232]], 640, 2);
   subjects5.push(face('alarmed', 'quarter', 670, 200, 1.7, 4), face('alarmed', 'front', 670, 480, 1.7));
   sheet('tim-chase.svg', [830, 690], shadows5, subjects5);
+
+  const [shadows6, subjects6] = poses([['pull', 340]], 640, 2);
+  subjects6.push(face('straining', 'quarter', 720, 200, 1.7, -4), face('straining', 'front', 720, 480, 1.7));
+  sheet('tim-pull.svg', [880, 690], shadows6, subjects6);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

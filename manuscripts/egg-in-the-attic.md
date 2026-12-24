@@ -261,4 +261,6 @@ Keuzes:
 
 - 2026-12-24: vanaf pagina 5 in groepjes van vier in plaats van één voor één: eerst 5 tot en met 8.
 
-Volgende stap: pagina 5 tot en met 8, samen tonen.
+- 2026-12-24: pagina 5 tot en met 8 goedgekeurd. Op pagina 7 verdwenen Pom en Benny eerst achter grote kussens; de schrijver zag niet wat dat waren. Ze staan nu met hun hele lijf naast het ei, in hetzelfde nest als op pagina 6. Ook dichtbij blijven lichamen dus zichtbaar, en is alles op de plaat meteen te herkennen.
+
+Volgende stap: pagina 9 tot en met 12, samen tonen.

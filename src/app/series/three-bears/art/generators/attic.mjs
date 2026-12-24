@@ -4,15 +4,22 @@
 //
 //   attic({ day })                                 // a drawing() of the whole room, 600 x 800
 //   attic({ day, things: false, beam: false })     // without the lamp and the bags, without the beam of light
+//   attic({ day, door: true, things: false })      // the wall with the attic door: it stands open, the stairs behind it
 //
+// The door takes the place of the lamp, so with `door` a page places the old things itself:
+//   lamp(d, move), bags(d, move)                   // `move` maps points of the room to the place on the page
+//   chest(d, x, y, { scale })                      // the old chest, strong and flat on top
+//
+// The opening of the door is DOOR. The stairs behind it go down to the left; the door swings into the room, to the left.
 // The wall meets the floor at y 536, the cross beam lies at y 243 to 276. For a closer view, scale the group.
-import { drawing } from './ink.mjs';
-import { DAY, WHITE } from './palette.mjs';
+import { drawing, place } from './ink.mjs';
+import { DAY, WHITE, mix } from './palette.mjs';
 
 const WOOD = '#b07a48';
 /** Local colours of the old things and the glass. */
 const TEAL = DAY.afternoon.teal;
 const OCHRE = DAY.afternoon.ochre;
+const IRON = { base: '#5d6a6c', dark: '#26323f' };
 
 /** The gable and the planks, in the light of the day part. */
 const ROOM = (day) => ({
@@ -21,7 +28,113 @@ const ROOM = (day) => ({
   wallShade: day.deep ?? day.night ?? day.pine,
 });
 
-export function attic({ day, id = 'attic', things = true, beam = true }) {
+/** The opening of the attic door in the wall, in the units of the room: its sides, the top and the floor. */
+export const DOOR = { left: 110, right: 240, top: 288, floor: 534 };
+
+/** Sawn wood and iron: the corners of a polygon stay corners, rounded off by `r`. */
+const sawn = (pts, r = 3) =>
+  pts.flatMap((p, i) =>
+    [pts[(i + pts.length - 1) % pts.length], pts[(i + 1) % pts.length]].flatMap((q, k) => {
+      const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      const at = (by) => [p[0] + ((q[0] - p[0]) * by) / l, p[1] + ((q[1] - p[1]) * by) / l];
+      const near = [at(Math.min(r, l * 0.3)), ...(l > r * 8 ? [at(r * 3)] : [])];
+      return k ? near : near.reverse();
+    }),
+  );
+
+/** What is seen through the door: a dim wall, the landing, and the banister of the stairs that go down to the left. */
+function doorway(d, day) {
+  const { left, right, top, floor } = DOOR;
+  const c = ROOM(day);
+  const dim = mix(c.wallShade, day.ink, 0.45);
+  d.wash(sawn([[left - 5, top - 6], [right + 5, top - 6], [right + 5, floor], [left - 5, floor]]), { base: dim, dark: day.ink }, { miss: 1, shade: 0, edge: 0.4, bloom: false, opacity: 0.94 });
+  // the light of the rooms below comes up along the wall
+  d.patch([[left, 440], [left + 22, 456], [left + 46, 486], [left + 60, 514], [left + 62, floor], [left, floor]], day.ochre ?? day.gold, { opacity: 0.2 });
+  for (const x of [144, 179, 212]) d.line([[x, top], [x + 1, 400], [x, 512]], 2, 0.5);
+  // the landing, and the first steps down
+  const boards = { base: mix(WOOD, day.ink, 0.35), dark: '#2a160f' };
+  d.part(sawn([[172, 514], [right + 3, 514], [right + 3, floor + 1], [156, floor + 1]]), boards, { miss: 1, shade: 4, bloom: false }, 3);
+  d.part([[134, 528], [158, 526], [156, floor + 1], [128, floor + 1]], boards, { miss: 1, shade: 3, bloom: false }, 2.6);
+  // the banister
+  const wood = { base: mix(WOOD, day.ink, 0.12), dark: '#2a160f' };
+  for (const [x, y] of [[122, 494], [141, 476], [160, 458]]) d.line([[x, y], [x + 1, (y + floor) / 2], [x, floor - 2]], 4.4, 1, mix(WOOD, day.ink, 0.3));
+  d.part([[182, 428], [182, 440], [146, 473], [left - 2, 507], [left - 2, 494], [144, 460]], wood, { miss: 1, shade: 3, bloom: false }, 3.2);
+  d.part(sawn([[176, 420], [193, 420], [192, 528], [176, 528]]), wood, { miss: 1, shade: 4, bloom: false }, 3.2);
+  d.part(d.oval(184.5, 414, 10, 10, 8, 0.03), wood, { miss: 1, shade: 4, bloom: false }, 3.2);
+  // the frame
+  const frame = { miss: 2, shade: 4, edge: 0.4 };
+  const post = (x) => d.part(sawn([[x, top - 6], [x + 11, top - 6], [x + 11, floor + 2], [x, floor + 2]]), { base: WOOD, dark: '#4a2413' }, frame, 3.4);
+  post(left - 11);
+  post(right);
+  d.part(sawn([[left - 16, top - 13], [right + 16, top - 14], [right + 16, top], [left - 16, top + 1]]), { base: WOOD, dark: '#4a2413' }, frame, 3.4);
+}
+
+/** The door itself, of planks, swung open into the room against the wall on the left. Its free edge is nearest to us. */
+function doorLeaf(d) {
+  const [hinge, free] = [DOOR.left - 6, 44];
+  /** From the hinge (0) to the free edge (1), and from the top (0) to the bottom (1). */
+  const at = (u, v) => {
+    const [t, b] = [DOOR.top + 1 + u * 9, DOOR.floor + u * 30];
+    return [hinge + (free - hinge) * u, t + (b - t) * v];
+  };
+  const edge = (u0, v0, u1, v1) => [at(u0, v0), at((u0 + u1) / 2, (v0 + v1) / 2), at(u1, v1)];
+  const slab = (u0, v0, u1, v1) => sawn([at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)]);
+  d.patch([at(0, 0.99), at(1, 0.985), [free + 14, DOOR.floor + 42], [hinge + 22, DOOR.floor + 9]], '#4a2a1c', { opacity: 0.3 });
+  d.part(slab(0, 0, 1, 1), { base: '#c08a54', dark: '#4a2413' }, { miss: 2, shade: 7, opacity: 0.9 }, 4.2);
+  for (const u of [0.3, 0.64]) d.line(edge(u, 0.01, u + d.jit(0.03), 0.99), 2.4, 0.6);
+  for (const v of [0.12, 0.8]) d.part(slab(0.03, v, 0.97, v + 0.075), { base: WOOD, dark: '#4a2413' }, { miss: 1, shade: 3, bloom: false }, 3);
+  // the latch, at the free edge
+  d.part(slab(0.76, 0.46, 0.92, 0.55), IRON, { miss: 1, shade: 2, bloom: false }, 2.6);
+  d.line([at(0.84, 0.49), at(0.7, 0.505), at(0.55, 0.5)], 4);
+}
+
+const same = (pts) => pts;
+/** Something old at the back: a paler wash and a thinner line. */
+const oldThing = (d, move) => (p, base, dark) => d.part(move(p), { base, dark }, { opacity: 0.78, miss: 4 }, 3.2);
+
+/** The standing lamp, x 12 to 82, y 284 to 540 in the room. */
+export function lamp(d, move = same) {
+  d.line(move([[46, 340], [48, 440], [44, 540]]), 4.4, 0.85);
+  oldThing(d, move)([[26, 290], [48, 284], [68, 292], [82, 344], [48, 352], [12, 344]], OCHRE, '#8a5a1c');
+}
+
+/** The stack of bags, x 386 to 478, y 366 to 546 in the room. */
+export function bags(d, move = same) {
+  const old = oldThing(d, move);
+  old([[386, 478], [430, 472], [478, 480], [478, 540], [432, 546], [386, 540]], '#c99a5e', '#6a3f20');
+  old([[394, 424], [434, 420], [470, 428], [468, 476], [430, 480], [392, 474]], TEAL, '#123f4a');
+  old([[404, 384], [436, 378], [462, 386], [460, 422], [432, 425], [402, 420]], OCHRE, '#8a5a1c');
+  d.line(move([[422, 379], [426, 366], [442, 366], [446, 380]]), 3.2).line(move([[406, 481], [405, 541]]), 2.6).line(move([[460, 481], [461, 542]]), 2.6).line(move([[394, 446], [432, 449], [468, 446]]), 2.2, 0.7);
+}
+
+/**
+ * The old chest: heavy boards, two iron bands, and a flat lid that a bear or a dino can stand on. x, y is the middle of
+ * its front, on the floor. At scale 1, the scale of the bears around it, it is 254 wide; the front goes up to y -150, the
+ * lid to y -188 at the back. `only: 'box'` and `only: 'lid'` draw one of the two, for something between them.
+ */
+export function chest(d, x, y, { scale = 1, line = 3.4, opacity = 0.84, only } = {}) {
+  const T = place(x, y, 0, scale);
+  const wood = { base: '#94623c', dark: '#40210f' };
+  const look = { opacity, miss: 2, shade: 8 };
+  const small = { ...look, shade: 3, bloom: false };
+  if (only !== 'lid') {
+    d.part(T(sawn([[-118, -124], [118, -124], [113, 0], [-113, 0]], 5)), wood, { ...look, shade: 13 }, line * 1.15);
+    for (const v of [-82, -41]) d.line(T([[-114, v], [-20, v + 2], [113, v - 1]]), line * 0.7, 0.6);
+    for (const s of [-75, 75]) d.part(T(sawn([[s - 9, -122], [s + 9, -122], [s + 8, 1], [s - 8, 1]])), IRON, small, line * 0.8);
+  }
+  if (only !== 'box') {
+    // the top, seen a little from above, then the front of the lid
+    d.part(T(sawn([[-112, -187], [112, -187], [127, -147], [-127, -147]], 4)), { base: '#b07d4e', dark: '#40210f' }, { ...look, shade: 5 }, line);
+    for (const s of [-1, 1]) d.patch(T([[s * 62, -186], [s * 78, -186], [s * 84, -148], [s * 66, -148]]), IRON.base, { sharp: true, opacity: 0.75, line: line * 0.6 });
+    d.line(T([[-119, -168], [0, -170], [119, -168]]), line * 0.6, 0.5);
+    d.part(T(sawn([[-127, -150], [127, -150], [126, -117], [-126, -117]], 4)), wood, { ...look, shade: 6 }, line * 1.15);
+    for (const s of [-75, 75]) d.part(T(sawn([[s - 10, -150], [s + 10, -150], [s + 10, -116], [s - 10, -116]])), IRON, small, line * 0.8);
+    d.part(T([[-13, -132], [13, -132], [12, -100], [0, -94], [-12, -100]]), IRON, small, line * 0.8);
+  }
+  return d;
+}
+
+export function attic({ day, id = 'attic', things = true, beam = true, door = false }) {
   const d = drawing(id, { day, seed: 11 });
   const c = ROOM(day);
   d.patch([[0, 0], [600, 0], [600, 800], [0, 800]], day.paper, { sharp: true });
@@ -41,22 +154,20 @@ export function attic({ day, id = 'attic', things = true, beam = true }) {
   d.line([[36, 250], [250, 243], [420, 248], [568, 238]], 4).line([[34, 276], [230, 269], [430, 273], [574, 263]], 5);
   d.line([[110, 260], [190, 257]], 2, 0.6).line([[330, 262], [382, 259], [420, 262]], 2, 0.6);
 
+  if (door) doorway(d.seed(4711), day);
   d.seed(1869800478);
   d.wash([[-20, 536], [200, 532], [400, 540], [620, 530], [620, 820], [-20, 820]], { base: '#e7bd72', dark: '#7a4a22' }, { under: false, miss: 4, shade: 0, edge: 0.3, bloom: false });
   d.line([[-10, 537], [190, 533], [390, 541], [610, 532]], 3.4, 0.8);
   for (const [a, b] of [[40, -120], [160, 66], [262, 230], [356, 388], [462, 552], [560, 710]]) d.line([[a, 540], [(a + b) / 2 + d.jit(4), 668], [b, 806]], 2.2, 0.45);
   d.hatch(330, 772, 4, 24, -10, 12, 1.6, 0.4).hatch(520, 560, 5, 18, 60, 8, 1.6, 0.4);
 
+  if (door) doorLeaf(d.seed(4712));
+
   // old things at the back: a lamp and a stack of bags
   d.seed(1187255738);
   if (things) {
-    const old = (p, base, dark) => d.part(p, { base, dark }, { opacity: 0.78, miss: 4 }, 3.2);
-    d.line([[46, 340], [48, 440], [44, 540]], 4.4, 0.85);
-    old([[26, 290], [48, 284], [68, 292], [82, 344], [48, 352], [12, 344]], OCHRE, '#8a5a1c');
-    old([[386, 478], [430, 472], [478, 480], [478, 540], [432, 546], [386, 540]], '#c99a5e', '#6a3f20');
-    old([[394, 424], [434, 420], [470, 428], [468, 476], [430, 480], [392, 474]], TEAL, '#123f4a');
-    old([[404, 384], [436, 378], [462, 386], [460, 422], [432, 425], [402, 420]], OCHRE, '#8a5a1c');
-    d.line([[422, 379], [426, 366], [442, 366], [446, 380]], 3.2).line([[406, 481], [405, 541]], 2.6).line([[460, 481], [461, 542]], 2.6).line([[394, 446], [432, 449], [468, 446]], 2.2, 0.7);
+    lamp(d);
+    bags(d);
   }
 
   // sloping roof on both sides

@@ -31,6 +31,10 @@
   color: #4a3350;
 }
 
+.afternoon {
+  color: #26323f;
+}
+
 /* Who speaks shows in the colour and the letters, so the quotation marks are
    only there for screen readers. The voices are in the series' style guide. */
 .text q {
@@ -67,6 +71,20 @@
   font-weight: 400;
   font-size: 1.05em;
   -webkit-text-stroke: 0.025em;
+}
+
+.text .willem {
+  color: #963418;
+  font-family: 'Londrina Solid', sans-serif;
+  font-weight: 400;
+  font-size: 1.14em;
+  letter-spacing: 0.02em;
+}
+
+.text .together {
+  font-family: 'Playpen Sans', sans-serif;
+  font-weight: 800;
+  font-size: 0.94em;
 }
 
 /* A sound word, such as BONK!, in the letters of the title. */

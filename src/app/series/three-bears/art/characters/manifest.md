@@ -6,7 +6,7 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 
 ## Tim
 
-- **Sheets:** `tim.svg` (front, 3/4, side, back and sitting, paws, feet), `tim-poses.svg` (four poses, five faces), `tim-surprised.svg` (his face `surprised`), `tim-count.svg` (the pose `count`, his face `counting`) and `tim-chase.svg` (the pose `chase`, his face `alarmed`). All come from `../generators/tim.mjs`; one file with everything would be over the 150 KB limit.
+- **Sheets:** `tim.svg` (front, 3/4, side, back and sitting, paws, feet), `tim-poses.svg` (four poses, five faces), `tim-surprised.svg` (his face `surprised`), `tim-count.svg` (the pose `count`, his face `counting`), `tim-chase.svg` (the pose `chase`, his face `alarmed`) and `tim-pull.svg` (the pose `pull`, his face `straining`). All come from `../generators/tim.mjs`; one file with everything would be over the 150 KB limit.
 - **Use:** `tim(pose, { face, facing, day, id, seed })` from `../generators/tim.mjs`. It returns two drawings:
   - `figure.svg({ attrs: 'transform="translate(x y) scale(s)"' })`, for the `subject` layer;
   - `shadow.svg({ attrs })`, with the same transform, for the layer of the floor.
@@ -27,10 +27,11 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | `call` | 3/4, paw beside his mouth | calling | -50..97, -299..9 |
 | `count` | front, head 3/4: counting on his fingers, one paw up beside him with two fingers raised, the forefinger of the other pointing at it | counting | -76..125, -301..6 |
 | `chase` | 3/4, running, leaning forward, both feet off the ground, both arms up; his right leg, near, reaches ahead with a bent knee, toes a little up, his left, far, is kicked back, the sole behind him | alarmed | -106..154, -308..-3; shadow to 8 |
+| `pull` | 3/4, standing, hanging back from something large that he pulls towards him, one arm round the front of it, the other round behind | straining | -150..51, -287..6; with `arm` to x 74 |
 | `sit` | front, on the floor, legs forward, lap free | glad | -99..98, -252..5 |
 | `tumble` | front, fallen on his bottom, arms flung out, feet in the air | startled | -168..147, -236..5 |
 
-**Faces:** all of `bear-head.mjs`, and three that only Tim has (in `tim.mjs`). `surprised`: eyes wide on something lower down in front of him, brows up, mouth fallen open; page 2 of `egg-in-the-attic` uses it with the pose `quarter`. `counting`: eyes on his own fingers, talking; for the pose `count`, on page 3. `alarmed`: calling "Stop!", eyes wide on something straight ahead, worried brows; for the pose `chase`, on page 4.
+**Faces:** all of `bear-head.mjs`, and four that only Tim has (in `tim.mjs`). `surprised`: eyes wide on something lower down in front of him, brows up, mouth fallen open; page 2 of `egg-in-the-attic` uses it with the pose `quarter`. `counting`: eyes on his own fingers, talking; for the pose `count`, on page 3. `alarmed`: calling "Stop!", eyes wide on something straight ahead, worried brows; for the pose `chase`, on page 4. `straining`: teeth clenched, brows low, eyes on what he pulls; for the pose `pull`, on page 5.
 
 **Fixed details:** straight blue trousers with one row of stitches above the hem, two cream buttons, a breast pocket with a yellow pencil on his own right side, straps that cross on his back, two back pockets.
 
@@ -45,8 +46,12 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | `count` | his right, page left, across his bib | `indicate`, pointing at the other paw | back | up |
 | `chase` | his right, near, elbow out and down, forearm up | `open` | palm | page right, towards his head |
 | `chase` | his left, far, elbow out and down, forearm up | `open` | palm | page left, towards his head |
+| `pull` | his right, near, elbow down, round the front of what he pulls | `open` | back | up |
+| `pull` | his left, far, round behind it | `rest`, out of sight | | |
 | `tumble` | both | `open` | palm | up, towards his head |
 | others | both | `rest`, hanging or on the floor | back | not shown |
+
+**Placing `pull`:** for something large and round, such as the egg. `tim('pull')` returns `{ figure, arm, shadow }`: draw `arm` (his far arm), then what he pulls, then `figure`, all with the same transform. Always draw `arm` and always put something between the two; without it that arm floats. The edge of what he pulls lies at about x 13 at the height of the paw, y -110, so that the whole paw is on it; the paw ends at about x 43. His toes end at about x 51: that is where a step may end. On page 5 of `egg-in-the-attic` the egg stands one step lower (60), tipped towards him by 32 degrees, with its middle 126 from his origin. The trunk tips back over his hips (`tip`); arms, legs and trousers keep the measures of the other poses.
 
 **His legs in `chase`:** the trousers and feet of `walk` and the standing poses, only swung apart: trouser legs as wide and as short, and the foot straight under the hem with hardly any shin. `limbs` gives each leg a hip and the directions of `thigh`, `shin` and foot (`sole`); `runningLeg` in `tim.mjs` draws it, with the measures in `LEG`. Never make the legs longer or thinner to show the run. The hem is square to the leg. The near leg lies over the far one, which is darker, with a notch of background between the hems.
 

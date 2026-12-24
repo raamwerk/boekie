@@ -343,7 +343,9 @@ function seat(b, bib) {
  */
 function legToUs(b, side) {
   const g = b.page;
-  const { hip, foot, turn, patch } = side < 0 ? b.limbs.left : b.limbs.right;
+  const { hip, foot, turn } = side < 0 ? b.limbs.left : b.limbs.right;
+  // the patch stays on his own left, also when he faces left
+  const { patch } = side * b.own < 0 ? b.limbs.left : b.limbs.right;
   const u = unit(hip, foot);
   const n = across(u);
   const on = (t, k = 0) => add(add(hip, u, t), n, k);
