@@ -259,4 +259,6 @@ Keuzes:
 
 - 2026-12-24: gesproken tekst krijgt per personage een eigen kleur en eigen letters, zonder aanhalingstekens (zie *Lettertypes* in de art brief). Alle letters hebben dezelfde eenvoudige *a* als de gewone tekst. Niet gekozen: alleen een eigen kleur; bij samen roepen een kleur per woord; voor Tim Andika, Gabriela, Kurale of Rokkitt; voor Pom Sour Gummy, Fuzzy Bubbles, Hachi Maru Pop of Sniglet; voor de anderen letters met een andere *a* (Chewy, Lilita One, Cherry Bomb One, Grandstander).
 
-Volgende stap: pagina 5.
+- 2026-12-24: vanaf pagina 5 in groepjes van vier in plaats van één voor één: eerst 5 tot en met 8.
+
+Volgende stap: pagina 5 tot en met 8, samen tonen.
