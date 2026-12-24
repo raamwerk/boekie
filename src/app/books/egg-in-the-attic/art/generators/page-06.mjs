@@ -7,9 +7,9 @@
 //        against the shell. Left hand, far, `open`, flat on the egg, back view, fingers up and to the page right, thumb on
 //        the page right, below; elbow down. Right hand, near, `rest`, hanging, back view, no thumb shown. Weight on both
 //        feet, on the floor. Gaze: at the egg.
-// Tim:   `call`, facing left, 3/4, at the open door. Near arm = his right on the sheet; facing left it is mirrored, so the
-//        near paw is `cup`, upright beside his mouth, back view, thumb on the page left, towards the mouth; elbow down. The
-//        other paw `rest`, hanging, back view, no thumb shown. Feet to the left. Gaze: through the door.
+// Tim:   `call`, facing left, 3/4, at the open door. Near arm = his right on the sheet; facing left it is mirrored and is his
+//        left one, on the page right: the paw upright beside his mouth, back view, fingers up, little finger next to the mouth,
+//        thumb on the page right, towards his ear; elbow down. The other paw `rest`, hanging, back view, no thumb shown. Feet to the left. Gaze: through the door.
 // Benny: `sit`, front, on the floor, legs wide, soles to us, face `indignant`, facing left: his eyes go to the page left,
 //        to Tim. Both paws `rest` on the floor beside him, backs to us, no thumb shown.
 import { writeFileSync } from 'node:fs';

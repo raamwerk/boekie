@@ -263,4 +263,6 @@ Keuzes:
 
 - 2026-12-24: pagina 5 tot en met 8 goedgekeurd. Op pagina 7 verdwenen Pom en Benny eerst achter grote kussens; de schrijver zag niet wat dat waren. Ze staan nu met hun hele lijf naast het ei, in hetzelfde nest als op pagina 6. Ook dichtbij blijven lichamen dus zichtbaar, en is alles op de plaat meteen te herkennen.
 
-Volgende stap: pagina 9 tot en met 12, samen tonen.
+- 2026-12-24: pagina 9 tot en met 12 goedgekeurd, nadat handen van Tim, Pom en Benny verbeterd zijn. Tims roepende hand (houding `call`) had de duim aan de verkeerde kant; die is ook op het modelblad en op pagina 6 verbeterd. Het nieuwe sst-gebaar van Pom op pagina 12 (steile onderarm, vinger in het verlengde) staat nog niet op haar modelblad en op pagina 5.
+
+Volgende stap: pagina 13 tot en met 16, samen tonen.

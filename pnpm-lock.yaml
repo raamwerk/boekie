@@ -242,6 +242,9 @@ importers:
       '@fontsource/playpen-sans':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/sniglet':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -745,6 +748,9 @@ packages:
 
   '@fontsource/playpen-sans@5.3.1':
     resolution: {integrity: sha512-RilWcOW44ldYgxhWd3yR5hk7x63FbTfLVhSnwlIuCT10m3Q028PvbrKjuVjC/R7XKmgFHj+NMGCCEcIin/Dv+Q==}
+
+  '@fontsource/sniglet@5.3.1':
+    resolution: {integrity: sha512-90oVOU6Y/Z/UmthbdhkQ0T9pHKMyuI8ew6jJJSPKNa7uI+I86DC+EYY6E4AsVpFKWsBEsVI5JvKtT0UxO+/n0g==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -3134,6 +3140,8 @@ snapshots:
   '@fontsource/patrick-hand@5.3.0': {}
 
   '@fontsource/playpen-sans@5.3.1': {}
+
+  '@fontsource/sniglet@5.3.1': {}
 
   '@harperfast/extended-iterable@1.0.5':
     optional: true

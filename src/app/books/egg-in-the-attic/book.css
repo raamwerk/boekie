@@ -26,6 +26,12 @@
   line-height: 1.5;
 }
 
+/* The longest texts, so that they keep some air above and below. */
+.long {
+  font-size: 6.2cqw;
+  line-height: 1.45;
+}
+
 /* The text takes the ink colour of the part of the day, as in palette.mjs. */
 .morning {
   color: #4a3350;
@@ -33,6 +39,10 @@
 
 .afternoon {
   color: #26323f;
+}
+
+.evening {
+  color: #1d1c3c;
 }
 
 /* Who speaks shows in the colour and the letters, so the quotation marks are
@@ -81,6 +91,13 @@
   letter-spacing: 0.02em;
 }
 
+.text .jimmy {
+  color: #0f6a70;
+  font-family: 'Sniglet', sans-serif;
+  font-weight: 800;
+  font-size: 1.1em;
+}
+
 .text .together {
   font-family: 'Playpen Sans', sans-serif;
   font-weight: 800;
@@ -95,4 +112,12 @@
   font-size: 1.35em;
   font-style: normal;
   line-height: 1;
+}
+
+/* Jimmy's roar is as loud as a sound, but in his own voice. */
+.text .roar {
+  display: block;
+  font-size: 1.45em;
+  font-style: normal;
+  line-height: 1.1;
 }

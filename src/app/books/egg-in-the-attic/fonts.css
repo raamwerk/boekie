@@ -50,3 +50,10 @@
   font-weight: 800;
   font-display: block;
 }
+
+@font-face {
+  font-family: 'Sniglet';
+  src: url('@fontsource/sniglet/files/sniglet-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-display: block;
+}

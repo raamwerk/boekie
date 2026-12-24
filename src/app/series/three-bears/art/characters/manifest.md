@@ -41,7 +41,7 @@ Bounds are at scale 1, relative to the origin of the pose (x to the right, y dow
 | --- | --- | --- | --- | --- |
 | `think` | his left, page right | `rest`, closed against his head | back | not shown |
 | `walk` | his left, far | `point`, forefinger on top | thumb side | folded over the curled fingers |
-| `call` | his right, near | `cup`, upright beside his mouth | back | page right, towards the mouth |
+| `call` | his right, near | upright beside his mouth like a screen, fingers up, little finger next to the mouth (`screen()` in `tim.mjs`, not the shared `cup`) | back | page left, towards his ear |
 | `count` | his left, page right, forearm up | `two`, forefinger and middle finger up, little finger curled | palm | page left, folded over the palm |
 | `count` | his right, page left, across his bib | `indicate`, pointing at the other paw | back | up |
 | `chase` | his right, near, elbow out and down, forearm up | `open` | palm | page right, towards his head |
@@ -318,6 +318,15 @@ The house of uncle Willem and the bears, at the edge of the wood: stone below, t
 - **View:** the front from a little to the left and from above, the workshop on the right. There is one view so far. It has no `facing`: do not mirror it, the door and the workshop would change sides.
 - **Never:** a red roof, or anything that hints at Superbear.
 - **Weight in the file:** 18 KB far away, about 50 KB close by.
+
+## Things in the attic
+
+From `../generators/attic.mjs`; the comments there explain the room, the door, the lamp, the bags and the old chest.
+
+- **Chest of drawers:** `drawers(d, x, y, { scale, only })`, low and sturdy, the upper drawer shut and the lower one pulled out. x, y is the middle of the front of the open drawer, on the floor; at the scale of the bears it is 282 wide and 212 high. Without `only` it is whole and empty. For someone in it: `only: 'back'`, then the figure at `y + DRAWER.seat * scale`, then `only: 'front'`. `DRAWER` is `{ seat: -22, half: 112, rim: -73 }`: the bottom, half the room between the sides, and the upper edge of the front. `knobs: [1]` leaves out the left knob of the shut drawer (`[-1]` the right one), for when only a scrap of it would show behind someone.
+- **The door without the rail of the stairs:** `attic({ day, door: true, rail: false })` leaves only the post of the banister, without the light from below, for someone who stands in front of it in the doorway.
+
+The small basket for the berries is a thing of `egg-in-the-attic`: `basket(d, x, y, { turn, scale, low })` in `generators/basket.mjs` of that book. x, y is the top of the handle, where a paw closes around it; 68 wide and 84 high, `low` less with a lower handle, empty. For a paw that carries it see Tim on page 12: the figure, then the basket over it, then `fist()` over the handle, the back of the paw to us, fingers down over the outside of the handle, the thumb hidden behind them.
 
 ## The shared rig
 

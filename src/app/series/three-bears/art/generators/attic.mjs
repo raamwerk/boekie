@@ -6,9 +6,11 @@
 //   attic({ day, things: false, beam: false })     // without the lamp and the bags, without the beam of light
 //   attic({ day, door: true, things: false })      // the wall with the attic door: it stands open, the stairs behind it
 //
+// `rail: false` leaves only the post of the banister, without the rail and the light along it, for someone who stands in front of it in the doorway.
 // The door takes the place of the lamp, so with `door` a page places the old things itself:
 //   lamp(d, move), bags(d, move)                   // `move` maps points of the room to the place on the page
 //   chest(d, x, y, { scale })                      // the old chest, strong and flat on top
+//   drawers(d, x, y, { scale })                    // the low chest of drawers, its lower drawer pulled out; empty
 //
 // The opening of the door is DOOR. The stairs behind it go down to the left; the door swings into the room, to the left.
 // The wall meets the floor at y 536, the cross beam lies at y 243 to 276. For a closer view, scale the group.
@@ -20,12 +22,16 @@ const WOOD = '#b07a48';
 const TEAL = DAY.afternoon.teal;
 const OCHRE = DAY.afternoon.ochre;
 const IRON = { base: '#5d6a6c', dark: '#26323f' };
+/** The knobs of the chest of drawers. */
+const KNOB = { base: '#7c4a2a', dark: '#2a160f' };
 
 /** The gable and the planks, in the light of the day part. */
 const ROOM = (day) => ({
   gable: day.cream ?? day.gold ?? day.peach,
   wall: day.mist ?? day.mauve,
   wallShade: day.deep ?? day.night ?? day.pine,
+  /** Through the skylight. The low sun of the evening has no blue in it. */
+  sky: day === DAY.evening ? ['#ffe3b0', { base: '#f3a978', dark: day.mauve }] : ['#cfe9df', { base: '#8cc0c4', dark: TEAL }],
 });
 
 /** The opening of the attic door in the wall, in the units of the room: its sides, the top and the floor. */
@@ -43,13 +49,13 @@ const sawn = (pts, r = 3) =>
   );
 
 /** What is seen through the door: a dim wall, the landing, and the banister of the stairs that go down to the left. */
-function doorway(d, day) {
+function doorway(d, day, rail) {
   const { left, right, top, floor } = DOOR;
   const c = ROOM(day);
   const dim = mix(c.wallShade, day.ink, 0.45);
   d.wash(sawn([[left - 5, top - 6], [right + 5, top - 6], [right + 5, floor], [left - 5, floor]]), { base: dim, dark: day.ink }, { miss: 1, shade: 0, edge: 0.4, bloom: false, opacity: 0.94 });
   // the light of the rooms below comes up along the wall
-  d.patch([[left, 440], [left + 22, 456], [left + 46, 486], [left + 60, 514], [left + 62, floor], [left, floor]], day.ochre ?? day.gold, { opacity: 0.2 });
+  if (rail) d.patch([[left, 440], [left + 22, 456], [left + 46, 486], [left + 60, 514], [left + 62, floor], [left, floor]], day.ochre ?? day.gold, { opacity: 0.2 });
   for (const x of [144, 179, 212]) d.line([[x, top], [x + 1, 400], [x, 512]], 2, 0.5);
   // the landing, and the first steps down
   const boards = { base: mix(WOOD, day.ink, 0.35), dark: '#2a160f' };
@@ -57,8 +63,11 @@ function doorway(d, day) {
   d.part([[134, 528], [158, 526], [156, floor + 1], [128, floor + 1]], boards, { miss: 1, shade: 3, bloom: false }, 2.6);
   // the banister
   const wood = { base: mix(WOOD, day.ink, 0.12), dark: '#2a160f' };
-  for (const [x, y] of [[122, 494], [141, 476], [160, 458]]) d.line([[x, y], [x + 1, (y + floor) / 2], [x, floor - 2]], 4.4, 1, mix(WOOD, day.ink, 0.3));
-  d.part([[182, 428], [182, 440], [146, 473], [left - 2, 507], [left - 2, 494], [144, 460]], wood, { miss: 1, shade: 3, bloom: false }, 3.2);
+  // Without the rail it is drawn on a sheet that is thrown away, so that the hand's variation goes on as with it.
+  const on = rail ? d : drawing('away', { day, seed: d.state() });
+  for (const [x, y] of [[122, 494], [141, 476], [160, 458]]) on.line([[x, y], [x + 1, (y + floor) / 2], [x, floor - 2]], 4.4, 1, mix(WOOD, day.ink, 0.3));
+  on.part([[182, 428], [182, 440], [146, 473], [left - 2, 507], [left - 2, 494], [144, 460]], wood, { miss: 1, shade: 3, bloom: false }, 3.2);
+  d.seed(on.state());
   d.part(sawn([[176, 420], [193, 420], [192, 528], [176, 528]]), wood, { miss: 1, shade: 4, bloom: false }, 3.2);
   d.part(d.oval(184.5, 414, 10, 10, 8, 0.03), wood, { miss: 1, shade: 4, bloom: false }, 3.2);
   // the frame
@@ -134,7 +143,65 @@ export function chest(d, x, y, { scale = 1, line = 3.4, opacity = 0.84, only } =
   return d;
 }
 
-export function attic({ day, id = 'attic', things = true, beam = true, door = false }) {
+/**
+ * The open drawer of `drawers`, for who or what is in it: at scale 1, from its x, y. `seat` is the bottom someone sits
+ * on, `half` half the room between the sides, and `rim` the upper edge of its front.
+ */
+export const DRAWER = { seat: -22, half: 112, rim: -73 };
+
+/**
+ * The low, sturdy chest of drawers, seen from the front and a little from above: two wide drawers, the upper one shut and
+ * the lower one pulled out towards us. x, y is the middle of the front of the open drawer, on the floor. At scale 1, the
+ * scale of the bears around it, it is 282 wide and 212 high.
+ *
+ * For someone in the drawer: draw `only: 'back'` (the chest and the inside of the drawer), then who sits in it, then
+ * `only: 'front'` (the front of the drawer). Without `only` it is the whole thing, empty.
+ * `knobs` are the knobs of the shut drawer that are drawn, -1 the left and 1 the right one: leave one out when only a scrap
+ * of it would show behind someone.
+ */
+export function drawers(d, x, y, { scale = 1, line = 4.2, opacity = 0.9, only, knobs = [-1, 1] } = {}) {
+  const T = place(x, y, 0, scale);
+  const wood = { base: '#a2703f', dark: '#40210f' };
+  const light = { base: '#c08a54', dark: '#4a2413' };
+  const look = { opacity, miss: 2, shade: 8 };
+  const small = { ...look, shade: 3, bloom: false, miss: 1 };
+  const box = (pts, color, options, w, r = 3) => d.part(T(sawn(pts, r)), color, options, line * w);
+  const grain = (...pts) => d.line(T(pts), line * 0.45, 0.45);
+  const knob = (kx, ky, r, on = d) => on.part(T(on.oval(kx, ky, r, r * 0.94, 8, 0.03)), KNOB, { ...small, opacity: 1 }, line * 0.8);
+  if (only !== 'front') {
+    // short feet, the body, and the top with its edge
+    for (const s of [-1, 1]) box([[s * 122 - 13, -44], [s * 122 + 13, -44], [s * 122 + 10, -20], [s * 122 - 10, -20]], wood, small, 0.9);
+    box([[-134, -186], [134, -186], [134, -36], [-134, -36]], wood, { ...look, shade: 12 }, 1, 5);
+    box([[-122, -212], [122, -212], [141, -190], [-141, -190]], light, { ...look, shade: 4 }, 1, 4);
+    box([[-141, -192], [141, -192], [140, -178], [-140, -178]], wood, small, 1, 4);
+    // the upper drawer, shut
+    box([[-119, -168], [119, -168], [118, -118], [-118, -118]], light, { ...look, shade: 6 }, 0.85, 5);
+    grain([-108, -142], [-60, -140], [-22, -143]);
+    grain([30, -148], [70, -146], [104, -149]);
+    for (const s of [-1, 1]) {
+      // one that is left out goes on a sheet that is thrown away, so that the hand's variation goes on as with it
+      const on = knobs.includes(s) ? d : drawing('away', { day: DAY.afternoon, seed: d.state() });
+      knob(s * 95, -143, 8.5, on);
+      d.seed(on.state());
+    }
+    // where the lower drawer came out, the inside of the drawer, and the upper edges of its sides
+    box([[-119, -107], [119, -107], [119, -40], [-119, -40]], { base: '#4f2c1a', dark: '#1d1210' }, { ...small, opacity: 1, edge: 0.4 }, 0.85);
+    d.patch(T([[-112, -84], [112, -84], [118, -56], [118, -30], [-118, -30], [-118, -56]]), '#7a4a2a', { sharp: true });
+    d.patch(T([[-112, -84], [-20, -84], [-60, -30], [-118, -30], [-118, -56]]), '#3a1c0e', { sharp: true, opacity: 0.35 });
+    for (const s of [-1, 1]) box([[s * 107, -88], [s * 117, -88], [s * 128, -64], [s * 116, -64]], light, small, 0.75, 2);
+  }
+  if (only !== 'back') {
+    // the front of the open drawer, closest to us
+    box([[-130, -73], [130, -73], [133, -62], [-133, -62]], light, small, 0.85);
+    box([[-134, -64], [134, -64], [131, -3], [-131, -3]], light, { ...look, opacity: 0.96, shade: 9 }, 1.1, 6);
+    grain([-118, -20], [-60, -17], [-10, -19]);
+    grain([20, -50], [70, -52], [112, -49]);
+    for (const s of [-1, 1]) knob(s * 74, -34, 11);
+  }
+  return d;
+}
+
+export function attic({ day, id = 'attic', things = true, beam = true, door = false, rail = true }) {
   const d = drawing(id, { day, seed: 11 });
   const c = ROOM(day);
   d.patch([[0, 0], [600, 0], [600, 800], [0, 800]], day.paper, { sharp: true });
@@ -154,7 +221,7 @@ export function attic({ day, id = 'attic', things = true, beam = true, door = fa
   d.line([[36, 250], [250, 243], [420, 248], [568, 238]], 4).line([[34, 276], [230, 269], [430, 273], [574, 263]], 5);
   d.line([[110, 260], [190, 257]], 2, 0.6).line([[330, 262], [382, 259], [420, 262]], 2, 0.6);
 
-  if (door) doorway(d.seed(4711), day);
+  if (door) doorway(d.seed(4711), day, rail);
   d.seed(1869800478);
   d.wash([[-20, 536], [200, 532], [400, 540], [620, 530], [620, 820], [-20, 820]], { base: '#e7bd72', dark: '#7a4a22' }, { under: false, miss: 4, shade: 0, edge: 0.3, bloom: false });
   d.line([[-10, 537], [190, 533], [390, 541], [610, 532]], 3.4, 0.8);
@@ -184,8 +251,8 @@ export function attic({ day, id = 'attic', things = true, beam = true, door = fa
   d.seed(114772732);
   d.part([[464, 156], [466, 144], [493, 127], [517, 110], [530, 114], [561, 170], [595, 225], [593, 238], [568, 254], [545, 271], [533, 268], [500, 214]], { base: '#8d5830', dark: '#3a1c0e' }, { miss: 2 }, 4);
   const pane = [[478, 154], [520, 126], [582, 229], [540, 258]];
-  d.patch(pane, '#cfe9df', { sharp: true });
-  d.wash([[500, 160], [530, 142], [570, 214], [546, 236]], { base: '#8cc0c4', dark: TEAL }, { under: false, shade: 0, edge: 0.2, opacity: 0.75 });
+  d.patch(pane, c.sky[0], { sharp: true });
+  d.wash([[500, 160], [530, 142], [570, 214], [546, 236]], c.sky[1], { under: false, shade: 0, edge: 0.2, opacity: 0.75 });
   d.patch([[506, 178], [518, 168], [528, 180], [542, 186], [540, 200], [524, 196], [512, 192]], WHITE, { opacity: 0.9 });
   pane.forEach((p, i) => d.line([p, pane[(i + 1) % 4]], 4.6));
   d.line([[499, 140], [530, 192], [561, 244]], 3.6);

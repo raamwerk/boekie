@@ -127,11 +127,12 @@ export const POSES = {
     head: { at: [8, -227], tilt: 2, view: 'quarter' }, face: 'glad',
   },
 
-  // Calling to the right, 3/4. His right arm, near: elbow down and back, the paw flat beside his mouth. We see the
-  // back of it, with the thumb on the page right, towards the mouth. His left, far, hangs a little forward.
+  // Calling to the right, 3/4. His right arm, near: elbow down and back, the paw upright beside the corner of his mouth, like a
+  // screen. We see the back of a right hand, so with the fingers up its thumb is on the page left, towards his ear, and the
+  // little finger is next to the mouth; `screen` draws it. His left, far, hangs a little forward.
   call: {
     view: 'quarter', lean: 12,
-    near: { paw: [-13, -172], elbow: [-33, -118], front: true, hand: 'cup', thumb: 1 },
+    near: { paw: [-13, -172], elbow: [-33, -118], front: true, screen: true },
     far: { paw: [70, -76], bend: 1 },
     legs: { near: { foot: [-24, 3] }, far: { foot: [30, -3] } },
     head: { at: [8, -227], tilt: 6 }, face: 'calling',
@@ -361,6 +362,27 @@ function straps(b) {
   }
 }
 
+/**
+ * The near forearm with the paw held up as a screen beside his mouth, in one form, as `arm` of the rig draws a forearm: the
+ * back of a right hand, three fingers together, the thumb short and apart on the side away from the mouth. SCREEN is in the
+ * frame of the wrist, like HANDS in bear.mjs, from the thumb side of the wrist around to the other side.
+ */
+const SCREEN = [[-2.27, 0.9], [-1.22, 0.89], [-0.5, 0.96], [-0.05, 1.2], [0.36, 1.62], [0.82, 1.92], [1.2, 1.86], [1.24, 1.54], [1, 1.22], [0.88, 0.96], [1.25, 0.92], [1.92, 0.96], [2.32, 0.8], [2.4, 0.48], [2.24, 0.28], [2.56, 0.08], [2.6, -0.22], [2.32, -0.4], [2.36, -0.62], [2.18, -0.94], [1.7, -1.06], [1, -1.1], [0.3, -1.06], [-0.4, -0.97]];
+function screen(b) {
+  const { d } = b;
+  const { paw, elbow, along: [ux, uy], lines: [outer, upper] } = b.sleeve(-1, { to: 0.5 });
+  const r = TIM.r[3];
+  const on = (pts) => pts.map(([x, y]) => [paw[0] + (ux * x + uy * y) * r, paw[1] + (uy * x - ux * y) * r]);
+  const hand = on(SCREEN);
+  // the round of the elbow; folded this far, the forearm lies over the upper arm
+  const bow = outer.slice(outer.findIndex(([x, y]) => Math.abs(Math.hypot(x - elbow[0], y - elbow[1]) - TIM.r[1]) < 0.1));
+  d.line([...upper.slice(0, -1), [2 * elbow[0] - bow[0][0], 2 * elbow[1] - bow[0][1]]], 4.6);
+  d.wash([...bow, ...[...hand].reverse()], FUR, { shade: 6, miss: 0, edge: 0 });
+  b.heal([hand[0], bow[0]], FUR);
+  d.line([...outer, ...hand.slice(16).reverse()], 4.6).line(hand.slice(0, 10), 4.6).line(hand.slice(9, 17), 4.6);
+  for (const fold of [[[2.24, 0.28], [1.75, 0.26], [1.3, 0.24]], [[2.32, -0.4], [1.8, -0.38], [1.36, -0.34]]]) d.line(on(fold), 2.8);
+}
+
 // --- the figure ------------------------------------------------------------------------------------------------------
 
 /**
@@ -388,7 +410,8 @@ export function tim(pose, { face, facing = 'right', day = DAY.afternoon, id = `t
   figure.seed(seed + 20);
   const look = face ?? spec.face;
   bearHead(b, COLORS, { ...spec.head, face: OWN_FACES[look] ?? look, day });
-  b.frontArms();
+  if (spec.near?.screen) screen(b);
+  else b.frontArms();
   // Over the hairline that is left across the elbow of an arm in front.
   if (spec.seam) b.heal(spec.seam, FUR, { r: 0.35 });
   const ground = spec.ground?.map(([x, y, rx]) => [x * b.own, y, rx]) ?? b.ground();
