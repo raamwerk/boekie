@@ -3,14 +3,14 @@
    the browser hides text while it takes a re-added font into use. */
 @font-face {
   font-family: 'Lilita One';
-  src: url('/fonts/lilita-one/lilita-one-latin-400-normal.woff2') format('woff2');
+  src: url('@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-display: block;
 }
 
 @font-face {
   font-family: 'Nunito';
-  src: url('/fonts/nunito/nunito-latin-wght-normal.woff2') format('woff2');
+  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');
   font-weight: 200 1000;
   font-display: block;
 }

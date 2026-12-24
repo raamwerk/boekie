@@ -169,10 +169,10 @@ export class Page01 {
 
 ### Fonts
 1. `pnpm add -D @fontsource/<family>` (or `@fontsource-variable/<family>`).
-2. Add an asset entry to `projects.boekie.architect.build.options.assets` in `angular.json` that copies only the Latin `woff2` file(s) to `fonts/<family>`.
-3. Declare the font in the book's `fonts.css` with `@font-face { src: url('/fonts/<family>/<file>.woff2') format('woff2'); font-display: block; }`, and add `@import './app/books/<slug>/fonts.css';` at the top of `src/styles.css`. Never put `@font-face` in `book.css` or other component styles: Angular adds a component's styles again when it first appears, and the browser hides text while it takes the re-added font into use, so page text flickers after turns.
+2. Declare the font in the book's `fonts.css` with `@font-face { src: url('@fontsource/<family>/files/<file>.woff2') format('woff2'); font-display: block; }` (`@fontsource-variable/…` for a variable font), one rule per Latin `woff2` file the book uses. The Angular build finds the file in `node_modules` and outputs it to `media/`, so `angular.json` needs no entry. Do not import Fontsource's own CSS: it brings in every character set and uses `font-display: swap`.
+3. Import it: add `@import './app/books/<slug>/fonts.css';` at the top of `src/styles.css`. Never put `@font-face` in `book.css` or other component styles: Angular adds a component's styles again when it first appears, and the browser hides text while it takes the re-added font into use, so page text flickers after turns.
 
-The service worker prefetches `/fonts/**`, so the font works offline.
+The service worker prefetches `/media/**`, so the font works offline.
 
 ### Book colours
 - `backdrop`: the screen behind the book while reading (any CSS background, gradients allowed).

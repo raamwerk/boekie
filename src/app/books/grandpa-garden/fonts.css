@@ -3,7 +3,7 @@
    the browser hides text while it takes a re-added font into use. */
 @font-face {
   font-family: 'Patrick Hand';
-  src: url('/fonts/patrick-hand/patrick-hand-latin-400-normal.woff2') format('woff2');
+  src: url('@fontsource/patrick-hand/files/patrick-hand-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-display: block;
 }

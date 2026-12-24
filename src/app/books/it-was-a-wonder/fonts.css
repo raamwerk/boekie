@@ -3,7 +3,7 @@
    the browser hides text while it takes a re-added font into use. */
 @font-face {
   font-family: 'Chewy';
-  src: url('/fonts/chewy/chewy-latin-400-normal.woff2') format('woff2');
+  src: url('@fontsource/chewy/files/chewy-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-display: block;
 }

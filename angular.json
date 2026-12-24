@@ -27,61 +27,6 @@
                 "glob": "*/art/baked/*.webp",
                 "input": "src/app/books",
                 "output": "books"
-              },
-              {
-                "glob": "fredoka-latin-wght-normal.woff2",
-                "input": "node_modules/@fontsource-variable/fredoka/files",
-                "output": "fonts/fredoka"
-              },
-              {
-                "glob": "fraunces-latin-wght-{normal,italic}.woff2",
-                "input": "node_modules/@fontsource-variable/fraunces/files",
-                "output": "fonts/fraunces"
-              },
-              {
-                "glob": "chewy-latin-400-normal.woff2",
-                "input": "node_modules/@fontsource/chewy/files",
-                "output": "fonts/chewy"
-              },
-              {
-                "glob": "dynapuff-latin-700-normal.woff2",
-                "input": "node_modules/@fontsource/dynapuff/files",
-                "output": "fonts/dynapuff"
-              },
-              {
-                "glob": "mali-latin-500-normal.woff2",
-                "input": "node_modules/@fontsource/mali/files",
-                "output": "fonts/mali"
-              },
-              {
-                "glob": "josefin-slab-latin-700-normal.woff2",
-                "input": "node_modules/@fontsource/josefin-slab/files",
-                "output": "fonts/josefin-slab"
-              },
-              {
-                "glob": "mochiy-pop-one-latin-400-normal.woff2",
-                "input": "node_modules/@fontsource/mochiy-pop-one/files",
-                "output": "fonts/mochiy-pop-one"
-              },
-              {
-                "glob": "delius-swash-caps-latin-400-normal.woff2",
-                "input": "node_modules/@fontsource/delius-swash-caps/files",
-                "output": "fonts/delius-swash-caps"
-              },
-              {
-                "glob": "lilita-one-latin-400-normal.woff2",
-                "input": "node_modules/@fontsource/lilita-one/files",
-                "output": "fonts/lilita-one"
-              },
-              {
-                "glob": "nunito-latin-wght-normal.woff2",
-                "input": "node_modules/@fontsource-variable/nunito/files",
-                "output": "fonts/nunito"
-              },
-              {
-                "glob": "patrick-hand-latin-400-normal.woff2",
-                "input": "node_modules/@fontsource/patrick-hand/files",
-                "output": "fonts/patrick-hand"
               }
             ],
             "styles": ["src/styles.css"]
