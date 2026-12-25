@@ -1,11 +1,12 @@
 import { Component, computed, input, output } from '@angular/core';
+import { NgOptimizedImage } from '@angular/common';
 import { CharacterPicture } from './character-picture';
 import { MemoryCharacter } from './characters';
 
 /** One card on the table: a button that shows its back until it is turned over. */
 @Component({
   selector: 'app-memory-card',
-  imports: [CharacterPicture],
+  imports: [CharacterPicture, NgOptimizedImage],
   template: `
     <button
       type="button"
@@ -17,10 +18,7 @@ import { MemoryCharacter } from './characters';
     >
       <span class="sides">
         <span class="side back">
-          <svg viewBox="0 0 48 48" aria-hidden="true">
-            <path d="M24 14c-4-4-10-5-17-4v25c7-1 13 0 17 4 4-4 10-5 17-4V10c-7-1-13 0-17 4Z" />
-            <path d="M24 14v25" />
-          </svg>
+          <img ngSrc="icons/icon.svg" width="512" height="512" loading="eager" alt="" />
         </span>
         <app-character-picture
           class="side front"

@@ -13,6 +13,7 @@ import {
   LEVELS,
 } from './game';
 import { MemoryCard } from './memory-card';
+import { MemoryCheer } from './memory-cheer';
 
 /** How long a wrong pair stays open, for a child to take a good look. */
 const LOOK_TIME = 1600;
@@ -22,7 +23,7 @@ const CHEER_DELAY = 1100;
 /** Route component for `/memory`: the table with cards. */
 @Component({
   selector: 'app-memory-view',
-  imports: [HomeButton, MemoryCard],
+  imports: [HomeButton, MemoryCard, MemoryCheer],
   templateUrl: './memory-view.html',
   styleUrl: './memory-view.css',
 })
@@ -55,7 +56,6 @@ export class MemoryView {
       : `${second}. Een paar! ${this.game().found.size} van de ${cards.length / 2} gevonden.`;
   });
 
-  private readonly againButton = viewChild<ElementRef<HTMLButtonElement>>('again');
   private readonly table = viewChild.required<ElementRef<HTMLElement>>('table');
 
   constructor() {
@@ -68,7 +68,6 @@ export class MemoryView {
           : undefined;
       onCleanup(() => clearTimeout(timer));
     });
-    effect(() => this.againButton()?.nativeElement.focus());
   }
 
   protected turn(place: number): void {

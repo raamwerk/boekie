@@ -41,10 +41,6 @@
   <p class="sr-only" role="status">{{ news() }}</p>
 
   @if (cheering()) {
-    <section class="cheer" aria-labelledby="cheer-title">
-      <h2 id="cheer-title">Goed gedaan!</h2>
-      <p>Je hebt alle paren gevonden.</p>
-      <button #again type="button" class="again" (click)="playAgain()">Nog een keer</button>
-    </section>
+    <app-memory-cheer (again)="playAgain()" />
   }
 </main>

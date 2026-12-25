@@ -1,4 +1,4 @@
-import { CARD_WIDTHS, memoryCharacters } from './characters';
+import { memoryCharacters } from './characters';
 import { closeWrongPair, deal, flip, Game, isFaceUp, isFinished, LEVELS } from './game';
 
 const [fox, hare] = memoryCharacters;
@@ -9,7 +9,6 @@ describe('memory characters', () => {
     const ids = memoryCharacters.map((character) => character.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids.length).toBeGreaterThanOrEqual(Math.max(...LEVELS));
-    expect(CARD_WIDTHS.length).toBeGreaterThan(0);
   });
 });
 

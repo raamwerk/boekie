@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { IMAGE_LOADER, NgOptimizedImage } from '@angular/common';
 import { bakedLoader } from '../shared/art';
-import { CARD_WIDTHS, MemoryCharacter } from './characters';
+import { MemoryCharacter, CARD_WIDTHS } from './characters';
 
 /** The face of a memory card: a character on its own colour. Decorative; name it where you use it. */
 @Component({

@@ -7,19 +7,25 @@
  * add an entry here; no new drawing is needed. The bake script imports this
  * file in Node, so keep it free of runtime imports.
  */
-export interface MemoryCharacter {
-  /** URL-safe English identifier. */
-  readonly id: string;
+export interface MemoryCharacter extends SheetPicture {
   /** Name as shown to players. */
   readonly name: string;
   /** Background of the card. */
   readonly color: string;
+}
+
+/** A picture that `pnpm art bake` cuts out of a model sheet. */
+export interface SheetPicture {
+  /** URL-safe English identifier, also the file name. */
+  readonly id: string;
   /** Model sheet, relative to `src/app/` and without extension. */
   readonly sheet: string;
   /** Id of the group on the sheet that holds the picture. */
   readonly element: string;
   /** CSS selector of parts to leave out, such as a glow that has no edge to trim at. */
   readonly without?: string;
+  /** Pixel widths to bake at, smallest first, when not those of a card. */
+  readonly widths?: readonly number[];
 }
 
 /** Pixel widths every card picture is baked at. */
@@ -112,3 +118,11 @@ export const memoryCharacters: readonly MemoryCharacter[] = [
     element: 'pose-quarter',
   },
 ];
+
+/** Uncle Willem with his thumb up, for whoever finds all pairs. */
+export const cheerPicture = {
+  id: 'willem-thumb',
+  sheet: `${bears}/willem-thumb`,
+  element: 'pose-thumb',
+  widths: [480, 960],
+} as const satisfies SheetPicture;

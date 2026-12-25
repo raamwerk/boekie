@@ -1,5 +1,5 @@
 /**
- * Bakes the pictures on the memory cards: for every character in
+ * Bakes the pictures of the memory game: for every picture in
  * src/app/memory/characters.ts it cuts one group out of a model sheet, trims it
  * to a square with a small margin and saves it as transparent WebP.
  *
@@ -12,7 +12,12 @@ import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { Browser } from 'playwright';
-import { CARD_WIDTHS, memoryCharacters } from '../src/app/memory/characters.ts';
+import {
+  CARD_WIDTHS,
+  cheerPicture,
+  memoryCharacters,
+  type SheetPicture,
+} from '../src/app/memory/characters.ts';
 
 /** Share of the picture kept empty on every side. */
 const MARGIN = 0.03;
@@ -41,12 +46,13 @@ export async function bakeCards({
   let browser: Browser | undefined;
 
   try {
-    for (const { id, sheet, element, without = '' } of memoryCharacters) {
+    const pictures: SheetPicture[] = [...memoryCharacters, cheerPicture];
+    for (const { id, sheet, element, without = '', widths = CARD_WIDTHS } of pictures) {
       const svg = await readFile(path.join(appDir, `${sheet}.svg`), 'utf8');
       const hash = createHash('sha256')
-        .update([tool, CARD_WIDTHS.join(), element, without, svg].join('\n'))
+        .update([tool, widths.join(), element, without, svg].join('\n'))
         .digest('hex');
-      const files = CARD_WIDTHS.map((width) => `${id}-${width}.webp`);
+      const files = widths.map((width) => `${id}-${width}.webp`);
       files.forEach((file) => keep.add(file));
       next[id] = hash;
       if (cache[id] === hash && files.every((file) => existsSync(path.join(outDir, file))))
@@ -58,13 +64,13 @@ export async function bakeCards({
       const images = await page.evaluate(cutOut, {
         element,
         without,
-        widths: [...CARD_WIDTHS],
+        widths: [...widths],
         margin: MARGIN,
         quality: QUALITY,
       });
       await page.close();
       if (!images)
-        throw new Error(`Memory card "${id}": #${element} not found or empty in ${sheet}.svg`);
+        throw new Error(`Memory picture "${id}": #${element} not found or empty in ${sheet}.svg`);
       for (const [i, image] of images.entries()) {
         await writeFile(path.join(outDir, files[i]), Buffer.from(image, 'base64'));
       }

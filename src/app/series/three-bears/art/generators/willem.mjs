@@ -10,8 +10,9 @@
 // He is drawn in the size of the shared rig, about 300 high, and then made larger by SIZE, with the lines as heavy as
 // those of the young bears. Coordinates in this file are before SIZE.
 //
-// Run directly it writes characters/willem.svg (turnaround), characters/willem-poses.svg (poses) and
-// characters/willem-faces.svg (faces, the newspaper, the pan and the pose with it).
+// Run directly it writes characters/willem.svg (turnaround), characters/willem-poses.svg (poses),
+// characters/willem-faces.svg (faces, the newspaper, the pan and the pose with it) and characters/willem-thumb.svg
+// (thumb up).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { bearBody, contact, footShape, mapped } from './bear.mjs';
@@ -152,6 +153,15 @@ export const POSES = {
     near: { paw: [-66, -108], elbow: [-112, -140], front: true, view: 'back', thumbTo: 'up' },
     far: { paw: [116, -103], bend: 1, hand: 'hold', view: 'palm', thumbTo: 'right', holds: 'pan', axis: -5 },
     head: { at: [8, -255], tilt: 5 }, face: 'winking',
+  },
+
+  // Front view, as `front`, with a thumb up for whoever looks at him; weight on both feet, eyes on us. His right arm (page
+  // left) hangs: back view, thumb on the inside. His left arm (page right), empty: the elbow down and a little out, the
+  // forearm out and slightly up beside his chest; `thumb`, palm side to us, so we see the three curled fingers, the thumb up.
+  thumb: {
+    left: HANG,
+    right: { paw: [159, -162], elbow: [102, -144], hand: 'thumb', view: 'palm', thumbTo: 'up' },
+    head: { ...HEAD, tilt: 3 }, face: 'friendly',
   },
 };
 
@@ -826,6 +836,9 @@ function main() {
     props[0].svg(at(330, 690, 1.76)),
     props[1].svg(at(610, 690, 1.76)),
   ]);
+
+  const [shadows4, subjects4] = poses([['thumb', 330]], 660, 1.35);
+  sheet('willem-thumb.svg', [720, 720], shadows4, subjects4);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

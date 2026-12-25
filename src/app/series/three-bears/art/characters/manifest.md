@@ -161,7 +161,7 @@ Always draw `arm`, also without Jimmy: `figure` alone has only the stump of that
 
 ## Willem
 
-- **Sheets:** `willem.svg` (front, 3/4, side and back, with Tim beside him for scale), `willem-poses.svg` (reading, climbing, screaming in 3/4 and from the side) and `willem-faces.svg` (five faces, the newspaper, the pan and the pose with it). All come from `../generators/willem.mjs`; his head is in `../generators/willem-head.mjs`.
+- **Sheets:** `willem.svg` (front, 3/4, side and back, with Tim beside him for scale), `willem-poses.svg` (reading, climbing, screaming in 3/4 and from the side), `willem-faces.svg` (five faces, the newspaper, the pan and the pose with it) and `willem-thumb.svg` (the pose `thumb`). All come from `../generators/willem.mjs`; his head is in `../generators/willem-head.mjs`.
 - **Use:** `willem(pose, { face, facing, day, id, seed })` from `../generators/willem.mjs`, exactly as `tim()`: it returns `{ figure, shadow }`. Mark it `<!-- from characters/willem-poses.svg#pose-step + expression-surprised -->`. Always pass the page's `day`. The default `id` is `willem-<pose>`.
 - **Facing:** everything faces right; `facing: 'left'` turns him around. Never use a negative `scale()`.
 - **Size:** 450 units from floor to ears at scale 1, one and a half times Tim (300); a little more in side view, where his neck shows. Use one scale for him and the young bears on the same ground.
@@ -178,6 +178,7 @@ Always draw `arm`, also without Jimmy: `figure` alone has only the stump of that
 | `scream` | 3/4, both arms up, mouth wide open | screaming | -200..212, -483..11 |
 | `scream-side` | side, the same from the side, to stand nose to nose | screaming | -167..179, -478..5 |
 | `pan` | 3/4, a frying pan held level beside him at the height of a table, the other paw on his hip | winking | -195..373, -454..11 |
+| `thumb` | front, as `front` with a thumb up, forearm out beside his chest | friendly | -191..274, -453..8 |
 
 **Faces:** `friendly`, `reading`, `surprised` (looking up), `screaming` and `winking`, in front, 3/4 and side view. They are his own; those of `bear-head.mjs` do not work for him. He winks with the near eye; in front view with the one on the left of the page.
 
@@ -210,6 +211,8 @@ Always draw `arm`, also without Jimmy: `figure` alone has only the stump of that
 | `scream-side` | his left, far | `open` | back | page right, ahead | up |
 | `pan` | his left, far, forearm down | `hold`: the handle level (5 degrees up to the right), across the palm, square to the forearm | palm | page right, over the handle, on the side of the pan | around the handle from below, in front of it |
 | `pan` | his right, near, on his hip | `relax` | back | up | page right and down |
+| `thumb` | his left, page right, elbow down and a little out | `thumb` | palm, the curled fingers to us | straight up | curled, page right |
+| `thumb` | his right, page left, hanging | `relax` | back | inside, towards his body | down |
 
 **Body and clothes are separate.** Frame, poses, arms, lower body and head know nothing of what he wears; `OUTFITS.work` in `willem.mjs` holds his clothes and his glasses. The comment above `OUTFITS` explains every part.
 
