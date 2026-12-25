@@ -9,5 +9,10 @@ export const routes: Routes = [
     loadComponent: () => import('./book/book-view').then((m) => m.BookView),
     resolve: { opened: bookResolver },
   },
+  {
+    path: 'memory',
+    loadComponent: () => import('./memory/memory-view').then((m) => m.MemoryView),
+    title: 'Memory · Boekie',
+  },
   { path: '**', redirectTo: '' },
 ];

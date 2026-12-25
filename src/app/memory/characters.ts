@@ -1,0 +1,114 @@
+/**
+ * The characters on the memory cards. Every game draws its pairs from this list.
+ *
+ * The pictures come straight from the books' approved model sheets:
+ * `pnpm art bake` (scripts/bake-cards.ts) cuts `element` out of `sheet` and
+ * saves it as `memory/<id>-<width>.webp`. To add a character from a new book,
+ * add an entry here; no new drawing is needed. The bake script imports this
+ * file in Node, so keep it free of runtime imports.
+ */
+export interface MemoryCharacter {
+  /** URL-safe English identifier. */
+  readonly id: string;
+  /** Name as shown to players. */
+  readonly name: string;
+  /** Background of the card. */
+  readonly color: string;
+  /** Model sheet, relative to `src/app/` and without extension. */
+  readonly sheet: string;
+  /** Id of the group on the sheet that holds the picture. */
+  readonly element: string;
+  /** CSS selector of parts to leave out, such as a glow that has no edge to trim at. */
+  readonly without?: string;
+}
+
+/** Pixel widths every card picture is baked at. */
+export const CARD_WIDTHS = [240, 480] as const;
+
+const fox = 'books/fox-friend/art/characters';
+const moon = 'books/sleepy-moon/art/characters';
+const garden = 'books/grandpa-garden/art/characters';
+const wonder = 'books/it-was-a-wonder/art/characters';
+const bears = 'series/three-bears/art/characters';
+
+export const memoryCharacters: readonly MemoryCharacter[] = [
+  { id: 'fox', name: 'Vos', color: '#cfe3c8', sheet: `${fox}/fox`, element: 'pose-stand' },
+  { id: 'hare', name: 'Haas', color: '#f7d9a8', sheet: `${fox}/hare`, element: 'pose-greet' },
+  {
+    id: 'hedgehog',
+    name: 'Egel',
+    color: '#d5e8f0',
+    sheet: `${fox}/hedgehog`,
+    element: 'pose-walk',
+  },
+  { id: 'bird', name: 'Vogel', color: '#fbe3dc', sheet: `${fox}/bird`, element: 'pose-perch' },
+  {
+    id: 'moon',
+    name: 'Maan',
+    color: '#33407a',
+    sheet: `${moon}/moon`,
+    element: 'expression-awake',
+  },
+  { id: 'owl', name: 'Uil', color: '#b9c3ea', sheet: `${moon}/owl`, element: 'pose-perch' },
+  { id: 'cloud', name: 'Wolkje', color: '#5b6fb5', sheet: `${moon}/cloud`, element: 'pose-float' },
+  {
+    id: 'star',
+    name: 'Ster',
+    color: '#4a3f78',
+    sheet: `${moon}/stars`,
+    element: 'expression-smile',
+    without: '[fill*="halo"]',
+  },
+  {
+    id: 'grandpa',
+    name: 'Opa',
+    color: '#dcefc2',
+    sheet: `${garden}/grandpa`,
+    element: 'expression-smile',
+  },
+  {
+    id: 'child',
+    name: 'Kind',
+    color: '#ffe1a6',
+    sheet: `${garden}/child`,
+    element: 'expression-happy',
+  },
+  {
+    id: 'sunflower',
+    name: 'Zonnebloem',
+    color: '#bfe3f5',
+    sheet: `${garden}/sunflower`,
+    element: 'pose-bloom-head',
+  },
+  {
+    id: 'bear',
+    name: 'Beer',
+    color: '#8fe3da',
+    sheet: `${wonder}/bears`,
+    element: 'expression-brown-happy',
+  },
+  {
+    id: 'shark',
+    name: 'Haai',
+    color: '#ffc4dc',
+    sheet: `${wonder}/sharks`,
+    element: 'expression-peri-happy',
+  },
+  { id: 'tim', name: 'Tim', color: '#f9d3c0', sheet: `${bears}/tim`, element: 'pose-front' },
+  { id: 'benny', name: 'Benny', color: '#c9e6d3', sheet: `${bears}/benny`, element: 'pose-front' },
+  { id: 'pom', name: 'Pom', color: '#e3d6f5', sheet: `${bears}/pom`, element: 'pose-front' },
+  {
+    id: 'willem',
+    name: 'Oom Willem',
+    color: '#f3e3b3',
+    sheet: `${bears}/willem`,
+    element: 'pose-front',
+  },
+  {
+    id: 'jimmy',
+    name: 'Jimmy',
+    color: '#ffe08a',
+    sheet: `${bears}/jimmy`,
+    element: 'pose-quarter',
+  },
+];

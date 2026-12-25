@@ -144,24 +144,35 @@
   box-shadow: 0 0.6rem 0.8rem -0.3rem rgb(61 44 30 / 0.35);
 }
 
-.book {
+.book,
+.box {
   display: block;
   width: min(100%, 220px);
-  border-radius: var(--book-corners-right);
   filter: drop-shadow(0.35rem 0.5rem 0.4rem rgb(61 44 30 / 0.3));
   transition: scale 0.15s ease-out;
   outline: none;
 }
 
-.book:hover {
+.book {
+  border-radius: var(--book-corners-right);
+}
+
+.box {
+  border-radius: 0.5rem;
+}
+
+.book:hover,
+.box:hover {
   scale: 1.04;
 }
 
-.book:active {
+.book:active,
+.box:active {
   scale: 0.94;
 }
 
-.book:focus-visible {
+.book:focus-visible,
+.box:focus-visible {
   outline: 0.3rem solid var(--color-sea);
   outline-offset: 0.3rem;
 }
