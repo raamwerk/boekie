@@ -51,6 +51,8 @@ Show the images with `SendUserFile` (or in the preview pane) and look at them yo
 ## Workflow
 
 ### 1. Write the story
+If the book shares characters with other books (or will), it belongs to a series: follow [references/series.md](references/series.md) as well, in every step.
+
 Look in `manuscripts/` for an existing manuscript of this book; if there is one, read its status and notes and continue where it left off. Otherwise create `manuscripts/<slug>.md` from [manuscript-template.md](manuscript-template.md) as soon as there is a working title. The slug is technical, so you choose it: short, English, kebab-case (`squirrel-theme-park`). The manuscript is the single source of truth for the story; record decisions in its *Notes* section so a later session can pick up the thread.
 
 Then follow [references/writing.md](references/writing.md) for the way of working the human chose: the step-by-step co-writing process, how to support a human who writes everything, how to review a finished story, and the picture-book craft that all of them rely on. Characters are worked out with [references/characters.md](references/characters.md).

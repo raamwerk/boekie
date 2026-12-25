@@ -73,6 +73,7 @@ Boekie is a PWA of illustrated children's picture books (Angular, Tailwind, host
 - `src/app/shelf/`: the home page.
 - `src/app/book/`: the `/book/:slug` route, resolver and the page-turning `Reader`.
 - `src/app/books/`: one folder per book plus `registry.ts`.
+- `src/app/series/`: one folder per series, with the style guide, characters and generators its books share. Build-time art only; the app never imports it. See `.claude/skills/create-book/references/series.md`.
 
 ### Commands
 - `pnpm start`: dev server

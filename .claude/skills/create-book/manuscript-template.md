@@ -9,6 +9,7 @@ page, describe it here: the illustrator draws only what the descriptions say.
 -->
 
 - **Slug:** <!-- filled in by the agent -->
+- **Series:** <!-- only for a book in a series: link to series/<slug>.md; its characters are defined there -->
 - **Status:** draft <!-- draft → approved, when you approve the whole manuscript -->
 - **Way of working:** <!-- write together / I write it myself / finished manuscript -->
 - **Language:** nl

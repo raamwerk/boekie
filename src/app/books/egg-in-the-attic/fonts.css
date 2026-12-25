@@ -1,0 +1,59 @@
+/* Fonts of this book. Imported once by src/styles.css: declaring them in a
+   component's styles would add them again whenever a page first appears, and
+   the browser hides text while it takes a re-added font into use. */
+@font-face {
+  font-family: 'DynaPuff';
+  src: url('@fontsource/dynapuff/files/dynapuff-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Mali';
+  src: url('@fontsource/mali/files/mali-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: block;
+}
+
+/* The voices: see .text q in book.css. */
+@font-face {
+  font-family: 'Josefin Slab';
+  src: url('@fontsource/josefin-slab/files/josefin-slab-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Mochiy Pop One';
+  src: url('@fontsource/mochiy-pop-one/files/mochiy-pop-one-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Delius Swash Caps';
+  src: url('@fontsource/delius-swash-caps/files/delius-swash-caps-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Londrina Solid';
+  src: url('@fontsource/londrina-solid/files/londrina-solid-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Playpen Sans';
+  src: url('@fontsource/playpen-sans/files/playpen-sans-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Sniglet';
+  src: url('@fontsource/sniglet/files/sniglet-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-display: block;
+}

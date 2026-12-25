@@ -215,12 +215,36 @@ importers:
       '@fontsource/chewy':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/delius-swash-caps':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/dynapuff':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/josefin-slab':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/lilita-one':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/londrina-solid':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/mali':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/mochiy-pop-one':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/patrick-hand':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource/playpen-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/sniglet':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@resvg/resvg-js':
         specifier: ^2.6.2
         version: 2.6.2
@@ -698,11 +722,35 @@ packages:
   '@fontsource/chewy@5.3.1':
     resolution: {integrity: sha512-F12FV6oefp5jfTgac9rYHjG6e1SvKdUMPNuKoKtCVswYQr1j75Bt56QQ3r3XFzOhuN3YaCRvLq0vLxSzVtQwUQ==}
 
+  '@fontsource/delius-swash-caps@5.3.1':
+    resolution: {integrity: sha512-ersogcpLPDaizNWuhANYU9mSY2/Z81Gyp1lq0F+/SEGW1iQyAuSFHIAmwgENi9xeEh9UVQE0JCmX3o1vGn5y+A==}
+
+  '@fontsource/dynapuff@5.3.1':
+    resolution: {integrity: sha512-22LZCcOwC55pZIwh7oUocp/xrhvo3LI3x2Xt/d6qSX3OCETxMEOfo3rFJcLVvDNYlVsJIwF+Q2UtkOqX31Cd1Q==}
+
+  '@fontsource/josefin-slab@5.3.1':
+    resolution: {integrity: sha512-6jy4bVqbf+yDAfZmJD2ABKZGcqL3uqR5WAytcF06lL15mPyHZ+NTKDAJfSd6lGkgeAwM6bE2hF+zNt0eO3Gvuw==}
+
   '@fontsource/lilita-one@5.3.0':
     resolution: {integrity: sha512-bNW3tD+m5pOsAQpW/NvtRbFthFe+B73hDJK2DLLCFCtF+1p+UMBgo7ibxdcb9Sftr06LKAVbt080wiMdSqGbOg==}
 
+  '@fontsource/londrina-solid@5.3.1':
+    resolution: {integrity: sha512-3xfqjmF9qRgIRhcgISy+jLp95y4d8w/j/N0yNuxJaFEWwUScy7TeH6LA6guJRuc29MWtrryostJa4UiH6i5djw==}
+
+  '@fontsource/mali@5.3.1':
+    resolution: {integrity: sha512-WxkritdxPkCmgHPYMCuePWmJShIprgB3ni7zYnfwkInDP4B7B48/1/xszRlciQd2762UECq++4MLgNmpwJAZoA==}
+
+  '@fontsource/mochiy-pop-one@5.3.1':
+    resolution: {integrity: sha512-Rk+4eb+NXAsP4RGpL+3nfAedQvLfZWB/XfGcp8T5ZCGFwN26EiVybfGBLGeLG3t5ZEINyZq+dB+5IB10oF7fEQ==}
+
   '@fontsource/patrick-hand@5.3.0':
     resolution: {integrity: sha512-V8C38IlIFfdWg0Xtri3F7sLCVpm069rUwn6w4n+oyn38gt7H4arOJmuReg3tAw1Q6jHqZp89wTnAAJagq4Atxw==}
+
+  '@fontsource/playpen-sans@5.3.1':
+    resolution: {integrity: sha512-RilWcOW44ldYgxhWd3yR5hk7x63FbTfLVhSnwlIuCT10m3Q028PvbrKjuVjC/R7XKmgFHj+NMGCCEcIin/Dv+Q==}
+
+  '@fontsource/sniglet@5.3.1':
+    resolution: {integrity: sha512-90oVOU6Y/Z/UmthbdhkQ0T9pHKMyuI8ew6jJJSPKNa7uI+I86DC+EYY6E4AsVpFKWsBEsVI5JvKtT0UxO+/n0g==}
 
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
@@ -3075,9 +3123,25 @@ snapshots:
 
   '@fontsource/chewy@5.3.1': {}
 
+  '@fontsource/delius-swash-caps@5.3.1': {}
+
+  '@fontsource/dynapuff@5.3.1': {}
+
+  '@fontsource/josefin-slab@5.3.1': {}
+
   '@fontsource/lilita-one@5.3.0': {}
 
+  '@fontsource/londrina-solid@5.3.1': {}
+
+  '@fontsource/mali@5.3.1': {}
+
+  '@fontsource/mochiy-pop-one@5.3.1': {}
+
   '@fontsource/patrick-hand@5.3.0': {}
+
+  '@fontsource/playpen-sans@5.3.1': {}
+
+  '@fontsource/sniglet@5.3.1': {}
 
   '@harperfast/extended-iterable@1.0.5':
     optional: true
