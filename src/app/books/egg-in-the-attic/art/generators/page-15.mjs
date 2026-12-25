@@ -1,22 +1,23 @@
-// Page 15 of egg-in-the-attic: the attic is empty. The drawer stands open, the striped blanket lies in a heap, pieces of the
-// egg around it. The bears have just come in through the attic door. Tim has let go of the basket: it lies on its side and the
-// berries roll towards us. Benny has a paw on his head. Pom does not look at the drawer: she listens to the stairs. Two
-// berries roll on a little, Pom blinks.
+// Page 15 of egg-in-the-attic: the attic is empty. The drawer stands open, the striped blanket lies on the floor, pieces of the
+// egg near it. The bears have just come in through the attic door. Tim still holds the basket, now full of berries. Benny has a
+// paw on his head. Pom does not look at the drawer: she listens to the stairs, a paw behind her ear. She blinks.
 //
 // Pose spec. All three stand in the opening of the attic door, just over the threshold, at the same scale, Tim a step ahead; toes
 // ahead, weight on both feet.
 // Pom:   page left. Body 3/4 to the page left, to the stairs, head from the front and tilted to the page left, as in `listen`.
-//        Her right arm, far, page left: elbow out, forearm up; the paw cupped behind her right ear (`cupped` below), the palm to
-//        us: three fingers together, up and curved forward, outside and above the ear; the thumb on the page right, low, on her cheek
-//        under the ear. Her left arm, near, page right: `rest`, hanging, back view, no thumb shown. Gaze: aside to the page left.
+//        Her right arm, far, page left, folded: upper arm out to the page left, the elbow low and well away from her, the forearm up
+//        beside her cheek; the paw like a bowl around the back edge of her right ear (`cupped` below), the palm to us: the fingers together,
+//        up and bent to the page right around the ear, the forefinger out of sight behind it; the thumb on the page right, low, under the ear.
+//        Her left arm, near, page right: `rest`, hanging, back view, no thumb shown. Gaze: aside to the page left.
 // Benny: the middle. Body and head from the front. His left arm, page right: the arm of page 10, elbow out, forearm up and in;
 //        `cup`, the paw on the side of his head, so the back to us, fingers up and in, thumb on the page right. His right arm, page left:
 //        `rest`, hanging, back view, no thumb shown. Gaze: down to the page right, at the drawer.
-// Tim:   page right. Body and head 3/4 to the page right. Both arms flung out and down, elbows a little bent, both paws `open`: they have
-//        just let go of the basket. The palms to us, the fingers down and outwards, the thumbs above them, on the outside: his right
-//        paw, near, on the page left, his left paw, far, on the page right. Gaze: down to the page right, at the drawer.
-// What lies over what: Pom and Tim stand a little in front of Benny. Benny's paw lies over his head. Pom's paw lies behind her ear, its
-// thumb over her cheek.
+// Tim:   page right. Body and head 3/4 to the page right. His right arm, near, page left: the arm of page 12, hanging, the elbow a
+//        little bent; the fist closed around the handle of the basket, the back of the paw to us, the fingers down over the outside of the
+//        handle, the thumb behind them, out of sight. His left arm, far, page right: flung out and down in his fright, `open`, the palm
+//        to us, the fingers down and to the page right, the thumb above them. Gaze: down to the page right, at the drawer.
+// What lies over what: Pom and Tim stand a little in front of Benny. Benny's paw lies over his head. Pom's paw lies behind her ear. From
+// back to front at Tim's right paw: his trousers, the inside and the handle of the basket, the berries, the front of the basket, his fist.
 import { writeFileSync } from 'node:fs';
 import { bags, drawers } from '../../../../series/three-bears/art/generators/attic.mjs';
 import { benny } from '../../../../series/three-bears/art/generators/benny.mjs';
@@ -39,9 +40,9 @@ const PAGE = { x: 0, y: 0, s: 1 };
 const at = (x, y, s) => ({ x, y, s, attrs: `transform="translate(${x} ${y}) scale(${s})"` });
 const SIZE = 0.86;
 const AT = {
-  pom: at(148, 516, SIZE),
+  pom: at(151, 516, SIZE),
   benny: at(253, 508, SIZE),
-  tim: at(391, 526, SIZE),
+  tim: at(395, 526, SIZE),
   drawers: at(488, 790, 1),
 };
 /** What a drawing placed at `from` hides of a drawing placed at `to`, for `hiddenBy`. */
@@ -65,9 +66,10 @@ function listening(f) {
 const LISTEN = {
   view: 'quarter', lean: 6,
   near: { paw: [-40, -62], bend: 1 },
-  far: { paw: [80, -186], elbow: [73, -157], lift: [6, -13], claws: false },
+  far: { paw: [72.2, -189], elbow: [68.1, -151], lift: [6, -13], claws: false },
   legs: { near: { foot: [-24, 3] }, far: { foot: [25, -3] } },
-  head: { at: [0, -193], tilt: 22, view: 'front' }, face: listening,
+  head: { at: [0, -191], tilt: 32, view: 'front' }, face: listening,
+  next: 1565541977, // the hand's variation after that arm, so that a change to it leaves the rest of her as it is
 };
 
 /** Benny: `startled`, with his eyes on the empty drawer. */
@@ -86,15 +88,15 @@ const GASP = {
   head: { at: [-1, -198], tilt: -2, scale: 1.02 }, face: aghast,
 };
 
-const DROP = {
+const HOLD = {
   view: 'quarter', lean: 5,
-  near: { paw: [-60, -76], bend: 1, hand: 'open', thumb: 1, palm: true },
+  near: { paw: [-61.9, -77], elbow: [-68, -114], hand: 'grip', thumb: -1 },
   far: { paw: [106, -97], bend: 1, hand: 'open', thumb: 1, palm: true },
   legs: { near: { foot: [-24, 3] }, far: { foot: [30, -3] } },
   head: { at: [6, -226], tilt: 4 }, face: 'surprised',
 };
 
-const T = tim(DROP, { day, id: 'tim' });
+const T = tim(HOLD, { day, id: 'tim' });
 const B = benny(GASP, { day, id: 'benny' });
 const P = pom(LISTEN, { facing: 'left', day, id: 'pom' });
 
@@ -114,26 +116,29 @@ const onHead = (pts) => place(LISTEN.head.at[0] + (LISTEN.lean * (-LISTEN.head.a
 const leftwards = (pts) => pts.map(([x, y]) => [-x, y]);
 
 /**
- * Her right paw, cupped behind her ear, in one form with the forearm. It goes over the figure: the paw over the end of the arm of
- * the rig, then her ear once more, then the thumb over her cheek. x is the page left, as in her pose.
+ * Her right paw, cupped behind her ear, in one form with the forearm, as large as her other paw. It goes over the figure: the
+ * forearm over that of the rig, then her ear once more, then the thumb, low under the ear. x is the page left, as in her pose.
  */
 const EAR = { fur: { base: FUR.pom, dark: '#8a5228' }, pad: '#fbe6bd' };
 function cupped() {
   const on = drawing('pom-ear', { day, seed: 6471 });
   const d = mapped(on, ([x, y]) => [-x, y]);
   const flat = { miss: 0, edge: 0, bloom: false };
-  // from the elbow up the outside, over the little finger, the middle finger and the forefinger, down behind the ear
-  const outside = [[86, -144.5], [91, -153], [92.5, -164], [94, -176], [99, -187], [105, -199], [109, -212], [111, -226]];
-  const little = [[111, -226], [109, -235], [102, -236.5], [98.5, -230]];
-  const middle = [[99.5, -233], [99, -243], [93, -249.5], [86, -247], [84.5, -240]];
-  const fore = [[86, -243], [82, -251], [74, -253.5], [68, -248], [68, -238]];
-  const inside = [[60, -222], [58, -200], [59, -184], [56, -170], [57, -156], [66, -146]];
-  d.wash([...outside, ...little.slice(1), ...middle.slice(1), ...fore.slice(1), ...inside], EAR.fur, { ...flat, shade: 4 });
-  d.patch([[84, -232], [97, -226], [100, -212], [94, -199], [84, -194], [76, -200], [74, -220]], EAR.pad, { opacity: 0.8 });
+  // from under the elbow up the outside and over the little finger, the middle finger and the forefinger, that bend around the ear
+  const outside = [[43.5, -110.5], [52, -120], [61.5, -130], [72, -136.5], [81.5, -142], [86, -149], [87.5, -162], [89.5, -176], [93.5, -186], [97, -195], [98, -202], [95.5, -207.5], [90.5, -207.5], [88, -203.5]];
+  const middle = [[89.5, -206.5], [91, -211], [88.5, -215.5], [83, -215.5], [80, -211.5]];
+  const fore = [[82, -214.5], [81, -218.5], [76.5, -220.5], [71.5, -218.5], [69, -214]];
+  const inside = [[60, -205], [60, -190], [57, -176], [52, -163], [48, -150], [48, -138]];
+  const area = [...outside, ...middle.slice(1), ...fore.slice(1), ...inside];
+  d.wash(area, EAR.fur, { ...flat, shade: 4 }).patch(area, EAR.fur.dark, { opacity: 0.12 });
+  d.patch([[74, -185], [83, -184], [89, -190], [90, -199], [85, -203], [78, -197]], EAR.pad, { opacity: 0.8 });
   // the shade of the ear on the palm
-  d.patch([[72, -232], [80, -233], [86, -223], [87, -210], [81, -197], [72, -194], [66, -204], [66, -222]], EAR.fur.dark, { opacity: 0.4 });
-  d.line([...outside, ...little.slice(1)], 4.4).line(middle, 4.2).line(fore, 4.2);
-  d.line([[98.5, -231], [97, -225], [96.5, -219]], 2.8).line([[84.5, -241], [83.5, -234], [84, -228]], 2.8);
+  d.patch([[74, -217], [82, -213], [87, -204], [86, -194], [79, -187], [68, -186]], EAR.fur.dark, { opacity: 0.4 });
+  d.line(outside, 4.2).line(middle, 3.6).line(fore, 3.6);
+  d.line([[88.5, -204.5], [89, -200], [90.5, -196.5]], 2.4).line([[80.5, -212.5], [82.5, -208], [85, -204.5]], 2.4);
+  // the inside of the elbow lies in the shade of her cheek
+  d.patch([[69, -174], [66, -164], [62, -155], [56, -148], [48, -144], [47, -152], [52, -166], [57, -177]], EAR.fur.dark, { opacity: 0.42 });
+  d.seed(1714424164);
   // her ear, as in bear-head.mjs: what sticks out of the head, then the line of the head along it and down to her cheek
   const E = (pts) => onHead(pts);
   const arc = [[25, -52], [28, -59], [35, -64.5], [45, -66.5], [56, -63], [64, -54], [66, -44], [63, -33], [57, -26]];
@@ -141,9 +146,9 @@ function cupped() {
   d.patch(E([[40, -47], [42, -54], [48, -56], [54, -52], [56, -44], [54, -36], [50, -35]]), EAR.pad, { opacity: 0.9 }).line(E([[42, -46], [49, -51], [57, -43]]), 2.4);
   d.line(E([[14, -55], [34, -49], [47, -34], [56, -20], [59, -6], [61, 10], [72, 26], [52, 30]]), 5);
   // the thumb, from the heel of the paw over the edge of her cheek
-  const thumb = [[84, -183], [79, -191], [71, -197], [62, -197.5], [57, -192], [60.5, -186], [67, -182], [70, -175], [71, -166]];
-  d.wash([...thumb, [80, -164]], EAR.fur, { ...flat, shade: 3 });
-  d.line(thumb, 4.2);
+  const thumb = [[79, -186.5], [74, -189], [68, -188], [62.5, -186], [59.5, -182], [61.5, -178], [67.5, -177.5], [71.5, -174], [73, -170]];
+  d.wash([...thumb, [78, -168]], EAR.fur, { ...flat, shade: 2 }).patch([...thumb, [78, -168]], EAR.fur.dark, { opacity: 0.08 });
+  d.line(thumb.slice(0, -1), 3.8);
   return on;
 }
 
@@ -310,9 +315,8 @@ function eggShells() {
   return d;
 }
 
-// --- the basket and the berries ---------------------------------------------------------------------------------------
+// --- the basket full of berries ---------------------------------------------------------------------------------------
 
-const BASKET = { x: 238, y: 668, turn: -112 };
 const RED = { base: '#8c2443', dark: '#35102c' };
 const BLUE = { base: '#5747a0', dark: '#1c1a48' };
 
@@ -325,28 +329,48 @@ function berry(d, x, y, r, { base, dark }, { turn = 0, leaf = false } = {}) {
   d.patch(place(x, y, 0, r / 10)(d.oval(3.6, -4.2, 2.7, 2.1, 6)), WHITE, { opacity: 0.92 });
   return d.patch(P([[-6.4, -3.4], [-4.4, -3.8], [-3.6, -5.8], [-2.4, -4], [-0.6, -3.6], [-2, -2.2], [-2.2, -0.4], [-3.8, -1.6], [-5.6, -1.2], [-5, -2.6]]), dark, { sharp: true });
 }
+/** Where the handle of the basket runs through Tim's fist, from his origin, and how large it is: as on page 12. */
+const HANDLE = [-61, -63];
+const CARRIED = { scale: 0.86, low: 9 };
+/** What lies in it: x, y from the top of the handle, radius, colour, and what else. From the back to the front. */
 const [R, V] = [RED, BLUE];
-/** x, y, radius, colour, and what else: from the mouth of the basket towards us, larger as they come closer. */
-const TRAIL = [
-  [279, 652, 8.5, V], [271, 668, 8.5, R], [286, 670, 8.5, R], [262, 684, 9, V, { leaf: true, turn: -70 }],
-  [238, 700, 9, V], [276, 692, 9.5, R], [296, 704, 9, V], [318, 712, 9, R],
-  [250, 714, 10, R], [274, 722, 10, V, { leaf: true, turn: 10 }], [298, 730, 10, R],
-  [262, 746, 10.5, V], [318, 748, 10.5, V], [286, 762, 11, R, { leaf: true, turn: -20 }],
+const FULL = [
+  [-11, 17, 6, V], [1, 15.5, 6.2, R], [12, 17.5, 6, V],
+  [-19, 22, 6, R, { leaf: true, turn: -70 }], [-7, 21.5, 6.4, R], [6, 21, 6.4, V, { leaf: true, turn: 30 }], [18, 22.5, 6, R],
+  [-23, 28.5, 5.6, V], [-13, 29, 6.2, V], [-1, 28.5, 6.4, R], [11, 29.5, 6.2, V], [22, 28.5, 5.6, R],
 ];
-const ROLLING = [[324, 778, 11.5, R], [258, 780, 12, V]];
 function berries() {
   const d = drawing('berries', { day, seed: 903 });
-  for (const [x, y, r] of [...TRAIL, ...ROLLING]) d.patch(d.oval(x - 2, y + r * 0.86, r * 1.15, r * 0.34, 8, 0.05), SHADE, { opacity: 0.32 });
-  for (const b of TRAIL) berry(d, ...b);
+  for (const [x, y, ...rest] of FULL) berry(d, HANDLE[0] + x, HANDLE[1] + y, ...rest);
   return d;
 }
-const rolling = () => ROLLING.map(([x, y, ...rest], i) => ({ x, y, d: berry(drawing(`rolling-${i + 1}`, { day, seed: 910 + i }), 0, 0, ...rest) }));
+const theBasket = basket(drawing('basket', { day, seed: 52 }), ...HANDLE, CARRIED);
+/** The same basket again, of which only the front shows (the clip path `front`), over the berries: from its rim down. */
+const theFront = basket(drawing('basket-front', { day, seed: 52 }), ...HANDLE, CARRIED);
+const FRONT = [[-45, 26], [-30.5, 26], [-27, 29], [-15, 32], [0, 33], [15, 32], [27, 29], [30.5, 26], [45, 26], [45, 80], [-45, 80]].map(([x, y]) => [x + HANDLE[0], y + HANDLE[1]]);
 
-const theBasket = basket(drawing('basket', { day, seed: 52 }), BASKET.x, BASKET.y, { turn: BASKET.turn, scale: 1.12, low: 4 });
+const TIM_FUR = { base: '#8a5030', dark: '#3d1f17' };
+/**
+ * His right fist over the handle, as on page 12: the back of the paw to us, the fingers down over the outside of the handle and under
+ * it, away from us; the forefinger is ahead, on the page right.
+ */
+function fist() {
+  const d = drawing('tim-fist', { day, seed: 4291 });
+  const back = [[-76.6, -92], [-77.2, -84], [-78.2, -75], [-78.5, -66], [-77, -58.5], [-72, -56]];
+  const front = [[-47.6, -92], [-45.6, -84], [-42.4, -76], [-41.4, -67], [-44, -58.5], [-50, -54.5]];
+  const tips = [[-67.2, -60.5], [-65.6, -54.6], [-61.4, -52], [-57, -53.6], [-55.4, -59]];
+  const seam = [[-69, -83], [-62, -80.5], [-54.5, -83]];
+  d.wash([...front, ...[...tips].reverse(), ...[...back].reverse(), ...seam], TIM_FUR, { shade: 5, miss: 0, edge: 0, bloom: false });
+  // a sliver of fur over the hairline that is left where the two washes meet
+  d.patch([[-77, -91.5], ...seam, [-48, -91.5], [-54.5, -84], [-62, -81.7], [-69, -84]], TIM_FUR.base, { opacity: 0.45 });
+  d.line([...back, tips[0]], 4.4).line(tips, 3.8).line([...front, [-53.6, -55.6], tips[4]], 4.4);
+  return d.line([tips[0], [-67.8, -66], [-67, -72]], 3).line([tips[4], [-54.8, -65.5], [-55.4, -72]], 3);
+}
+const theFist = fist();
 
 const floor = drawing('floor', { day, seed: 88 });
 floor.patch([[14, 720], [-4, 786], [60, 792], [150, 786], [196, 778], [232, 744], [226, 716], [120, 712]], SHADE, { opacity: 0.34 });
-floor.patch(floor.oval(300, 682, 52, 9, 12, 0.05), SHADE, { opacity: 0.34 }).hatch(318, 690, 4, 16, -20, 8, 1.8, 0.5);
+floor.seed(1834439189);
 floor.patch(floor.oval(AT.drawers.x - 4, 790, 138, 11, 12, 0.04), SHADE, { opacity: 0.34 }).hatch(338, 797, 4, 16, -20, 9, 1.8, 0.5);
 
 // --- the page ---------------------------------------------------------------------------------------------------------
@@ -358,16 +382,14 @@ const outside = {
     [[-900, -900, -8, 1700], [608, -900, 1500, 1700], [-900, -900, 1500, -8], [-900, 808, 1500, 1700]].map(([l, t, r, b]) => ({ poly: [[l, t], [r, t], [r, b], [l, b]], box: [l, t, r, b] })),
 };
 /** From back to front, each with its place. */
-const STACK = [['room', room(), PAGE], ['bags', oldBags(), PAGE], ['benny', B.figure, AT.benny], ['pom', P.figure, AT.pom], ['ear', cupped(), AT.pom], ['tim', T.figure, AT.tim], ['shells', eggShells(), PAGE], ['blanket', blanket(), PAGE], ['basket', theBasket, PAGE], ['drawers', chest, AT.drawers]];
-const out = Object.fromEntries(STACK.map(([name, d, to], i) => [name, d.svg({ attrs: to.attrs ?? '', hiddenBy: [over(outside, PAGE, to), ...STACK.slice(i + 1).map(([, o, from]) => over(o, from, to))] })]));
+const STACK = [['room', room(), PAGE], ['bags', oldBags(), PAGE], ['benny', B.figure, AT.benny], ['pom', P.figure, AT.pom], ['ear', cupped(), AT.pom], ['tim', T.figure, AT.tim], ['basket', theBasket, AT.tim], ['front', theFront, AT.tim], ['fist', theFist, AT.tim], ['shells', eggShells(), PAGE], ['blanket', blanket(), PAGE], ['drawers', chest, AT.drawers]];
+const out = Object.fromEntries(STACK.map(([name, d, to], i) => [name, d.svg({ attrs: to.attrs ?? '', hiddenBy: [over(outside, PAGE, to), ...STACK.slice(i + 1).filter(([other]) => other !== 'front').map(([, o, from]) => over(o, from, to))] })]));
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+<defs><clipPath id="front"><path d="M${FRONT.map(([x, y]) => [x * AT.tim.s + AT.tim.x, y * AT.tim.s + AT.tim.y].map((v) => v.toFixed(1)).join(' ')).join('L')}Z"/></clipPath></defs>
 <style>
 .blink { opacity: 0; animation: blink 5.5s linear infinite; }
-.roll { transform-box: fill-box; transform-origin: 50% 50%; animation: roll 3.6s ease-in-out infinite alternate; }
-.roll.late { animation-duration: 4.4s; }
 @keyframes blink { 0%, 95%, 100% { opacity: 0; } 96%, 98.5% { opacity: 1; } }
-@keyframes roll { from { transform: translate(0px, 0px) rotate(0deg); } to { transform: translate(-7px, 2px) rotate(-36deg); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
 <g id="background">${out.room}
@@ -384,12 +406,13 @@ ${out.pom}
 ${out.ear}
 ${lids().svg({ attrs: `class="blink" ${AT.pom.attrs}` })}
 ${out.tim}
+${out.basket}
+${berries().svg({ attrs: AT.tim.attrs })}
+<g clip-path="url(#front)">${out.front}</g>
+${out.fist}
 ${out.shells}
 ${out.blanket}
 ${out.drawers}
-${out.basket}
-${berries().svg()}
-${rolling().map(({ x, y, d }, i) => `<g transform="translate(${x} ${y})">${d.svg({ attrs: `class="roll${i ? ' late' : ''}"` })}</g>`).join('\n')}
 </g>
 </svg>
 `;

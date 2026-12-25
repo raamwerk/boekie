@@ -1,28 +1,39 @@
-// Page 16 of egg-in-the-attic, the end: the kitchen in the lamplight. The bears come in on the page left, at the back, and
-// find Jimmy at the table, on a stack of books, a napkin around his neck and his cheeks full of pancake. Uncle Willem stands
-// behind the table with the frying pan and winks at them. A plate for Tim, one for Benny, one for Pom, and an extra one for
-// Jimmy. Steam rises from the pancakes and the lamp swings a little.
+// Page 16 of egg-in-the-attic, the end: the kitchen in the lamplight. The bears come in on the page left, at the back, Tim with
+// the basket full of berries, and look in surprise at Jimmy, who sits at the table on a stack of books, a napkin around his
+// neck and his cheeks full of pancake. Uncle Willem stands behind the table with the frying pan and winks at them. A plate for Tim, one for Benny, one
+// for Pom, and an extra one for Jimmy, each with a plain pancake: the berries only now come in, so there are none on the
+// table. Steam rises from the pancakes and the lamp swings a little.
 //
 // Pose spec. Jimmy sits closest to us; uncle Willem stands behind the table; the bears are at the back.
 // Willem: the approved `pan`, body and head 3/4, facing left, to the door. Behind the table, which hides his legs. Facing left
 //         his left side is near. Right arm, far, page left, drawn here (`panArm`): the upper arm falls from the shoulder, elbow
 //         low beside him, forearm level to the page left, the handle of the pan in line with it. A closed fist, seen from the
-//         inside: the thumb on top along the handle, to the pan; three fingers from below, their tips to us. Left paw, near, page right: `relax` on his hip, back view,
-//         thumb up, elbow out. He winks with the near eye; the open eye looks aside, to the bears.
+//         inside: the thumb on top along the handle, to the pan; three fingers from below, their tips to us. Left paw, near,
+//         page right: `relax` on his hip, back view, thumb up, elbow out. He winks with the near eye; the open eye looks aside, to the bears.
 // Jimmy:  the approved `eat`, from the front, on four thick books on a stool, at the short end of the table on the page left. Both
 //         soles to us, small arms aside, two claws each, no thumbs. Eyes shut with pleasure.
-// Tim:    the approved `quarter`, body and head 3/4 to the right, both feet on the floor, both paws `rest`, hanging, no thumbs.
-//         His face `surprised`: eyes wide, down to Jimmy and the table.
-// Benny:  the approved `quarter`, the same view, beaming, his eyes on uncle Willem.
-// Pom:    the approved `quarter`, the same view, one step inside. A knowing smile, her eyes on uncle Willem.
+// The bears have stopped in the doorway and all look down at Jimmy: their lines of sight meet at his head, about 85, 550.
+// Tim:    the approved `front`, body and head from the front, the chin down, both feet on the floor, with the basket of page 12.
+//         His right arm, page left, hangs close to the trunk, elbow a little bent, out. A closed fist carries the basket: the
+//         back of the paw to us; the handle runs level, square to the forearm. What lies over what, from us to the back: the
+//         fingers, down over the outside of the handle and curled under it; the handle; the thumb, behind the handle and the
+//         fingers, out of sight. The basket hangs in front of the edge of his trouser leg; its berries lie in front of the far
+//         side of the rim and behind the near side, and rise above it. His left arm, page right: `rest`, hanging, no thumb,
+//         the paw behind Benny. Startled: eyes at their widest, straight down, a round mouth.
+// Benny:  the approved `front`, both arms hanging, `rest`, no thumbs, both feet on the floor; his left paw partly behind Pom.
+//         Head from the front, chin down and tipped to the page left. Amazed: his mouth fallen open, eyes down to the page left.
+// Pom:    the approved `quarter`, facing left, one step inside: body and head 3/4 to the page left, the head bent down. Facing
+//         left her left side is near, page right. Both arms hang, `rest`, no thumbs. Surprised and glad, eyes down to the page left.
 import { writeFileSync } from 'node:fs';
-import { benny } from '../../../../series/three-bears/art/generators/benny.mjs';
+import { benny, POSES as BENNY } from '../../../../series/three-bears/art/generators/benny.mjs';
 import { drawing, place } from '../../../../series/three-bears/art/generators/ink.mjs';
 import { jimmy } from '../../../../series/three-bears/art/generators/jimmy.mjs';
 import { DAY, WHITE, mix } from '../../../../series/three-bears/art/generators/palette.mjs';
-import { pom } from '../../../../series/three-bears/art/generators/pom.mjs';
-import { tim } from '../../../../series/three-bears/art/generators/tim.mjs';
+import { pom, POSES as POM } from '../../../../series/three-bears/art/generators/pom.mjs';
+import { tim, POSES as TIM } from '../../../../series/three-bears/art/generators/tim.mjs';
 import { fryingPan, OUTFITS, POSES as WILLEM, willem } from '../../../../series/three-bears/art/generators/willem.mjs';
+
+import { basket } from './basket.mjs';
 
 const OUT = process.argv[2] ?? new URL('../page-16.svg', import.meta.url);
 const day = DAY.lamplight;
@@ -32,7 +43,7 @@ const WOOD = { base: '#b07a48', dark: '#4a2413' };
 const TABLE = { base: '#cf955a', dark: '#5f2f1a' };
 const OCHRE = { base: '#e3b04b', dark: '#8a5a1c' };
 const PANCAKE = { base: '#e9ab52', dark: '#8f4a1c' };
-/** The two kinds of berries in the basket of page 15. */
+/** The two kinds of berries in the basket. */
 const BERRY = ['#5747a0', '#8c2443'];
 /** The rims of the plates, in the colours of who eats from them. */
 const RIM = { jimmy: '#4f9a94', tim: '#4a76c0', benny: '#86a046', pom: '#a07cc4' };
@@ -43,9 +54,10 @@ const PAGE = { x: 0, y: 0, s: 1 };
 const FLOOR = 474;
 const DOOR = { left: 42, right: 280, top: 216 };
 const AT = {
-  tim: { x: 88, y: 482, s: 0.5 },
-  benny: { x: 164, y: 485, s: 0.5 },
-  pom: { x: 236, y: 494, s: 0.5 },
+  tim: { x: 97, y: 482, s: 0.5 },
+  basket: { x: 94, y: 482, s: 0.5 },
+  benny: { x: 170, y: 485, s: 0.5 },
+  pom: { x: 242, y: 494, s: 0.5 },
   willem: { x: 443, y: 666, s: 0.76 },
   jimmy: { x: 90, y: 694, s: 0.77 },
 };
@@ -137,21 +149,36 @@ const wink = {
     .open([[-30, 32], [-12, 42], [4, 45], [20, 42], [9, 54], [-8, 57], [-22, 50]], { tongue: [[-16, 50], [-6, 47], [4, 52], [-6, 55]], teeth: [[-25, 37], [-12, 43], [0, 46], [15, 43], [10, 48], [-6, 50], [-20, 43]] })
     .line([[-27, 27], [-34, 34]], 3),
 };
-/** Her `delighted` with her eyes aside and her mouth shut: she knew it all along. */
-function knowing(f) {
-  f.eyes({ y: -15, r: 15.5, pupil: 9.4, look: [5, 0], shine: true });
-  f.brow(-1, [[-36, -40], [-25, -47], [-12, -45]], 3.2).brow(1, [[12, -46], [25, -48], [36, -41]], 3.2);
-  f.cheeks().nose();
-  f.line([[-20, 30], [-10, 38], [3, 40], [15, 36], [23, 28]], 3.8);
-}
-
-/** Beaming: his `grinning` with the mouth wider, his brows up and his eyes aside. */
-function beaming(f) {
-  f.eyes({ y: -15, r: 14.5, pupil: 7.6, look: [5, 0] });
-  f.brow(-1, [[-37, -38], [-25, -46], [-12, -44]], 4.4).brow(1, [[5, -40], [14, -44], [23, -40]], 3.8);
-  f.cheeks().nose();
-  f.open([[-27, 29], [-9, 33], [9, 33], [27, 28], [20, 46], [0, 54], [-20, 46]], [[-13, 47], [0, 43], [13, 46], [0, 53]], { teeth: [[-22, 31], [-8, 33.5], [8, 33.5], [22, 30], [18, 37], [0, 39.5], [-18, 37]] });
-}
+/** His `surprised` from the front, a start: the eyes at their widest, straight down on Jimmy, a round mouth. */
+const startled = Object.assign(
+  (f) => {
+    f.eyes({ y: -12, r: 16.5, pupil: 6, look: [-0.5, 9] });
+    f.brow(-1, [[-35, -35.5], [-25, -41], [-12, -40]], 4).brow(1, [[12, -40.5], [25, -42], [35, -36]], 4);
+    f.nose();
+    f.open([[-11, 34], [0, 31], [11, 34], [13.5, 45], [0, 54], [-13.5, 45]], [[-8, 49], [0, 45], [8, 49], [0, 53]]);
+  },
+  { jaw: 5 },
+);
+/** His `grinning` fallen open: he cannot believe his eyes, and likes it. */
+const amazed = Object.assign(
+  (f) => {
+    f.eyes({ y: -12, r: 15.5, pupil: 6.6, look: [-3, 8] });
+    f.brow(-1, [[-36, -35], [-25, -41], [-11, -39]], 4.4).brow(1, [[11, -39.5], [25, -42], [37, -36]], 4.4);
+    f.cheeks().nose();
+    f.open([[-17, 33], [-8, 31.5], [8, 31.5], [17, 33], [18, 46], [0, 58], [-18, 46]], [[-11, 51], [0, 46], [11, 50], [0, 57]], { teeth: [[-11, 32], [0, 31.5], [11, 32], [9, 37], [-9, 37]] });
+  },
+  { jaw: 7 },
+);
+/** Her `delighted` with wider eyes, down on him: there he is again! */
+const found = Object.assign(
+  (f) => {
+    f.eyes({ y: -15, r: 17, pupil: 8.6, look: [7.5, 5.8], shine: true });
+    f.brow(-1, [[-37, -42], [-26, -51], [-13, -50]], 3.4).brow(1, [[1, -38.5], [9.5, -42], [18, -39]], 3);
+    f.cheeks().nose();
+    f.open([[-15, 32], [-5, 33], [6, 33], [16, 31], [14, 46], [0, 54], [-13, 46]], [[-9, 48], [0, 43], [9, 47], [0, 53]]);
+  },
+  { jaw: 4 },
+);
 
 /**
  * His right arm with the pan, in his own units, before he is turned to the left: x is the page left. The upper arm falls
@@ -207,9 +234,41 @@ const armed = watching({
 const PAN = { ...WILLEM.pan, far: { paw: ARM.fist, elbow: ARM.elbow, hand: 'rest', view: 'palm', thumbTo: 'up' } };
 const W = willem(PAN, { face: wink, facing: 'left', day, id: 'willem', outfit: armed });
 const J = jimmy('eat', { facing: 'left', day, id: 'jimmy' });
-const T = tim('quarter', { face: 'surprised', day, id: 'tim' });
-const B = benny('quarter', { face: beaming, day, id: 'benny' });
-const P = pom('quarter', { face: knowing, day, id: 'pom' });
+/** Tim with the basket of page 12: where its handle runs through his fist, from the origin `AT.basket`. */
+const HANDLE = [-61, -63];
+const TIM_FUR = { base: '#8a5030', dark: '#3d1f17' };
+const T = tim({ ...TIM.front, left: { paw: [-67, -77], elbow: [-71.5, -114], hand: 'grip', thumb: -1 }, right: { paw: [57, -66], elbow: [61, -107] }, head: { at: [-2, -221], tilt: 2 } }, { face: startled, day, id: 'tim' });
+/**
+ * His right fist, over the handle: the back of the paw to us, the fingers down over the outside of the handle and under it,
+ * away from us; the forefinger is ahead, on the page right. The same as on page 12.
+ */
+function fist() {
+  const d = drawing('tim-fist', { day, seed: 4291 });
+  const back = [[-76.6, -92], [-77.2, -84], [-78.2, -75], [-78.5, -66], [-77, -58.5], [-72, -56]];
+  const front = [[-47.6, -92], [-45.6, -84], [-42.4, -76], [-41.4, -67], [-44, -58.5], [-50, -54.5]];
+  const tips = [[-67.2, -60.5], [-65.6, -54.6], [-61.4, -52], [-57, -53.6], [-55.4, -59]];
+  const seam = [[-69, -83], [-62, -80.5], [-54.5, -83]];
+  d.wash([...front, ...[...tips].reverse(), ...[...back].reverse(), ...seam], TIM_FUR, { shade: 5, miss: 0, edge: 0, bloom: false });
+  // a sliver of fur over the hairline that is left where the two washes meet
+  d.patch([[-77, -91.5], ...seam, [-48, -91.5], [-54.5, -84], [-62, -81.7], [-69, -84]], TIM_FUR.base, { opacity: 0.45 });
+  d.line([...back, tips[0]], 4.4).line(tips, 3.8).line([...front, [-53.6, -55.6], tips[4]], 4.4);
+  return d.line([tips[0], [-67.8, -66], [-67, -72]], 3).line([tips[4], [-54.8, -65.5], [-55.4, -72]], 3);
+}
+/** The basket of page 12, now full: the berries over its far side, and the near side of the rim over the berries. */
+function fullBasket() {
+  const d = drawing('basket', { day, seed: 52 });
+  const [scale, low] = [0.86, 9];
+  basket(d, ...HANDLE, { scale, low });
+  const B = place(...HANDLE, 0, scale);
+  const heap = (row) => berries(d, B(row).map(([x, y]) => [x, y, 6.6]));
+  heap([[-9, 20.5], [6, 19.5]]);
+  heap([[-18, 26.5], [-2, 25.5], [14, 26]]);
+  heap([[-24, 33], [-9, 34.5], [6, 34.5], [22, 33]]);
+  const near = Array.from({ length: 7 }, (_, i) => [Math.cos((i / 6) * Math.PI) * 34, 31 + Math.sin((i / 6) * Math.PI) * 9.5]);
+  return d.patch(B([...near, ...near.map(([x, y]) => [x * 0.98, y + 7.5]).reverse()]), '#d9ad68', { line: 2.4 });
+}
+const B = benny({ ...BENNY.front, head: { at: [3, -205], tilt: 6, scale: 1.02 } }, { face: amazed, day, id: 'benny' });
+const P = pom({ ...POM.quarter, head: { at: [2, -196], tilt: 11 } }, { face: found, facing: 'left', day, id: 'pom' });
 
 /** The pancake in the pan. In the units of his figure. */
 const inPan = drawing('pan-pancake', { day, seed: 301 });
@@ -315,20 +374,20 @@ function table() {
   return d.part(sawn([[126, 743], [660, 743], [660, 763], [128, 763]], 6), WOOD, { ...look, shade: 4 }, 4.4);
 }
 
-/** Berries at `spots`, x, y and radius, the two kinds in turn: what lies next to each other in one go, first the ink around them all. */
+/** Berries at `spots`, x, y and radius, the two kinds in turn: one row in one go, first the ink around them all. */
 function berries(d, spots) {
   const n = (v) => Math.round(v * 10) / 10;
   const all = (grow, dx = 0, dy = 0, some = spots) =>
     some.map(([x, y, r]) => [x + dx * r, y + dy * r, grow(r)]).map(([x, y, r]) => `M${n(x - r)} ${n(y)}a${n(r)} ${n(r * 0.94)} 0 1 1 ${n(2 * r)} 0a${n(r)} ${n(r * 0.94)} 0 1 1 ${n(-2 * r)} 0`).join('');
-  d.beam(all((r) => r + 1.2), day.ink, 1);
+  d.beam(all((r) => r + 1.3), day.ink, 1);
   BERRY.forEach((color, k) => spots.length > k && d.beam(all((r) => r - 0.6, 0, 0, spots.filter((_, i) => i % 2 === k)), mix(color, day.light, day.tint), 1));
   d.beam(all((r) => r * 0.27, 0.3, -0.35), WHITE, 1);
 }
-/** A pancake lying flat, x, y the middle of its top: golden brown, paler along the edge. */
-function pancake(d, x, y, rx, thick = 5, w = 3) {
+/** A pancake lying flat, x, y the middle of its top: golden brown, with an `edge` in a colour of its own. */
+function pancake(d, x, y, rx, thick = 5, w = 3, edge = '#f0c883') {
   const ry = rx * 0.32;
   const side = [[x - rx, y], [x - rx * 0.72, y - ry * 0.72], [x, y - ry], [x + rx * 0.72, y - ry * 0.72], [x + rx, y], [x + rx * 0.99, y + thick], [x + rx * 0.72, y + ry * 0.72 + thick], [x, y + ry + thick], [x - rx * 0.72, y + ry * 0.72 + thick], [x - rx * 0.99, y + thick]];
-  d.patch(side, '#f0c883', { line: w });
+  d.patch(side, edge, { line: w });
   d.patch(d.oval(x + 0.5, y, rx * 0.93, ry * 0.9, 8, 0.02), PANCAKE.base);
 }
 /** The darker spots where it touched the pan. */
@@ -341,16 +400,9 @@ function plate(d, x, y, rim) {
   d.patch(oval(48), rim, { line: 3.4 }).patch(oval(41), WHITE);
 }
 
-/** What is on the table: at the back the berries and the pancakes, in front a plate for each of the four. */
+/** What is on the table: at the back the pancakes, in front a plate for each of the four, with a plain pancake. */
 function meal() {
-  const d = drawing('meal', { day, seed: 97 });
-  // the bowl with the berries
-  const [bx, by] = [338, 648];
-  d.patch(d.oval(bx - 3, by + 27, 40, 9, 8, 0.03), SHADE, { opacity: 0.35 });
-  d.patch(d.oval(bx, by, 40, 10, 8, 0.02), mix(BERRY[0], day.ink, 0.5), { line: 3 });
-  for (const row of [[[-24, -3], [-9, -7], [7, -8], [22, -4]], [[-1, -15]], [[-29, 3], [-15, 2], [0, 1], [15, 2], [29, 3]]]) berries(d, row.map(([x, y]) => [bx + x, by + y, 7]));
-  d.part([[bx - 41, by - 1], [bx - 22, by + 7], [bx, by + 9], [bx + 22, by + 7], [bx + 41, by - 1], [bx + 35, by + 18], [bx + 19, by + 29], [bx, by + 31], [bx - 19, by + 29], [bx - 35, by + 18]], { base: '#c9a6d6', dark: day.shadow }, { miss: 0.8, shade: 6, bloom: false, opacity: 1 }, 3.8);
-  // the stack of pancakes on a board
+  const d = drawing('meal', { day, seed: 757141632 });  // the stack of pancakes on a board
   const [sx, sy] = [470, 676];
   d.patch(d.oval(sx - 3, sy + 7, 62, 14, 8, 0.02), SHADE, { opacity: 0.35 });
   d.part(d.oval(sx, sy + 1, 58, 15, 10, 0.015), WOOD, { miss: 0.6, shade: 3, bloom: false, opacity: 1 }, 3.6);
@@ -359,13 +411,15 @@ function meal() {
   // the plates
   for (const [x, y, who] of PLATES) {
     plate(d, x, y, RIM[who]);
-    pancake(d, x - 1, y - 4, 35, 4);
+    // nothing on it, so it is browner than those of the stack: it should never look like a fried egg
+    pancake(d, x - 1, y - 4, 35, 4, 3, '#c98a45');
     baked(d, x - 1, y - 4, 35);
-    berries(d, [[x + 7, y - 9, 5], [x - 11, y - 7, 5]]);
-    berries(d, [[x - 1, y - 3, 5]]);
   }
-  return d;
+  return d.beam(patches(), '#a9622c', 0.6);
 }
+/** A few small brown patches on each of the four pancakes, in one go. */
+const PATCHES = [[-15, -2, 5], [4, -5.5, 4], [13, 0.5, 5.5], [-3, 2.5, 4]];
+const patches = () => PLATES.flatMap(([x, y]) => PATCHES.map(([dx, dy, r]) => `M${x + dx - r} ${y - 4 + dy}q${r} ${r * -0.8} ${2 * r} 0q${-r} ${r * 0.8} ${-2 * r} 0`)).join('');
 const PLATES = [[214, 690, 'jimmy'], [316, 714, 'tim'], [422, 714, 'benny'], [528, 714, 'pom']];
 
 function steam() {
@@ -406,14 +460,14 @@ function books() {
 // --- the page ---------------------------------------------------------------------------------------------------------
 
 /** The place of the table in `STACK`; the meal comes after it. */
-const TABLE_AT = 7;
+const TABLE_AT = 9;
 /** What falls outside the page. */
 const outside = {
   covers: () =>
     [[-900, -900, -8, 1700], [608, -900, 1500, 1700], [-900, -900, 1500, -8], [-900, 808, 1500, 1700]].map(([l, t, r, b]) => ({ poly: box(l, t, r, b), box: [l, t, r, b] })),
 };
 /** From back to front, each with its place. */
-const STACK = [[doorway(), PAGE], [T.figure, AT.tim], [B.figure, AT.benny], [P.figure, AT.pom], [W.figure, AT.willem], [inPan, AT.willem], [books(), PAGE], [table(), PAGE], [meal(), PAGE], [J.figure, AT.jimmy]];
+const STACK = [[doorway(), PAGE], [T.figure, AT.tim], [fullBasket(), AT.basket], [fist(), AT.basket], [B.figure, AT.benny], [P.figure, AT.pom], [W.figure, AT.willem], [inPan, AT.willem], [books(), PAGE], [table(), PAGE], [meal(), PAGE], [J.figure, AT.jimmy]];
 /** Jimmy as the table and what is on it see him: without his foot, that goes behind the edge. */
 const noFoot = { covers: () => over(J.figure, AT.jimmy).covers().filter(({ box: [, , r, b] }) => r < 145 || b < 655) };
 const above = (i, to) =>
@@ -433,6 +487,7 @@ const page = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
 <defs><clipPath id="beside-table"><path d="M${BESIDE.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join('L')}Z"/></clipPath></defs>
 <style>
 .rim { fill: none; stroke-width: 14px; opacity: 0.3; }
+.w { opacity: 0.86; }
 .lit { fill: ${day.paper}; opacity: 0.34; }
 .ink { stroke: ${day.ink}; stroke-linejoin: round; }
 .swing { transform-origin: ${LAMP[0]}px ${LAMP[1]}px; animation: swing 4.2s ease-in-out infinite alternate; }
@@ -451,32 +506,36 @@ ${B.shadow.svg({ attrs: attrs(AT.benny) })}
 ${P.shadow.svg({ attrs: attrs(AT.pom) })}
 ${onFloor.svg()}</g>
 <g id="subject">
-<!-- from characters/tim.svg#pose-quarter + characters/tim-surprised.svg#expression-surprised -->
+<!-- from characters/tim.svg#pose-front -->
 ${put(1)}
-<!-- from characters/benny.svg#pose-quarter -->
 ${put(2)}
-<!-- from characters/pom.svg#pose-quarter -->
 ${put(3)}
-<!-- from characters/willem-faces.svg#pose-pan + expression-winking -->
+<!-- from characters/benny.svg#pose-front -->
 ${put(4)}
+<!-- from characters/pom.svg#pose-quarter -->
 ${put(5)}
+<!-- from characters/willem-faces.svg#pose-pan + expression-winking -->
 ${put(6)}
 ${put(7)}
 ${put(8)}
+${put(9)}
+${put(10)}
 <!-- from characters/jimmy-poses.svg#pose-eat -->
-<g clip-path="url(#beside-table)">${put(9)}</g>
+<g clip-path="url(#beside-table)">${put(11)}</g>
 ${steam().svg({ attrs: 'class="steam"' })}
 </g>
 </svg>
 `;
-/** What is written out hundreds of times gets shorter: the edge and the light facet of a wash go to the style, and washes are numbered w12, not willem12. */
+/** What is written out hundreds of times gets shorter: the look of a wash, its edge and its light facet go to the style, and washes are numbered w12, not willem12. */
 const svg = page
   .replace(/fill="none" stroke="(#\w+)" stroke-width="14" opacity="\.3"/g, 'class="rim" stroke="$1"')
   .replaceAll(`fill="${day.paper}" opacity=".34"`, 'class="lit"')
+  .replace(/(<use [^>]*fill="#\w+") opacity="\.86"/g, '$1 class="w"')
   .replaceAll(`stroke="${day.ink}" stroke-width`, 'class="ink" stroke-width')
   .replaceAll(' stroke-linejoin="round"', '')
   .replace(/((?:id="|#)(?:[wbjpt]))(?:illem|enny|immy|om|im)(\d+c?["\)])/g, '$1$2')
-  .replace(/(id="|#)(books|table|shelf|window|doorway|meal)(\d+c?["\)])/g, (_, start, name, number) => `${start}${name[0].toUpperCase()}${number}`);
+  .replace(/(id="|#)(books|table|shelf|window|doorway|meal)(\d+c?["\)])/g, (_, start, name, number) => `${start}${name[0].toUpperCase()}${number}`)
+  .replace(/(id="|#)basket(\d+c?["\)])/g, '$1K$2');
 writeFileSync(OUT, svg);
 console.log(`${(Buffer.byteLength(svg) / 1024).toFixed(1)} KB`);
 if (process.env.WEIGH) for (const m of svg.split(/\n/)) if (m.length > 1500) console.log(m.match(/id="([^"]*)"/)?.[1], (m.length / 1024).toFixed(1));

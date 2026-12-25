@@ -1,9 +1,9 @@
 // Page 14 of egg-in-the-attic: the attic in the evening, seen closer. Jimmy stands on the old chest of page 10, so that he is
-// as tall as uncle Willem. Nose to nose, both screaming with their mouths wide open and their arms in the air: the same pose,
-// mirrored. Now and then they tremble together, and so do the strokes around their heads.
+// as tall as uncle Willem. Face to face with a clear gap between their noses (they stood too close at first), both
+// screaming with their mouths wide open and their arms in the air: the same pose, mirrored. Now and then they tremble together, and so do the strokes around their heads.
 //
 // Pose spec. Both at the same scale and distance, bodies from the side and upright, heads tipped back 6 degrees.
-// Willem: the approved `scream-side`, facing right, on the floor beside the chest, a little in front of it, but with both arms
+// Willem: the approved `scream-side`, facing right, on the floor beside the chest, clear of it, but with both arms
 //         thrown up and back, side by side: in front of him there is no room for an arm between the two heads. Near side = his
 //         right. Right arm, near: elbow back and a little up, forearm up and back, `open`, palm to us, fingers up and to the page
 //         left, thumb on the page right, towards his head. Left arm, far: steeper, so that its sleeve, cuff, forearm and paw show
@@ -12,8 +12,8 @@
 // Jimmy:  the approved `scream`, facing left, both feet on the lid, his tail curled up closer to him, so that all of it is on
 //         the page. Near side = his left (he is mirrored). Both arms up and back, as Willem's: the near one from his shoulder
 //         over his back, the far one just above it, from behind his neck. Two claws on each hand, no thumb. Gaze: at Willem.
-// What lies over what: Willem over the edge of the chest; his near arm over the far one, his head over the roots of both;
-// Jimmy's snout over the tip of Willem's muzzle, nose against nose; Jimmy's near arm, neck and head over his far arm.
+// What lies over what: Willem and Jimmy do not touch. Willem's near arm over the far one, his head over the roots of both;
+// Jimmy's feet over the lid; his near arm, neck and head over his far arm.
 import { writeFileSync } from 'node:fs';
 import { chest } from '../../../../series/three-bears/art/generators/attic.mjs';
 import { drawing } from '../../../../series/three-bears/art/generators/ink.mjs';
@@ -30,13 +30,13 @@ const SHADE = '#4a2a1c';
 const PAGE = { x: 0, y: 0, s: 1 };
 /** The room, closer than on page 12: the wall meets the floor at y 640, and the skylight is above Jimmy. */
 const ROOM = { x: -484, y: -378, s: 1.9 };
-const SIZE = 1.2;
+const SIZE = 1.04;
 const FLOOR = 772;
 /** The chest of page 10, an eighth larger: with it Jimmy's nose comes as high as Willem's. x is past the middle, so its right end is off the page. */
-const CHEST = { x: 466, y: FLOOR - 4, s: SIZE * 1.12 };
+const CHEST = { x: 479, y: FLOOR - 4, s: SIZE * 1.12 };
 const AT = {
-  willem: { x: 226, y: FLOOR, s: SIZE },
-  jimmy: { x: 476, y: CHEST.y - 164 * CHEST.s, s: SIZE },
+  willem: { x: 202, y: FLOOR, s: SIZE },
+  jimmy: { x: 489, y: CHEST.y - 164 * CHEST.s, s: SIZE },
 };
 const room = (pts) => pts.map(([x, y]) => [x * ROOM.s + ROOM.x, y * ROOM.s + ROOM.y]);
 const attrs = ({ x, y, s }) => `transform="translate(${x} ${y}) scale(${s})"`;
@@ -127,9 +127,14 @@ function light() {
 /** Their screams: strokes around both heads, alike on both sides. */
 function screamStrokes() {
   const d = drawing('scream', { day, seed: 318 });
-  const burst = (list, w) => list.forEach(([[ax, ay], [bx, by]]) => d.line([[ax, ay], [(ax + bx) / 2 + 1, (ay + by) / 2 - 1], [bx, by]], w));
-  burst([[[188, 199], [177, 178]], [[219, 188], [217, 161]], [[250, 193], [259, 169]], [[275, 208], [290, 190]]], 5);
-  burst([[[420, 232], [406, 212]], [[447, 218], [440, 192]], [[477, 216], [481, 190]], [[505, 225], [513, 205]]], 5);
+  // drawn around figures of size 1.2, standing at `from`; they move and shrink along with the figure
+  const burst = (list, w, from, at) =>
+    list.forEach((stroke) => {
+      const [[ax, ay], [bx, by]] = stroke.map(([x, y]) => [((x - from[0]) * at.s) / 1.2 + at.x, ((y - from[1]) * at.s) / 1.2 + at.y]);
+      d.line([[ax, ay], [(ax + bx) / 2 + 1, (ay + by) / 2 - 1], [bx, by]], w);
+    });
+  burst([[[188, 199], [177, 178]], [[219, 188], [217, 161]], [[250, 193], [259, 169]], [[275, 208], [290, 190]]], 5, [226, 772], AT.willem);
+  burst([[[420, 232], [406, 212]], [[447, 218], [440, 192]], [[477, 216], [481, 190]], [[505, 225], [513, 205]]], 5, [476, 547.6], AT.jimmy);
   return d;
 }
 

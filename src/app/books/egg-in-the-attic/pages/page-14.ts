@@ -9,7 +9,7 @@ import { page14 } from '../art/baked';
     <app-art
       class="art"
       [art]="art"
-      label="Jimmy staat op de kist van pagina 10, zodat hij even hoog is als oom Willem. Ze staan neus aan neus, allebei gillend met wijd open mond en hun armen in de lucht, in precies dezelfde houding."
+      label="Jimmy staat op de kist van pagina 10, zodat hij even hoog is als oom Willem. Ze staan tegenover elkaar, allebei gillend met wijd open mond en hun armen in de lucht, in precies dezelfde houding."
     />
   `,
   styleUrl: '../book.css',

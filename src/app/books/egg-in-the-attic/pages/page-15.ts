@@ -9,7 +9,7 @@ import { page15 } from '../art/baked';
     <app-art
       class="art"
       [art]="art"
-      label="De zolder is leeg: een open la, stukjes eierschaal en de deken op de vloer. De beertjes staan in de deuropening. Tim en Benny schrikken, het mandje valt om en de bessen rollen weg. Pom luistert al naar het geluid van beneden."
+      label="De zolder is leeg: een open la, stukjes eierschaal en de deken op de vloer. De beertjes staan in de deuropening. Tim en Benny schrikken; Tim houdt de mand vol bessen vast. Pom houdt een hand achter haar oor en luistert naar het geluid van beneden."
     />
   `,
   styleUrl: '../book.css',

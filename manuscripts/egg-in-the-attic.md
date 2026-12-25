@@ -119,23 +119,21 @@ Paginaplan:
 
 **Text:** "AAAAAH!" gilt oom Willem. "AAAAAH!" gilt Jimmy. Dan is het stil. En dan krijgt oom Willem een lik.
 
-**Illustration:** Jimmy staat op de kist van pagina 10, zodat hij even hoog is als oom Willem. Ze staan neus aan neus, allebei gillend met wijd open mond en hun armen in de lucht, in precies dezelfde houding.
+**Illustration:** Jimmy staat op de kist van pagina 10, zodat hij even hoog is als oom Willem. Ze staan tegenover elkaar, allebei gillend met wijd open mond en hun armen in de lucht, in precies dezelfde houding.
 
 ### Page 15
 
 **Text:** De beertjes komen thuis met een mand vol bessen. Maar de zolder is leeg. Geen Jimmy! *Smak. Smak. Smak.* "Wat horen we daar?" roepen de beertjes.
 
-**Illustration:** De zolder is leeg: een open la, stukjes eierschaal en de deken op de vloer. De beertjes staan in de deuropening. Tim en Benny schrikken, het mandje valt om en de bessen rollen weg. Pom luistert al naar het geluid van beneden.
+**Illustration:** De zolder is leeg: een open la, stukjes eierschaal en de deken op de vloer. De beertjes staan in de deuropening. Tim en Benny schrikken; Tim houdt de mand vol bessen vast. Pom houdt een hand achter haar oor en luistert naar het geluid van beneden.
 
 ### Page 16
 
-**Text:** "Niks, beertjes!" roept oom Willem. Er staat een bordje voor Tim. Een bordje voor Benny. Een bordje voor Pom. En een extra bordje, voor Jimmy. "We eten pannenkoeken met bessen," zegt oom Willem. "En géén gebakken ei."
+**Text:** "Niks, beertjes!" roept oom Willem. Er staat een bordje voor Tim. Een bordje voor Benny. Een bordje voor Pom. En een extra bordje, voor Jimmy. "We eten pannenkoeken," zegt oom Willem. "Met jullie bessen. En géén gebakken ei."
 
-**Illustration:** De warme keuken. Jimmy zit op een stapel boeken aan tafel, met een servet om en zijn wangen vol pannenkoek. Oom Willem staat met de koekenpan bij de tafel en knipoogt naar de beertjes, die in de deuropening staan. Er staan bordjes voor iedereen.
+**Illustration:** De warme keuken. Jimmy zit op een stapel boeken aan tafel, met een servet om en zijn wangen vol pannenkoek. Oom Willem staat met de koekenpan bij de tafel en knipoogt naar de beertjes, die in de deuropening staan en verbaasd naar Jimmy kijken. Tim heeft de mand vol bessen vast. Voor iedereen staat er een bordje met een pannenkoek, nog zonder bessen.
 
 ## Art brief
-
-In opbouw; nog niet af.
 
 ### Stijl: inkt en waterverf
 
@@ -265,4 +263,8 @@ Keuzes:
 
 - 2026-12-24: pagina 9 tot en met 12 goedgekeurd, nadat handen van Tim, Pom en Benny verbeterd zijn. Tims roepende hand (houding `call`) had de duim aan de verkeerde kant; die is ook op het modelblad en op pagina 6 verbeterd. Het nieuwe sst-gebaar van Pom op pagina 12 (steile onderarm, vinger in het verlengde) staat nog niet op haar modelblad en op pagina 5.
 
-Volgende stap: pagina 13 tot en met 16 zijn getekend en getoond, maar nog niet goedgekeurd. Eerst de opmerkingen van de schrijver verwerken.
+- 2026-12-25: volgorde van pagina 15 en 16 verbeterd (opmerking van de schrijver). De mand lag al verderop op zolder terwijl de beertjes net binnenkwamen, en oom Willem had bessen die de beertjes nog bij zich hadden. Nu houdt Tim de volle mand vast en nemen de beertjes de bessen mee naar de keuken; daar zijn de pannenkoeken nog zonder bessen. Niet gekozen: de mand valt voor Tims voeten en de bessen doen niet meer mee.
+
+- 2026-12-25: pagina 13 tot en met 16 goedgekeurd, na opmerkingen van de schrijver: op pagina 13 gaat de zolderdeur open naar de lezer toe; op pagina 14 staan oom Willem en Jimmy verder uit elkaar; op pagina 15 heeft Pom een hand van normale grootte en luistert ze duidelijk; op pagina 16 kijken de beertjes verbaasd naar Jimmy.
+
+Alle pagina's zijn goedgekeurd. Volgende stap: het hele boek samen bekijken in de app.

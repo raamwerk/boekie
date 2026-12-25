@@ -10,7 +10,8 @@ import { text16 } from '../art/baked';
     <p class="text long evening">
       <q class="willem">Niks, beertjes!</q> roept oom Willem. Er staat een bordje voor Tim. Een bordje voor Benny.
       Een bordje voor Pom. En een extra bordje, voor Jimmy.
-      <q class="willem">We eten pannenkoeken met bessen,</q> zegt oom Willem. <q class="willem">En géén gebakken ei.</q>
+      <q class="willem">We eten pannenkoeken,</q> zegt oom Willem.
+      <q class="willem">Met jullie bessen. En géén gebakken ei.</q>
     </p>
   `,
   styleUrl: '../book.css',

@@ -1,6 +1,6 @@
 // The text page left of page 15, by the recipe at the top of text-01.mjs, in the gold of the evening as text-12.mjs. What page 15
-// shows at its left edge (the roof, the open attic door, the floor) comes over the fold. The ink motif is three berries that
-// have rolled this far.
+// shows at its left edge (the roof, the open attic door, the floor) comes over the fold. The ink motif is a few pieces
+// of the eggshell that still lie on the attic floor: a shard, a hollow piece and a splinter.
 import { writeFileSync } from 'node:fs';
 import { drawing, place } from '../../../../series/three-bears/art/generators/ink.mjs';
 import { DAY, mix } from '../../../../series/three-bears/art/generators/palette.mjs';
@@ -9,7 +9,7 @@ const OUT = process.argv[2] ?? new URL('../text-15.svg', import.meta.url);
 const day = DAY.evening;
 const WOOD = '#b07a48';
 const FLOOR = '#e7bd72';
-const [RED, BLUE, LEAF] = ['#8c2443', '#5747a0', '#6f9a3c'];
+const [SHELL, HOLLOW] = ['#f4e4bd', '#b98f55'];
 
 /** A colour with `paper` (0.4 or more) of the paper in it. */
 const thin = (color, paper) => mix(color, day.paper, paper);
@@ -42,26 +42,35 @@ function ground() {
   return d;
 }
 
-/** Three berries on the floor, one with a leaf, as on page 15. */
-function berries() {
-  const d = drawing('berries', { day, seed: 66 });
-  const list = [[418, 762, 12.5, BLUE], [452, 752, 11.5, RED, true], [492, 766, 13, BLUE]];
-  for (const [x, y, r] of list) d.patch(d.oval(x - 3, y + r * 0.86, r * 1.25, r * 0.34, 8, 0.05), thin(WOOD, 0.4));
-  for (const [x, y, r, color, leaf] of list) {
-    const P = place(x, y, 0, r / 10);
-    if (leaf) d.patch(P([[1, -8], [6, -17], [16, -20], [25, -17], [19, -9], [9, -6]]), thin(LEAF, 0.4), { line: 2.6 }).line(P([[3, -9], [12, -13], [20, -16]]), 2, 0.8);
-    d.patch(d.oval(x, y, r, r * 0.97, 9, 0.02), thin(color, 0.4), { line: 3 });
-    d.patch(P([[-6.4, -3.4], [-4.4, -3.8], [-3.6, -5.8], [-2.4, -4], [-0.6, -3.6], [-2, -2.2], [-2.2, -0.4], [-3.8, -1.6], [-5.6, -1.2], [-5, -2.6]]), day.ink, { sharp: true, opacity: 0.75 });
-    d.patch(P(d.oval(3.6, -4.2, 2.7, 2.1, 6)), day.paper);
+/** A shard on its hollow side, round on the left and broken on the right; a small piece on its back, so that we look into it; and a splinter. */
+const SHARD = [[-20, 14], [-27, 3], [-24, -10], [-13, -19], [2, -21], [14, -17], [6, -6], [22, -3], [11, 5], [20, 14], [2, 9]];
+const DISH = [[-25, -9], [-14, -3], [-5, -16], [5, -4], [17, -13], [25, -3], [17, 10], [0, 14], [-17, 9]];
+const HOLE = [[-22, -6], [-14, 0], [-5, -12], [5, 0], [17, -9], [21, -3], [11, 4], [-1, 6], [-13, 4]];
+const SPLINTER = [[-10, 5], [-3, -8], [10, -4], [5, 7]];
+
+/** Pieces of eggshell on the floor, as on page 15. */
+function shells() {
+  const d = drawing('shells', { day, seed: 66 });
+  const list = [[424, 755, -4, 26, SHARD], [494, 760, 5, 22, DISH, HOLE], [459, 773, 8, 10, SPLINTER]];
+  for (const [x, y, , r] of list) d.patch(d.oval(x - 3, y + (r > 10 ? 12 : 5), r, r * 0.24, 8, 0.05), thin(WOOD, 0.4));
+  for (const [x, y, turn, , piece, hole] of list) {
+    const T = place(x, y, turn);
+    const edge = T(piece);
+    d.patch(edge, thin(SHELL, 0.4), { sharp: true });
+    if (hole) d.patch(T(hole), thin(HOLLOW, 0.45), { sharp: true });
+    // the outside of the shard is round, the breaks stay sharp
+    const round = piece === SHARD ? 6 : 1;
+    const w = piece === SPLINTER ? 2.2 : 2.8;
+    if (round > 1) d.line(edge.slice(0, round), 3);
+    [...edge.slice(round - 1), edge[0]].forEach((p, i, all) => i && d.line([all[i - 1], p], w));
   }
   return d;
 }
-
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
 <g id="background">${air().svg()}
 ${room().svg()}
 ${ground().svg()}</g>
-<g id="subject">${berries().svg()}</g>
+<g id="subject">${shells().svg()}</g>
 </svg>
 `;
 writeFileSync(OUT, svg);

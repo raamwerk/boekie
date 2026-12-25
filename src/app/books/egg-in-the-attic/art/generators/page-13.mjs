@@ -1,5 +1,5 @@
 // Page 13 of egg-in-the-attic: the staircase, silent and dusky. Uncle Willem climbs the stairs and looks up. After the
-// landing the stairs turn and go on, away from us, to the attic door. It is ajar: warm light falls out of the gap, and so does
+// landing the stairs turn and go on, away from us, to the attic door. It is ajar and opens towards us: warm light falls out of the gap, and so does
 // the tip of Jimmy's tail. Through the window, far away, the three bears pick berries. The tail stirs now and then; the light
 // from the gap breathes a little.
 //
@@ -76,8 +76,12 @@ const [BACK_L, BACK_Y] = well(UP.left, UP.count * UP.rise, UP.count);
 const [BACK_R] = well(UP.right, 0, UP.count);
 /** The opening of the attic door, on the page. */
 const DOOR = { left: BACK_L + 13, right: BACK_R - 12, top: 104, floor: BACK_Y };
-/** The free edge of the door, which swings away from us, into the attic. */
-const FREE = { x: DOOR.left + 36, top: DOOR.top + 8, floor: DOOR.floor - 9 };
+/**
+ * The door has its hinges on the page right and swings towards us, over the top step. So its free edge is nearer than the
+ * opening: taller than the hinge side, over the lower edge of the lintel, and at the bottom just past the edge of the step.
+ * `near` is how much larger things are there; `edge` is the width of its thickness, which shows on the page left of it.
+ */
+const FREE = { x: DOOR.left + 45, top: DOOR.top - 9, floor: DOOR.floor + 11, near: 1.1, edge: 7 };
 
 // --- the staircase ----------------------------------------------------------------------------------------------------
 
@@ -156,13 +160,15 @@ function gap() {
   const { left, right, top, floor } = DOOR;
   d.patch([[left - 2, top - 2], [right, top - 2], [right, floor], [left - 2, floor]], '#ffd890', { sharp: true });
   d.patch([[left - 2, floor - 34], [right, floor - 34], [right, floor], [left - 2, floor]], '#f3b45e', { sharp: true });
-  return d.line([[left, floor - 34], [FREE.x, floor - 34]], 2, 0.5, '#8a5a1c');
+  return d.line([[left, floor - 34], [FREE.x - FREE.edge, floor - 34]], 2, 0.5, '#8a5a1c');
 }
 
+/** The door, from the staircase side, over the lintel, the opening and the root of the tail. */
 function doorLeaf() {
   const d = drawing('attic-door', { day: dusk, seed: 33 });
-  /** From the free edge (0) to the hinge (1), and from the top (0) to the bottom (1). */
-  const at = (u, v) => {
+  /** From the free edge (0) to the hinge (1), and from the top (0) to the bottom (1). What is nearer to us takes more room. */
+  const at = (across, v) => {
+    const u = across / ((1 - across) * FREE.near + across);
     const [t, b] = [FREE.top + (DOOR.top - FREE.top) * u, FREE.floor + (DOOR.floor - FREE.floor) * u];
     return [FREE.x + (DOOR.right - FREE.x) * u, t + (b - t) * v];
   };
@@ -173,13 +179,29 @@ function doorLeaf() {
     plane(d, slab(0.05, v, 1, v + 0.075), WOOD, 0.1);
     d.line([at(0.05, v), at(1, v)], 2.6).line([at(0.05, v + 0.075), at(1, v + 0.075)], 2.8).line([at(0.05, v), at(0.05, v + 0.075)], 2.6);
   }
-  // its thickness, that catches the light, and the outline
-  d.patch([at(0, 0), [FREE.x - 5, FREE.top + 1], [FREE.x - 5, FREE.floor - 1], at(0, 1)], '#fbd58c', { sharp: true });
-  d.line([[FREE.x - 5, FREE.top + 1], [FREE.x - 5, 220], [FREE.x - 5, FREE.floor - 1]], 3.4).line([at(0, 0), at(0, 0.5), at(0, 1)], 2.6);
-  d.line([at(0, 0), at(1, 0)], 3.4).line([at(0, 1), at(1, 1)], 3.8);
+  // the thickness of its free edge: the far side of it, on the left, is a little shorter
+  const back = [FREE.x - FREE.edge, FREE.top + 2, FREE.floor - 2.5];
+  plane(d, [at(0, 0), [back[0], back[1]], [back[0], back[2]], at(0, 1)], { base: '#e0b06c', dark: '#4a2413' });
+  d.patch([[back[0], back[1] - 1], [FREE.x, FREE.top - 1], [FREE.x, FREE.top + 0.8], [back[0], back[1] + 0.8]], day.ink, { sharp: true });
+  d.line([at(0, 1), [back[0], back[2]]], 3);
+  d.line([[back[0], back[1]], [back[0], 220], [back[0], back[2]]], 2.4).line([at(0, 0), at(0, 0.5), at(0, 1)], 2.2);
+  d.line([at(0, 0), at(1, 0)], 3.4).line([at(0, 1), at(1, 1)], 3.8).line([at(1, 0), at(1, 0.5), at(1, 1)], 2.6);
+  // the hinges, on our side: a strap on each batten and the pin at the post
+  for (const v of [0.1575, 0.8375]) {
+    const [, y] = at(1, v);
+    d.patch([at(0.62, v - 0.012), at(1, v - 0.017), at(1, v + 0.017), at(0.62, v + 0.012)], IRON.base, { sharp: true, line: 2 });
+    d.patch([[DOOR.right - 3, y - 9], [DOOR.right + 4, y - 9], [DOOR.right + 4, y + 9], [DOOR.right - 3, y + 9]], IRON.base, { line: 2.4 });
+  }
   // the latch
   d.part([at(0.1, 0.47), at(0.24, 0.47), at(0.24, 0.56), at(0.1, 0.56)], IRON, { miss: 0.6, shade: 2, bloom: false }, 2.6);
   return d.line([at(0.17, 0.5), at(0.3, 0.51), at(0.42, 0.505)], 4);
+}
+
+/** The shade of the door on the top step and its front, right below its lower edge: it passes just above them. */
+function doorShade() {
+  const d = drawing('door-shade', { day: dusk, seed: 34 });
+  const [x, y, right, floor] = [FREE.x - FREE.edge, FREE.floor, DOOR.right, DOOR.floor];
+  return d.patch([[x + 2, y - 8], [right - 4, floor + 1], [right, floor + 1.5], [right + 5, floor + 7], [right + 4, floor + 12], [x + 8, y + 10]], SHADE, { sharp: true, opacity: 0.42 });
 }
 
 function doorFrame() {
@@ -197,22 +219,22 @@ function doorFrame() {
   return d.line([[left - 16, top - 16], [510, top - 17], [right + 16, top - 16]], 3.4).line([[left - 16, top], [510, top + 1], [right + 16, top]], 3.4);
 }
 
-/** The light that falls out of the gap, down the stairs, onto the landing. */
+/** The light that falls out of the gap, between the left post and the free edge of the door, down the stairs, onto the landing. */
 function glow() {
   const d = drawing('glow', { day, seed: 3 });
   const f = DOOR.floor;
-  d.beam(`M${DOOR.left} ${DOOR.top + 4}L${DOOR.left} ${f}L402 ${WALL_Y - 20}L402 ${WALL_Y}L352 ${LANDING_Y}L600 ${LANDING_Y}L600 ${WALL_Y - 40}L${FREE.x - 6} ${f}Z`.replace(`L${DOOR.left} ${f}`, `L${DOOR.left} ${f}`), '#ffd070', 0.34);
-  d.beam(`M${DOOR.left + 6} ${f}L424 ${WALL_Y}L396 ${LANDING_Y}L540 ${LANDING_Y}L536 ${WALL_Y}L${FREE.x - 10} ${f}Z`, '#fff0b4', 0.34);
+  d.beam(`M${DOOR.left} ${DOOR.top + 4}L${DOOR.left} ${f}L402 ${WALL_Y - 20}L402 ${WALL_Y}L352 ${LANDING_Y}L600 ${LANDING_Y}L600 ${WALL_Y - 40}L${FREE.x - FREE.edge} ${f + 8}L${FREE.x - FREE.edge} ${f}Z`, '#ffd070', 0.34);
+  d.beam(`M${DOOR.left + 6} ${f}L424 ${WALL_Y}L396 ${LANDING_Y}L540 ${LANDING_Y}L536 ${WALL_Y}L${FREE.x - FREE.edge - 5} ${f}Z`, '#fff0b4', 0.34);
   return d;
 }
 
-/** The tip of his tail comes through the gap, over the threshold. */
-const TAIL = { x: FREE.x + 3, y: DOOR.floor - 33, s: 0.86 };
+/** The tip of his tail comes through the gap: the root behind the free edge of the door, the tip over the left post. */
+const TAIL = { x: FREE.x - FREE.edge + 3, y: DOOR.floor - 33, s: 0.86 };
 const tail = tailTip(drawing('tail', { day, seed: 90 }), 0, 0, { flipped: true });
 // the light of the attic along its upper edge
 tail.line([[-12, -16.5], [-26, -21.7], [-37.4, -32.2], [-49.6, -49.6], [-58, -64]], 5, 0.8, '#ffd890');
 const tailShade = drawing('tail-shade', { day, seed: 91 });
-tailShade.patch(tailShade.oval(DOOR.left + 17, DOOR.floor - 5, 13, 3.6, 9, 0.04), SHADE, { opacity: 0.45 });
+tailShade.patch(tailShade.oval(DOOR.left + 19, DOOR.floor - 5, 15, 3.6, 9, 0.04), SHADE, { opacity: 0.45 });
 
 // --- the window -------------------------------------------------------------------------------------------------------
 
@@ -400,6 +422,7 @@ ${glow().svg({ attrs: 'class="breathe"' })}
 <g clip-path="url(#rail-right)">${rails.right.svg({ hiddenBy: [man, post, beside(-400, RAIL_CUT)] }).replaceAll('stairs-banister', 'banister-end')}</g>
 ${post.svg({ hiddenBy: [man] })}
 ${W.shadow.svg({ attrs: attrs(WILLEM) })}
+${doorShade().svg()}
 ${tailShade.svg()}</g>
 <g id="subject">
 <!-- from characters/jimmy-faces.svg, the tip of his tail -->
