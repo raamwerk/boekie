@@ -1,7 +1,8 @@
 /**
  * The characters on the memory cards. Every game draws its pairs from this list.
  *
- * The pictures come straight from the books' approved model sheets:
+ * The pictures come straight from the books' approved model sheets, or from a
+ * page for characters that have no sheet of their own:
  * `pnpm art bake` (scripts/bake-cards.ts) cuts `element` out of `sheet` and
  * saves it as `memory/<id>-<width>.webp`. To add a character from a new book,
  * add an entry here; no new drawing is needed. The bake script imports this
@@ -14,11 +15,11 @@ export interface MemoryCharacter extends SheetPicture {
   readonly color: string;
 }
 
-/** A picture that `pnpm art bake` cuts out of a model sheet. */
+/** A picture that `pnpm art bake` cuts out of a model sheet or page. */
 export interface SheetPicture {
   /** URL-safe English identifier, also the file name. */
   readonly id: string;
-  /** Model sheet, relative to `src/app/` and without extension. */
+  /** Model sheet or page, relative to `src/app/` and without extension. */
   readonly sheet: string;
   /** Id of the group on the sheet that holds the picture. */
   readonly element: string;
@@ -37,6 +38,7 @@ const fox = 'books/fox-friend/art/characters';
 const moon = 'books/sleepy-moon/art/characters';
 const garden = 'books/grandpa-garden/art/characters';
 const wonder = 'books/it-was-a-wonder/art/characters';
+const wonderPages = 'books/it-was-a-wonder/art';
 const bears = 'series/three-bears/art/characters';
 
 export const memoryCharacters: readonly MemoryCharacter[] = [
@@ -102,6 +104,39 @@ export const memoryCharacters: readonly MemoryCharacter[] = [
     sheet: `${wonder}/sharks`,
     element: 'expression-peri-happy',
   },
+  {
+    id: 'cow',
+    name: 'Koe',
+    color: '#ffe48f',
+    sheet: `${wonderPages}/page-02`,
+    element: 'cow-a',
+    without: '[id$="-contact"]',
+  },
+  {
+    id: 'badger',
+    name: 'Das',
+    color: '#dccbff',
+    sheet: `${wonderPages}/page-04`,
+    element: 'badger-a',
+    without: '[id$="-contact"]',
+  },
+  {
+    id: 'wolf',
+    name: 'Wolf',
+    color: '#ffc48c',
+    sheet: `${wonderPages}/page-05`,
+    element: 'wolf-a',
+    without: '[id$="-contact"]',
+  },
+  // Only the head: on the page the tail disappears behind the fishing net.
+  {
+    id: 'snake',
+    name: 'Slang',
+    color: '#cdf08f',
+    sheet: `${wonderPages}/page-06`,
+    element: 'snake-orange',
+    without: '#snake-orange > :not(.sway), path:has(~ #snake-orange-head)',
+  },
   { id: 'tim', name: 'Tim', color: '#f9d3c0', sheet: `${bears}/tim`, element: 'pose-front' },
   { id: 'benny', name: 'Benny', color: '#c9e6d3', sheet: `${bears}/benny`, element: 'pose-front' },
   { id: 'pom', name: 'Pom', color: '#e3d6f5', sheet: `${bears}/pom`, element: 'pose-front' },
@@ -118,6 +153,13 @@ export const memoryCharacters: readonly MemoryCharacter[] = [
     color: '#ffe08a',
     sheet: `${bears}/jimmy`,
     element: 'pose-quarter',
+  },
+  {
+    id: 'superbear',
+    name: 'Superbeer',
+    color: '#cfe0ff',
+    sheet: `${bears}/superbear-poses`,
+    element: 'pose-proud',
   },
 ];
 

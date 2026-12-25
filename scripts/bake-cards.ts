@@ -1,6 +1,6 @@
 /**
  * Bakes the pictures of the memory game: for every picture in
- * src/app/memory/characters.ts it cuts one group out of a model sheet, trims it
+ * src/app/memory/characters.ts it cuts one group out of a model sheet or page, trims it
  * to a square with a small margin and saves it as transparent WebP.
  *
  * Output in src/app/memory/baked/ (gitignored, served as /memory/):
@@ -110,6 +110,11 @@ async function cutOut({
   const target = svg.querySelector<SVGGraphicsElement>(`[id="${element}"]`);
   if (!target) return null;
   if (without) target.querySelectorAll(without).forEach((part) => part.remove());
+
+  // Page art moves; draw it at rest.
+  const still = document.createElementNS(svg.namespaceURI, 'style');
+  still.textContent = '* { animation: none !important; }';
+  svg.append(still);
 
   // Hide everything on the sheet but the target. Definitions keep working.
   for (let node: Element = target; node !== svg; node = node.parentElement!) {
