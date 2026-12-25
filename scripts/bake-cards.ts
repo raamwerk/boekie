@@ -47,10 +47,11 @@ export async function bakeCards({
 
   try {
     const pictures: SheetPicture[] = [...memoryCharacters, cheerPicture];
-    for (const { id, sheet, element, without = '', widths = CARD_WIDTHS } of pictures) {
+    for (const picture of pictures) {
+      const { id, sheet, element, without = '', widths = CARD_WIDTHS, outline = 0 } = picture;
       const svg = await readFile(path.join(appDir, `${sheet}.svg`), 'utf8');
       const hash = createHash('sha256')
-        .update([tool, widths.join(), element, without, svg].join('\n'))
+        .update([tool, widths.join(), outline, element, without, svg].join('\n'))
         .digest('hex');
       const files = widths.map((width) => `${id}-${width}.webp`);
       files.forEach((file) => keep.add(file));
@@ -66,6 +67,7 @@ export async function bakeCards({
         without,
         widths: [...widths],
         margin: MARGIN,
+        outline,
         quality: QUALITY,
       });
       await page.close();
@@ -91,6 +93,7 @@ interface CutOutOptions {
   without: string;
   widths: number[];
   margin: number;
+  outline: number;
   quality: number;
 }
 
@@ -100,6 +103,7 @@ async function cutOut({
   without,
   widths,
   margin,
+  outline,
   quality,
 }: CutOutOptions): Promise<string[] | null> {
   const svg = document.querySelector('svg')!;
@@ -129,6 +133,27 @@ async function cutOut({
     return canvas;
   };
 
+  /** Puts a white edge around the drawing, by stamping its silhouette in circles behind it. */
+  const addOutline = (canvas: HTMLCanvasElement) => {
+    const silhouette = document.createElement('canvas');
+    silhouette.width = silhouette.height = canvas.width;
+    const white = silhouette.getContext('2d')!;
+    white.drawImage(canvas, 0, 0);
+    white.globalCompositeOperation = 'source-in';
+    white.fillStyle = 'white';
+    white.fillRect(0, 0, canvas.width, canvas.width);
+    const context = canvas.getContext('2d')!;
+    context.globalCompositeOperation = 'destination-over';
+    const STAMPS = 90;
+    for (const reach of [1, 0.75, 0.5, 0.25]) {
+      const radius = outline * canvas.width * reach;
+      for (let i = 0; i < STAMPS; i++) {
+        const angle = (i / STAMPS) * 2 * Math.PI;
+        context.drawImage(silhouette, radius * Math.cos(angle), radius * Math.sin(angle));
+      }
+    }
+  };
+
   // The geometry box includes clipped-away parts, so draw it once and trim to the visible pixels.
   const box = svg.getBBox();
   const rough = Math.max(box.width, box.height) * 1.1;
@@ -150,12 +175,13 @@ async function cutOut({
   if (right < 0) return null;
 
   const unit = rough / PROBE;
-  const size = (Math.max(right - left, bottom - top) + 1) * unit * (1 + 2 * margin);
+  const size = (Math.max(right - left, bottom - top) + 1) * unit * (1 + 2 * (margin + outline));
   const x = roughX + ((left + right + 1) / 2) * unit - size / 2;
   const y = roughY + ((top + bottom + 1) / 2) * unit - size / 2;
   const images: string[] = [];
   for (const width of widths) {
     const canvas = await draw(x, y, size, width);
+    if (outline) addOutline(canvas);
     images.push(canvas.toDataURL('image/webp', quality).split(',')[1]);
   }
   return images;

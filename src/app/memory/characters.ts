@@ -26,6 +26,8 @@ export interface SheetPicture {
   readonly without?: string;
   /** Pixel widths to bake at, smallest first, when not those of a card. */
   readonly widths?: readonly number[];
+  /** Thickness of a white edge around the figure, as a share of the picture. */
+  readonly outline?: number;
 }
 
 /** Pixel widths every card picture is baked at. */
@@ -125,4 +127,5 @@ export const cheerPicture = {
   sheet: `${bears}/willem-thumb`,
   element: 'pose-thumb',
   widths: [480, 960],
+  outline: 0.028,
 } as const satisfies SheetPicture;

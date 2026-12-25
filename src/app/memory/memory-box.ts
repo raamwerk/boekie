@@ -36,9 +36,7 @@ const ON_THE_LID = ['fox', 'moon', 'jimmy', 'sunflower'];
       padding: 5cqw;
       border-radius: 4cqw;
       background:
-        linear-gradient(135deg, rgb(255 255 255 / 0.22), transparent 45%),
-        radial-gradient(circle, rgb(255 255 255 / 0.16) 18%, transparent 20%) 0 0 / 9cqw 9cqw,
-        var(--color-sea);
+        linear-gradient(135deg, rgb(255 255 255 / 0.22), transparent 45%), var(--color-sea);
       /* The rim of the lid. */
       box-shadow: 0 5cqw 0 -0.1cqw #0c6382;
     }
