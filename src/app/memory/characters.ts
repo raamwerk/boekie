@@ -111,8 +111,10 @@ const allCharacters: readonly MemoryCharacter[] = [
     id: 'shark',
     name: 'Haai',
     color: '#ffc4dc',
-    sheet: `${wonderPages}/page-06`,
-    element: 'shark-peri',
+    sheet: `${wonder}/sharks`,
+    element: 'pose-peri-turn',
+    // The shadow on the ground.
+    without: '[fill="#b93f8c"]',
   },
   {
     id: 'cow',
