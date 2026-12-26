@@ -161,11 +161,11 @@ Always draw `arm`, also without Jimmy: `figure` alone has only the stump of that
 
 ## Willem
 
-- **Sheets:** `willem.svg` (front, 3/4, side and back, with Tim beside him for scale), `willem-poses.svg` (reading, climbing, screaming in 3/4 and from the side) and `willem-faces.svg` (five faces, the newspaper, the pan and the pose with it). All come from `../generators/willem.mjs`; his head is in `../generators/willem-head.mjs`.
+- **Sheets:** `willem.svg` (front, 3/4, side and back, with Tim beside him for scale), `willem-poses.svg` (reading, climbing, screaming in 3/4 and from the side), `willem-faces.svg` (five faces, the newspaper, the pan and the pose with it), `willem-thumb.svg` (the pose `thumb`) and `willem-pancake.svg` (the pose `pancake`). All come from `../generators/willem.mjs`; his head is in `../generators/willem-head.mjs`.
 - **Use:** `willem(pose, { face, facing, day, id, seed })` from `../generators/willem.mjs`, exactly as `tim()`: it returns `{ figure, shadow }`. Mark it `<!-- from characters/willem-poses.svg#pose-step + expression-surprised -->`. Always pass the page's `day`. The default `id` is `willem-<pose>`.
 - **Facing:** everything faces right; `facing: 'left'` turns him around. Never use a negative `scale()`.
 - **Size:** 450 units from floor to ears at scale 1, one and a half times Tim (300); a little more in side view, where his neck shows. Use one scale for him and the young bears on the same ground.
-- **Weight in the file:** 24–41 KB per figure; the checks of his shirt take the most. Keep room for it on pages with all the bears.
+- **Weight in the file:** 24–46 KB per figure; the checks of his shirt take the most. Keep room for it on pages with all the bears.
 
 | Pose | View | Own face | Bounds (x, y) |
 | --- | --- | --- | --- |
@@ -178,8 +178,10 @@ Always draw `arm`, also without Jimmy: `figure` alone has only the stump of that
 | `scream` | 3/4, both arms up, mouth wide open | screaming | -200..212, -483..11 |
 | `scream-side` | side, the same from the side, to stand nose to nose | screaming | -167..179, -478..5 |
 | `pan` | 3/4, a frying pan held level beside him at the height of a table, the other paw on his hip | winking | -195..373, -454..11 |
+| `thumb` | front, as `front` with a thumb up, forearm out beside his chest | friendly | -191..274, -453..8 |
+| `pancake` | 3/4, exactly `pan`, with a pancake he has just tossed in the air above it | friendly, both eyes on the pancake | -195..373, -454..11 |
 
-**Faces:** `friendly`, `reading`, `surprised` (looking up), `screaming` and `winking`, in front, 3/4 and side view. They are his own; those of `bear-head.mjs` do not work for him. He winks with the near eye; in front view with the one on the left of the page.
+**Faces:** `friendly`, `reading`, `surprised` (looking up), `screaming` and `winking`, in front, 3/4 and side view. They are his own; those of `bear-head.mjs` do not work for him. He winks with the near eye; in front view with the one on the left of the page. `friendlyTowards([x, y])` from `willem-head.mjs` is `friendly` with the pupils moved, page right and down.
 
 **Fixed details:** chestnut fur, darker and redder than Benny; heavy jaw with two tufts on each cheek; soft bushy brows; dark, square glasses, askew when he screams. Green shirt with dark and ochre checks, a pale green collar and pale sleeves rolled up to just past the elbow; two cream shirt buttons. Sand work trousers with two slanted front pockets, a fly and a row of stitches above the hem; two back pockets. Brown braces with a button at the front, crossed on his back, without buttons there. **From the side only the front brace shows,** from the button up to the top of the near shoulder, where it ends; never one down his back. From behind no glasses show.
 
@@ -189,8 +191,9 @@ Always draw `arm`, also without Jimmy: `figure` alone has only the stump of that
 - `scream`: the tip of the nose is at about x 78, y -375, the front of the muzzle at x 92. For nose to nose, put the other one's nose just to the right of it. Better for that is `scream-side`.
 - `scream-side`: the tip of the nose is at about x 98, y -397. His left arm, far, goes up in front of him, from x 75 to 179: what he is nose to nose with goes in front of it.
 - `pan`: his fist is at x 171, y -151; the pan is empty and level, with its middle at x 308, y -164. A table goes below it, from about y -110 down.
+- `pancake`: as `pan`. The pancake is in the figure's group, from x 248 to 369 and y -302 to -226; keep what is behind it calm. Made for a card of the memory game.
 
-**Things he holds:** `newspaper(d, x, y, { turn, scale })`, x, y the middle of the fold, 188 × 132, lines only and never letters; `fryingPan(d, x, y, { turn, scale, flipped })`, x, y where a paw closes around the handle, the middle of the pan 94 to the right. `d` is a `drawing()`. At `scale: SIZE` (1.47, exported) they are as large as in his poses. The poses `read` and `pan` draw them already.
+**Things he holds:** `newspaper(d, x, y, { turn, scale })`, x, y the middle of the fold, 188 × 132, lines only and never letters; `fryingPan(d, x, y, { turn, scale, flipped })`, x, y where a paw closes around the handle, the middle of the pan 94 to the right; `pancake(d, x, y, { turn, scale })`, x, y its middle, 82 × 51, seen from a little above. `d` is a `drawing()`. At `scale: SIZE` (1.47, exported) they are as large as in his poses. The poses `read`, `pan` and `pancake` draw them already.
 
 **Paws in the poses**, as seen on the page when he faces right. He has a paw of his own at rest, `relax`, with a thumb. In `POSES` every arm says from which side we see the paw (`view`) and where its thumb is on the page (`thumbTo`); the generator works out the thumb from left or right, view and forearm, and stops when they do not agree.
 
@@ -210,6 +213,9 @@ Always draw `arm`, also without Jimmy: `figure` alone has only the stump of that
 | `scream-side` | his left, far | `open` | back | page right, ahead | up |
 | `pan` | his left, far, forearm down | `hold`: the handle level (5 degrees up to the right), across the palm, square to the forearm | palm | page right, over the handle, on the side of the pan | around the handle from below, in front of it |
 | `pan` | his right, near, on his hip | `relax` | back | up | page right and down |
+| `pancake` | both | as `pan` | as `pan` | as `pan` | as `pan` |
+| `thumb` | his left, page right, elbow down and a little out | `thumb` | palm, the curled fingers to us | straight up | curled, page right |
+| `thumb` | his right, page left, hanging | `relax` | back | inside, towards his body | down |
 
 **Body and clothes are separate.** Frame, poses, arms, lower body and head know nothing of what he wears; `OUTFITS.work` in `willem.mjs` holds his clothes and his glasses. The comment above `OUTFITS` explains every part.
 

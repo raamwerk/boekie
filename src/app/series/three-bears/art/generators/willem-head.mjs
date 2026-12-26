@@ -126,6 +126,12 @@ const EXPRESSIONS = {
 };
 export const WILLEM_FACES = Object.keys(EXPRESSIONS);
 
+/** The friendly face with the eyes on something: `look` is how far the pupils move, page right and down. */
+export const friendlyTowards = (look) => ({
+  ...EXPRESSIONS.friendly,
+  eyes: (h) => h.eye(-1, { look }).eye(1, { look }).brow(-1).brow(1),
+});
+
 /** What draws on the face: `T` places points of the head, `near` points around an eye, `M` points of the mouth. */
 function tools(d, { T, H, lids, lip, view, tilted }) {
   const sides = Object.keys(H.eyes).map(Number);

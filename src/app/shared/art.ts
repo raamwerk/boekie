@@ -16,7 +16,7 @@ import { Viewport } from '../core/viewport';
 const CANVAS = { width: 600, height: 800 };
 
 /** Baked files are named by pixel width: `<src>-<width>.webp`. */
-function bakedLoader({ src, width, loaderParams }: ImageLoaderConfig): string {
+export function bakedLoader({ src, width, loaderParams }: ImageLoaderConfig): string {
   return `${src}-${width ?? loaderParams?.['largest']}.webp`;
 }
 

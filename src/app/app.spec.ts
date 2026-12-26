@@ -26,6 +26,17 @@ describe('App routes', () => {
     expect(links[0].getAttribute('href')).toBe('/book/sleepy-moon');
   });
 
+  it('opens the memory game from its box on the shelf', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    expect(harness.routeNativeElement!.querySelector('a.box')?.getAttribute('href')).toBe('/memory');
+    await harness.navigateByUrl('/memory');
+    const cards = harness.routeNativeElement!.querySelectorAll<HTMLButtonElement>('app-memory-card button');
+    expect(cards.length).toBe(12);
+    cards[0].click();
+    harness.detectChanges();
+    expect(cards[0].getAttribute('aria-label')).toMatch(/^Kaart 1: /);
+  });
+
   it('sends unknown paths and unknown books back to the shelf', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/somewhere');

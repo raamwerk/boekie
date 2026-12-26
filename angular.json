@@ -27,6 +27,11 @@
                 "glob": "*/art/baked/*.webp",
                 "input": "src/app/books",
                 "output": "books"
+              },
+              {
+                "glob": "*.webp",
+                "input": "src/app/memory/baked",
+                "output": "memory"
               }
             ],
             "styles": ["src/styles.css"]

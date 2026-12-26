@@ -1,0 +1,48 @@
+<header>
+  <app-home-button />
+</header>
+
+<main>
+  <h1 class="sr-only">Memory</h1>
+
+  <div class="controls" role="group" aria-label="Nieuw spel">
+    @for (option of levels; track option) {
+      <button
+        type="button"
+        class="level"
+        [attr.aria-pressed]="option === level()"
+        [attr.aria-label]="option * 2 + ' kaarten'"
+        (click)="start(option)"
+      >
+        {{ option * 2 }}
+      </button>
+    }
+  </div>
+
+  <ul
+    #table
+    class="table"
+    role="list"
+    tabindex="-1"
+    aria-label="Kaarten"
+    [attr.data-cards]="cards().length"
+  >
+    @for (card of cards(); track card.key) {
+      <li>
+        <app-memory-card
+          [character]="card.character"
+          [number]="$index + 1"
+          [faceUp]="card.faceUp"
+          [found]="card.found"
+          (turned)="turn($index)"
+        />
+      </li>
+    }
+  </ul>
+
+  <p class="sr-only" role="status">{{ news() }}</p>
+
+  @if (cheering()) {
+    <app-memory-cheer (again)="playAgain()" />
+  }
+</main>

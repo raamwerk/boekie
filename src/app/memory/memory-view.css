@@ -1,0 +1,106 @@
+:host {
+  position: fixed;
+  inset: 0;
+  display: block;
+  background:
+    radial-gradient(circle at 10% 90%, rgb(6 214 160 / 0.25) 0 7rem, transparent 7.1rem),
+    radial-gradient(circle at 92% 30%, rgb(255 255 255 / 0.3) 0 6rem, transparent 6.1rem), #8fd3e8;
+}
+
+main {
+  --edge: 0.75rem;
+  /* Room for the buttons in the top corners. */
+  --bar: calc(max(var(--edge), env(safe-area-inset-top)) + 3.5rem + var(--edge));
+  position: absolute;
+  inset: var(--bar) max(var(--edge), env(safe-area-inset-right))
+    max(var(--edge), env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.controls {
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* A phone on its side has little height: the buttons go beside the table. */
+@media (min-aspect-ratio: 3/2) and (max-height: 500px) {
+  main {
+    --bar: max(var(--edge), env(safe-area-inset-top));
+    --side: calc(3.5rem + 2 * var(--edge));
+    right: calc(env(safe-area-inset-right) + var(--side));
+    left: calc(env(safe-area-inset-left) + var(--side));
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+}
+
+.level {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 0.2rem solid transparent;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.6);
+  font-size: 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: scale 0.15s ease-out;
+}
+
+.level:active {
+  scale: 0.9;
+}
+
+.level[aria-pressed='true'] {
+  border-color: var(--color-ink);
+  background: white;
+}
+
+.level:focus-visible {
+  outline: 0.25rem solid var(--color-ink);
+  outline-offset: 0.2rem;
+}
+
+/* The table is the largest grid of square cards that fits; it lies on its side
+   when the screen does. */
+.table {
+  --cols: 3;
+  --rows: 4;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 2.4cqmin;
+  width: min(100cqw, 100cqh * var(--cols) / var(--rows));
+  outline: none;
+}
+
+.table[data-cards='8'] {
+  --cols: 2;
+}
+
+.table[data-cards='20'] {
+  --cols: 4;
+  --rows: 5;
+}
+
+@container (min-aspect-ratio: 1/1) {
+  .table {
+    --cols: 4;
+    --rows: 3;
+  }
+
+  .table[data-cards='8'] {
+    --cols: 4;
+    --rows: 2;
+  }
+
+  .table[data-cards='20'] {
+    --cols: 5;
+    --rows: 4;
+  }
+}
