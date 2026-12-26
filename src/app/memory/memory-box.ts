@@ -4,20 +4,24 @@ import { memoryCharacters } from './characters';
 
 const ON_THE_LID = ['fox', 'moon', 'jimmy', 'sunflower'];
 
-/** The box the memory game comes in, as it stands on the shelf: a square lid over a deeper tray. */
+/** The box the memory game comes in, as it stands on the shelf: upright like the books, the lid
+ * to the front. On the right the rim of the lid shows, with the tray behind it. */
 @Component({
   selector: 'app-memory-box',
   imports: [CharacterPicture],
   template: `
-    <span class="lid">
-      <span class="title">Memory</span>
-      <span class="cards">
-        @for (character of characters; track character.id) {
-          <app-character-picture class="card" [character]="character" sizes="80px" />
-        }
+    <span class="box">
+      <span class="lid">
+        <span class="title">Memory</span>
+        <span class="cards">
+          @for (character of characters; track character.id) {
+            <app-character-picture class="card" [character]="character" sizes="80px" />
+          }
+        </span>
       </span>
+      <span class="rim"></span>
+      <span class="tray"></span>
     </span>
-    <span class="tray"></span>
   `,
   host: { 'aria-hidden': 'true' },
   styles: `
@@ -26,23 +30,26 @@ const ON_THE_LID = ['fox', 'moon', 'jimmy', 'sunflower'];
       container-type: inline-size;
     }
 
+    .box {
+      display: flex;
+      align-items: stretch;
+    }
+
     .lid {
-      position: relative;
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 3cqw;
       aspect-ratio: 1;
-      padding: 5cqw;
-      border-radius: 4cqw;
+      padding: 4cqw;
+      border-radius: 2.5cqw 0 0 2.5cqw;
       background:
         linear-gradient(135deg, rgb(255 255 255 / 0.22), transparent 45%), var(--color-sea);
-      /* The rim of the lid. */
-      box-shadow: 0 5cqw 0 -0.1cqw #0c6382;
     }
 
     .title {
-      font-size: 17cqw;
+      font-size: 15cqw;
       font-weight: 700;
       line-height: 1.1;
       color: white;
@@ -52,8 +59,8 @@ const ON_THE_LID = ['fox', 'moon', 'jimmy', 'sunflower'];
     .cards {
       flex: 1;
       display: grid;
-      grid-template-columns: repeat(2, 31cqw);
-      grid-auto-rows: 31cqw;
+      grid-template-columns: repeat(2, 28cqw);
+      grid-auto-rows: 28cqw;
       gap: 3cqw;
     }
 
@@ -68,14 +75,20 @@ const ON_THE_LID = ['fox', 'moon', 'jimmy', 'sunflower'];
       rotate: 5deg;
     }
 
-    /* The tray sticks out under the rim, a little narrower than the lid. */
+    .rim {
+      width: 6cqw;
+      border-radius: 0 1cqw 1cqw 0;
+      background: linear-gradient(90deg, #0f7597, #0a5570);
+    }
+
+    /* The tray fits inside the lid, so it is a little lower. */
     .tray {
-      display: block;
-      height: 13cqw;
-      margin: 0 2cqw;
-      border-radius: 0 0 2cqw 2cqw;
+      width: 7cqw;
+      margin-top: 1.5cqw;
+      border-radius: 0 1cqw 1cqw 0;
       background:
-        linear-gradient(rgb(61 44 30 / 0.35) 45%, transparent 60%), var(--color-tangerine);
+        linear-gradient(90deg, rgb(61 44 30 / 0.45), rgb(61 44 30 / 0.12) 45%),
+        var(--color-tangerine);
     }
   `,
 })

@@ -1,8 +1,8 @@
 import { memoryCharacters } from './characters';
 import { closeWrongPair, deal, flip, Game, isFaceUp, isFinished, LEVELS } from './game';
 
-const [fox, hare] = memoryCharacters;
-const game: Game = { cards: [fox, hare, fox, hare], open: [], found: new Set() };
+const [fox, hedgehog] = memoryCharacters;
+const game: Game = { cards: [fox, hedgehog, fox, hedgehog], open: [], found: new Set() };
 
 describe('memory characters', () => {
   it('has unique ids and enough characters for the largest game', () => {

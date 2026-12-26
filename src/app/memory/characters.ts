@@ -13,6 +13,8 @@ export interface MemoryCharacter extends SheetPicture {
   readonly name: string;
   /** Background of the card. */
   readonly color: string;
+  /** Leaves the character out of the game, while its entry stays here for later. */
+  readonly disabled?: true;
 }
 
 /** A picture that `pnpm art bake` cuts out of a model sheet or page. */
@@ -41,9 +43,16 @@ const wonder = 'books/it-was-a-wonder/art/characters';
 const wonderPages = 'books/it-was-a-wonder/art';
 const bears = 'series/three-bears/art/characters';
 
-export const memoryCharacters: readonly MemoryCharacter[] = [
+const allCharacters: readonly MemoryCharacter[] = [
   { id: 'fox', name: 'Vos', color: '#cfe3c8', sheet: `${fox}/fox`, element: 'pose-stand' },
-  { id: 'hare', name: 'Haas', color: '#f7d9a8', sheet: `${fox}/hare`, element: 'pose-greet' },
+  {
+    id: 'hare',
+    name: 'Haas',
+    color: '#f7d9a8',
+    sheet: `${fox}/hare`,
+    element: 'pose-greet',
+    disabled: true,
+  },
   {
     id: 'hedgehog',
     name: 'Egel',
@@ -82,6 +91,7 @@ export const memoryCharacters: readonly MemoryCharacter[] = [
     color: '#ffe1a6',
     sheet: `${garden}/child`,
     element: 'expression-happy',
+    disabled: true,
   },
   {
     id: 'sunflower',
@@ -101,8 +111,8 @@ export const memoryCharacters: readonly MemoryCharacter[] = [
     id: 'shark',
     name: 'Haai',
     color: '#ffc4dc',
-    sheet: `${wonder}/sharks`,
-    element: 'expression-peri-happy',
+    sheet: `${wonderPages}/page-06`,
+    element: 'shark-peri',
   },
   {
     id: 'cow',
@@ -137,15 +147,21 @@ export const memoryCharacters: readonly MemoryCharacter[] = [
     element: 'snake-orange',
     without: '#snake-orange > :not(.sway), path:has(~ #snake-orange-head)',
   },
-  { id: 'tim', name: 'Tim', color: '#f9d3c0', sheet: `${bears}/tim`, element: 'pose-front' },
-  { id: 'benny', name: 'Benny', color: '#c9e6d3', sheet: `${bears}/benny`, element: 'pose-front' },
-  { id: 'pom', name: 'Pom', color: '#e3d6f5', sheet: `${bears}/pom`, element: 'pose-front' },
+  { id: 'tim', name: 'Tim', color: '#f9d3c0', sheet: `${bears}/tim-count`, element: 'pose-count' },
+  {
+    id: 'benny',
+    name: 'Benny',
+    color: '#c9e6d3',
+    sheet: `${bears}/benny-poses`,
+    element: 'pose-cheer',
+  },
+  { id: 'pom', name: 'Pom', color: '#e3d6f5', sheet: `${bears}/pom-poses`, element: 'pose-eat' },
   {
     id: 'willem',
     name: 'Oom Willem',
     color: '#f3e3b3',
-    sheet: `${bears}/willem`,
-    element: 'pose-front',
+    sheet: `${bears}/willem-pancake`,
+    element: 'pose-pancake',
   },
   {
     id: 'jimmy',
@@ -162,6 +178,9 @@ export const memoryCharacters: readonly MemoryCharacter[] = [
     element: 'pose-proud',
   },
 ];
+
+/** The characters that take part in the game. */
+export const memoryCharacters = allCharacters.filter(({ disabled }) => !disabled);
 
 /** Uncle Willem with his thumb up, for whoever finds all pairs. */
 export const cheerPicture = {
