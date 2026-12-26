@@ -13,7 +13,7 @@
         <span class="letter" [style.--i]="$index">{{ letter }}</span>
       }
     </h1>
-    <p class="mt-2 text-2xl font-medium text-ink/80 sm:text-3xl">Kies een boek!</p>
+    <p class="mt-2 text-2xl font-medium text-ink/80 sm:text-3xl">Kies een boek of een spel!</p>
   </header>
 
   <ul class="shelf relative mx-auto grid max-w-5xl" role="list">
@@ -29,5 +29,10 @@
         </a>
       </li>
     }
+    <li class="slot">
+      <a class="box" routerLink="/memory" aria-label="Memory, een spel">
+        <app-memory-box />
+      </a>
+    </li>
   </ul>
 </main>

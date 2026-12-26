@@ -9,7 +9,8 @@
  *   pnpm art sheet <slug>             Contact sheet of the cover and all pages (colour and greyscale)
  *   pnpm art check [slug...]          Lint art files and their wiring into page components
  *   pnpm art proof <slug>             Screenshot the book in the real reader, in spread and single layout
- *   pnpm art bake [slug...]           Bake covers and pages into the WebP layers the app shows (see scripts/bake.ts)
+ *   pnpm art bake [slug...]           Bake covers and pages into the WebP layers the app shows (see scripts/bake.ts);
+ *                                     without slugs also the memory cards (see scripts/bake-cards.ts)
  *
  * Art lives in src/app/books/<slug>/art/ (cover.svg, page-NN.svg, characters/*.svg,
  * and text-NN.svg: the background of a text page that faces page-NN).
@@ -27,10 +28,12 @@ import { crc32, deflateSync } from 'node:zlib';
 import { Resvg } from '@resvg/resvg-js';
 import type { Browser, Page } from 'playwright';
 import { bake as bakeBooks } from './bake.ts';
+import { bakeCards } from './bake-cards.ts';
 
 const ROOT = process.cwd();
-const BOOKS = path.join(ROOT, 'src', 'app', 'books');
-const SERIES = path.join(ROOT, 'src', 'app', 'series');
+const APP = path.join(ROOT, 'src', 'app');
+const BOOKS = path.join(APP, 'books');
+const SERIES = path.join(APP, 'series');
 const PROOFS = path.join(ROOT, '.art-proofs');
 const CANVAS_VIEWBOX = '0 0 600 800';
 const MAX_BYTES = 150 * 1024;
@@ -69,6 +72,7 @@ await commands[command as keyof typeof commands](args);
 async function bake(slugs: string[]): Promise<void> {
   const selected = slugs.length ? slugs.map(requireSlug) : await bookSlugs();
   await bakeBooks(selected, { booksDir: BOOKS, launchBrowser });
+  if (!slugs.length) await bakeCards({ appDir: APP, launchBrowser });
 }
 
 // ─── render ──────────────────────────────────────────────────────────────────

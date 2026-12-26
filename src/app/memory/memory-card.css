@@ -1,0 +1,98 @@
+:host {
+  display: block;
+  aspect-ratio: 1;
+}
+
+button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 14%;
+  perspective: 40rem;
+  cursor: pointer;
+  outline: none;
+  transition: scale 0.15s ease-out;
+}
+
+button:not(.face-up):hover {
+  scale: 1.03;
+}
+
+button:not(.face-up):active {
+  scale: 0.95;
+}
+
+button.face-up {
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 0.25rem solid var(--color-ink);
+  outline-offset: 0.15rem;
+}
+
+.sides {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.face-up .sides {
+  transform: rotateY(180deg);
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 0.3rem solid white;
+  border-radius: 14%;
+  box-shadow: 0 0.25rem 0.5rem rgb(61 44 30 / 0.3);
+  backface-visibility: hidden;
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  /* The yellow of the logo, so its tile melts into the card and the book stands free. */
+  background: var(--color-sun);
+}
+
+.back img {
+  width: 100%;
+  height: 100%;
+}
+
+.front {
+  transform: rotateY(180deg);
+}
+
+.found .front {
+  border-color: var(--color-leaf);
+}
+
+/* A found pair hops once, after it has turned over. */
+.found .sides {
+  animation: hop 0.5s 0.4s ease-out;
+}
+
+@keyframes hop {
+  40% {
+    translate: 0 -8%;
+    scale: 1.06;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .sides {
+    transition: none;
+  }
+
+  .found .sides {
+    animation: none;
+  }
+}

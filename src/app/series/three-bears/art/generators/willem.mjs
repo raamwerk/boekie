@@ -10,15 +10,16 @@
 // He is drawn in the size of the shared rig, about 300 high, and then made larger by SIZE, with the lines as heavy as
 // those of the young bears. Coordinates in this file are before SIZE.
 //
-// Run directly it writes characters/willem.svg (turnaround), characters/willem-poses.svg (poses) and
-// characters/willem-faces.svg (faces, the newspaper, the pan and the pose with it).
+// Run directly it writes characters/willem.svg (turnaround), characters/willem-poses.svg (poses),
+// characters/willem-faces.svg (faces, the newspaper, the pan and the pose with it), characters/willem-thumb.svg
+// (thumb up) and characters/willem-pancake.svg (tossing a pancake).
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { bearBody, contact, footShape, mapped } from './bear.mjs';
 import { drawing, place } from './ink.mjs';
 import { DAY, WHITE } from './palette.mjs';
 import { tim } from './tim.mjs';
-import { willemHead } from './willem-head.mjs';
+import { friendlyTowards, willemHead } from './willem-head.mjs';
 
 const FUR = { base: '#934023', dark: '#3b140d' };
 const MUZZLE = { base: '#ecc491', dark: '#5e2414' };
@@ -153,7 +154,19 @@ export const POSES = {
     far: { paw: [116, -103], bend: 1, hand: 'hold', view: 'palm', thumbTo: 'right', holds: 'pan', axis: -5 },
     head: { at: [8, -255], tilt: 5 }, face: 'winking',
   },
+
+  // Front view, as `front`, with a thumb up for whoever looks at him; weight on both feet, eyes on us. His right arm (page
+  // left) hangs: back view, thumb on the inside. His left arm (page right), empty: the elbow down and a little out, the
+  // forearm out and slightly up beside his chest; `thumb`, palm side to us, so we see the three curled fingers, the thumb up.
+  thumb: {
+    left: HANG,
+    right: { paw: [159, -162], elbow: [102, -144], hand: 'thumb', view: 'palm', thumbTo: 'up' },
+    head: { ...HEAD, tilt: 3 }, face: 'friendly',
+  },
 };
+// The cook at work: exactly `pan`, both paws included, with a pancake he has just tossed in the air above it. The
+// friendly face, eyes on the pancake.
+POSES.pancake = { ...POSES.pan, face: friendlyTowards([5, 3.5]), toss: { at: [209, -180], turn: -13 } };
 
 // --- things he holds -------------------------------------------------------------------------------------------------
 
@@ -203,6 +216,27 @@ export function fryingPan(d, x, y, { turn = 0, scale = 1, flipped = false } = {}
   d.wash(P(ring(94, -1, 42, 16)), IRON, { shade: 0, miss: 0.5, bloom: false }).outline(P(ring(94, -1, 42, 16)), 4.4);
   d.patch(P(ring(94, 2, 32, 10.5, 0, 360, 9)), IRON.dark, { opacity: 0.4 });
   d.line(P([[106, -6], [118, -4], [124, 1]]), 2.6, 0.85, WHITE);
+  return d;
+}
+
+const BATTER = { base: '#f2b845', dark: '#a04e16' };
+const BAKED = '#b8641f';
+
+/**
+ * A pancake in the air, 82 wide and a little narrower than the pan; x, y is its middle. We look at the baked side from
+ * a little above. It is thin and limp: the ends hang down a little. `turn` tilts it.
+ */
+export function pancake(d, x, y, { turn = 0, scale = 1 } = {}) {
+  /** Lays points of the flat pancake over its curve. */
+  const P = (pts) => place(x, y, turn, scale)(pts.map(([px, py]) => [px, py - 2 + 5.5 * (px / 41) ** 2]));
+  const ring = (rx, ry, dy = 0) => Array.from({ length: 12 }, (_, i) => [Math.cos((i * Math.PI) / 6) * rx, Math.sin((i * Math.PI) / 6) * ry + dy]);
+  // the thin edge shows below the baked side
+  d.wash(P(ring(41, 23.5, 1.5)), { base: '#fbdc8c', dark: BATTER.dark }, { shade: 0, miss: 0, edge: 0, bloom: false });
+  d.wash(P(ring(40.5, 22.5, -0.8)), BATTER, { shade: 0, miss: 0, opacity: 1, edge: 0.2, bloom: false });
+  // baked brown all over but for a golden rim, darkest in a few loose spots
+  d.patch(P([[-33, 2], [-29, -10], [-15, -14], [-3, -17], [11, -14], [25, -12], [32, -2], [28, 9], [15, 12], [4, 17], [-9, 13], [-24, 13]]), BAKED, { opacity: 0.42 });
+  for (const [px, py, rx, ry] of [[-20, -4, 7, 4.6], [-3, -10, 5, 2.8], [14, -5, 9, 5], [-7, 6, 9, 4.4], [15, 7, 4.5, 2.4], [-24, 6, 3, 2]]) d.patch(P(d.oval(px, py, rx, ry, 7, 0.16)), BAKED, { opacity: 0.85 });
+  d.outline(P(ring(41, 23.5, 1.5)), 4.6);
   return d;
 }
 
@@ -757,6 +791,7 @@ export function willem(pose, { face, facing = 'right', day = DAY.afternoon, id =
     newspaper(b.d, 0, -157, { scale: 0.9 });
     for (const side of [1, -1]) fingersOver(b.d, armOf(b, side, wear), wear.hands ?? FUR);
   }
+  if (spec.toss) pancake(b.d.seed(seed + 37), ...spec.toss.at, { turn: spec.toss.turn });
 
   const shadow = drawing(`${id}-shadow`, { day, seed: seed + 7 });
   const ground = spec.ground?.map(([x, y, rx]) => [x * b.own, y, rx]) ?? b.ground();
@@ -826,6 +861,12 @@ function main() {
     props[0].svg(at(330, 690, 1.76)),
     props[1].svg(at(610, 690, 1.76)),
   ]);
+
+  const [shadows4, subjects4] = poses([['thumb', 330]], 660, 1.35);
+  sheet('willem-thumb.svg', [720, 720], shadows4, subjects4);
+
+  const [shadows5, subjects5] = poses([['pancake', 280]], 660, 1.35);
+  sheet('willem-pancake.svg', [840, 720], shadows5, subjects5);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main();

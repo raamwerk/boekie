@@ -51,3 +51,6 @@ Thumbs.db
 
 # Baked book art (pnpm art bake), made before every start, build and test
 /src/app/books/*/art/baked/
+
+# Memory card pictures, cut out of the model sheets by the same command
+/src/app/memory/baked/
