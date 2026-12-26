@@ -8,8 +8,12 @@ import { Reader } from './reader/reader';
   selector: 'app-book-view',
   imports: [HomeButton, Reader],
   template: `
-    <app-home-button />
-    <app-reader [book]="opened().book" [pages]="opened().pages" />
+    <header>
+      <app-home-button />
+    </header>
+    <main class="contents">
+      <app-reader [book]="opened().book" [pages]="opened().pages" />
+    </main>
   `,
   host: {
     class: 'fixed inset-0 block',
