@@ -20,7 +20,7 @@ describe('App routes', () => {
   it('shows every book on the shelf, linking to its reader', async () => {
     const harness = await RouterTestingHarness.create('/');
     const links = [...harness.routeNativeElement!.querySelectorAll('a.book')];
-    expect(links.map((link) => link.getAttribute('aria-label'))).toEqual(
+    expect(links.map((link) => link.querySelector(':scope > .sr-only')?.textContent)).toEqual(
       books.map((book) => book.title),
     );
     expect(links[0].getAttribute('href')).toBe('/book/sleepy-moon');

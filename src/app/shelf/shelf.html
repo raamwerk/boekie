@@ -22,10 +22,11 @@
         <a
           class="book"
           [routerLink]="['/book', book.slug]"
-          [attr.aria-label]="book.title"
           [style.view-transition-name]="'cover-' + book.slug"
         >
-          <app-cover-art [book]="book" />
+          <!-- The title on a cover is drawn art, sometimes letter by letter: read out the real one. -->
+          <span class="sr-only">{{ book.title }}</span>
+          <app-cover-art [book]="book" aria-hidden="true" />
         </a>
       </li>
     }
