@@ -62,3 +62,46 @@ jobs:
           action: upload
           app_location: dist/boekie/browser
           skip_app_build: true
+
+      # Cloudflare runs next to Azure and comes last, so it can't hold Azure up.
+      # Without the Cloudflare secrets these steps are skipped.
+      - name: Check for Cloudflare secrets
+        id: cloudflare
+        run: echo "enabled=${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to Cloudflare
+        if: steps.cloudflare.outputs.enabled == 'true' && github.event_name == 'push'
+        run: pnpm cf deploy dist/boekie/browser
+        env:
+          CF_SEND_TELEMETRY: false
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Deploy Cloudflare preview
+        id: preview
+        if: steps.cloudflare.outputs.enabled == 'true' && github.event_name == 'pull_request'
+        run: |
+          pnpm --silent cf previews deploy dist/boekie/browser --preview-name "pr-${{ github.event.number }}" | tee preview.json
+          echo "url=$(jq -er '.preview_urls[0]' preview.json)" >> "$GITHUB_OUTPUT"
+        shell: bash
+        env:
+          CF_SEND_TELEMETRY: false
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # The address stays the same for the whole pull request, so one comment is
+      # enough. The marker finds it back (Azure comments as the same user).
+      - name: Comment Cloudflare preview URL
+        if: steps.preview.outputs.url != ''
+        run: |
+          marker='<!-- cloudflare-preview -->'
+          found=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq ".[] | select(.body | startswith(\"$marker\")) | .id")
+          if [ -z "$found" ]; then
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$marker
+          Cloudflare: the preview is ready at $PREVIEW_URL"
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.number }}
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}

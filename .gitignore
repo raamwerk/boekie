@@ -54,3 +54,6 @@ Thumbs.db
 
 # Memory card pictures, cut out of the model sheets by the same command
 /src/app/memory/baked/
+
+# Cloudflare CLI (cf) local state
+/.cloudflare
