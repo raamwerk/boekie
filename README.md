@@ -2,6 +2,8 @@
 
 A progressive web app with illustrated children's picture books, made for reading together on a tablet. The app is in Dutch.
 
+Read the books at [boekie.baakman.dev](https://boekie.baakman.dev).
+
 - The shelf shows every book. Tap a cover and it grows to fill the screen. Tap again and the book opens.
 - Pages turn in 3D. Tap the left or right half of the screen, swipe or drag a page, or use the arrow keys. Escape goes back to the shelf.
 - In landscape the book shows two-page spreads. In portrait it shows one page at a time.
