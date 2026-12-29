@@ -48,10 +48,9 @@ const allCharacters: readonly MemoryCharacter[] = [
   {
     id: 'hare',
     name: 'Haas',
-    color: '#f7d9a8',
+    color: '#a3d3e2',
     sheet: `${fox}/hare`,
     element: 'pose-greet',
-    disabled: true,
   },
   {
     id: 'hedgehog',

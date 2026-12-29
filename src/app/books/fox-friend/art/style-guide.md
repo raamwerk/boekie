@@ -32,7 +32,7 @@ A quiet, sunlit beech wood that feels safe and soft, with one small orange fox i
 | Background / distance | sky `#f5ead0` → `#f2e7ca` → `#e6e2c4`, haze `#f3e8cc`, sunlight `#fff3d4`, far foliage `#cdd4bb` / `#bcc6b4`, far trunks `#b9bba3` / `#a9ae9d` | Sky, haze, far forest |
 | Shadow tint | `#5b4f7a` (multiply, 30–40 %), contact shadow `#3a3350` | Ambient occlusion, contact and cast shadows |
 
-Other characters (fixed on their approved model sheets): Hedgehog `#8a6f5e` spines with `#5c4a58` shadow and a `#e9d3b8` face; Bird `#5f8fb0` with a `#f1cf6e` breast; Hare `#b9a48c` with `#8c7a6c` shadow, cream belly and ear insides `#e8c4bf`. All are less saturated than Fox's orange, so Fox stays the focal colour; Hare is warm and soft so the pair harmonises on page 8.
+Other characters (fixed on their approved model sheets): Hedgehog `#8a6f5e` spines with `#5c4a58` shadow and a `#e9d3b8` face; Bird `#5f8fb0` with a `#f1cf6e` breast; Hare sandy `#d6ae80` with `#a67c6c` shadow and `#e8c99c` light, cream `#f8ecd8`/`#d3bfc0`, ear insides and paw pads `#eab7a8`/`#c08a8a`. All are less saturated than Fox's orange, so Fox stays the focal colour; Hare is warm and soft so the pair harmonises on page 8.
 
 **App colours (approved, applied in `book.ts`):** backdrop `#f5ead0`, endpaper `#87a07a`, back cover `#e2702c`.
 
@@ -71,12 +71,12 @@ One paper grain over the whole picture: an `feTurbulence` fractal-noise tile (ba
 | Fox | 1 : 1.3 (head as wide as the torso is long, minus the tail); about 2.3 heads tall to the ear tips | Big pointed ears with dark tips; cream mask from nose to cheek ruff (two soft tufts); cream bib; dark "socks"; big S-curved tail with a pointed cream tip | `#e2702c`, `#b0493c`, `#f6a25a`, cream `#f6e8d2`/`#cdb9bf`, darks `#3d2b35`/`#2e2a38` | characters/fox.svg |
 | Hedgehog | 1 : 1 (head part of a round body) | Dome of spines as layered pointed tufts (not a zigzag edge); small pointed snout; tiny feet | `#8a6f5e`, `#5c4a58`, face `#e9d3b8` | characters/hedgehog.svg |
 | Bird | 1 : 1.2 | Teardrop body, short pointed beak, wing built from layered feather groups (lighter coverts, darker flight feathers, tapering primaries that separate at the tips), forked tail | `#5f8fb0`, shadow `#46708f`, breast `#f1cf6e` | characters/bird.svg |
-| Hare | 1 : 1.5, ears about one head long | Long ears with pink insides, round cheeks, cotton tail, long hind feet | `#b9a48c`, `#8c7a6c`, cream belly `#f6e8d2`, ears `#e8c4bf` | characters/hare.svg |
+| Hare | 1 : 1.1 (toddler proportions), ears nearly one head long | One upright ear and one folded over, both with pink insides; big round head with a cream blaze and muzzle, two little teeth and soft cheek tufts; zigzag cream chest tuft and belly; cotton tail; big soft hind feet with cream soles | `#d6ae80`, `#a67c6c`, `#e8c99c`, cream `#f8ecd8`/`#d3bfc0`, pink `#eab7a8`/`#c08a8a` | characters/hare.svg |
 
 Approved additions from the model sheets:
 - **Hedgehog:** light spines `#ad8f78`, lit spine tips `#d8bf9e`, face shadow `#c7adab`, belly shadow `#a98f92`.
 - **Bird:** beak and legs dark `#3d2b35` (beak top `#5c4a58`), open-beak mouth rose `#b5677a`, blush `#e48f8a`.
-- **Hare:** rose nose `#b5677a`, no dark ear tips: a soft storybook hare rather than a lean one.
+- **Hare:** redesign "round and soft", approved on 2026-12-29; it replaces the design approved on 2026-10-27. Rose nose `#b5677a`, open mouth `#7d3f52` with tongue and blush `#e48f8a`, no dark ear tips. Eyes have a second, smaller highlight at the lower left.
 - **Fox:** the sad expression stays gentle. Page 7 (turning towards Hare) uses `pose-sit-sad` with `expression-hopeful`. Any approved pose may be combined with any approved expression via `foxPose()` in `generators/fox.mjs`.
 
 Eyes are dark almond shapes with one small `#fbf4e6` highlight on the upper right (towards the light). Fox is drawn at about 1.2× the sample's base scale on medium shots; other characters keep their real relative size (Bird much smaller, Hare about Fox's height including ears).

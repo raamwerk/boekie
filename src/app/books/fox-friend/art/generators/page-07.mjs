@@ -109,9 +109,9 @@ mid.push(foliage(560, 642, 70, 20, 64, { n: 28, flat: 0.9 }));
   mid.push(`<g id="fallen-leaves" fill="${P.fallen}">${d}</g>`);
 }
 mid.push(`<g id="dapples" fill="${P.groundLight}" opacity="0.8"><path d="${lens(64, 110, 690, 6)}"/><path d="${lens(250, 290, 672, 5)}"/></g>`);
-mid.push(`<g fill="${P.leafShade}"><path d="${stem(536, 724, 534, 706, 2, 1.4) + stem(548, 722, 551, 711, -2, 1.4)}"/></g>`);
-mid.push(flower(534, 705, 5, -8, P.butter, P.butterShade, 1));
-mid.push(flower(551, 710, 4.2, 10, P.rose, P.roseShade, 2));
+mid.push(`<g fill="${P.leafShade}"><path d="${stem(340, 740, 338, 722, 2, 1.4) + stem(352, 738, 355, 727, -2, 1.4)}"/></g>`);
+mid.push(flower(338, 721, 5, -8, P.butter, P.butterShade, 1));
+mid.push(flower(355, 726, 4.2, 10, P.rose, P.roseShade, 2));
 mid.push(`<path d="${tuft(118, 690, 12, 3) + tuft(300, 660, 8, 4, 4) + tuft(410, 676, 10, 5) + tuft(574, 700, 13, 6)}" fill="${P.grassLight}"/>`);
 
 // ── subject: the stump (page 6's stump, morning-lit), Fox (foxPose) and Hare (copied from its sheet) ──
