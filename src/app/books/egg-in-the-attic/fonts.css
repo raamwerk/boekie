@@ -17,15 +17,16 @@
 
 /* The voices: see .text q in book.css. */
 @font-face {
-  font-family: 'Josefin Slab';
-  src: url('@fontsource/josefin-slab/files/josefin-slab-latin-700-normal.woff2') format('woff2');
-  font-weight: 700;
+  font-family: 'Playwrite NL';
+  src: url('@fontsource/playwrite-nl/files/playwrite-nl-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
   font-display: block;
 }
 
+/* Freckle Face with a single-storey a; see fonts/build-benny-hand.py. */
 @font-face {
-  font-family: 'Mochiy Pop One';
-  src: url('@fontsource/mochiy-pop-one/files/mochiy-pop-one-latin-400-normal.woff2') format('woff2');
+  font-family: 'Benny Hand';
+  src: url('./fonts/benny-hand.woff2') format('woff2');
   font-weight: 400;
   font-display: block;
 }
@@ -45,9 +46,9 @@
 }
 
 @font-face {
-  font-family: 'Playpen Sans';
-  src: url('@fontsource/playpen-sans/files/playpen-sans-latin-800-normal.woff2') format('woff2');
-  font-weight: 800;
+  font-family: 'Titan One';
+  src: url('@fontsource/titan-one/files/titan-one-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
   font-display: block;
 }
 

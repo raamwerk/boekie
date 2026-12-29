@@ -63,16 +63,18 @@
 
 .text .tim {
   color: #28529c;
-  font-family: 'Josefin Slab', serif;
-  font-weight: 700;
-  font-size: 1.1em;
+  font-family: 'Playwrite NL', cursive;
+  font-weight: 400;
+  font-size: 0.82em;
+  -webkit-text-stroke: 0.02em;
 }
 
 .text .benny {
   color: #486414;
-  font-family: 'Mochiy Pop One', sans-serif;
+  font-family: 'Benny Hand', sans-serif;
   font-weight: 400;
-  font-size: 0.9em;
+  font-size: 1.12em;
+  letter-spacing: 0.02em;
 }
 
 .text .pom {
@@ -99,9 +101,10 @@
 }
 
 .text .together {
-  font-family: 'Playpen Sans', sans-serif;
-  font-weight: 800;
-  font-size: 0.94em;
+  font-family: 'Titan One', sans-serif;
+  font-weight: 400;
+  font-size: 0.98em;
+  letter-spacing: 0.05em;
 }
 
 /* A sound word, such as BONK!, in the letters of the title. */

@@ -144,16 +144,16 @@ Every setting has construction (beams, planks, tree trunks) that gives depth and
 ## Fonts
 - Title and the sounds of things (*BONK!*): DynaPuff, weight 700.
 - Text: Mali, weight 500.
-- Spoken text: every character has a voice, a colour and a font of its own, without visible quotation marks. The colours are the clothes (Jimmy: his skin), darkened to at least 4.5:1 on the text page. Every font has the plain single-storey *a* of Mali; check that at a large size before choosing another one.
+- Spoken text: every character has a voice, a colour and a font of its own, without visible quotation marks. The colours are the clothes (Jimmy: his skin), darkened to at least 4.5:1 on the text page. Every font has the plain single-storey *a* and *g* of Mali; check both at a large size before showing or choosing another one.
 
 | Voice | Colour | Font | Size (em) |
 | --- | --- | --- | --- |
-| Tim | `#28529c` | Josefin Slab 700 | 1.1 |
-| Benny | `#486414` | Mochiy Pop One | 0.9 |
+| Tim | `#28529c` | Playwrite NL, thickened with a stroke of 0.02em | 0.82 |
+| Benny | `#486414` | Benny Hand, letter spacing 0.02em: Freckle Face with an *a* of our own, in `fonts/` of `egg-in-the-attic` | 1.12 |
 | Pom | `#7340a8` | Delius Swash Caps, thickened with a stroke of 0.025em | 1.05 |
 | Uncle Willem | `#963418` | Londrina Solid, letter spacing 0.02em | 1.14 |
 | Jimmy, also *ROAAAR!* | `#0f6a70` | Sniglet 800 | 1.1, *ROAAAR!* 1.45 |
-| The bears together | their letters in turn Tim's, Benny's and Pom's colour | Playpen Sans 800 | 0.94 |
+| The bears together | their letters in turn Tim's, Benny's and Pom's colour | Titan One in capitals, letter spacing 0.05em, every letter a little crooked (`together.ts`) | 0.98 |
 
 Text is HTML, never part of the art.
 

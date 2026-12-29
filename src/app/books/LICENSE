@@ -11,3 +11,6 @@ whole or in part, without written permission from the copyright holder.
 
 The book registry (registry.ts) and its tests are code and fall under the MIT
 license in the repository root.
+
+The font in egg-in-the-attic/fonts/ is a modified version of a font by
+Astigmatic and falls under the SIL Open Font License; see OFL.txt there.
