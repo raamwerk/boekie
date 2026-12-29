@@ -153,7 +153,7 @@ Every setting has construction (beams, planks, tree trunks) that gives depth and
 | Pom | `#7340a8` | Delius Swash Caps, thickened with a stroke of 0.025em | 1.05 |
 | Uncle Willem | `#963418` | Londrina Solid, letter spacing 0.02em | 1.14 |
 | Jimmy, also *ROAAAR!* | `#0f6a70` | Sniglet 800 | 1.1, *ROAAAR!* 1.45 |
-| The bears together | their letters in turn Tim's, Benny's and Pom's colour | Playpen Sans 800 | 0.94 |
+| The bears together | their letters in turn Tim's, Benny's and Pom's colour | Titan One in capitals, letter spacing 0.05em, every letter a little crooked (`together.ts`) | 0.98 |
 
 Text is HTML, never part of the art.
 

@@ -174,7 +174,7 @@ Het verhaal speelt op één dag. Elk dagdeel heeft een eigen palet, en het wisse
 | Pom | paars `#7340a8` | Delius Swash Caps |
 | Oom Willem | roodbruin `#963418` | Londrina Solid |
 | Jimmy | zeegroen `#0f6a70` | Sniglet 800 |
-| De beertjes samen | de letters om de beurt blauw, groen en paars | Playpen Sans 800 |
+| De beertjes samen | de letters om de beurt blauw, groen en paars | Titan One, dansende hoofdletters |
 
 ### Plaats van de tekst
 

@@ -46,9 +46,9 @@
 }
 
 @font-face {
-  font-family: 'Playpen Sans';
-  src: url('@fontsource/playpen-sans/files/playpen-sans-latin-800-normal.woff2') format('woff2');
-  font-weight: 800;
+  font-family: 'Titan One';
+  src: url('@fontsource/titan-one/files/titan-one-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
   font-display: block;
 }
 
