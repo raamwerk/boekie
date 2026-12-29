@@ -169,8 +169,8 @@ Het verhaal speelt op één dag. Elk dagdeel heeft een eigen palet, en het wisse
 
 | Wie | Kleur | Letters |
 | --- | --- | --- |
-| Tim | blauw `#28529c` | Josefin Slab 700 |
-| Benny | groen `#486414` | Mochiy Pop One |
+| Tim | blauw `#28529c` | Playwrite NL |
+| Benny | groen `#486414` | Benny Hand: Freckle Face met een eigen *a* |
 | Pom | paars `#7340a8` | Delius Swash Caps |
 | Oom Willem | roodbruin `#963418` | Londrina Solid |
 | Jimmy | zeegroen `#0f6a70` | Sniglet 800 |
