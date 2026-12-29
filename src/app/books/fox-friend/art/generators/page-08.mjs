@@ -54,7 +54,7 @@ function cluster(x, y, size, seed, cols) {
 const HORIZON = 560;
 const S = 0.64; // Fox and Hare share one scale (the sheets are drawn at the same base scale)
 const FOX = { x: 224, y: 704 }; // Fox a little higher in his leap than Hare
-const HARE = { x: 394, y: 714 };
+const HARE = { x: 420, y: 714 }; // far enough right that the raised paw stays clear of Fox's nose
 // long sunset shadows: a point at height h above the ground lands k*h to the left and s*h lower (the sun is low,
 // on the right and slightly behind the meadow)
 const CAST = { k: 1.5, s: 0.2 };
@@ -134,6 +134,7 @@ mid.push(foliage(170, 594, 44, 13, 62, { n: 22, flat: 0.9 }));
     const h = 5 + (y - 590) * 0.17 + r() * 6;
     const t = tuft(x, y, h, 100 + i, 3 + Math.floor(r() * 3));
     const k = r();
+    if (y < 620 && Math.abs(x - 434) < 18) continue; // would peek out between Hare's cheek and arm
     if (k < 0.45) dark += t; else if (k < 0.93) mid2 += t; else lit += t;
   }
   mid.push(`<g id="grass-mid"><path d="${dark}" fill="${P.grassAlt}"/><path d="${mid2}" fill="${P.grassLight}"/><path d="${lit}" fill="${P.groundLight}" opacity="0.6"/></g>`);
@@ -141,7 +142,7 @@ mid.push(foliage(170, 594, 44, 13, 62, { n: 22, flat: 0.9 }));
 mid.push('<g id="flower-clusters">');
 {
   const RB = [[P.rose, P.roseShade], [P.butter, P.butterShade]], BR = [RB[1], RB[0]];
-  [[150, 642, 3.6, 11, RB], [438, 616, 3.2, 12, [RB[1]]], [560, 632, 3.8, 13, [RB[0]]], [40, 642, 4, 14, BR],
+  [[150, 642, 3.6, 11, RB], [500, 616, 3.2, 12, [RB[1]]], [560, 632, 3.8, 13, [RB[0]]], [40, 642, 4, 14, BR],
     [312, 678, 5.8, 1, RB], [560, 694, 6, 2, [RB[1]]], [112, 692, 6.2, 3, [RB[0]]], [512, 742, 7, 4, RB],
     [26, 732, 6.8, 15, BR], [372, 742, 6.6, 16, [RB[0]]]]
     .forEach(([x, y, s, seed, cols]) => mid.push(cluster(x, y, s, seed, cols)));

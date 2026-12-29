@@ -23,16 +23,20 @@ Scales used so far: 0.5 (wide shot), 0.64 (two characters, wide), 1.1–1.4 (med
 
 ## Hare
 
-- **Use:** `sheetPose('hare', pose, transform)` from `../generators/sheet-pose.mjs`. It copies the pose unchanged, with the defs it needs.
-- **Origin:** at the feet. **Facing:** left. No pose function yet, so no expression swaps or flips.
-- **Expressions on the sheet:** `friendly`, `happy`, `curious` (for reference only; each pose has its own face).
-- **Size:** about Fox's height including the ears. When Hare appears with Fox, use the same scale for both.
+Redesign "round and soft", approved by the human on 2026-12-29; it replaces the design approved on 2026-10-27.
 
-| Pose | Bounds (x, y) |
+- **Use:** `sheetPose('hare', pose, transform)` from `../generators/sheet-pose.mjs`. It copies the pose unchanged, with the defs it needs.
+- **Origin:** on the ground under the seat (`greet`, `sit`) or under the hop (`play`, whose feet are 11 above it; the contact shadow lies on the ground). **Facing:** 3/4 left. No pose function yet, so no expression swaps or flips.
+- **Expressions on the sheet:** `friendly`, `happy` (closed smiling eyes), `curious` (for reference; each pose has its own face: `greet` and `sit` friendly, `play` happy).
+- **Turnaround on the sheet:** `view-front`, `view-34`, `view-side`, standing. The upright ear is Hare's right ear, the folded one its left.
+- **Paws:** three fingers and a thumb; three toes. Shapes: `open` (palm view, rose pad) and `rest` (back view; palm view only on the far arm of `view-34`). `greet`: right paw waves, `open`; left paw on the belly, `rest`. `sit`: both `rest`, on the thighs. `play`: both `open`, thrown up.
+- **Size:** about Fox's height including the ears when seated; 285 high when standing, and the hop reaches 316 above the ground. When Hare appears with Fox, use the same scale for both.
+
+| Pose | Bounds (x, y), with contact shadow |
 | --- | --- |
-| `greet` | -119..115, -260..8 |
-| `sit` | -83..83, -255..8 |
-| `play` | -126..167, -215..7 |
+| `greet` | -104..88, -260..8 |
+| `sit` | -92..88, -262..8 |
+| `play` | -135..84, -316..6 |
 
 ## Hedgehog
 
