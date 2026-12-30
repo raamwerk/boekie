@@ -1,0 +1,5 @@
+# Response headers on Cloudflare. Azure uses staticwebapp.config.json.
+# Cloudflare already makes browsers check every file for changes before reusing
+# it, so the service worker files need no cache rule here.
+/*
+  X-Robots-Tag: noindex, nofollow

@@ -55,6 +55,7 @@ The build job runs these steps in order, and a failure stops the job so nothing 
 5. `pnpm art check` checks the art files.
 6. `pnpm build` makes the production build.
 7. The Azure action uploads `dist/boekie/browser` (the app is already built, so Azure skips its own build).
+8. If the Cloudflare secrets are set, the Cloudflare CLI (`cf`) deploys the same build to Cloudflare: production on a push to `main`, otherwise a preview named `pr-<number>`, with its URL in one comment on the PR.
 
 Things to know:
 
@@ -71,6 +72,16 @@ The app is hosted as an Azure Static Web App and deployed by the workflow above.
 3. Copy the app's deployment token and add it to the GitHub repository as the secret `AZURE_STATIC_WEB_APPS_API_TOKEN`.
 
 `public/staticwebapp.config.json` sets up the SPA fallback, no-cache headers for the service worker and an `X-Robots-Tag: noindex` header. Together with `robots.txt` and the robots meta tag, this keeps the app out of search engines.
+
+### Cloudflare
+
+The app can also run on Cloudflare Workers (static files only, the Free plan is enough), next to Azure. To turn it on:
+
+1. Create a Cloudflare account and open Workers & Pages once, so the account gets its `workers.dev` subdomain.
+2. Create an API token that can only edit Workers Scripts, for this one account.
+3. Add two secrets to the GitHub repository: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+Without both secrets the workflows skip Cloudflare. `cloudflare.config.ts` sets up the site and the SPA fallback. `public/_headers` sets the `X-Robots-Tag` header: keep it the same as in `staticwebapp.config.json`.
 
 ## AI tooling
 
