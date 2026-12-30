@@ -8,6 +8,7 @@ Read the books at [boekie.baakman.dev](https://boekie.baakman.dev).
 - Pages turn in 3D. Tap the left or right half of the screen, swipe or drag a page, or use the arrow keys. Escape goes back to the shelf.
 - In landscape the book shows two-page spreads. In portrait it shows one page at a time.
 - Everything works offline after the first visit, and the app can be installed to the home screen.
+- When a new version is ready, the shelf offers to reload. The app looks for one on every start and whenever you come back to it.
 - Books are code: HTML text and inline SVG illustrations, each book with its own fonts and art style. Nothing is loaded from external servers.
 
 ## Development

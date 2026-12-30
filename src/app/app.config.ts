@@ -2,6 +2,7 @@ import {
   ApplicationConfig,
   inject,
   isDevMode,
+  provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import {
@@ -13,6 +14,7 @@ import {
 import { provideServiceWorker } from '@angular/service-worker';
 import { routes } from './app.routes';
 import { BookTitleStrategy } from './book/book-title-strategy';
+import { AppUpdate } from './core/app-update';
 import { RouteTransition } from './core/route-transition';
 
 export const appConfig: ApplicationConfig = {
@@ -31,5 +33,6 @@ export const appConfig: ApplicationConfig = {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',
     }),
+    provideAppInitializer(() => void inject(AppUpdate)),
   ],
 };
