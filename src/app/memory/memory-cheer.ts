@@ -26,7 +26,7 @@ import { cheerPicture } from './characters';
       <button #button type="button" class="again" (click)="again.emit()">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path
-            d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9.4M20 4v5.4h-5.4"
+            d="M18.1 16.3A7.5 7.5 0 1 1 17.3 6.7L20 9.4M20 4v5.4h-5.4"
             fill="none"
             stroke="currentColor"
             stroke-width="2.8"
