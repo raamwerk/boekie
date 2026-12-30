@@ -2,6 +2,7 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
+import { provideServiceWorker } from '@angular/service-worker';
 import { routes } from './app.routes';
 import { books } from './books/registry';
 import { Viewport } from './core/viewport';
@@ -11,6 +12,7 @@ describe('App routes', () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter(routes),
+        provideServiceWorker('', { enabled: false }),
         // jsdom has no matchMedia.
         { provide: Viewport, useValue: { layoutMode: signal('single'), reducedMotion: signal(true) } },
       ],

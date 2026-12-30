@@ -3,10 +3,11 @@ import { RouterLink } from '@angular/router';
 import { books } from '../books/registry';
 import { MemoryBox } from '../memory/memory-box';
 import { CoverArt } from '../shared/cover-art';
+import { UpdateOffer } from './update-offer';
 
 @Component({
   selector: 'app-shelf',
-  imports: [RouterLink, CoverArt, MemoryBox],
+  imports: [RouterLink, CoverArt, MemoryBox, UpdateOffer],
   templateUrl: './shelf.html',
   styleUrl: './shelf.css',
 })
